@@ -1,0 +1,398 @@
+# ANEXO — COBERTURA DAS FONTES (prova do que foi lido para o manual)
+
+Este anexo diz, fonte por fonte, **o que foi lido para escrever e validar o manual, o que foi lido só em parte e o que não foi lido, com o motivo**. Escrito em 06/12/2026 a partir das seções "Fontes lidas" das validações V1 a V6, das seções "Fontes" dos dossiês, do inventário do servidor e da contagem das pastas do Acervo-IA. Nenhum segredo nem dado pessoal foi copiado para cá.
+
+**Como ler as três colunas:**
+- **Lido integralmente** — o arquivo, a lista ou a resposta da consulta foi lido inteiro.
+- **Lido por amostra ou busca** — lido em parte: trechos, listagem de nomes, busca por palavra ou uma amostra.
+- **Não lido (motivo)** — não foi aberto. O motivo está escrito; "sem motivo de negócio" quer dizer que a fonte não fala do processo da empresa.
+
+**Limite desta contagem:** "citado" foi medido de forma automática, procurando o nome de cada arquivo no texto do manual, dos dossiês e das validações. Nomes genéricos (README, LEIA-ME, index) foram ignorados para não contar acerto falso. O número serve como indicador, não como lista de leitura conferida item a item.
+
+---
+
+## 1. Resumo em uma tabela
+
+| Fonte | Tamanho | Lido integralmente | Lido por amostra ou busca | Não lido (motivo) |
+|---|---|---|---|---|
+| Manual 1.0 (`MANUAL-ECOSSISTEMA-PROMO-BRINDES.md`) | 4.177 linhas | Inteiro, pela validação V3 | Trechos por parte em V1, V2, V4, V5, V6 | — |
+| Dossiês (`~/projetos/_docs/ECOSSISTEMA/sistemas/` e `anexos/`) | 32 + 3 arquivos | Os 35 foram escritos para o manual; cada um tem a própria lista de fontes (§3) | V1–V6 conferiram trechos | — |
+| Servidor `\\192.168.1.200\Gestão\40 - SISTEMAS` — documentos de planejamento | **2.018 documentos** | 84 copiados e lidos pela V6 + cerca de 466 arquivos copiados para os dossiês | **518 de 2.018 lidos ou citados (26%)**; nomes de todos vistos por listagem | **1.500 não lidos** (§4.3) |
+| Servidor — pastas excluídas de propósito | 35.776 documentos em `90 - Código - Versões Antigas`, mais `_Credenciais`, `04 - Dados`, documentos pessoais de RH e arquivos operacionais | — | Só nomes | Excluídas de propósito (§4.4) |
+| Acervo-IA — decisões do dono (`claude-planos-00-README.md`) | 360 linhas | §4, §7 e §7.3 (linhas 74–114 e 224–338) | Restante por busca | — |
+| Acervo-IA — `sistemas/` | 35 páginas | — | 30 citadas por dossiês | 5 (§5.1) |
+| Acervo-IA — `assuntos/` | 29 pastas + 2 listas | 9 páginas lidas pela V5 | — | 20 pastas + 2 listas (§5.2) |
+| Acervo-IA — `projetos-claude/` | 357 projetos em 6 contas | ~100 projetos lidos (PROJETO.md e docs/) | — | ~255 (§5.3) |
+| Acervo-IA — conversas, memórias, NotebookLM, sessões | 8.825 conversas; 817 memórias; 22 cadernos | Cerca de 60–80 conversas, ~25 memórias e 3 cadernos | Busca no índice `acervo.sqlite` | O resto (§5.4–5.7) |
+| Backups crus (`~/Agentes de Inteligência Artificial - BackUps`) | 137 GB | — | 3 notas do NotebookLM, só para confirmar | O resto: é a origem do Acervo, que já foi lido no lugar dele (§5.8) |
+| Bitrix24 ao vivo | 124 SPAs, 27 departamentos, 170 BizProc | Lista das 124 SPAs, dos 27 departamentos e dos 170 BizProc | Etapas de ~40 SPAs; 13 BizProc do Orçamento por dentro | Robôs de etapa do Orçamento: a API não mostra (§6) |
+| n8n ao vivo | 253 fluxos (135 ativos) | **11 fluxos nó a nó** | 253 pela lista; execuções de 80 dos 135 ativos | 242 não abertos por dentro (§7) |
+| **v1.3 — n8n nó a nó** (N1–N5) | 305 fluxos | **305** (todos; conferência id a id no N5 §7) | — | Execuções antes de 04/12 ~17h (o n8n não guarda); 55 ativos invisíveis ao conector para execução (§10.2) |
+| **v1.3 — Bitrix pela API** (B1–B3) | 128 entidades, 456 funis, 2.366 campos, 170 BizProc, tarefas, telefonia | Inventário inteiro; 170 BizProc decodificados | Contagens (não dados de cliente) | Gatilhos/robôs de aplicativo e eventos de saída: a credencial não lê (§10.2) |
+| **v1.3 — Bitrix pelas telas** | 458 funis | **457** funis, 3.227 etapas, 230 modelos de etapa, 42 listas, permissões do CRM e de 23 seções de automação | — | 1 funil (SPA 2280, automação não habilitada); Drive, grupos e lista de administradores (§10.2) |
+| **v1.3 — conversas com IA** (K1–K6) | 67.734 itens (com sobreposição) | ≈1.890 | ≈1.050 em parte; ≈16.000 agrupados + ≈23.800 por script | ≈320 + duplicatas (§10.2) |
+| **Coberturas da v1.2** (COB-C1 a COB-C6): servidor (4 fatias) e Acervo-IA (Ti01, Adm01, Ti02, Ti10, Joaquim995, Aquarella, `assuntos/`, NotebookLM, linha do tempo, memórias Adm01) | Servidor: 1.718 documentos nas 4 fatias; Acervo: 1.195 + 546 + 243 + 24 + 285 arquivos e 11.440 itens de `assuntos/` | Servidor: 641; Acervo Ti01: 651; Acervo C6: 250 (inclui o caderno `bitrix-2026` inteiro) | O restante de cada fatia, por estrutura, resumo ou falas do dono, com o motivo | Duplicatas, vazios, pessoais e credenciais, com motivo (§9.1); o que ainda ficou de fora está no §9.2 |
+| Repositórios e bancos | 32 sistemas | Arquivos citados nos dossiês e em V1, V2, V4 | Buscas | Ver cada dossiê (§3) |
+
+---
+
+## 2. Validações V1 a V6 (o que cada validador leu)
+
+Arquivos em `~/projetos/_tmp/claude/manual/fontes/`. Todas foram só leitura.
+
+| Validação | Lido integralmente | Lido por amostra ou busca | Não lido (motivo) |
+|---|---|---|---|
+| **V1 — Comercial (P01–P19)**, §4 | Funções de integração de Gifts, Champions, Finance, Singu, Lux, Sales Machine, Hello, Zapp, Fuxico, sites (lista de arquivos em V1 §4) | Manual (linhas 1–380, 674–1206, 1291–1429, 2478–2850, 4016–4105); bancos Finance, Singu, Zapp e Sicoob só com SELECT; PRs pelo `gh` | Servidor e Acervo (não eram o escopo) |
+| **V2 — Operação (P20–P45)**, §4 | Funções e migrations de Supply, Design, Finance, Champions, Fast, Loggi, Estoki | Manual (281–480, 548–740, 1432–2045, 4016–4145); anexo Bitrix §3.5–§3.14; bancos Supply, Finance e Lalamove só com SELECT | Servidor e Acervo (não eram o escopo) |
+| **V3 — Consistência**, §5 | **Manual 1.0 inteiro (linhas 1–4177)** | Listas de `sistemas/` e `anexos/`; checagem automática de links; Bitrix ao vivo: `department.get` e `user.get` | Banco, n8n e servidor (não eram necessários) |
+| **V4 — Dados**, §4 | `anexos/AUDITORIA-DUPLICACAO-DADOS.md`; `types.ts` de 23 repositórios; funções do Fator X, Gifts, Champions, Sentinela | Manual (1–44, 187–280, 2050–2125, 4105–4145); bancos Singu e Zapp (contagens); n8n `search_workflows("whatsapp")` | — |
+| **V5 — Acervo**, §4 | README das decisões do dono (§4, §7, §7.3); ~40 projetos do Claude (PROJETO.md e docs/); 9 páginas de `assuntos/`; memórias de 15 áreas Ti01 e 4 Adm01; ~60 conversas | Índice `acervo.sqlite`; NotebookLM (4 cadernos); Bitrix `crm.type.list` | Ver §5 |
+| **V6 — Servidor, Bitrix e n8n**, §4 | 84 documentos do servidor (74 + 10, convertidos em texto); 8 fluxos n8n nó a nó; lista dos 170 BizProc e das 124 SPAs | Etapas de ~40 SPAs; execuções do n8n; inventário das pastas que faltavam (`srv/ls-falta.out`) | `_Credenciais`, `04 - Dados`, RH pessoal, `90 - Código`, `Promo Supply\Compras` (3.165 arquivos operacionais), `Promo Supply\02`, `Promo Lux\02`, e os arquivos fora de assunto 021 e 052–054 |
+
+---
+
+## 3. Dossiês dos sistemas (cada um traz a própria lista de fontes)
+
+Pasta `~/projetos/_docs/ECOSSISTEMA/sistemas/` (32 arquivos) e `anexos/` (3 arquivos). A última coluna diz onde está a lista completa de fontes do dossiê. "Sim" quer dizer que o dossiê cita pelo menos um caminho daquela fonte.
+
+| Dossiê | Linhas | Cita servidor | Cita Acervo | Cita código do repositório | Lista de fontes |
+|---|---|---|---|---|---|
+| Brindes_Sicoob_V2 | 513 | Sim | Sim | Sim | §10, linha 507 |
+| Brindes_Web_V1 | 191 | Sim | Sim | Sim | §10, linha 186 |
+| Cerebro | 38 | Sim | Sim | Não | §5, linha 35 |
+| Departamento_Pessoal_V3 | 660 | Sim | Sim | Sim | §10, linha 613 |
+| Estoki_V2 | 981 | Sim | Sim | Sim | §10, linha 937 |
+| Fast_Gravacoes_V2 | 542 | Sim | Sim | Sim | §10, linha 491 |
+| Fator_X_V2 | 547 | Sim | Sim | Sim | §10, linha 486 |
+| Fuxico_V2 | 338 | Sim | Sim | Sim | §10, linha 316 |
+| Hello_V3 | 505 | Sim | Sim | Sim | §10, linha 468 |
+| Ideias_de_Novos_Sistemas | 34 | Sim | Sim | Não | §5, linha 32 |
+| Lalamove_V2 | 634 | Sim | Sim | Sim | §10, linha 600 |
+| Loggi_Flow_V2 | 482 | Sim | Sim | Sim | §10, linha 451 |
+| Match | 237 | Sim | Sim | Sim | §10, linha 232 |
+| Multiplixe_V2 | 119 | Sim | Sim | Sim | §10, linha 114 |
+| People_Hub_V2 | 338 | Sim | Sim | Sim | §10, linha 309 |
+| Promo_Brindes_Premium_V1 | 90 | Sim | Sim | Sim | §10, linha 84 |
+| Promo_Brindes_V1 | 150 | Sim | Sim | Sim | §10, linha 144 |
+| Promo_Champions_V2.1 | 569 | Sim | Sim | Sim | §10, linha 545 |
+| Promo_Design_V2 | 379 | Sim | Sim | Sim | §10, linha 355 |
+| Promo_Finance_V2 | 550 | Sim | Sim | Sim | §10, linha 510 |
+| Promo_Gifts_V4 | 824 | Sim | Sim | Sim | §10, linha 641 |
+| Promo_Hub | 111 | Sim | Sim | Sim | §10, linha 108 |
+| Promo_Lux_V2 | 305 | Sim | Sim | Sim | §10, linha 288 |
+| Promo_Supply_V2 | 463 | Sim | Sim | Sim | §10, linha 429 |
+| Sales_Machine_V1 | 190 | Sim | Sim | Sim | §10, linha 179 |
+| Sentinela_V2 | 339 | Sim | Sim | Sim | §10, linha 331 |
+| Singu_V2 | 616 | Sim | Sim | Sim | §10, linha 557 |
+| Task_Gifts_V2 | 547 | Sim | Sim | Sim | §10, linha 503 |
+| Tributus | 70 | Sim | Sim | Sim | §7, linha 67 |
+| Visao_V2 | 693 | Sim | Sim | Sim | §10, linha 423 |
+| Zapp_Web_V2 | 503 | Sim | Sim | Sim | §12, linha 479 |
+| hermes-promo | 7 | Não | Não | Só o README | **Sem lista de fontes:** é só identificação; o dono mandou não trabalhar nesse repositório |
+| anexos/AUDITORIA-DUPLICACAO-DADOS | 418 | Não | Não | Sim | §7, linha 409 |
+| anexos/BITRIX24-LINHA-DO-TEMPO | 2.360 | Sim | Sim | Sim | §10, linha 777 |
+| anexos/ORGANOGRAMA | 322 | Sim | Sim | Não | §9, linha 307 |
+
+Cópias de trabalho que os dossiês leram estão em `~/projetos/_tmp/claude/manual/ps/copias/` (cerca de 466 arquivos de documentos e listagens, fora 2.365 arquivos de código copiados de Sentinela e Match) e as listagens das pastas em `ps/*-ls.out`.
+
+---
+
+## 4. Servidor de arquivos `\\192.168.1.200\Gestão\40 - SISTEMAS`
+
+Inventário completo: `~/projetos/_tmp/claude/manual/ps/srv-inv.txt` (957.065 arquivos, todos os tipos). Inventário de documentos de 17 pastas: `ps/srv-docs.txt` (23.661). Pastas que faltavam no segundo: `fontes/srv/ls-falta.out`.
+
+### 4.1 O que conta como "documento de planejamento"
+
+Documento (`.md`, `.pdf`, `.docx`, `.xlsx`, `.txt`, `.csv`, `.xls`, `.doc`, `.pptx`) nas pastas de planejamento de cada sistema:
+- `01 - Ideias e Requisitos`, `02 - Planos e Análises` e `03 - APIs e Integrações`;
+- o `LEIA-ME` da raiz;
+- e as pastas de processo: `Bitrix24\Projeto Bitrix 2026`, `Vision360` e `2022`; `Fast Gravações\Produção`; `Loggi Flow\Logística`; `Task Gifts\Material 2026`; `Visão\Gestão`.
+
+Por essa regra existem **2.018 documentos de planejamento**. **518 (26%)** foram lidos ou citados no manual, nos dossiês ou nas validações. **1.500 não foram lidos.**
+
+### 4.2 Por sistema
+
+| Sistema | Documentos de planejamento | Lidos ou citados | Não lidos |
+|---|---|---|---|
+| Bitrix24 (projeto do portal) | 422 | 69 | 353 |
+| Brindes Sicoob | 14 | 4 | 10 |
+| Departamento Pessoal | 211 | 46 | 165 |
+| Estoki | 17 | 17 | 0 |
+| Fast Gravações | 111 | 22 | 89 |
+| Fator X | 114 | 7 | 107 |
+| Fuxico | 6 | 6 | 0 |
+| Hello | 15 | 15 | 0 |
+| Lalamove | 19 | 6 | 13 |
+| Loggi Flow | 137 | 24 | 113 |
+| Match | 10 | 10 | 0 |
+| Multiplixe | 8 | 4 | 4 |
+| Portal - Brindes Web | 1 | 1 | 0 |
+| Promo Champions | 46 | 31 | 15 |
+| Promo Design | 22 | 17 | 5 |
+| Promo Finance | 63 | 25 | 38 |
+| Promo Gifts | 64 | 8 | 56 |
+| Promo Hub | 1 | 1 | 0 |
+| Promo Lux | 38 | 5 | 33 |
+| Promo Supply | 140 | 24 | 116 |
+| Sales Machine | 1 | 1 | 0 |
+| Sentinela | 7 | 7 | 0 |
+| Singu | 36 | 20 | 16 |
+| Site Promo Brindes (Porto) | 41 | 24 | 17 |
+| Task Gifts | 15 | 4 | 11 |
+| Visão | 432 | 110 | 322 |
+| Zapp Web | 27 | 10 | 17 |
+| **Total** | **2.018** | **518** | **1.500** |
+
+### 4.3 Pastas de planejamento NÃO lidas (as maiores) e por quê
+
+> **Versão 1.2:** as pastas desta tabela foram lidas arquivo por arquivo pelas coberturas COB-C1 a COB-C4 (§9.1). A tabela fica como retrato da versão 1.1.
+
+| Pasta | Não lidos | O que tem (pelo nome das subpastas) | Por que não foi lida |
+|---|---|---|---|
+| `Visão\Gestão` | 322 | Organograma e Processos 2026, Infraestrutura do prédio SP, Rotinas e Processos, Gestão de Processos 2020, Tarefas e Metas 2024, Concorrentes | Lida só em parte (110 documentos, pelo dossiê Visão e pelo organograma). O resto ficou de fora por volume. **Lacuna**: "Rotinas e Processos" e "Organograma e Processos 2026" podem ter regras do dono |
+| `Bitrix24\Projeto Bitrix 2026` | 173 | "44 - Material a Processar" (149) e modelos de tarefas | Material ainda não organizado pelo próprio dono. Os documentos centrais (HEFLO, prazos, pendências, motivos de transporte, segurança, cronologia) foram lidos |
+| `Departamento Pessoal\01 - Ideias e Requisitos` | 165 | "Gestão Total - 5X1" (126), Cargos e Salários (32) | Cargos e salários têm dado pessoal. "Gestão Total 5X1": **lacuna**, não lida por volume |
+| `Bitrix24\Vision360` | 154 | APIs (61), "Papel de cada ferramenta" (33), modelos de tarefas | Documentação de APIs de terceiros. "Papel de cada ferramenta": **lacuna** |
+| `Fator X\01 - Ideias e Requisitos` | 107 | Agente de IA assistente dos colaboradores (105) | Lido pelo dossiê só por amostra; não trata do fluxo do pedido |
+| `Promo Supply\03 - APIs e Integrações` | 100 | APIs de fornecedores (Spot, Só Marcas, XBZ, Asia) | Manuais técnicos de fornecedor; o dossiê Supply leu a listagem e os guias principais |
+| `Loggi Flow\03 - APIs e Integrações` | 72 | APIs de transportadoras | Manuais técnicos de terceiros |
+| `Fast Gravações\01 - Ideias e Requisitos` e `Produção` | 89 | Requisitos e planilhas de produção | Lido por amostra (22). **Lacuna** parcial |
+| `Promo Lux\03` e `Promo Lux\02` | 33 + 3 | Apify, Chrome MCP, raspagem de fornecedores | Técnico. A V6 pulou o `02` por limite de escopo |
+| `Promo Gifts\01` e `02` | 24 + 29 | Requisitos e planos do catálogo | Lido por amostra (8). **Lacuna** parcial |
+| `Bitrix24\2022` | 25 | Listas do Salesforce de 2022 (cargos, bairros, religião, time de futebol…) | Sistema anterior ao Bitrix; não é processo atual |
+| `Loggi Flow\Logística` | 19 | Abrangência de transportadoras, Mini DANFE, "Resíduos a Processar" (CT-e, embarques, planilhas de 2024–2025) | Material operacional solto. Os pipelines de logística que a V6 leu ficam em `Loggi Flow\01 - Ideias e Requisitos` (12 documentos) |
+
+### 4.4 Pastas excluídas de propósito (não são planejamento)
+
+| Pasta | Tamanho | Motivo |
+|---|---|---|
+| `90 - Código - Versões Antigas` (todos os sistemas) | 35.776 documentos (e centenas de milhares de arquivos de código) | Código antigo. O código atual foi lido direto nos repositórios |
+| `_Credenciais` | — | Senhas e chaves. Não se abre |
+| `04 - Dados` (onde existe) | — | Dados de clientes e colaboradores, não regras |
+| Documentos pessoais de RH (`Departamento Pessoal\RH`: RH 2024, provas de recrutamento, contratações) | 760 (6 citados: só documentos de processo, como o onboarding) | Dado pessoal de colaboradores e candidatos |
+| `Departamento Pessoal\Cópia V3 - Muri` | 2.096 | Cópia de código e `node_modules` do DP V3 |
+| `Promo Supply\Compras` | 8.006 documentos pelo inventário (a V6 contou 3.165 arquivos, com outro critério) | Arquivo operacional: catálogos, listas de fornecedores, fotos de recebimento. Só os nomes foram vistos |
+| `Promo Gifts\Produtos` | 2.398 | Fotos e fichas de produto (catálogo), não regra |
+| `Promo Finance\Financeiro` | 1.118 | Boletos emitidos, extratos, acertos: dado financeiro |
+| `Promo Champions\Comercial` | 998 | "BD Comercial" (dados de clientes) e resíduos a processar; só o regulamento de vendas foi lido (dossiê Champions) |
+| `Promo Design\Marketing` | 245 | Imagens do site e de catálogos |
+| `_Geral` | 3.995 | Código (`Claude + Bitrix24\Github`, 2.459), modelos de n8n de terceiros (213), cópia de memórias do Claude (517). Não lido como fonte de regra; partes aparecem nos dossiês por busca |
+
+---
+
+## 5. Acervo-IA (`~/Acervo-IA`)
+
+O Acervo é derivado dos backups crus e foi regerado pelo próprio dono (`~/Acervo-IA/LEIAME.md`). Cada item foi classificado por IA em 03/12/2026 (28.546 itens). A **fonte de maior autoridade** usada no manual é o README das decisões do dono: `projetos-claude/Ti01/BITRIX 24 - MODELAGEM PROCESSOS - SISTEMAS NOVOS/docs/claude-planos-00-README.md`.
+
+### 5.1 `sistemas/` (35 páginas, uma por sistema)
+
+| Lido integralmente | Lido por amostra ou busca | Não lido (motivo) |
+|---|---|---|
+| — | **30 páginas** citadas pelos dossiês (o `LEIAME.md` de cada sistema serve de índice para conversas e projetos) | `promo-supply` (o dossiê Supply foi às fontes pelo README dos planos e pela página do Finance — **lacuna**); `evolution-api`, `hermes-fabrica`, `openclaw`, `glicount` (infraestrutura e ferramentas, não processo de negócio) |
+
+### 5.2 `assuntos/` (29 pastas + 2 listas)
+
+| Lido integralmente | Lido por amostra ou busca | Não lido (motivo) |
+|---|---|---|
+| 9 páginas, pela V5: gestao-empresa, vendas-atendimento, financeiro-fiscal, fornecedores, transportadoras, produtos-catalogo, rh-recrutamento, bitrix24, n8n | — | **prospeccao** e **marketing** (lidas na v1.2 pela COB-C6 parte B, §9.1; antes: **lacuna**: falam de captação e campanha, que tocam Lux, Singu e Sales Machine); juridico, email, whatsapp-terceiros (**lacuna** menor); agentes-prompts, computador, estudo-pesquisa, ferramentas-ia, ferramentas-rh, github-ci, google-planilhas, lovable, mcp, outro, pessoal, referencias-terceiros, supabase, teste-vazio, vps-infra (ferramentas, infraestrutura, pessoal ou sem conteúdo de negócio); `sem-classificacao.md` e `sistemas-fora-da-lista.md` (listas de sobra) |
+
+### 5.3 `projetos-claude/` (357 projetos em 6 contas)
+
+| Conta | Projetos | Lidos ou citados | Quase vazios (menos de 4 KB) | Não lido (motivo) |
+|---|---|---|---|---|
+| Ti01 | 219 | 78 (inclui os ~35 que a V5 abriu e achou vazios) | 83 | ~140: **lacuna** parcial; muitos são vazios, e o projeto principal (BITRIX 24 - MODELAGEM PROCESSOS) foi lido |
+| Adm01 | 115 | 15 | 38 | ~100: **lacuna** parcial; a V5 escolheu pelo nome os de processo |
+| Ti02 | 13 | 13 (todos vazios; COB-C6, v1.2) | 13 | — |
+| Joaquim995 | 5 | 1 (só a lição de processo, sem nomes) | 2 | 4 pessoais |
+| Aquarella | 4 | 4 (COB-C6, v1.2) | 2 | — **Não é outra empresa:** é uma conta auxiliar com projetos da Promo (Gifts V4, cooperativas do Singu, scripts de repositório, prompt de auditoria do GitHub), todos técnicos ou vazios |
+| Ti10 | 1 | 0 | 0 | Só um prompt |
+
+No projeto principal foram lidos: o README (§4, §7, §7.3), os planos 16, 18 e 20 (trechos), o 02 (busca) e, nesta versão, os planos 12 (n8n, itens N8-01 a N8-05) e 13 (Bitrix, itens BX-07 a BX-14) para as Partes 8 e 8-B. Os planos de execução E01–E17 e os planos 21–24 foram lidos só pelos dossiês que os citam.
+
+### 5.4 Memórias (`memorias-claude/`, 817 arquivos)
+
+| Lido integralmente | Lido por amostra ou busca | Não lido (motivo) |
+|---|---|---|
+| Ti01: 15 áreas (ecossistema-sistemas, bitrix24-spas, bitrix24-platform e as dos sistemas); Adm01: 3 áreas + `projects/SINGU/areas/singu-rodizio.md` (V5) | 23 caminhos de memória citados pelos dossiês (áreas e `projects/*/overview.md`) | A maior parte: a Ti01 tem 518 arquivos (12 áreas, 161 projetos) e a Adm01 285 (20 áreas, 83 projetos); as memórias de projeto foram abertas só quando um dossiê precisou (**lacuna** parcial). Aquarella e Ti10 (fora do escopo); obra-residencia, `people/`, vercel, e2e, evolution, hermes, zapp (pessoais ou técnicas) |
+
+### 5.5 Conversas (`conversas/`, 8.825 arquivos)
+
+| Provedor | Arquivos | Lido integralmente | Lido por busca | Não lido (motivo) |
+|---|---|---|---|---|
+| claude | 3.892 | 36 citadas por caminho (dossiês e validações) + ~38 listadas pela V5 (há sobreposição) | Índice `acervo.sqlite` | Restante: alcançado só por busca de palavra |
+| gemini-web e gemini | 381 + 418 | ~17 (V5) e 12 citadas por caminho (há sobreposição) | Busca | Idem |
+| chatgpt | 225 | 1 | Busca | Idem |
+| codex-local, codex-nuvem, devin-local, devin-nuvem, hermes | 1.177 + 250 + 375 + 825 + 1.004 | 2 citadas | — | Sessões de agentes de código: o resultado delas está nos repositórios, que foram lidos direto |
+| claude-code-local, claude-design, google-ai-mode, google-ai-studio, grok | 77 + 11 + 111 + 69 + 10 | — | — | Sem regra de negócio identificada; **não lido** |
+
+### 5.6 Linha do tempo, NotebookLM e outras pastas
+
+| Pasta | Lido integralmente | Lido por amostra ou busca | Não lido (motivo) |
+|---|---|---|---|
+| `LINHA-DO-TEMPO.md` e `linha-do-tempo/` (24 meses) | O índice `LINHA-DO-TEMPO.md` (V5: "é só um índice mensal, sem decisões") | — | Os 24 arquivos mensais: são listas do que foi criado em cada mês; o conteúdo foi alcançado pela busca |
+| `projetos-notebooklm/` (22 cadernos) | Fontes de 3 cadernos de processo (manual de operações e compras; fluxos de trabalho; cópia de fluxos de trabalho) | estrutura-de-notebooks (sugestão de IA) | **bitrix-2026** (lido inteiro na v1.2 pela COB-C6 parte C, §9.1; antes: 4 arquivos, **lacuna**); guias de API de XBZ, Stricker e SPOT e cadernos de Bitrix e técnicas de venda (material de terceiros); 5 cadernos "untitled" (não abertos) |
+| `claude-code-nuvem/` (5.238) | 3 sessões (aprovação de pedido; NF de simples remessa; criação do CLAUDE.md do Match) | — | Restante: sessões de código |
+| `revisoes-codex/` e `revisoes-devin/` (5.647 + 5.171) | — | 2 PRs citados | Revisões de pull request: o código atual foi lido direto |
+| `hermes-fabrica/` (10.975), `codex-subagentes/` (1.535), `reflexoes-claude/` (6), `projetos-gemini/` (15), `_antigos/` (625) | — | — | Fábrica de agentes e resumos automáticos; sem regra de negócio; **não lido** |
+
+### 5.7 Segredos achados no Acervo (não copiados)
+
+A V5 registrou segredos em `projetos-claude/Adm01/LALAMOVE - N8N - BITRIX24/PROJETO.md`, em `projetos-claude/Ti01/Solicitar Pedidos Importadoras/PROJETO.md` (chaves da SPOT) e nos arquivos de credenciais de `projetos-claude/Adm01/ASAAS - N8N - BITRIX24/docs/`. O próprio `LEIAME.md` do Acervo avisa que ele contém credenciais em texto puro.
+
+### 5.8 Backups crus (`~/Agentes de Inteligência Artificial - BackUps`, 137 GB)
+
+Pastas: Antropic - Claude, Devin, Gemini, Grok, Hermes e Open IA - GPT. São a **origem** do Acervo-IA (`~/Acervo-IA/LEIAME.md`: "Backups originais (intocados)"); o Acervo é a versão legível e com busca. Por isso o manual leu o Acervo, não os zips. Única leitura direta: 3 notas do NotebookLM no takeout do Gemini (Adm01), só para confirmar a V5. **O que só existe nos zips** (íntegra das chamadas de ferramenta, anexos e imagens de conversas): **não lido**.
+
+---
+
+## 6. Bitrix24 ao vivo (`promobrindes.bitrix24.com.br`)
+
+> **Superado na versão 1.3:** o Bitrix foi relido por inteiro pela API (B1–B3) e pelas telas (457 funis, permissões). Os números e o que ficou de fora estão no §10. Esta seção fica como registro da v1.0–1.2.
+
+Leitura feita pelo servidor `bitrix24-full-mcp-server`, só com métodos de consulta; na V6, por um script com trava contra métodos de escrita (`fontes/bx-leitura.sh`). Saídas em `fontes/bx/`.
+
+| Objeto | Total | Lido integralmente | Lido por amostra | Não lido (motivo) | Método |
+|---|---|---|---|---|---|
+| SPAs (kanbans) | **124** | Lista das 124, com nome e número | Funis e etapas de ~40 SPAs (121 funis registrados em `stages1.txt`/`stages2.txt` + as 22 SPAs de Gravação) | Funis e etapas das outras ~84 SPAs ao vivo: não relidos em 06/12. Valem os da auditoria de 27/11 (abaixo) | `crm.type.list`, `crm.category.list`, `crm.status.list` |
+| Departamentos | **27** | Todos, com hierarquia e chefe | — | — | `department.get` |
+| Usuários | 58 ativos | Nome, cargo e departamento | — | Dados pessoais além disso: não usados | `user.get {ACTIVE:true}` |
+| BizProc (processos de negócio) | **170** | Lista dos 170 (número, nome, documento) | **13 do Orçamento lidos por dentro** (`quote-templates.json`), entre eles 4852, 4776, 4840, 4526/4528, 4504, 4530 | Os outros 157 por dentro: não abertos em 06/12 (a auditoria de 27/11 leu o designer de automação na tela) | `bizproc.workflow.template.list` |
+| Robôs de etapa | README dos planos: "~200 robôs de etapa lidos na tela"; manual 8.1: "20 robôs de etapa em 14 funis" — contagens diferentes, não conferidas | — | — | **Os do Orçamento: SEM PROVA.** A API devolve lista vazia; só a tela do portal mostra | `bizproc.robot.list` (vazio), `crm.automation.trigger.list` (0 gatilhos) |
+| Movimento de itens | — | Contagens de leads, negócios e orçamentos alterados desde 01/11 e itens das SPAs de processo | — | — | `crm.item.list`, `crm.deal.list`, `crm.lead.list` |
+| Instâncias em andamento | — | — | Consulta feita pela V6 | — | `bizproc.workflow.instance.list` |
+
+**Auditoria anterior usada como base (não refeita):** a auditoria SPA a SPA de 27/11/2026 (plano 24 do projeto do dono) leu por REST 124 SPAs, 452 funis, 3.263 etapas e 2.566 campos, e leu na tela 462 páginas do designer de automação (`anexos/BITRIX24-LINHA-DO-TEMPO.md` §0). O README dos planos fala em 456 funis e 169 processos: diferença pequena entre as duas contagens, não conferida.
+
+---
+
+## 7. n8n ao vivo (`n8n.atomicabr.com.br`)
+
+> **Superado na versão 1.3:** o n8n tem **305 fluxos** (254 não arquivados, 51 arquivados), e **todos foram lidos nó a nó** pelos estudos N1–N5 (§10). Esta seção fica como registro da v1.0–1.2.
+
+Leitura pelo conector oficial do n8n, só busca e leitura; nenhum fluxo foi editado nem executado.
+
+| Objeto | Total | Lido integralmente (nó a nó) | Lido pela lista | Não lido (motivo) |
+|---|---|---|---|---|
+| Fluxos | **253** (135 ativos) | **11**: `[1] Financeiro - recebe ordem` (102 nós), `NFe Bling` (51), `Rodizio de Cliente` (9) — na versão 1.0; `Proposta Comercial PDF`, `Orçamento Comercial`, `GIFTS-STORE → Bitrix24`, `Cotação Automatica LOG` (51), `Agrupar Pedidos Expedição Saida`, `Aprovação Peça Piloto Grupo Bitrix`, `Classificar Grupo Produto`, `Cancelar Pedido XBZ via Bitrix24` — na V6 | **253** (nome, ativo/inativo, data de edição); a V4 buscou os fluxos com "whatsapp" | **242 não abertos por dentro**. O que cada um faz foi deduzido do nome; o manual marca isso na Parte 8-B |
+| Execuções | Desde 04/12 às 17h (Brasília) | — | Execuções dos fluxos visíveis ao conector | **55 dos 135 ativos não são visíveis ao conector** (entre eles Lalamove, NF, Aprovação de Pedidos e VALE RH): execuções não lidas |
+| Auditoria do dono (26/11) | 301 fluxos e 3.839 nós na época | Plano do n8n (`claude-planos-12-n8n.md`), itens N8-01 a N8-05, lido no Acervo | — | Não refeita ao vivo |
+
+---
+
+## 8. O que esta cobertura muda na leitura do manual
+
+1. **Regras do dono** vêm em primeiro lugar do README dos planos (lido nas partes de decisão) e dos documentos do servidor efetivamente lidos (518 de 2.018). Onde o manual não tem prova, ele escreve **NÃO VERIFICADO**.
+2. **Lacunas de leitura que podem esconder regras do dono** — **lidas na versão 1.2** pelas coberturas COB-C1 a COB-C6 (§9); o que ainda ficou de fora está no §9.2. A lista original era:
+   - `Visão\Gestão` ("Rotinas e Processos", "Organograma e Processos 2026");
+   - `Departamento Pessoal\01 - Ideias e Requisitos\04 - Gestão Total - 5X1`;
+   - `Bitrix24\Vision360\Papel de Cada Ferramenta`;
+   - o caderno NotebookLM `bitrix-2026`;
+   - as páginas `assuntos/prospeccao` e `assuntos/marketing` do Acervo.
+3. **Bitrix e n8n:** os números de estrutura (124 SPAs, 27 departamentos, 170 BizProc, 253 fluxos) foram lidos inteiros. O **conteúdo por dentro** foi lido só por amostra: ~40 SPAs, 13 BizProc e 11 fluxos.
+
+---
+
+## 9. Leituras de cobertura da versão 1.2 (COB-C1 a COB-C6, 06/12/2026)
+
+Na versão 1.2, seis leitores percorreram as maiores lacunas apontadas nos §4.3, §5.2, §5.6 e §8, arquivo por arquivo, e compararam cada um com o manual. Os relatórios completos, com a lista arquivo a arquivo, ficam na pasta de validação do manual (`fontes/COB-C1.md` a `COB-C6.md`, mais as partes `COB-C6-parteA` a `parteD` e `c5-partes/H0` a `H10`). O que cada achado mudou no manual está nos capítulos, citado pelo código do achado (ex.: "COB-C5 C5-E1-03").
+
+### 9.1 Números por fatia
+
+Cada leitor contou com critério próprio (alguns incluíram material de terceiros e cópias). Por isso os totais abaixo **não se somam** aos 2.018 documentos do §4.2.
+
+| Fatia | Total | Lido inteiro | Lido por estrutura ou busca | Duplicata | Excluído (motivo) | Outros |
+|---|---|---|---|---|---|---|
+| **COB-C1** — servidor, `Visão\Gestão` | 422 documentos (828 arquivos com imagens e mídia) | 185 | 129 (material de terceiros, listas só pelo cabeçalho, diagramas genéricos, versões antigas por comparação) | 89 | 19: 12 vazios, 4 travas do Excel, 1 lista pessoal do dono, 1 catálogo de concorrente com senha, 1 atalho | Não lidos: áudio `.wav`, 3 vídeos, ~340 imagens, zips |
+| **COB-C2** — servidor, DP "Gestão Total 5X1" e "Cargos e Salários", Bitrix24 Vision360, Projeto Bitrix 2026 | 465 caminhos = 370 arquivos únicos | 167 | 162 (livros, e-books e manuais de terceiros) + 20 PDFs só imagem | 70 | 25 sem abrir (`Bitrix24\2022\Salesforce`: dados pessoais); 1 aberto e não usado (pessoal) | 15 já citados no manual; 5 ilegíveis (de terceiros) |
+| **COB-C3** — servidor, planejamento de Fast, Gifts, Supply, Loggi e Lalamove | 426 | 167 | 100 (manuais de equipamento e software, análises técnicas de API, planilhas de catálogo) | 117 | 28: 12 instaladores de software, 11 arquivos de credenciais (não abertos), 4 temporários do Office, 1 inexistente | 14 vazios ou sem texto |
+| **COB-C4** — servidor, planejamento de Finance, Champions, Design, Singu, Zapp, Task Gifts, Brindes Sicoob, Lux, site, Multiplixe e Fator X; processo e regra do Comercial e do Financeiro | 500 | 122 | 133 + 13 PDFs só imagem | 110 | 6 com segredo (não abertos); ≈2.452 em bloco, sem abrir (dados de clientes, boletos, extratos, acertos individuais, peças de marketing) | 109 já citados; 5 vazios; 3 não copiados |
+| **COB-C5** — Acervo, conta Ti01: 141 projetos não lidos, planos E01–E17 e 02–24 do projeto principal, 148 memórias de projeto | 1.195 | 651 | 418 | 101 | 25 (credenciais e documentos pessoais) | 172 achados |
+| **COB-C6 (a)** — Acervo, projetos Adm01, Ti02, Ti10, Joaquim995, Aquarella | 546 | 58 (+9 em trechos) | 351 + 68 PROJETO.md técnicos | — | 46: 5 de credenciais; 41 pessoais e jurídicos | 14 já lidos pela V5 |
+| **COB-C6 (b)** — Acervo, `assuntos/` (todas as pastas) | 11.440 itens | 19 + os LEIAME de prospecção e marketing | 195 pelas falas do dono; 10.670 pelo resumo | — | 30 (pessoal, investigação de pessoa, processos com nomes) | 526 cobertos pelas partes (a) e (e) |
+| **COB-C6 (c)** — NotebookLM | 243 | 18 (o caderno `bitrix-2026` inteiro) + 1 em trecho | 148 | 58 | — | 13 já lidos; 5 cadernos vazios |
+| **COB-C6 (d)** — linha do tempo (24 meses) | 24 arquivos, 11.862 linhas | 5 meses linha a linha (+63 itens abertos) | 19 meses por filtro | — | 1 recusado (contrato pessoal) | — |
+| **COB-C6 (e)** — memórias Adm01 | 285 | 150 | 125 | — | 10 | 4 já lidos |
+
+Com isso ficaram cobertas as lacunas listadas no §4.3 (`Visão\Gestão`, "Gestão Total 5X1", Vision360 "Papel de cada ferramenta", "44 - Material a Processar", Fast/Gifts/Supply/Loggi/Lalamove por amostra), no §5.2 (prospecção e marketing), no §5.3 (projetos Ti01 e Adm01) e no §5.6 (caderno `bitrix-2026`).
+
+### 9.2 O que ainda ficou de fora
+
+- O áudio `Visão\Gestão\Avulsos 2025\Fluxos de Trabalho PromoBrindes.wav` (21,9 MB): não há transcritor disponível.
+- Vídeos, imagens e zips do servidor e do Acervo (só os nomes foram vistos).
+- Cerca de 20 projetos da conta Ti01 com nome de sistema, que não foram abertos: SINGU, HELLO, MATCH, MULTIPLIXE, SENTINELA, LOGGI, ZAPP WEB, ESTOKI, TASK GIFTS, FAST GRAVA, MY PLACE, FINANCE HUB, Bitrix, GITHUB - PROMO BRINDES, Painel Financeiro, QDRANT, API - EVOLUTION API e os MCPs de Sentinela e Match.
+- Os planos 01, 03 e 04 do projeto principal e os itens cortados dos planos de execução E01–E17, citados só pelo código.
+- A base de conhecimento do Lovable (~1.834 memórias em 13/04/2026): nenhuma cópia foi achada no Acervo (NÃO VERIFICADO). Exportar antes de encerrar a conta (COB-C5 C5-IF-05).
+
+**Cautela:** a cidade da sede que aparece nas memórias de IA (Curitiba, São Paulo, Goiânia) não serve de fonte. O manual usa Rio Verde (GO) e São Paulo (SP) (COB-C5 C5-ME-10).
+
+### 9.3 Segredos achados em texto aberto — pendência de troca para o dono
+
+Nenhum valor foi copiado. Abaixo só os caminhos. Toda chave, senha ou token que esteve num destes arquivos deve ser **trocada** e passar a morar só no cofre de segredos do serviço; o arquivo fica, sem o segredo (nada é apagado).
+
+**Servidor `\\192.168.1.200\Gestão\40 - SISTEMAS\`:**
+- `Bitrix24\Vision360\APIs\API Fornecedores\Asia Import\ASIA.txt`, `...\Spot\API\Spot.txt` e `...\XBZ\XBZ.txt` (COB-C2 C2-31).
+- Loggi Flow, APIs de transportadoras: Total Express (`API Previsão de entrega e ocorrência - Final.pdf`); Braspress (`BRASPRESS_MCP_GUIA_RAPIDO.md`, `ANALISE_EXAUSTIVA_API_BRASPRESS.md`); MapBox (`MAPBOX_DOCUMENTO_DEFINITIVO.md`, `MAPBOX_PROMOBRINDES_ANALISE_INTERNA.md`, `MapBox - Credenciais - Api.txt`); Melhor Envio (`MELHOR_ENVIO_REFERENCIA_TECNICA_DEFINITIVA.md`, com token da Cloudflare; `Melhor Envio - Credenciais - Api.txt`); Rodonaves (`Analise_Exaustiva_API_Rodonaves_Transportes.docx`, `RODONAVES_API_ANALISE_UNIFICADA.md`, `RODONAVES_MCP_DOCUMENTACAO_COMPLETA.md`) (COB-C3, parte D).
+- Mais de 30 documentos comuns com chave das APIs de Asia Import, SPOT, XBZ e Só Marcas (COB-C3, parte C) e, no Gifts, `Promo Gifts\01 - Ideias e Requisitos\PROMPTS - CLAUDE - 03.docx` e `Promo Gifts\03 - APIs e Integrações\API - SUPABASE\CREDENCIAIS_ACESSO_COMPLETO.md` (e o `.pdf`) (COB-C3 C3-E-12).
+- Arquivos de credencial não abertos: Promo Finance `Asaas -Credenciais - SandBox - Api.txt`; Zapp Web `Credenciais - Evolution Api.txt`, um `client_secret_….json` e `MapBox - Credenciais - Api.txt`; Promo Lux `MapBox - Credenciais - Api.txt` e `Credenciais - API - Cloudflare - Workers.txt`; estudos do Lux (Lusha, Chrome MCP, MapBox) (COB-C4 §1.3).
+
+**Acervo-IA (`~/Acervo-IA/`):**
+- Já registrados antes (§5.7): `projetos-claude/Adm01/LALAMOVE - N8N - BITRIX24/PROJETO.md`, `projetos-claude/Ti01/Solicitar Pedidos Importadoras/PROJETO.md`, `projetos-claude/Adm01/ASAAS - N8N - BITRIX24/docs/`.
+- Conta Ti01 (COB-C5): GIFT STORE (chaves de SPOT, XBZ e do banco, inclusive a de serviço); `PROMO GIFTS - CORREÇÃO SUPABASE - PRODUTOS/PROJETO.md`; os 15 PROJETO.md "MCP - SUPABASE - LOVABLE CLOUD - …" (chave da função `migrate-helper`); MCP - CLAUDE; PORTAINER (PROJETO e HANDOFFs); MCP - SUPABASE - SELF HOSTED; VS CODE - MCP - VPS; `LOVABLE - MCP/docs/ZAPP_WEB_Diagnostico_Webhook.docx`; `LalaMove via Bitrix24`; `LUX - INFO`; `RASPAGEM INSTAGRAM - AUTOMAÇÃO`; `XBZ - SCRAPING - IMAGENS/docs/*Credenciais.txt`; o glossário `systems-reference.md`. A chave da Evolution já é dada como comprometida nos próprios documentos (COB-C5 C5-LG-18).
+- Conta Adm01 (COB-C6 parte A): `ANÁLISE - API - PHANTOMBUSTER/docs/` (9 arquivos), `Auditoria de Bancos/PROJETO.md`, `CLAUDE CODE - AJUSTES LOVABLE/docs/LOVABLE-SUPABASE-ACCESS-PLAYBOOK.md`, `DEPLOY OFICIAL - PROMO GIFTS/PROJETO.md`, `LUX - SCRAPING/PROJETO.md`, `MCP - SUPABASE - LOVABLE CLOUD - PROMO_FINANCE_V2/PROJETO.md`, `MCP - SUPABASE-LOVABLE CLOUD - DEPARTAMENTO_PESSOAL_V3/PROJETO.md`, `MURILO - DEV JUNIOR/PROJETO.md`, `SALESPRO - UNIFICAÇÃO/docs/` (2 prompts), `SUPABASE - FATOR X - V2 - SUPABASE - MCP/PROJETO.md`, `SUPABASE - TASK GIFTS - V2 - SUPABASE - MCP/docs/MCP-ENTREGA-eidsaqymo.md`, `SUPABASE - VISÃO - V2 - MCP/PROJETO.md`, `VPS - PROMO GIFTS/docs/` (2 playbooks), `ZAPP WEB V2 - INSTALAÇÃO/docs/PLANO_CORRECOES_ZAPP_WEB_V2_50_ETAPAS.md`.
+- Memórias Adm01 (COB-C6 parte D): `projects/Auditoria de Bancos/` (index e overview), `projects/LALAMOVE - N8N - BITRIX24/overview.md`, `projects/LUX - SCRAPING/stack-and-endpoints.md`, `projects/MURILO - DEV JUNIOR/ways-of-working.md`, `projects/SUPABASE - VISÃO - V2 - MCP/overview.md`.
+- Conversas (COB-C6 partes B e C): 12 conversas de mar–jul/2026 das contas Ti01 e Adm01 (análises de API, Instagram, Cresol, Lux, Google Places, Freeshop, Lusha, missão em 30 tarefas), a de 09/10/2026 sobre CNAE/CNPJá e a de 13/07/2026 sobre a competição de vendas no n8n. Lista completa em `COB-C6-parteB.md` §4 e `COB-C6-parteC.md`.
+
+---
+
+## 10. Cobertura somada da versão 1.3 (06/12/2026)
+
+Esta seção soma **tudo** o que foi lido para o manual até a v1.3 e diz o que ficou de fora e por quê. Os relatórios-fonte completos estão publicados em `fontes/` (mesmo nome da pasta de trabalho `fontes/`). Nenhuma leitura alterou dado: Bitrix, n8n, bancos e repositórios foram só lidos.
+
+### 10.1 O que foi lido, fonte por fonte
+
+| Leitura | Relatório-fonte | O que cobre | Total da fonte | Lido inteiro | Lido em parte / por contagem | Fora (motivo resumido) |
+|---|---|---|---|---|---|---|
+| Validações V1–V6 (v1.1) | `fontes/V1-COMERCIAL.md` … `V6-SERVIDOR-BITRIX.md` | Manual 1.0 contra código, Acervo, servidor e Bitrix | Manual 1.0 (4.177 linhas) | Inteiro (V3) | Por parte (V1, V2, V4, V5, V6) | — (§2) |
+| COB-C1 | `fontes/COB-C1.md` | Servidor `Visão\Gestão` | 422 documentos | 185 | 129 | 89 duplicatas; 19 excluídos (§9.1) |
+| COB-C2 | `fontes/COB-C2.md` | DP 5X1, Cargos e Salários, Vision360, Bitrix 2026 | 370 arquivos únicos | 167 | 162 + 20 PDFs imagem | 70 duplicatas; 25 com dados pessoais |
+| COB-C3 | `fontes/COB-C3.md` | Planejamento Fast, Gifts, Supply, Loggi, Lalamove | 426 | 167 | 100 | 117 duplicatas; 28 (instaladores, 11 credenciais não abertas) |
+| COB-C4 | `fontes/COB-C4.md` | Planejamento Finance, Champions, Design, Singu, Zapp, Task Gifts, Sicoob, Lux, site, Multiplixe, Fator X | 500 | 122 | 133 + 13 PDFs imagem | 110 duplicatas; 6 com segredo; ≈2.452 em bloco (dados de clientes, boletos, extratos) |
+| COB-C5 | `fontes/COB-C5.md` (+ `c5-partes/H0`–`H10`) | Acervo, conta Ti01: projetos, planos E01–E17 e 02–24, memórias | 1.195 | 651 | 418 | 101 duplicatas; 25 credenciais e pessoais |
+| COB-C6 | `fontes/COB-C6.md` (+ partes A–D) | Acervo: Adm01, Ti02, Ti10, Joaquim995, Aquarella, `assuntos/`, NotebookLM, linha do tempo, memórias Adm01 | 546 + 11.440 + 243 + 24 + 285 | 250 (inclui o caderno `bitrix-2026` inteiro) | O restante por estrutura, resumo ou falas do dono | Pessoais, jurídicos, credenciais (§9.1) |
+| **N1** | `fontes/n8n/N8N-N1.md` | n8n, posições 1–85 (com arquivados) | 85 fluxos, 1.253 nós | 85 | Execuções desde 04/12 | Segredos não copiados |
+| **N2** | `fontes/n8n/N8N-N2.md` | posições 86–170 (não arquivados) | 85 | 85 | idem | idem |
+| **N3** | `fontes/n8n/N8N-N3.md` | posições 171–237 + 58 da faixa do N4 | 67 + 58 | 125 | idem | 10 arquivados da faixa do N4 (lidos pelo N4) |
+| **N4** | `fontes/n8n/N8N-N4.md` | posições 238–305 | 68 | 68 (10 novos + 58 reconferidos) | Uso real de 20 ativos consultado | — |
+| **N5** | `fontes/n8n/N8N-N5.md` | 14 fluxos sem dono, 36 arquivados, conferência id a id | 51 | 51 | — | **0 fluxos sem relatório** (N5 §7) |
+| **B1** | `fontes/BX-B1.md` (+ `BX-B1-anexo-campos.md`, `bx2/B1/heranca-H-A..E.md`) | CRM do Bitrix: entidades, funis, etapas, campos, contagens, herança | 128 entidades, 456 funis, 3.181 etapas de SPA, 2.366 campos, 8.484 valores de lista | Tudo pela API (5.240 contagens, só `id`) | — | Lead e Orçamento sem funis (só lista de etapas); nenhum dado de cliente |
+| **B2** | `fontes/BX-B2.md` | 170 modelos BizProc + robôs de etapa | 170 | 170 decodificados (124 distintos) | Robôs de etapa: pela execução viva e pela tela de 27/11 | O REST esconde os modelos de automação (403) — resolvido pelas telas |
+| **B3** | `fontes/BX-B3.md` | Tarefas, telefonia, gatilhos, webhooks, Booking, grupos, listas, formulários, calendários, Drive | 107 tarefas avulsas (01/10–05/12), 1.768 ligações (desde 01/11), 474 leads, 21 webhooks em 20 BizProc, 50 máquinas | Tudo o que a credencial lê | Tarefas sem título; pessoas só por cargo | Gatilhos, robôs de aplicativo, eventos de saída, placements (sem escopo) |
+| **Telas — robôs** | `fontes/bx2/VALIDACAO-TELAS.md`, `bx2/ROBOS/ROBOS-RESUMO.md`, `bx2/ROBOS/ROBOS-<entidade>.md` | "Regras de automação" de cada funil, pelo navegador logado do dono (só leitura) | 458 funis | **457** funis, 3.227 etapas, 246 com automação, 230 modelos de etapa, 1.620 ações, 42 listas, 59 BizProc chamados por robô | — | SPA 2280 (automação não habilitada); fatura antiga não abriu |
+| **Telas — acessos** | `fontes/bx2/ACESSOS-TELAS.md` | Permissões do CRM, de 23 seções de automação, Tarefas, processos e listas, telefonia, "Outras configurações" | — | Tudo o que a tela carrega | — | Permissões do Drive, permissões internas dos grupos, lista nominal do grupo Administradores |
+| **Acessos (pesquisa)** | `anexos/GESTAO-DE-ACESSOS.md` §7 | Documentação oficial do Bitrix24 + API do portal (departamentos, usuários, SPAs, grupos, log) + 14 repositórios | 27 departamentos, 94 contas (58 ativas), 20 grupos | Tudo pela API, só leitura | — | Navegador não usado (outro agente estava nele) |
+| **K1–K6** | `fontes/conversas/ANALISE-K1.md` … `K6.md`; consolidado em `anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md` §2 | Todas as conversas com IA do Acervo (índice de 31.958 linhas) | 67.734 itens com sobreposição | ≈1.890 | ≈1.050 em parte; ≈16.000 agrupados; ≈23.800 por script (10.818 páginas de revisão de PR, 2.160 rotinas) | ≈320 + duplicatas (pessoal, jurídico pessoal, 27 documentos de credenciais não abertos de propósito) |
+| Repositórios (planos de tarefas, automação, replicação, acessos) | `anexos/TAREFAS-…`, `AUTOMACAO-…`, `PLANO-REPLICACAO-…`, `GESTAO-DE-ACESSOS.md` | `git show/grep origin/main` de 06/12/2026 nos clones `~/projetos/<Repo>` | ~15 repositórios | Trechos citados com arquivo:linha | — | Bancos dos herdeiros: nenhuma consulta (NÃO VERIFICADO no plano) |
+| Execução (PRs de 06/12) | `LEIA-PRIMEIRO-AGENTES-IA.md` §5 | `gh pr list/view` nos repositórios do plano | — | Estado de cada PR às 22:44 UTC | — | Deploy e comportamento de cada PR: só onde dito |
+
+### 10.2 O que ficou de fora, e por quê
+
+| Fonte | O que não foi lido | Por quê | Efeito no manual |
+|---|---|---|---|
+| n8n | Execuções antes de 04/12/2026 ~17h; execuções de 55 dos ativos | O n8n só guarda desde 04/12; o conector não enxerga todos | "0 execuções visíveis" não prova que o fluxo parou |
+| n8n | Valores dos segredos | Regra: nunca copiar segredo | Lista de segredos por fluxo, sem valor, nos §5 de cada N |
+| Bitrix (API) | Gatilhos, robôs de aplicativo, eventos de saída, placements | A credencial não tem escopo ("Application context required") | Gatilhos conferidos pela tela: 0 em 457 funis |
+| Bitrix (telas) | SPA 2280 "Automações \| Execuções"; fatura antiga (INVOICE) | Automação não habilitada; tela não carrega | Herdeiro da 2280 (Promo Ledger) = NÃO VERIFICADO |
+| Bitrix (telas) | Permissões por pasta do Drive; permissões internas dos grupos; quem está no grupo Administradores | Só abrem em pop-up por pasta ou não são listadas | Matriz de acessos sem essas três camadas |
+| Bitrix | Dados de clientes, títulos de tarefa, nomes de quem liga | Regra: só nome e cargo | Só contagens e cargos |
+| Bitrix | 54 BizProc chamados pelos robôs | Estão **apagados** no portal (o Criador abre vazio) | A cadeia "robô cria cartão → BizProc preenche" está quebrada no 2º passo |
+| Conversas com IA | ≈55 mil itens fora dos filtros; 38 pastas de artefatos vazias no Acervo; 370 linhas do índice sem classificação; arquivos gigantes lidos em parte | Tamanho (≈115 milhões de tokens) e pastas vazias (conteúdo só no backup original) | Temas fora do filtro = NÃO VERIFICADO além do resumo |
+| Conversas com IA | 27 documentos de credenciais | Abertos de propósito não | Aparecem só como "segredo em <caminho>" |
+| Rede e produção | Estado atual de Workers, chaves trocadas, produção da VPS | Fora do escopo de leitura dos analistas | FA com "NÃO VERIFICADO" onde importa |
+| Bancos dos sistemas novos | Contagens e estado dos dados dos herdeiros no plano de replicação | O plano foi escrito só com código | Cada cartão verifica o banco ao ser executado |
+| Servidor e Acervo | O áudio `Fluxos de Trabalho PromoBrindes.wav`, vídeos, imagens, zips; ~20 projetos Ti01 com nome de sistema; planos 01, 03 e 04; base de conhecimento do Lovable | Ver §9.2 | Ver §9.2 |
+
+### 10.3 Contas de conferência
+
+- **n8n:** 305 = 85 (N1) + 85 (N2) + 67 (N3) + 68 (N4, faixa 238–305), com os 51 arquivados distribuídos pelas faixas e conferidos id a id no N5 §7: nenhum fluxo sem relatório.
+- **Bitrix:** 458 funis na lista das telas = 456 da API (B1) + Orçamento + Fatura nova; 457 lidos pela tela. Etapas: 3.227 pela tela × 3.228 pela API (3.181 de SPA + 26 de Negócio + 10 de Lead + 11 de Orçamento); a diferença de 1 não foi reconciliada (provável: o funil da SPA 2280, que não abriu na tela — NÃO VERIFICADO).
+- **Conversas:** a soma das fatias (67.734) passa do índice (31.958) porque o mesmo item cai em mais de uma área.
