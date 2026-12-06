@@ -139,7 +139,12 @@ banco em 06/12) e o gatilho que atualiza o último contato (`sync_contact_last_i
 - **Retenção (decisão do dono, 06/12/2026): o histórico de interações do contato no Singu — WhatsApp, ligação de WhatsApp,
   e-mail, ligação de voz e SMS — fica guardado para sempre, sem purga.** No banco do Singu não há nenhuma rotina agendada que
   apague interações (consulta em `cron.job`, 06/12: nenhuma).
-- **Alinhamento com a DD-14 (Zapp: não apagar) — ATENÇÃO, CONFLITO ATIVO:** o Zapp tem **3 rotinas de expurgo ligadas**
+- **Alinhamento com a DD-14 (Zapp: não apagar) — resolvido em 06/12/2026 (Z-D1 decidida e aplicada):** as 3 rotinas foram
+  retiradas e os prazos foram para 36500 dias (Zapp #3714, mesclada 22:09 UTC; 0 jobs `lgpd-*`, ledger `20261204190000`;
+  prova na Parte 9.7). **Atenção às Zapp #3709 e #3713** (abertas), que trazem
+  `20261205150000_058_agendar_jobs_lgpd_purge.sql` e religariam `lgpd-purge-talkx-dados` e `lgpd-purge-voice-logs`:
+  **não mesclar a 058 com esses jobs** (DD-45; voz do Zapp guardada para sempre, DD-101). Registro histórico de antes da
+  #3714: o Zapp tinha **3 rotinas de expurgo ligadas**
   (`lgpd-purge-mensagens` 04:17, `lgpd-anonimiza-contatos` 04:27, `lgpd-purge-logs-90d` 04:37, horário do servidor) com prazo
   de **730 dias**. Elas falhavam por um erro de permissão, que **foi corrigido** em `Zapp/mig/20261204160000_lgpd1_guarda_aceita_cron.sql`
   (registrada como aplicada no banco). A partir da próxima execução elas **apagam o texto e a mídia** de mensagens com mais de
@@ -206,7 +211,7 @@ banco em 06/12) e o gatilho que atualiza o último contato (`sync_contact_last_i
 
 ### 6.3 Ordem de construção (cada passo destrava o seguinte)
 
-1. **Parar o expurgo de 730 dias do Zapp** (Z-D1) — antes de qualquer outra coisa, para não perder histórico.
+1. ~~Parar o expurgo de 730 dias do Zapp~~ (Z-D1) — **feito em 06/12/2026** (Zapp #3714, mesclada 22:09 UTC e aplicada); falta não deixar a migration 058 das #3709/#3713 religar rotinas de apagar.
 2. **Destravar a volta que já existe** (V-02): cadastrar os 2 segredos da fila e passar a registrar **cada interação**, não só
    o encerramento; ampliar `interactions` do Singu com colaborador do DP, pedido/orçamento e canais separados
    (WhatsApp, ligação de WhatsApp, e-mail, voz, SMS). Nasce o `interacao.registrada`.
@@ -229,19 +234,19 @@ banco em 06/12) e o gatilho que atualiza o último contato (`sync_contact_last_i
 
 | # | Decisão | Recomendação | Por quê |
 |---|---|---|---|
-| **Z-D1 (urgente)** | Expurgo de 730 dias ligado no Zapp | **Pausar as 3 rotinas** por migration em PR (mexe em rotina agendada: precisa do seu OK) e trocar o prazo padrão para "sem expurgo" | Contraria a DD-14 e a decisão "para sempre"; a correção de 04/12 fez as rotinas voltarem a funcionar |
+| **Z-D1 ✅ decidida e aplicada (DD-45, #3714, 06/12)** | Expurgo de 730 dias ligado no Zapp | Feito: as 3 rotinas saíram e o prazo padrão foi para 36500 dias (Zapp #3714, mesclada 22:09 UTC). Vigiar as #3709/#3713 (migration 058) | Contraria a DD-14 e a decisão "para sempre"; a correção de 04/12 fez as rotinas voltarem a funcionar |
 | **Z-D2** | LGPD × "guardar para sempre" | Pedido de eliminação = **bloquear o contato** e **anonimizar só o que a lei exigir**, mantendo o registro de que houve interação; opt-out de marketing não apaga nada. **Validar com o jurídico** | Mantém a decisão do dono e dá resposta ao titular |
 | **Z-D3** | O Zapp pode editar o cadastro do Singu? | **Não**: o botão de editar no Zapp passa a abrir a ficha no Singu | DD-03 (um dono por dado); evita duas portas para o mesmo cadastro |
 | **Z-D4** | Quem vê o perfil comportamental (DISC, objeções) no Zapp | Só o **vendedor da carteira e o gestor comercial** | Hoje qualquer atendente que vê a conversa vê tudo |
 | **Z-D5** | O Singu guarda o **texto de cada mensagem** de WhatsApp ou um resumo? | **Cada mensagem** vira interação no Singu (texto + referência da mídia, que fica no Zapp), agrupada por conversa na tela; registrar como **exceção explícita à DD-03** | A regra "toda interação no Singu" pede o registro completo; a mídia por referência evita duplicar arquivos (~9 mil mensagens/semana medidas em 06/12) |
 | **Z-D6** | Evolution própria do Singu (mensagens e ligações direto) | **Desligar** quando o Zapp mandar mensagens e ligações ao Singu (passo 11) | Hoje há duas entradas de WhatsApp no Singu; vai duplicar |
-| **Z-D7** | E-mail: Zapp (plano-D8) × Fuxico (DD-03) | **Zapp** envia/recebe o e-mail 1-a-1 do vendedor; **Fuxico** só rastreia (abriu/clicou) e também emite `interacao.registrada` | Resolve o conflito já anotado na Parte 2 sem perder nenhum dos dois |
+| **Z-D7** | E-mail: Zapp (plano-D8) × Fuxico (DD-03) | **Zapp** é a tela que envia e recebe o e-mail 1-a-1 do vendedor, que sai pela **conta Gmail corporativa do vendedor integrada ao Zapp**; **Fuxico** só rastreia (abriu/clicou) e também emite `interacao.registrada`. Confirmar com o dono (DD-124, Parte 10.3: proposta "por e-mail pelo Zapp" × DD-03/DD-74) | Resolve o conflito já anotado na Parte 2 sem perder nenhum dos dois |
 | **Z-D8** | Por onde sai o SMS | **Pelo Zapp**, com o provedor do plano (SMSDev); Champions, Singu e Finance pedem ao Zapp | Zapp é o dono de toda comunicação; hoje há 3 caminhos diferentes e nenhum completo. Tem custo de provedor: precisa do seu OK |
 | **Z-D9** | Formato da marca do cliente no Singu (DD-38) | Pantone **C e U por cor**, ordem de impressão, logos (colorido/mono/vetor) e manual em PDF como arquivos do Singu | Hoje só há cores livres e 3 logos; Design, Fast e Zapp precisam do mesmo formato |
 | **Z-D10** | Roteamento automático de leads do Champions | **Desligar para conversas**: quem decide dono é o Singu (carteira) e o gestor (lead novo, RN-06) | Hoje são três lugares decidindo quem atende o cliente (Singu, Zapp, Champions) |
 
 **Próximos passos**
 
-1. Pausar o expurgo de 730 dias do Zapp — hoje atinge 1 mensagem, mas a cada dia que passa apaga mais histórico que você decidiu guardar para sempre · `Zapp_Web_V2`, migration nova em PR (precisa do seu OK, Z-D1).
-2. Religar a volta Zapp → Singu registrando cada interação (não só o encerramento) e ampliar a tabela de interações do Singu com colaborador, pedido e canal — é a base da linha do tempo do contato que você pediu · `Zapp_Web_V2` (`crm_sync_outbox`) + `Singu_V2` (`interactions`); os 2 segredos da fila são seus.
-3. Trocar a aba de vendas da conversa para ler o Champions (orçamento, validade, pedido e etapa) — hoje ela mostra uma tabela vazia do próprio Zapp · `Zapp_Web_V2` (`SalesViewTab`) + função de resumo nova no `Promo_Champions_V2.1`.
+1. Religar a volta Zapp → Singu registrando cada interação (não só o encerramento) e ampliar a tabela de interações do Singu com colaborador, pedido e canal — é a base da linha do tempo do contato que você pediu · `Zapp_Web_V2` (`crm_sync_outbox`) + `Singu_V2` (`interactions`); os 2 segredos da fila são seus.
+2. Trocar a aba de vendas da conversa para ler o Champions (orçamento, validade, pedido e etapa) — hoje ela mostra uma tabela vazia do próprio Zapp · `Zapp_Web_V2` (`SalesViewTab`) + função de resumo nova no `Promo_Champions_V2.1`.
+3. Tirar das Zapp #3709 e #3713 o agendamento de `lgpd-purge-talkx-dados` e `lgpd-purge-voice-logs` (migration 058) antes de qualquer merge — senão o histórico e a voz voltam a ser apagados, contra a sua decisão de guardar para sempre · `Zapp_Web_V2`, PRs #3709/#3713 (alerta já deixado nas duas).

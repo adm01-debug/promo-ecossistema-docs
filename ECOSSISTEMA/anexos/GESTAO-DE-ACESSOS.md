@@ -3,7 +3,7 @@
 > Pedido do dono (06/12/2026): "eu gosto muito do modelo de gestão de acessos que o Bitrix possui em relação ao que o usuário vai acessar no sistema ou não, faça também uma pesquisa exaustiva sobre esse tema".
 > Só leitura. Fontes: (1) documentação oficial do Bitrix24 (helpdesk.bitrix24.com, apidocs.bitrix24.com, training.bitrix24.com), lida em 06/12/2026; (2) API REST do portal Promo pelo MCP "BITRIX24 - MCP - FULL", **só métodos de leitura** (`department.get`, `user.get`, `crm.type.list`, `crm.automatedsolution.list`, `sonet_group.get`, `crm.category.list`, `main.eventlog.list`), em 06/12/2026 ~22 h; (3) `git -C ~/projetos/<Repo> grep/show origin/main` nos 14 repositórios. Nenhum dado foi criado, alterado ou apagado em lugar nenhum. O navegador do Bitrix **não** foi usado (outro agente está nele).
 > Dados pessoais: só nome e cargo, como pedido. Nenhum e-mail, telefone ou documento foi copiado para cá.
-> Marcas: **[CONSTRUÍDO]**, **[PARCIAL]**, **[A CONSTRUIR]**, **[DEFEITO]**, **[RISCO]**. Sem evidência = **NÃO VERIFICADO** + motivo. "Proposta" = ainda não é regra do dono.
+> Marcas: **[CONSTRUÍDO]**, **[CONSTRUÍDO, SEM TESTE]**, **[PARCIAL]**, **[A CONSTRUIR]**, **[DEFEITO]**; risco é escrito por extenso (**Risco:**), não é marca. Sem evidência = **NÃO VERIFICADO** + motivo. "Proposta" = ainda não é regra do dono.
 > Liga com: `02-FONTES-DA-VERDADE.md` (identidade e acesso = DP V3, plano-D36), `05-COLABORADORES.md` (RN-19, RN-30, RN-36), `anexos/AUTOMACAO-POR-ETAPA.md` (robôs e travas), `anexos/TAREFAS-KANBAN-CALENDARIO.md` §2.4.6, `anexos/PLANO-REPLICACAO-BITRIX.md` RB-160/RB-161, `10-DECISOES-E-GLOSSARIO.md` (DD-33, DD-43).
 
 ---
@@ -170,10 +170,10 @@ Fonte: `department.get` (27 registros). Chefe = campo `UF_HEAD`; nome e cargo v�
 | 154 | Comercial - Inteligência de Dados (48) | — nenhum | **0** |
 | 12 | Arte - Criação (1) | Heloisa Santos — Coordenação - Arte - Criação | 2 |
 | 166 | Arte - Final (1) | Matheus Santos — Coordenação - Arte - Final | 1 |
-| 148 | Recursos Humanos (1) | **— nenhum** | 1 (Diretora Financeira) |
-| 168 | Departamento Pessoal (148) | — nenhum | 1 (Diretora Financeira) |
+| 148 | Recursos Humanos (1) | **— nenhum** | 1 (coordenadora financeira) |
+| 168 | Departamento Pessoal (148) | — nenhum | 1 (coordenadora financeira) |
 | 144 | Compras (1) | **— nenhum** (Amanda Lima tem o cargo "Coordenação - Compras", mas não é chefe na estrutura) | 3 (1 conta genérica "Compras01") |
-| 158 | Financeiro - Faturamento e Contas a Receber (1) | Danila Silva — Diretora - Financeiro | 4 (1 conta funcional "Financeiro - Pagamentos") |
+| 158 | Financeiro - Faturamento e Contas a Receber (1) | Danila Silva — coordenadora financeira (no Bitrix: "Diretora - Financeiro") | 4 (1 conta funcional "Financeiro - Pagamentos") |
 | 160 | Financeiro - Contas a Pagar (158) | Danila Silva | 2 |
 | 162 | Auditoria, Produtividade e Patrimônio (1) | Danila Silva | 1 |
 | 82 | Gravação (1) | Deive Silva — Coordenação - Gravação | 2 |
@@ -191,7 +191,7 @@ Fonte: `department.get` (27 registros). Chefe = campo `UF_HEAD`; nome e cargo v�
 **Leitura para o dono:**
 - **9 departamentos com gente e sem chefe** (raiz, TI, Comercial-Closer, RH, DP, Compras, Estoque, e os vazios SDR/Inteligência). No Bitrix, sem chefe, **ninguém** recebe a supervisão de tarefas e os relatórios sobem para a raiz, que também não tem chefe (§1.4). Em três casos a coordenadora **existe pelo cargo**, mas não está marcada como chefe (Compras, Estoque/Triagem, TI). No nosso desenho, **chefe é obrigatório** em todo departamento com gente.
 - O Comercial não tem os subdepartamentos SDR e Inteligência ocupados: hoje "nível departamento" no Comercial é "todos os vendedores juntos".
-- A Diretora Financeira está em 5 departamentos (158, 160, 148, 162, 168) e o Diretor em 2 (raiz e Comercial). Pessoa em vários departamentos acumula o que todos eles podem.
+- A coordenadora financeira (no Bitrix: "Diretora - Financeiro") está em 5 departamentos (158, 160, 148, 162, 168) e o Diretor em 2 (raiz e Comercial). Pessoa em vários departamentos acumula o que todos eles podem.
 - **"Ex-Colaboradores" é usado como gaveta de desligados**, mas 2 contas ali estão **ativas** (Vitoria — Compras, sem cargo; Leandro — Consultor de Vendas, também no Comercial). Desligar no Bitrix é desativar a conta, não mudar de departamento.
 
 ### 2.2 Contas: 58 ativas, 36 inativas, 0 externas
@@ -230,7 +230,7 @@ Fonte: `sonet_group.get` (20 registros). Todos são **projetos** "TIME | …" (u
 
 Fonte: `main.eventlog.list` (REST 3.0, 5 registros mais recentes, só os tipos foram lidos).
 - O **Registro de eventos está ligado** e responde pela API (logins `USER_AUTHORIZE` por navegador, app do celular e REST).
-- **Todas as chamadas de integração registradas entram como o usuário 1 (o Diretor)**, inclusive as do MCP usado neste levantamento. Ou seja: robôs e integrações têm **o poder total do dono** e, no log, **não se distinguem dele** (L9). **[RISCO]**
+- **Todas as chamadas de integração registradas entram como o usuário 1 (o Diretor)**, inclusive as do MCP usado neste levantamento. Ou seja: robôs e integrações têm **o poder total do dono** e, no log, **não se distinguem dele** (L9). **Risco:** exposição do legado aceita até o corte (DEC-18).
 - O endereço de cada chamada REST fica gravado no log **com o código secreto do webhook dentro**. Quem lê o Registro de eventos vê o segredo — o log tem de ser tratado como dado secreto (o código não foi copiado para cá).
 
 ### 2.6 Telas de permissões do portal (lidas em 06/12/2026)
@@ -248,7 +248,7 @@ Os papéis do CRM e das Automações Inteligentes não saem pela API (L3); foram
 | Lista de administradores | A tela mostra o grupo "Administradores" dentro do papel Administrador, mas não lista quem está no grupo: NÃO CONFERÍVEL (§6) | §4.7 |
 | Drive e permissões internas dos grupos | NÃO LIDO (permissão por pasta só no pop-up de cada pasta; membros dos grupos já vieram pela API) (§6) | §1.6, §2.4 |
 
-**O que isso quer dizer para o desenho (proposta):** (1) na Promo, o Bitrix usa a matriz de papéis em **um lugar só** — o CRM comercial; o resto do processo roda com o administrador do portal. Não há "papéis de área" para copiar: as colunas de área da §4.10 nascem do zero, para o dono corrigir. (2) Papéis de rascunho e de teste ("Nome da função", "TESTE ARTES 16/10", "TESTE JUCA") não são herdados. (3) "Toda ligação vira lead", "tudo nasce disponível para todos" e "colaborador exporta tarefas" são justamente os pontos que o herdeiro muda (RN-06, DD-45, regra 8 "nenhuma informação sai do sistema"). **[RISCO]** enquanto o Bitrix estiver em uso: as SPAs sensíveis só têm o administrador do portal, e o grupo Administradores não é conferível pela tela.
+**O que isso quer dizer para o desenho (proposta):** (1) na Promo, o Bitrix usa a matriz de papéis em **um lugar só** — o CRM comercial; o resto do processo roda com o administrador do portal. Não há "papéis de área" para copiar: as colunas de área da §4.10 nascem do zero, para o dono corrigir. (2) Papéis de rascunho e de teste ("Nome da função", "TESTE ARTES 16/10", "TESTE JUCA") não são herdados. (3) "Toda ligação vira lead", "tudo nasce disponível para todos" e "colaborador exporta tarefas" são justamente os pontos que o herdeiro muda (RN-06, DD-45, regra 8 "nenhuma informação sai do sistema"). **Risco:** enquanto o Bitrix estiver em uso: as SPAs sensíveis só têm o administrador do portal, e o grupo Administradores não é conferível pela tela.
 
 ---
 
@@ -405,7 +405,7 @@ Regra de combinação: **o maior nível entre os papéis vale, exceto onde houve
 |---|---|---|
 | **Dono/Diretor** | tudo; dá e tira admin | — (toda ação dele também fica registrada) |
 | **Coordenação de cada time** (Compras, Logística, Gravação, Manuseio, Expedição, Artes, Triagem, Comercial quando houver titular — DD-33) | etapas, campos, robôs e "ver como" **dos quadros do próprio time**; pedir papel para alguém do time (vai à Central de Acessos para aprovação) | dar acesso a outro time; ligar robô de dinheiro sem 2ª aprovação; mexer na matriz de outro sistema |
-| **Diretora Financeira** | admin do Finance (alçadas, contas, quadros); aprova papéis com dinheiro em todos os sistemas | — |
+| **Coordenadora financeira** (Danila Silva; DD-121) | admin do Finance (alçadas, contas, quadros); aprova papéis com dinheiro em todos os sistemas | — |
 | **DP/RH** | Central de Acessos: atribuições, prazos, revisão mensal | criar papel novo ou mudar permissões de papel (vai ao dono) |
 | **TI** | **admin técnico**: integrações, robôs, contas de robô, suporte, "ver como" com registro | **não vê dado de negócio** por ser TI (salário, PIX, valores, conversas): só o que o papel de negócio dele der (corrige L5) |
 | **Emergência ("quebrar o vidro")** | o dono libera acesso total temporário (ex.: 2 h) a alguém de TI para resolver um problema | vence sozinho; o registro avisa o dono no Zapp |
@@ -429,7 +429,7 @@ Mesmo modelo do `promo-tarefas` (DD-88): **uma fonte, cópia versionada em cada 
 
 | Peça | Onde roda | Conteúdo |
 |---|---|---|
-| **Modelo de migration** | cada sistema | tabelas `acesso_usuario`, `acesso_permissao` (compilada), `acesso_auditoria`; função `acesso_pode(...)` (`SECURITY DEFINER`, `SET search_path`, confere ativo e prazo primeiro); gatilho genérico de auditoria; GRANT + RLS + policy na mesma migration (regra do dono para tabela nova) |
+| **Modelo de migration** | cada sistema | tabelas `acesso_usuario` (liga o login ao colaborador do DP V3; no `promo-tarefas` já existe `tarefas_meu_colaborador_id()`, que devolve nulo para conta inativa ou vencida = sem acesso — decisão técnica de 06/12, `promo-tarefas` `README.md:51`, `sql/promo_tarefas_modelo.sql:46`), `acesso_permissao` (compilada), `acesso_auditoria`; função `acesso_pode(...)` (`SECURITY DEFINER`, `SET search_path`, confere ativo e prazo primeiro); gatilho genérico de auditoria; GRANT + RLS + policy na mesma migration (regra do dono para tabela nova) |
 | **Receptor de eventos** | edge function `acesso-sync` em cada sistema | aplica `acesso.provisionar/alterado/revogar/matriz.publicada`, derruba sessões, responde `acesso.aplicado` |
 | **Pacote de tela** | cada front | `<AcessoProvider>`, `useAcesso()`, `<Pode acao=…>`, filtro de menu, kanban que respeita "mover para etapa" e "ver valores", tela "Ver como" |
 | **Central de Acessos** | só no DP V3 | matriz no formato do Bitrix (linhas = ações por entidade/etapa; colunas = papéis; célula = nível), clonar papel, herdar por etapa, atribuições com prazo, revisão mensal, relatórios, fila de aprovação dupla |
@@ -455,7 +455,7 @@ Base: departamentos e cargos reais do Bitrix (§2.1), papéis do sistema dono de
 | **Estoki** · recebimento, triagem, estoque, romaneio | P/0 status | 0 | T/0 (reprovações) | 0 | D/D M | T/0 | T/0 | T/E romaneio | 0 | 0 | 0 | 0 | T/T |
 | **Loggi** · frete, coleta, despacho, rastreio | P/0 rastreio | 0 | T/E (pedir coleta) | 0 | T/E despacho | 0 | 0 | D/D $ M | T/0 $ (frete a pagar) | 0 | 0 | 0 | T/T $ |
 | **Lalamove** · corridas | 0 | 0 | 0 | 0 | T/0 | 0 | 0 | D/D $ | T/0 $ | 0 | 0 | 0 | T/T |
-| **Finance** · contas a pagar | 0 | 0 | P/0 **só status** do pagamento que pediu (5.13) | 0 | 0 | 0 | 0 | P/0 status | D/D $ M ✔ até R$ 5.000 (analista); ✔ acima só Diretora (DD-43) | 0 | P/0 status (folha) | 0 | T/T $ ✔ |
+| **Finance** · contas a pagar | 0 | 0 | P/0 **só status** do pagamento que pediu (5.13) | 0 | 0 | 0 | 0 | P/0 status | D/D $ M ✔ até R$ 5.000 (analista financeiro); ✔ acima só a coordenadora financeira (DD-43) | 0 | P/0 status (folha) | 0 | T/T $ ✔ |
 | **Finance** · crédito, receber, NF, boleto, cobrança | P/0 status do seu cliente | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | D/D $ M ✔ crédito | 0 | 0 | T/T $ ✔ |
 | **Finance** · conciliação, controladoria, patrimônio | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | T/0 $ (conciliação) | T/0 $ | 0 | T/E patrimônio de TI (computador, celular) | T/T $ |
 | **DP V3** · cadastro, ponto, férias | P/0 (o próprio) | P/0 | P/0 | P/0 | P/0 | P/0 | P/0 | P/0 | P/0 | P/0 | T/T | cargo, departamento e situação via evento; **dados pessoais NEG** | T/T |
@@ -463,7 +463,7 @@ Base: departamentos e cargos reais do Bitrix (§2.1), papéis do sistema dono de
 | **DP V3** · chefe sobre o time | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | ↳ (linha especial) | o **chefe** de cada departamento vê ponto, férias e ocorrências **dos subordinados** (código `IU` do Bitrix), **sem salário** | | | | | | | | | | | | |
 | **Fator X** · agentes de IA | P/0 (o agente dele, RN-29) | P/0 | P/0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | T/T | T/T |
-| **Task Gifts** · tarefas | P/P | P/P | P/P | P/P | P/P | P/P | P/P | P/P | P/P | P/P | P/P | P/P | T/0 |
+| **Task Gifts** · pontos (só dá pontos pelas tarefas concluídas; as tarefas ficam no mini módulo de cada sistema e em "Minhas tarefas" do Zapp, DD-88 f) | P/P | P/P | P/P | P/P | P/P | P/P | P/P | P/P | P/P | P/P | P/P | P/P | T/0 |
 | **Visão / Sentinela** · monitoramento | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | T/0 técnico (só depois do termo assinado, RN-36) | T/T |
 | **Exportar / baixar em lote** (todos os sistemas) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 (regra 8; exceção só por decisão do dono) |
 

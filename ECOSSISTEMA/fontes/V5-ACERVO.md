@@ -267,8 +267,8 @@ Li o PROJETO.md e os docs/ de cada um.
 ### NotebookLM (`~/Acervo-IA/projetos-notebooklm/Adm01/`)
 
 **`manual-de-operacoes-e-compras-promo-brindes_c0e9a783/`:**
-- `fontes/processos-compras-pdf_74414756.md`
-- `fontes/arquitetura-do-fluxo-de-compras…_6c4349eb.md`
+- `validacao/processos-compras-pdf_74414756.md (arquivo de trabalho, não publicado)`
+- `validacao/arquitetura-do-fluxo-de-compras (arquivo de trabalho, não publicado)…_6c4349eb.md`
 - `NOTEBOOK.md`
 
 **`copia-de-fluxos-de-trabalho-promobrindes_545d71e3/fontes/`:**

@@ -45,7 +45,7 @@ Modelo **2462** «COTAÇÃO | SEMI-AUTOMÁTICA» — editado no Criador de Fluxo
   - ramo «WHATSAPP» quando «ENVIAR | PEDIDO | FORNECEDOR» = «WHATSAPP»
     - «CONTATO WHATS» — Lê item em «Contato» (3) onde ID = {«CONTATOS ¦ FORNECEDOR»}; campos: «Primeiro nome», «Telefone»
     - «PRODUTO WHATSAPP» — Lê linha de produto {«Produtos»}
-    - Chama webhook https://n8n.atomicabr.com.br/webhook/Enviar-Mensagem-COT-Fornecedor-Compras?ID-SPA=***&Nome=***&Telefone=***&Produto=***&Quantidade=***&Cor=***&Texto=***
+    - Chama webhook [webhook n8n: Enviar-Mensagem-COT-Fornecedor-Compras]?ID-SPA=***&Nome=***&Telefone=***&Produto=***&Quantidade=***&Cor=***&Texto=***
   - ramo «EMAIL» quando «ENVIAR | PEDIDO | FORNECEDOR» = «E-MAIL»
     - «PRODUTO EMAIL» — Lê linha de produto {«Produtos»}
     - «EMAIL» — Inicia o BizProc 3214 **— MODELO APAGADO** (não está entre os 170 da API e o editor abre vazio em 06/12) no documento {«CONTATOS ¦ FORNECEDOR»}; parâmetros: mensagem=Olá, {«CONTATOS ¦ FORNECEDOR»}, Tudo bem com você? 👋😃 ⏎  ⏎ Estou precisando verificar a disponibilidade do item: ⏎ 🏷️ *{=A38769_76163_74002_48704:RowProductName}* ⏎  ⏎ Você teria em estoque n…
@@ -54,7 +54,7 @@ Modelo **2462** «COTAÇÃO | SEMI-AUTOMÁTICA» — editado no Criador de Fluxo
     - «CONTATO WHATS&EMAIL» — Lê item em «Contato» (3) onde ID = {«CONTATOS ¦ FORNECEDOR»}; campos: «Primeiro nome», «Telefone»
     - «PRODUTO EMAIL&WHATSAPP» — Lê linha de produto {«Produtos»}
     - «EMAIL» — Inicia o BizProc 3214 **— MODELO APAGADO** (não está entre os 170 da API e o editor abre vazio em 06/12) no documento {«CONTATOS ¦ FORNECEDOR»}; parâmetros: mensagem=Olá, {«CONTATOS ¦ FORNECEDOR»}, Tudo bem com você? 👋😃 ⏎  ⏎ Estou precisando verificar a disponibilidade do item: ⏎ 🏷️ *{=A2512_52677_35321_59690:RowProductName}* ⏎  ⏎ Você teria em estoque na…
-    - Chama webhook https://n8n.atomicabr.com.br/webhook-test/Enviar-Mensagem-COT-Fornecedor-Compras?ID-SPA=***&Nome=***&Telefone=***&Produto=***&Quantidade=***&Cor=***&Texto=***
+    - Chama webhook [webhook-test n8n: Enviar-Mensagem-COT-Fornecedor-Compras]?ID-SPA=***&Nome=***&Telefone=***&Produto=***&Quantidade=***&Cor=***&Texto=***
   - ramo «SEM SELECIONAR FORMA DE ENVIO» quando sempre (senão)
     - Comentário na linha do tempo: «✋ Ops! Quase lá... ⏎  ⏎ Precisamos saber onde enviar sua proposta. Por favor, selecione WhatsApp, E-mail ou ambos, antes de continuar.»
     - Move para a etapa «✳ Lista | Transmissão | Fornecedores»
@@ -111,7 +111,7 @@ Modelo **3242** «LEVANTAMENTO | FORNECEDORES» — editado no Criador de Fluxo 
 - **SE** «SPAs CRIADAS?»
   - ramo «NÃO FORAM CRIADAS» quando «#AUTOMAÇÃO | ADICIONA PRODUTOS RODOU?» = N
     - Lê linha de produto {«Produtos»}
-    - Chama webhook https://n8n.atomicabr.com.br/webhook/cot-compras-gravacao?ID_SPA=***&ID_PRODUTO_SPA=***&QUANTIDADE_PRODUTO=***&VALOR_PRODUTO=***
+    - Chama webhook [webhook n8n: cot-compras-gravacao]?ID_SPA=***&ID_PRODUTO_SPA=***&QUANTIDADE_PRODUTO=***&VALOR_PRODUTO=***
     - Altera campos: «#AUTOMAÇÃO | ADICIONA PRODUTOS RODOU?»=Y
   - ramo «JA FORAM CRIADAS» quando sempre (senão)
 
@@ -132,7 +132,7 @@ Modelo **3246** «COTAÇÃO | SEMI-AUTOMÁTICA» — editado no Criador de Fluxo
   - ramo «WHATSAPP» quando «ENVIAR | PEDIDO | FORNECEDOR» = «WHATSAPP»
     - «OBTER PRODUTOS WHATSAPP» — Lê linha de produto {«Produtos»}
     - «OBTER CONTATO WHATS» — Lê item em «Contato» (3) onde ID = {«CONTATOS ¦ FORNECEDOR»}; campos: «Primeiro nome», «Telefone»
-    - Chama webhook https://n8n.atomicabr.com.br/webhook/Enviar-Mensagem-Gravacao?ID-SPA=***&Nome=***&Telefone=***&Tecnica=***&Local=***&QTDCores=***&Tamanho=***&Produto=***&Texto=***&Quantidade=***
+    - Chama webhook [webhook n8n: Enviar-Mensagem-Gravacao]?ID-SPA=***&Nome=***&Telefone=***&Tecnica=***&Local=***&QTDCores=***&Tamanho=***&Produto=***&Texto=***&Quantidade=***
   - ramo «EMAIL» quando «ENVIAR | PEDIDO | FORNECEDOR» = «E-MAIL»
     - «OBTER PRODUTOS EMAIL» — Lê linha de produto {«Produtos»}
     - «EMAIL» — Inicia o BizProc 3214 **— MODELO APAGADO** (não está entre os 170 da API e o editor abre vazio em 06/12) no documento {«CONTATOS ¦ FORNECEDOR»}; parâmetros: mensagem=Oi, {«CONTATOS ¦ FORNECEDOR»} Tudo joia por aí? ✨ ⏎  ⏎ Tô com um pedido aqui e precisava da sua ajuda para fechar o valor da personalização. Segue o que a gente precisa: ⏎  ⏎ 🔸 Item: {=A99473…
@@ -141,7 +141,7 @@ Modelo **3246** «COTAÇÃO | SEMI-AUTOMÁTICA» — editado no Criador de Fluxo
     - «OBTER PRODUTOS WHATSAPP&EMAIL» — Lê linha de produto {«Produtos»}
     - «OBTER CONTATO WHATS&EMAIL» — Lê item em «Contato» (3) onde ID = {«CONTATOS ¦ FORNECEDOR»}; campos: «Primeiro nome», «Telefone»
     - «EMAIL» — Inicia o BizProc 3214 **— MODELO APAGADO** (não está entre os 170 da API e o editor abre vazio em 06/12) no documento {«CONTATOS ¦ FORNECEDOR»}; parâmetros: mensagem=Oi, {«CONTATOS ¦ FORNECEDOR»} Tudo joia por aí? ✨ ⏎  ⏎ Tô com um pedido aqui e precisava da sua ajuda para fechar o valor da personalização. Segue o que a gente precisa: ⏎  ⏎ 🔸 Item: {=A28137…
-    - Chama webhook https://n8n.atomicabr.com.br/webhook/Enviar-Mensagem-Gravacao?ID-SPA=***&Nome=***&Telefone=***&Tecnica=***&Local=***&QTDCores=***&Tamanho=***&Produto=***&Texto=***&Quantidade=***
+    - Chama webhook [webhook n8n: Enviar-Mensagem-Gravacao]?ID-SPA=***&Nome=***&Telefone=***&Tecnica=***&Local=***&QTDCores=***&Tamanho=***&Produto=***&Texto=***&Quantidade=***
   - ramo «SELECIONAR UMA OPÇAO» quando sempre (senão)
     - Comentário na linha do tempo: «✋ Ops! Quase lá... ⏎  ⏎ Precisamos saber onde enviar sua cotação. Por favor, selecione o Campo  ⏎ ENVIAR ¦ COTAÇÃO ¦ FORNECEDOR 👇  ⏎ WhatsApp, E-mail ou ambos, antes de continuar.»
     - Move para a etapa «Levantamento | Fornecedores»

@@ -1,7 +1,7 @@
 # Anexo — Automação por etapa: robôs em todos os kanbans (complemento da DD-88)
 
 > Desenho, só leitura. Levantamento de 06/12/2026 nos clones `~/projetos/<Repo>` com `git -C … grep/show origin/main` (todas as `origin/main` de 06/12/2026). Nenhum banco foi consultado; nada foi criado, alterado ou publicado nos repositórios.
-> Base: `anexos/TAREFAS-KANBAN-CALENDARIO.md` (componente `promo-tarefas`, 31 regras gatilho→tarefa, 6 ondas), `fontes/BX-B1.md`, `BX-B2.md`, `BX-B3.md`, `anexos/BITRIX24-AUTOMACOES-E-KANBANS.md`, `fontes/REGRAS-PAGAMENTO-FORNECEDOR.md` e a malha de 45 eventos (Parte 7 §3, `B-MATRIZ-DE-INTEGRACOES.md`).
+> Base: `anexos/TAREFAS-KANBAN-CALENDARIO.md` (componente `promo-tarefas`, 31 regras gatilho→tarefa, 6 ondas — absorvidas pelas ondas 0–8 do `anexos/PLANO-REPLICACAO-BITRIX.md`, o backlog oficial), `fontes/BX-B1.md`, `BX-B2.md`, `BX-B3.md`, `anexos/BITRIX24-AUTOMACOES-E-KANBANS.md`, `fontes/REGRAS-PAGAMENTO-FORNECEDOR.md` e a malha de 47 eventos (Parte 7 §3, `B-MATRIZ-DE-INTEGRACOES.md`; v1.3: 1 [CONSTRUÍDO], 1 [CONSTRUÍDO, SEM TESTE], 15 [PARCIAL], 2 [DEFEITO], 28 [A CONSTRUIR]).
 > Marcas: **[CONSTRUÍDO]**, **[CONSTRUÍDO, SEM TESTE]**, **[PARCIAL]**, **[A CONSTRUIR]**, **[DEFEITO]**. Sem evidência = **NÃO VERIFICADO**. Prazo marcado "proposta" ainda não é regra do dono.
 
 ## 0. A decisão em uma página
@@ -75,7 +75,7 @@ GATILHO ──► CONDIÇÕES (todas verdadeiras?) ──► AÇÕES, em ordem
 | `emitir_nf` | Finance | `Promo_Finance_V2/src/components/nfe/NovaNFeForm.tsx:219,477` (emissão desligada de propósito; NF real sai do Painel da VPS + Bling) | **[A CONSTRUIR]** |
 | `cotar_fornecedor` / `emitir_oc` | Supply | valor total ↔ unitário `Promo_Supply_V2/src/features/cotacoes/hooks/useCotacoes.ts:108`; geração da ordem `src/pages/gerar-ordem/GerarOrdem.tsx:241` | **[PARCIAL]**: sem cotação automática por API nem lista de transmissão |
 | `cotar_frete` / `contratar_transportadora` | Loggi | funções `rodonaves-api`, `melhor-envio-api`, `normalize-freight-response`; ranking `Loggi_Flow_V2/src/hooks/logistics/useCarrierRankings.test.ts:7` | **[PARCIAL]**: ranking **[CONSTRUÍDO]**; escolha não grava nem avisa (evento #27) |
-| `pedir_corrida` / `cancelar_corrida` / `trocar_motorista` / `taxa_urgencia` | Lalamove | `Lalamove_V2/supabase/functions/lalamove-api/index.ts:364` (POST /v3/orders), `:1000` (cancelar), `:426`, `:439-451` | **[CONSTRUÍDO]** (cancelar, com teste) e **[CONSTRUÍDO, SEM TESTE]** (taxa, motorista) |
+| `pedir_corrida` / `cancelar_corrida` / `trocar_motorista` / `taxa_urgencia` | Lalamove | `Lalamove_V2/supabase/functions/lalamove-api/index.ts:364` (POST /v3/orders), `:1000` (cancelar), `:426`, `:439-451` | **[CONSTRUÍDO]** (cancelar, com teste `supabase/functions/lalamove-api/cancel-204.test.ts`; taxa de urgência, com teste `supabase/functions/lalamove-api/priority-fee.test.ts`) e **[CONSTRUÍDO, SEM TESTE]** (trocar motorista) |
 | `agendar_maquina` | Fast | agenda por máquina e horário com trava de conflito `Fast_Gravacoes_V2/supabase/migrations/20260511192402_…sql:1-49` (`check_job_overlap`) | **[CONSTRUÍDO]** |
 | `consultar_cnpj` | Singu | nenhuma função chama CNPJá/BrasilAPI (BX-B3 §3) | **[A CONSTRUIR]** |
 | `rotacionar_carteira` | Singu | `Singu_V2/supabase/migrations/20260924181919_rodizio_bloco2_motor.sql:213` | **[CONSTRUÍDO, SEM TESTE]** |
@@ -167,7 +167,7 @@ Busca nas migrations de 15 repositórios por `automation|rule|workflow|outbox|qu
 | Inbox com HMAC e chave única | Zapp `outbox_events` (`20261009012702_…sql:38-57`); Supply `_shared/idempotency.ts` | **[CONSTRUÍDO, SEM TESTE]** | `robos-inbox` |
 | Fila de reprocessamento | Singu `crm_automation_reprocess_queue`; Estoki `job_queue` + `queue-process`/`queue-retry` (`20260713104838_…sql:3`); Finance `webhook_dlq` | **[PARCIAL]** (executores NÃO VERIFICADOS) | Botão "Reprocessar" |
 | Gatilho "parado há N dias na etapa" (leve, moderado, crítico) | Champions `stage_inactivity_rules` (`20260723145227_…sql:1-14`) + tela `src/pages/AdminRegrasInatividade.tsx` + teste `src/hooks/useInactiveDeals.test.tsx` | **[CONSTRUÍDO]** | Gatilho G5 |
-| Prazo e alerta por data | Supply `src/lib/kanbanSla.ts:1-44`; Zapp aviso a cada minuto `20260928140100_tasks_notify_due_cron.sql:6` | **[CONSTRUÍDO]** | Vigia de prazos (G5) em horas úteis |
+| Prazo e alerta por data | Supply `src/lib/kanbanSla.ts:1-44`; Zapp aviso a cada minuto `Zapp_Web_V2/supabase/migrations/20260928140100_tasks_notify_due_cron.sql:54` | **[CONSTRUÍDO]** | Vigia de prazos (G5) em horas úteis |
 | Alçada configurável por empresa | Finance `src/components/contas-pagar/RegistrarPagamentoDialog.tsx:63-70` (`useConfiguracaoAprovacao(empresaDaAlcada)`), teste `__tests__/RegistrarPagamentoDialog.alcada.test.tsx:139`; Supply `approval_rules` (`20260111025047_…sql:2`, para **compra**) | **[PARCIAL]**: um aprovador a partir de um valor; sem a divisão Clarkson/Danila nem a soma do dia | Trava D5 |
 | Regras na tela com log (Loggi `business_rules` + `RuleExecutionLogs.tsx`), Singu `automation_rules`, Zapp `automations`, Fator X `automation_rules`, DP `workflows_definicoes/etapas/execucoes` | evidência na lista de tabelas (06/12); Loggi `src/hooks/logistics/useBusinessRuleEngine.tsx` roda **no navegador** | **[PARCIAL]** | **Não são a base**: motor no navegador não serve para robô confiável. Continuam no seu escopo; migram para `robos` quando o quadro do sistema entrar no `promo-tarefas` |
 
@@ -263,6 +263,7 @@ Se a pessoa que move **é** a aprovadora daquele valor, **mover = aprovar e paga
 | K5 | Valor e dados de fornecedor de uma tarefa do Financeiro não vão para cópia/mensagem de quem não é do Financeiro (`campos_visiveis` por papel) | anexo de tarefas §2.4.6 |
 | K6 | Mensagem ao fornecedor só pelo canal do cadastro; comprovante **uma vez só**, pelo Compras | B2 (o Bitrix mandava duas vezes: robôs 1746 + 3096) |
 | K7 | Robô não formaliza pelo cliente: "pode fechar" no WhatsApp não é formalização | RN-24 |
+| K8 | **Nunca dado pessoal ou financeiro em URL** (nome, telefone, chave PIX, favorecido, valor): chamada entre sistemas só por POST com o dado no **corpo assinado** (despachante do kit de eventos, RB-004); log de acesso não guarda corpo | Legado ensina: o robô `Enviar-Mensagem-Ordem-Compras-Fornecedor` do Bitrix manda `Nome`, `Telefone`, `Chave`, `Pix`, `Favorecido` e `Valor` na query string (GET) para o n8n (`fontes/bx2/ROBOS/ROBOS-2216.md:51,64`, valores mascarados); o mesmo com `Nome`/`Telefone` em `Enviar-Mensagem-Cotacao-LOG`, `Enviar-Comprovante-Pagamento`, `Enviar-Comprovante-fornecedor` e endereço em `Solicitar-Pedido-SPOT` — fica em log de servidor e de proxy. Não se conserta o legado (DD-90): é requisito do herdeiro (FA-57) |
 
 **Operação física (estoque, produção, expedição):**
 
@@ -289,9 +290,10 @@ Se a pessoa que move **é** a aprovadora daquele valor, **mover = aprovar e paga
 | D9 duplicidade | **[PARCIAL]** | idempotência no Asaas (`asaas-proxy/index.ts:733-760`); chave `compra:parcela`: sem resultado |
 | F1–F10 | **[A CONSTRUIR]** | emissão no V2 desligada (`NovaNFeForm.tsx:219,477`); CFOP fixo `'5102'` (`NovaNFeForm.tsx:64`) |
 | C1–C3 | **[A CONSTRUIR]** / C2 **[DEFEITO]** | sem guarda de cancelamento no Champions (busca sem resultado); exclusão no Supply (`exclusaoPedido.ts:9`) |
-| C5 | **[CONSTRUÍDO]** | `Lalamove_V2/src/lib/__tests__/lalamoveReasons.test.ts` |
+| C5 | **[PARCIAL]** | motivo obrigatório só na tela (`Lalamove_V2/src/components/orders/OrderDetailModal.tsx:433`); a função aceita cancelar sem motivo e grava `USER_REQUESTED` (`Lalamove_V2/supabase/functions/lalamove-api/index.ts:1017`); aviso da taxa de cancelamento **[A CONSTRUIR]**; teste das razões em `Lalamove_V2/src/lib/__tests__/lalamoveReasons.test.ts` |
 | K1 | **[A CONSTRUIR]** | sem índice único de CNPJ no Singu (`src/pages/cadastro/EmpresaForm.tsx:17`; 221 CNPJs repetidos) |
 | K3 | **[A CONSTRUIR]** | gateway de mensagens do Zapp 0 de 102 etapas (malha #34) |
+| K8 | **[PARCIAL]** | o kit de eventos já entrega por POST com corpo assinado (`promo-tarefas/edge/_shared/promo-tarefas/eventos.ts:78-104`, mesclado na promo-tarefas #3, RB-004); nenhum sistema adotou ainda (cada adoção é um cartão) |
 | O2, O3 | **[PARCIAL]** / **[A CONSTRUIR]** | `Estoki_V2/supabase/functions/alerta-divergencia-fornecedor/index.ts:70` (só quantidade ≠ pedida); "não lacre": sem resultado |
 | O4 | **[PARCIAL]** | perdas registradas (`Fast_Gravacoes_V2/supabase/migrations/20261129210000_production_losses_contador_atomico.sql`); regra "ajustada − perdas ≥ pedido": sem resultado |
 | O6 | **[CONSTRUÍDO]** | `check_job_overlap` + teste `src/components/calendar/CalendarTimeline.test.tsx` |
@@ -330,7 +332,7 @@ Se a pessoa que move **é** a aprovadora daquele valor, **mover = aprovar e paga
 | Coluna | Robô | Quem | Bitrix | Passo | Estado |
 |---|---|---|---|---|---|
 | Validar dados | Cadastro incompleto → tarefa "Completar dados (Singu)" 4 h (regra 12); completo → avança | AUTO | 4536, 4538 | P15 | **[A CONSTRUIR]** |
-| Crédito | 1ª venda ou restrição → `credito.solicitado` (#10); ao receber `credito.decidido` (#11) move sozinho | AUTO (decisão no Finance) | robô 1688, 4596/4598 | P16 | **[CONSTRUÍDO]** ida / **[CONSTRUÍDO, SEM TESTE]** volta (`Promo_Finance_V2/src/hooks/useAnalisesCredito.ts:35`) |
+| Crédito | 1ª venda ou restrição → `credito.solicitado` (#10); ao receber `credito.decidido` (#11) move sozinho | AUTO (decisão no Finance) | robô 1688, 4596/4598 | P16 | **[CONSTRUÍDO]** ida / **[CONSTRUÍDO, SEM TESTE]** volta (`Promo_Finance_V2/src/hooks/useAnalisesCredito.ts:146-175`) |
 | Reprovado financeiro | Tarefa "negociar pagamento antecipado" (regra 10) | GENTE | 4598 | P16 | **[A CONSTRUIR]** (reprovado sem fluxo) |
 | Aguardando formalização | Tarefa "formalizar por e-mail corporativo" (regra 11); "pode fechar" no WhatsApp gera só a tarefa (K7) | GENTE (confirma com o e-mail) | — | P17 | **[A CONSTRUIR]** |
 | Formalizado | `pedido.formalizado` (#9) → Finance cobra o sinal (regra 13), Loggi data-limite (14), Design O.S. por item (15), Supply compra por item (16); grupo do item define o caminho (FABRICADO-PERSONALIZADO / FABRICADO-LISO / PRONTA ENTREGA-LISO); tiragem +2 % (+3 % vidro/porcelana) | AUTO | robôs 736, 1810; 4542/4544; 4518/4548 | P18–P21 | **[PARCIAL]**: só o Supply recebe, 1 evento por item, sem valor (malha #9); grupo e +2 % **[A CONSTRUIR]** (BX-B2 #24, #29) |
@@ -486,7 +488,7 @@ Também entram neste quadro, com as mesmas travas: frete (P41), comissão (`comi
 | Coluna | Robô | Quem | Bitrix | Passo | Estado |
 |---|---|---|---|---|---|
 | Análise de crédito | `credito.solicitado` → tarefa 2 h úteis à analista de crédito; decisão → `credito.decidido` | GENTE | robô 1688, 4596/4598 | P16 | **[PARCIAL]** (fila `/credito` existe; tarefa com prazo não) |
-| Emitir cobrança | `pedido.formalizado` → `gerar_cobranca` do sinal no Asaas e envio ao cliente pelo Zapp | AUTO | Boleto 1238 (49 de 82 emissões já eram automáticas) | P19 | **[A CONSTRUIR]** (PRs abertas Champions #1079 e Finance #770, regra 13) |
+| Emitir cobrança | `pedido.formalizado` → `gerar_cobranca` do sinal no Asaas e envio ao cliente pelo Zapp | AUTO | Boleto 1238 (49 de 82 emissões já eram automáticas) | P19 | **[A CONSTRUIR]** (PRs abertas Champions #1079 e Finance #750/#776 — a #770 foi fechada sem merge em 06/12; #750 e #776 criam funções diferentes para o mesmo evento, escolher uma antes de mesclar; regra 13) |
 | Aguardando → vence na semana → vence hoje → vencido 1/3/7 dias | Movimento pela data; aviso ao cliente e ao vendedor da carteira 1 dia antes, no dia e em atraso (regra 31) | AUTO | funil [1452] | P40 | **[PARCIAL]**: colunas por vencimento sem arrastar (`src/components/contas-receber/ContasReceberKanban.tsx`); régua agendada sem Zapp |
 | Inadimplente | Tarefa de cobrança humana; bloqueia novo crédito | GENTE | "Inadimplente" | P40 | **[A CONSTRUIR]** |
 | Pago | `titulo.pago` (#31): baixa, conciliação; sinal pago libera a produção | AUTO | "Boletos Pagos" | P19, P40 | **[A CONSTRUIR]** |
@@ -536,7 +538,7 @@ O Zapp não é dono de quadro de negócio; ele é a **saída de todas as mensage
 | Peça | Robô | Quem | Bitrix | Estado |
 |---|---|---|---|---|
 | Gateway de mensagens (ação A5) | Recebe pedido de envio assinado, aplica modelo, janela de horário e opt-out, devolve `mensagem.status` (#34) | AUTO | 4556, 4566, 4602 (Whatcrm/e-mail) | **[A CONSTRUIR]** (0 de 102 etapas; `public-api` responde 410) |
-| Minhas tarefas | Avisos pela régua de prazos; conclusão por evento | AUTO | — | **[CONSTRUÍDO]** aviso a cada minuto (`20260928140100_tasks_notify_due_cron.sql:6`); cópia dos sistemas **[A CONSTRUIR]** |
+| Minhas tarefas | Avisos pela régua de prazos; conclusão por evento | AUTO | — | **[CONSTRUÍDO]** aviso a cada minuto (`Zapp_Web_V2/supabase/migrations/20260928140100_tasks_notify_due_cron.sql:54`); cópia dos sistemas **[A CONSTRUIR]** |
 | Conversa → tarefa | "Promessa vira tarefa"; "Criar tarefa para…" outro time | GENTE (1 clique) | — | **[CONSTRUÍDO]** promessa (`PromessaTarefaRascunho.tsx`); replicar **[A CONSTRUIR]** |
 | "Pode fechar" no WhatsApp | `zapp.aceite.intencao` → tarefa ao closer pedir o e-mail de formalização (K7) | AUTO | — | **[A CONSTRUIR]** |
 | Encerramento e satisfação | Encerra conversa parada; pesquisa CSAT | AUTO | Canal Aberto | **[CONSTRUÍDO]** (`auto-close-conversations/index.test.ts`, `CSATAutoConfig.test.tsx`) |
@@ -587,6 +589,8 @@ O Zapp não é dono de quadro de negócio; ele é a **saída de todas as mensage
 
 ## 5. Ordem de construção (nas 6 ondas do anexo de tarefas) e riscos
 
+> As 6 ondas do anexo de tarefas foram absorvidas pelas **ondas 0–8 do plano de replicação**, que é o backlog oficial (`anexos/PLANO-REPLICACAO-BITRIX.md` §2 e §6).
+
 "Pronto" em cada onda = PR mergeada + deploy + **um cartão real movido e o robô executado, visto no registro**. Esforço na mesma unidade do anexo de tarefas (1 = montar o `promo-tarefas` a partir do Zapp).
 
 | Onda | O que entra de robô | Sistemas | Esforço extra | Depende de |
@@ -608,7 +612,7 @@ O Zapp não é dono de quadro de negócio; ele é a **saída de todas as mensage
 | Robô paga errado (fraude, chave trocada, duplicidade) | Prejuízo direto | Travas na função do Finance, não na regra; chave `compra:parcela`; 24 h + vídeo; interruptor de pagamento automático |
 | Coordenador monta regra errada | Mensagem errada ao cliente, cartão movido errado | Listas fechadas, modo ensaio obrigatório, versão e desfazer; 2ª aprovação para regra sensível |
 | Cascata de robôs (um dispara o outro sem fim) | Fila travada, mensagens repetidas | Profundidade máxima 3; uma execução por gatilho; marca `origem = robo` |
-| Eventos da malha não existem (27 de 45 a construir) | Robô pronto que não dispara | Cada onda entrega evento + robô juntos, na ordem da espinha da Parte 7 |
+| Eventos da malha não existem (28 de 47 a construir) | Robô pronto que não dispara | Cada onda entrega evento + robô juntos, na ordem da espinha da Parte 7 |
 | Serviço externo fora (Asaas, Bling, transportadora, Lalamove) | Ação não acontece | Fila com nova tentativa, "morto" com alerta, reprocessar com a mesma chave; nada é dado como feito sem confirmação |
 | Equipe para de olhar porque "anda sozinho" | Bloqueios esquecidos | Painel de exceções por quadro; régua de prazos escala para coordenador e direção |
 | Motor no navegador (como o do Loggi) | Regra não roda se a tela fechar | Motor só no banco/Edge Function |
@@ -618,14 +622,14 @@ O Zapp não é dono de quadro de negócio; ele é a **saída de todas as mensage
 
 **Decisões que dependem do dono:**
 
-1. **Emissão de NF automática** depois que o conflito **RN-18 × D16** (natureza da operação) for decidido — até lá, 1 clique do Faturamento.
+1. **Emissão de NF automática** — condição cumprida pela DEC-04 (aprovada em 06/12/2026: modo fiscal escolhido sempre pelo vendedor, campo obrigatório): o robô emite depois de `pedido.completo` e da homologação (Parte 10.3.1); até a homologação, 1 clique do Faturamento.
 2. **Escolha automática** de fornecedor (pronta entrega) e de transportadora pela regra "mais barato dentro do prazo": até que valor sem pessoa?
 3. **Segunda aprovação para ligar robô sensível** (coordenadora financeira para dinheiro; diretor para o resto) — proposta.
 4. Prazos ainda sem regra: montagem do orçamento (D-07), triagem, manuseio e expedição (plano-D51), primeira peça e O.S. no Fast.
-5. Quem faz a **videochamada** de troca de chave: o Financeiro (proposta, pela fila 32–41 do anexo de tarefas) ou o Compras, que mantém o contato com o fornecedor?
+5. Quem faz a **videochamada** de troca de chave — pendente na DEC-19 (recomendação: Compras, que mantém o contato com o fornecedor; gravação guardada no Singu e conferida pelo Financeiro).
 
 ## Próximos passos
 
 1. **Construir a Onda 1 (o PIX ao mover o cartão, com todas as travas)** — é o pedido exato do dono e o que mais tira trabalho do Financeiro e do Compras · Singu (chave PIX), Supply (pedir pagamento), Finance (quadro Contas a Pagar e `pagar_pix`).
-2. **Corrigir o fluxo n8n "PIX - Validacao"** que marca todas as chaves como validadas a cada pagamento — é uma trava antifraude desligada hoje · fluxo n8n "PIX - Validacao" (BX-B3 D3), até o Finance assumir a validação.
+2. **Não corrigir o n8n `PIX - Validacao` (DD-90):** o defeito (valida todas as chaves quando valida uma) é requisito do RB-015/RB-016 (Singu #569 e Finance #772, abertas); o risco até o corte é decisão do dono (DEC-18).
 3. **Montar o motor de robôs no `promo-tarefas` (Onda 0)** a partir do formato de regra que o Champions já tem, para que todos os quadros usem o mesmo motor · repositório `promo-tarefas`, base em `Promo_Champions_V2.1/supabase/functions/execute-workflow`.

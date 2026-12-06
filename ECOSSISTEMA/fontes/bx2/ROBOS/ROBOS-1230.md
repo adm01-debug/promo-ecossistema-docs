@@ -18,7 +18,7 @@ Modelo **1488** «MATERIAL | RECEBIDO/COLETADO | TRANSPORTADORA» — editado no
 - **SE** «TRANSPORTADPRA»
   - ramo «RODONAVES» quando «TRANSPORTADORAS» = 107168
     - Enquanto 1 «Enquanto houver Loop»
-      - Chama webhook https://n8n.atomicabr.com.br/webhook/Acompanhar-Entrega-Rodonaves?IDCard=***&Protocolo=***&Evento=***
+      - Chama webhook [webhook n8n: Acompanhar-Entrega-Rodonaves]?IDCard=***&Protocolo=***&Evento=***
       - «PAUSA 2 HORAS» — Espera 2 h
   - ramo «A ramificação de condições é complexa» quando (sem condição)
 
@@ -28,7 +28,7 @@ Modelo **1490** «MATERIAL TRÂNSITO | TRANSPORTADORA» — editado no Criador d
 - **SE** «TRANSPORTADPRA»
   - ramo «RODONAVES» quando «TRANSPORTADORAS» = 107168
     - Enquanto 1 «Enquanto houver Loop»
-      - Chama webhook https://n8n.atomicabr.com.br/webhook/Acompanhar-Entrega-Rodonaves?IDCard=***&Protocolo=***&Evento=***
+      - Chama webhook [webhook n8n: Acompanhar-Entrega-Rodonaves]?IDCard=***&Protocolo=***&Evento=***
       - «PAUSA 2 HORAS» — Espera 2 h
   - ramo «A ramificação de condições é complexa» quando (sem condição)
 
@@ -38,14 +38,14 @@ Modelo **1492** «EM TRÂNSITO | NORMAL» — editado no Criador de Fluxo de Tra
 - **SE** «TRANSPORTADPRA»
   - ramo «RODONAVES» quando «TRANSPORTADORAS» = 107168
     - Enquanto 1 «Enquanto houver Loop»
-      - Chama webhook https://n8n.atomicabr.com.br/webhook/Acompanhar-Entrega-Rodonaves?IDCard=***&Protocolo=***&Evento=***&NotaFiscal=***
+      - Chama webhook [webhook n8n: Acompanhar-Entrega-Rodonaves]?IDCard=***&Protocolo=***&Evento=***&NotaFiscal=***
       - «PAUSA 2 HORAS» — Espera 2 h
   - ramo «A ramificação de condições é complexa» quando (sem condição)
 
 ### Etapa «Material | Entregue» (`DT1230_194:UC_G4OBY2`)
 
 Modelo **4436** «MATERIAL | ENTREGUE» — editado no Criador de Fluxo de Trabalho (a tela de robôs mostra só "configurável apenas no Criador"). Roda ao entrar na etapa (modelo de automação, autostart=8). 1 ações, 0 desligadas.
-- Chama webhook https://n8n.atomicabr.com.br/webhook-test/Comprovante-Entrega-LOG?IDCard=***&IDGrupo=***&Evento=***&Cliente=***&Negocio=***
+- Chama webhook [webhook-test n8n: Comprovante-Entrega-LOG]?IDCard=***&IDGrupo=***&Evento=***&Cliente=***&Negocio=***
 
 ### Etapa «Entrega | Finalizada» (`DT1230_194:SUCCESS`, sucesso)
 

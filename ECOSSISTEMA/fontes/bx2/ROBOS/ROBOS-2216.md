@@ -27,16 +27,16 @@ Modelo **3062** «⚡ PEDIDO | AUTOMÁTICO» — editado no Criador de Fluxo de 
 - **SE** «IMPORTADORA»
   - ramo «XBZ» quando «FORNECEDOR» = 123062
     - Lê linha de produto {«Produtos»}
-    - Chama webhook https://n8n.atomicabr.com.br/webhook/Solicitar-Pedido-XBZ?type=***&IDCard=***&Quantidade=***&IDProduto=***&Ordem=*** ¦ {«ÍTEM ¦ NEGOCIO»} ¦ {«CLIENTE ¦ EMPRESA»}
+    - Chama webhook [webhook n8n: Solicitar-Pedido-XBZ]?type=***&IDCard=***&Quantidade=***&IDProduto=***&Ordem=*** ¦ {«ÍTEM ¦ NEGOCIO»} ¦ {«CLIENTE ¦ EMPRESA»}
     - Altera campos: «FORMA PAGAMENTO | FORNECEDOR»=«100% ANTECIPADO ¦ Á VISTA»; «DATA/HORA | EMISSÃO PEDIDO | FORNECEDOR»={=System:NowLocal}
   - ramo «SPOT» quando «FORNECEDOR» = 123068
     - «OBTER PRODUTO SPOT» — Lê linha de produto {«Produtos»}
     - «OBTER EMPRESA» — Lê item em «Empresa» (4) onde ID = {«LOCAL ¦ ENTREGA ¦ FORNECEDOR»}; campos: UF_CRM_1755645317212, UF_CRM_1755645337311, UF_CRM_1755645349558, UF_CRM_1755645677446, UF_CRM_1759106140647, UF_CRM_1759106226042, UF_CRM_1759106280178, UF_CRM_1759106485891
     - **SE** «TIPO DE EMPRESA»
       - ramo «CLIENTE» quando A26821_21706_34760_75934.UF_CRM_1755645677446 !empty 
-        - Chama webhook https://n8n.atomicabr.com.br/webhook/Solicitar-Pedido-SPOT?Type=***&IDCard=***&IDProduto=***&Quantidade=***&AddressLine1=***&Postalcode=***&City=***&State=***&Country=***&InternalReference=*** ¦ {«ÍTEM ¦ NEGOCIO»} ¦ {«CLIENTE ¦ EMPRESA»}&Obs={«OBSERVAÇÕES:»}
+        - Chama webhook [webhook n8n: Solicitar-Pedido-SPOT]?Type=***&IDCard=***&IDProduto=***&Quantidade=***&AddressLine1=***&Postalcode=***&City=***&State=***&Country=***&InternalReference=*** ¦ {«ÍTEM ¦ NEGOCIO»} ¦ {«CLIENTE ¦ EMPRESA»}&Obs={«OBSERVAÇÕES:»}
       - ramo «FORNECEDOR» quando sempre (senão)
-        - Chama webhook https://n8n.atomicabr.com.br/webhook/Solicitar-Pedido-SPOT?Type=***&IDCard=***&IDProduto=***&Quantidade=***&AddressLine1=***&Postalcode=***&City=***&State=***&Country=***&InternalReference=*** ¦ {«ÍTEM ¦ NEGOCIO»} ¦ {«CLIENTE ¦ EMPRESA»}&Obs={«OBSERVAÇÕES:»}
+        - Chama webhook [webhook n8n: Solicitar-Pedido-SPOT]?Type=***&IDCard=***&IDProduto=***&Quantidade=***&AddressLine1=***&Postalcode=***&City=***&State=***&Country=***&InternalReference=*** ¦ {«ÍTEM ¦ NEGOCIO»} ¦ {«CLIENTE ¦ EMPRESA»}&Obs={«OBSERVAÇÕES:»}
     - Altera campos: «FORMA PAGAMENTO | FORNECEDOR»=«100% ANTECIPADO ¦ Á VISTA»; «DATA/HORA | EMISSÃO PEDIDO | FORNECEDOR»={=System:NowLocal}
   - ramo «A ramificação de condições é complexa» quando (sem condição)
 
@@ -48,7 +48,7 @@ Modelo **3064** «PEDIDO | SEMI-AUTOMÁTICO» — editado no Criador de Fluxo de
     - «PAGAMENTO FORNECEDOR» — Lê item em «Empresa» (4) onde ID = {«FORNECEDOR»}; campos: UF_CRM_1755640503738, UF_CRM_1755640532631, UF_CRM_1755640564758
     - «CONTATO WHATS» — Lê item em «Contato» (3) onde ID = {«CONTATOS ¦ FORNECEDOR»}; campos: «Primeiro nome», «Celular»
     - «PRODUTOS WHATS» — Lê linha de produto {«Produtos»}
-    - Chama webhook https://n8n.atomicabr.com.br/webhook/Enviar-Mensagem-Ordem-Compras-Fornecedor?ID-SPA=***&Nome=***&Telefone=***&Produto=***&Quantidade=***&Valor=***&Chave=***&Pix=***&Favorecido=***&Texto=***&Unitario=***
+    - Chama webhook [webhook n8n: Enviar-Mensagem-Ordem-Compras-Fornecedor]?ID-SPA=***&Nome=***&Telefone=***&Produto=***&Quantidade=***&Valor=***&Chave=***&Pix=***&Favorecido=***&Texto=***&Unitario=***
   - ramo «E-MAIL» quando «ENVIAR | PEDIDO | FORNECEDOR» = «E-MAIL»
     - «PAGAMENTO FORNECEDOR EMAIL» — Lê item em «Empresa» (4) onde ID = {«FORNECEDOR»}; campos: UF_CRM_1755640503738, UF_CRM_1755640532631, UF_CRM_1755640564758
     - «PRODUTO EMAIL» — Lê linha de produto {«Produtos»}
@@ -61,7 +61,7 @@ Modelo **3064** «PEDIDO | SEMI-AUTOMÁTICO» — editado no Criador de Fluxo de
     - «PRODUTO WHATSAPP&EMAIL» — Lê linha de produto {«Produtos»}
     - «EMAIL» — Inicia o BizProc 3214 **— MODELO APAGADO** (não está entre os 170 da API e o editor abre vazio em 06/12) no documento {«CONTATOS ¦ FORNECEDOR»}; parâmetros: mensagem=Olá, {=A86134_1883_40541_19324:NAME}👋 ⏎  ⏎ Vamos fechar o pedido conforme negociamos. Seguem os dados: ⏎  ⏎ 📦 Produto: {=A91474_93856_66025_48046:RowProductName} ⏎ 🔢 Quantidade: {«QUANTIDADE …
     - Comentário na linha do tempo: « Bot Alerta: Pedido enviado automaticamente! ⏎  ⏎ O pedido para {=A89711_88689_54635_60696:NAME} foi disparado via E-mail. 🚀»
-    - Chama webhook https://n8n.atomicabr.com.br/webhook/Enviar-Mensagem-Ordem-Compras-Fornecedor?ID-SPA=***&Nome=***&Telefone=***&Produto=***&Quantidade=***&Valor=***&Chave=***&Pix=***&Favorecido=***&Texto=***&Unitario=***
+    - Chama webhook [webhook n8n: Enviar-Mensagem-Ordem-Compras-Fornecedor]?ID-SPA=***&Nome=***&Telefone=***&Produto=***&Quantidade=***&Valor=***&Chave=***&Pix=***&Favorecido=***&Texto=***&Unitario=***
   - ramo «METODO DE ENVIO NAO SELECIONADO» quando sempre (senão)
     - Comentário na linha do tempo: «✋ Ops! Quase lá... ⏎  ⏎ Precisamos saber onde enviar seu pedido. Por favor, selecione WhatsApp, E-mail ou ambos, antes de continuar.»
     - Move para a etapa «✅ Ordem | Compra»
@@ -89,12 +89,12 @@ Modelo **3096** «ENVIAR PAGAMENTO | FORNECEDOR» — editado no Criador de Flux
 - **SE** «ENVIO»
   - ramo «WHATSAPP» quando «ENVIAR | PEDIDO | FORNECEDOR» = «WHATSAPP»
     - «CONTATO WHATS» — Lê item em «Contato» (3) onde ID = {«CONTATOS ¦ FORNECEDOR»}; campos: «Primeiro nome», «Celular»
-    - Chama webhook https://n8n.atomicabr.com.br/webhook/Enviar-Comprovante-Pagamento?ID-SPA=***&Nome=***&Telefone=***
+    - Chama webhook [webhook n8n: Enviar-Comprovante-Pagamento]?ID-SPA=***&Nome=***&Telefone=***
   - ramo «EMAIL» quando «ENVIAR | PEDIDO | FORNECEDOR» = «E-MAIL»
     - «EMAIL» — Inicia o BizProc 3214 **— MODELO APAGADO** (não está entre os 170 da API e o editor abre vazio em 06/12) no documento {«CONTATOS ¦ FORNECEDOR»}; parâmetros: mensagem=Prontinho! 🚀 PIX realizado com sucesso! ⏎  ⏎ 👇 Segue o comprovante em anexo. ⏎  ⏎ Assim que confirmar por aí, me avisa para eu pedir para o pessoal ir coletar? 🚚💨 ⏎  ⏎ Valeu!; arquivo={«COMPR…
   - ramo «WHATSAPP&EMAIL» quando «ENVIAR | PEDIDO | FORNECEDOR» = «WHATSAPP», «E-MAIL»
     - «CONTATO WHATS&EMAIL» — Lê item em «Contato» (3) onde ID = {«CONTATOS ¦ FORNECEDOR»}; campos: «Primeiro nome», «Celular»
-    - Chama webhook https://n8n.atomicabr.com.br/webhook/Enviar-Comprovante-Pagamento?ID-SPA=***&Nome=***&Telefone=***
+    - Chama webhook [webhook n8n: Enviar-Comprovante-Pagamento]?ID-SPA=***&Nome=***&Telefone=***
     - «EMAIL» — Inicia o BizProc 3214 **— MODELO APAGADO** (não está entre os 170 da API e o editor abre vazio em 06/12) no documento {«CONTATOS ¦ FORNECEDOR»}; parâmetros: mensagem=Prontinho! 🚀 PIX realizado com sucesso! ⏎  ⏎ 👇 Segue o comprovante em anexo. ⏎  ⏎ Assim que confirmar por aí, me avisa para eu pedir para o pessoal ir coletar? 🚚💨 ⏎  ⏎ Valeu!; arquivo={«COMPR…
 
 ### Etapa «✨ Pagamento Validado | Fornecedor» (`DT2216_1596:SUCCESS`, sucesso)
@@ -110,10 +110,10 @@ Modelo **3074** «PAGAMENTO | VALIDADO | FORNECEDOR» — editado no Criador de 
 Modelo **3076** «⛔ SOLICITAR | CANCELAMENTO | PEDIDO» — editado no Criador de Fluxo de Trabalho (a tela de robôs mostra só "configurável apenas no Criador"). Roda ao entrar na etapa (modelo de automação, autostart=8). 4 ações, 0 desligadas.
 - **SE** «IMPORTADORA»
   - ramo «XBZ» quando «FORNECEDOR» = 123062
-    - Chama webhook https://n8n.atomicabr.com.br/webhook/Cancelar-Pedido-XBZ?IDCard=***&NumeroPedido=***
+    - Chama webhook [webhook n8n: Cancelar-Pedido-XBZ]?IDCard=***&NumeroPedido=***
     - Move para a etapa «✅ Ordem | Compra»
   - ramo «SPOT» quando «FORNECEDOR» = 123068
-    - Chama webhook https://n8n.atomicabr.com.br/webhook-test/Cancelar-Pedido-SPOT?IDCard=***&NumeroPedido=***
+    - Chama webhook [webhook-test n8n: Cancelar-Pedido-SPOT]?IDCard=***&NumeroPedido=***
     - Move para a etapa «✅ Ordem | Compra»
   - ramo «A ramificação de condições é complexa» quando (sem condição)
 

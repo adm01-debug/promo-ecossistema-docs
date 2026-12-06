@@ -1,26 +1,29 @@
 # MANUAL DO ECOSSISTEMA PROMO BRINDES
 
+> **Nesta cópia separada, os links do sumário levam ao manual único.** Use `../MANUAL-ECOSSISTEMA-PROMO-BRINDES.md` para navegar pelas Partes.
+
+
 **O papel de cada sistema, quem é dono de cada dado e a linha do tempo de cada pedido, departamento e colaborador — do primeiro contato com o cliente à entrega, cobrança e pós-venda.**
 
 - **Versão:** 1.3 — 06/12/2026. **Ordem do dono para esta versão:** "exaustivo e minucioso, preparado para leitura de outros agentes de IA — nada que você descobriu ou aprendeu pode ficar fora dele". **O que mudou desde a 1.2:**
-  1. **Decisões novas do dono (Parte 10.1):** DD-88 (tarefas, kanban, calendário e robôs por etapa em todos os sistemas; cada time vê no próprio sistema e no Zapp; Financeiro em três quadros; manuseio como time próprio no Fast), DD-89 (DP V3 é a fonte única de feriados), DD-90 (**não consertar o legado — replicar melhorado**), DD-91 (cartões das SPAs do Bitrix são de teste; nenhum dado de SPA migra), DD-92 (SPA antiga e 2.0 somam), DD-93 e DD-94 (regras do Zapp e decisões comerciais de out–nov/2026 que faltavam), DD-118 (vale limitado a 30%, aplicado), DD-120 (chave PIX do fornecedor: dono Singu; o Finance guarda cópia de leitura e só paga na chave validada). Aprovadas as **DEC-01 a DEC-05** do plano de replicação: repositório `promo-tarefas`, feriados no DP, Bling com as 3 contas, modo fiscal sempre escolhido pelo vendedor (resolve DD-27), destino da O.S. fechada (resolve DD-11).
-  2. **Pendências novas (Parte 10.2.6 a 10.2.10):** as 14 DEC que ainda travam cartões, 6 de gestão de acessos, prazos de robô, vale (dia 12 ou 14), voz do Zapp, telefonia, coleta por sessão de usuário e 13 decisões vindas das falhas da arquitetura (FA). DD-55 traz as regras reais das premiações praticadas no n8n.
-  3. **Execução já começou (06/12/2026, conferida com `gh`):** Zapp #3714 (limpeza de 730 dias desligada) mesclada e aplicada; `promo-tarefas` #1 mesclada; DP #1042 (vale 30%) mesclada; Singu #557 (rodízio) mesclada. Abertas: Gifts #4529, Finance #772, DP #1045, Supply #865, Champions #1079, Singu #561. Lista e links: `LEIA-PRIMEIRO-AGENTES-IA.md` §5.
-  4. **Sete anexos novos:** tarefas/kanban/calendário, automação por etapa, plano de replicação do Bitrix (228 cartões RB), gestão de acessos, falhas e lacunas da arquitetura (FA-01 a FA-56), Bitrix24 automações e kanbans, e o **guia para agentes de IA** com o **índice de máquina** (JSON).
+  1. **Decisões novas do dono (Parte 10.1):** DD-88 (tarefas, kanban, calendário e robôs por etapa em todos os sistemas; cada time vê no próprio sistema e no Zapp; Financeiro em três quadros; manuseio como time próprio no Fast), DD-89 (DP V3 é a fonte única de feriados), DD-90 (**não consertar o legado — replicar melhorado**), DD-91 (cartões das SPAs do Bitrix são de teste; nenhum dado de SPA migra), DD-92 (SPA antiga e 2.0 somam), DD-93 e DD-94 (regras do Zapp e decisões comerciais de out–nov/2026 que faltavam), DD-118 (vale limitado a 30%, aplicado), DD-120 (chave PIX do fornecedor: dono Singu; o Finance guarda cópia de leitura e só paga na chave validada). Decididas pelo dono durante a revisão final de 06/12: DD-48 (2º 50% do fabricado só depois da triagem aprovada), DD-101 (registros de voz do Zapp guardados para sempre) e DD-102 (vale: o colaborador pede no dia 14 e recebe no dia 15). Aprovadas as **DEC-01 a DEC-05** do plano de replicação: repositório `promo-tarefas`, feriados no DP, Bling com as 3 contas, modo fiscal sempre escolhido pelo vendedor (resolve DD-27) e cópia da O.S. fechada guardada no Promo Design (DEC-05; o **destino** da O.S. — interna → Fast, externa e fabricado → Supply — segue pendente na DD-11).
+  2. **Pendências novas (Parte 10.2.6 a 10.2.10):** as 14 DEC que ainda travam cartões, 6 de gestão de acessos, prazos de robô, telefonia, coleta por sessão de usuário e 13 decisões vindas das falhas da arquitetura (FA) (vale e voz do Zapp já decididos: DD-102 e DD-101). **Revisão final (10.2.11 e 10.3):** ações do dono para as PRs andarem (DD-121 papéis da alçada, DD-122 lotes de migration, DD-123 segredo e mapa de vendedores da Gifts #4529) e dois conflitos novos (DD-124 envio da proposta por e-mail; DD-125 teto do rodízio). DD-55 traz as regras reais das premiações praticadas no n8n.
+  3. **Execução já começou (06/12/2026, conferida com `gh` às 23:31 UTC):** mescladas — Zapp #3714 (limpeza de 730 dias desligada e aplicada), `promo-tarefas` #1 a #4 (RB-001, RB-003, RB-004 e parte do RB-007), DP #1042 (vale 30%) e Singu #557 (rodízio). Fechada: Gifts #4523 (substituída pela #4529; conteúdo guardado em tags `arquivo/2026-12-06/…`). Abertas: Gifts #4529, Finance #772, #776 e #777, DP #1038, #1045 e #1051, Supply #865, Champions #1079, Singu #561, #562 e #569. As Zapp #3709 e #3713 **não podem ser mescladas com a migration 058**, que religaria rotinas de apagar histórico de campanha e comandos de voz (DD-45, DD-101). Lista e links: `LEIA-PRIMEIRO-AGENTES-IA.md` §5.
+  4. **Sete anexos novos:** tarefas/kanban/calendário, automação por etapa, plano de replicação do Bitrix (228 cartões RB), gestão de acessos, falhas e lacunas da arquitetura (FA-01 a FA-57), Bitrix24 automações e kanbans, e o **guia para agentes de IA** com o **índice de máquina** (JSON).
   5. **Leituras novas somadas à cobertura:** 305 fluxos do n8n nó a nó (N1–N5), o Bitrix pela API (B1–B3) e pelas telas (457 funis, permissões), e as conversas com IA (K1–K6). Os relatórios-fonte passam a ser publicados na pasta `fontes/`.
 - **O que mudou da 1.1 para a 1.2:**
   1. Sete decisões novas do dono, de 06/12/2026, registradas como DD-41 a DD-47 (Parte 10.1): carteira (ativo / ex-cliente / prospect, 20 empresas protegidas), avisos automáticos do Finance pelo Zapp, pagamento a fornecedor, +2% também na gravação externa, guarda para sempre de toda interação no Singu, Lux alimentando o Singu e contexto do Champions e do Singu no Zapp.
   2. Pagamento a fornecedor: o Finance paga e avisa "pago"; o **Compras (Supply) envia o comprovante ao fornecedor, uma vez só, pelo Zapp**; alçada de R$ 5.000; troca de chave PIX só com 24 h de espera e videochamada gravada.
   3. A limpeza de mensagens de 730 dias do Zapp foi desligada; a primeira peça passa a ser feita e registrada em toda O.S.
   4. Seis leituras novas de cobertura do servidor e do Acervo-IA (COB-C1 a COB-C6) acrescentaram regras, lacunas e divergências históricas a vários capítulos.
-  5. A Parte 10.2 tem as pendências novas DD-48 a DD-87, agrupadas por tema, cada uma com recomendação; a 10.3 separa o que já foi resolvido e as divergências históricas.
+  5. A Parte 10.2 tem as pendências novas DD-48 a DD-87 (a DD-48 foi decidida depois, em 06/12/2026, e está na 10.1), agrupadas por tema, cada uma com recomendação; a 10.3 separa o que já foi resolvido e as divergências históricas.
   6. Dois anexos novos (contexto do Zapp e regras de pagamento a fornecedor); o anexo de cobertura lista o que ainda ficou de fora e os segredos achados que precisam ser trocados.
   Registro completo: [`anexos/REGISTRO-DE-MUDANCAS-1.2.md`](../anexos/REGISTRO-DE-MUDANCAS-1.2.md); da 1.3: [`anexos/REGISTRO-DE-MUDANCAS-1.3.md`](../anexos/REGISTRO-DE-MUDANCAS-1.3.md).
-- **Para agentes de IA:** comece por [`LEIA-PRIMEIRO-AGENTES-IA.md`](../LEIA-PRIMEIRO-AGENTES-IA.md) e use [`indice-maquina.json`](indice-maquina.json) para achar sistemas, decisões, cartões, falhas, eventos e arquivos.
+- **Para agentes de IA:** comece por [`LEIA-PRIMEIRO-AGENTES-IA.md`](../LEIA-PRIMEIRO-AGENTES-IA.md) e use [`indice-maquina.json`](../indice-maquina.json) para achar sistemas, decisões, cartões, falhas, eventos e arquivos.
 - **O que mudou da 1.0 para a 1.1:** ver [`anexos/REGISTRO-DE-MUDANCAS-1.1.md`](../anexos/REGISTRO-DE-MUDANCAS-1.1.md).
 - **Escrito por:** Claude (Claude Code), a pedido de Joaquim (diretor).
-- **Pasta oficial:** `~/projetos/_docs/ECOSSISTEMA/` (no Windows: `\\wsl.localhost\Ubuntu-24.04\home\joaquim_ataides\projetos\_docs\ECOSSISTEMA\`).
-- **Base de evidências:** 35 dossiês — 32 fichas técnicas de sistemas em `sistemas/` e 3 anexos (Bitrix24, organograma e auditoria de dados) em `anexos/` —, montados lendo o código da `main` de cada repositório em `~/projetos`, o Acervo-IA (planejamentos de todos os agentes de IA, inclusive as decisões e regras que o dono respondeu em 25–26/11/2026), o servidor `\\192.168.1.200\Gestão\40 - SISTEMAS` e a especificação dos kanbans no Bitrix24. Nenhum banco de produção foi alterado; nenhum repositório foi modificado. De onde veio cada informação: [`anexos/COBERTURA-DAS-FONTES.md`](../anexos/COBERTURA-DAS-FONTES.md).
+- **Versão oficial versionada:** repositório **privado** [`adm01-debug/promo-ecossistema-docs`](https://github.com/adm01-debug/promo-ecossistema-docs) (aprovado pelo dono em 06/12/2026), com a fonte editável em `_fonte/capitulos/` e os scripts que montam o manual em `_fonte/scripts/`. **Espelho local:** `~/projetos/_docs/ECOSSISTEMA/` (no Windows: `\\wsl.localhost\Ubuntu-24.04\home\joaquim_ataides\projetos\_docs\ECOSSISTEMA\`); cópia de consulta no servidor `\\192.168.1.200\Gestão\40 - SISTEMAS` (recomendação: pasta só de Diretoria e TI; quem acessa hoje: NÃO VERIFICADO).
+- **Base de evidências:** 35 dossiês — 32 fichas técnicas de sistemas em `sistemas/` e 3 anexos (Bitrix24, organograma e auditoria de dados) em `anexos/` —, montados lendo o código da `main` de cada repositório em `~/projetos`, o Acervo-IA (planejamentos de todos os agentes de IA, inclusive as decisões e regras que o dono respondeu em 25–26/11/2026), o servidor `\\192.168.1.200\Gestão\40 - SISTEMAS` e a especificação dos kanbans no Bitrix24. A leitura não alterou banco nem repositório; as PRs de execução que começaram em 06/12 estão listadas em `LEIA-PRIMEIRO-AGENTES-IA.md` §5. De onde veio cada informação: [`anexos/COBERTURA-DAS-FONTES.md`](../anexos/COBERTURA-DAS-FONTES.md).
 
 ---
 
@@ -35,7 +38,7 @@
 7. [Parte 6 — Catálogo de sistemas (ficha de cada um)](#parte-6--catálogo-de-sistemas)
 8. [Parte 7 — Matriz de integrações (conexões entre sistemas)](#parte-7--matriz-de-integrações)
 9. [Parte 8 — Bitrix24: o que o dono desenhou e quem herda cada peça](#parte-8--bitrix24-o-que-o-dono-desenhou-e-quem-herda-cada-peça)
-10. [Parte 8-B — As automações do n8n que ainda sustentam o processo](#parte-8-b--as-automações-do-n8n-que-ainda-sustentam-o-processo)
+10. [Parte 8-B — As automações do n8n: inventário dos 305 fluxos e quem herda cada um](#parte-8-b--as-automações-do-n8n-inventário-completo-dos-305-fluxos-e-quem-herda-cada-um)
 11. [Parte 9 — Estado real, o que falta conectar e o plano em ondas](#parte-9--estado-real-hoje-o-que-falta-conectar-e-o-plano-em-ondas)
 12. [Parte 10 — Decisões que só o dono pode tomar](#parte-10--decisões-que-só-o-dono-pode-tomar)
 13. [Glossário](#glossário) — palavras técnicas explicadas
@@ -55,18 +58,18 @@
     - [Automação por etapa](../anexos/AUTOMACAO-POR-ETAPA.md) — o motor de robôs, as travas que nunca são puladas e o catálogo de 122 robôs em 21 quadros
     - [Plano de replicação do Bitrix24](../anexos/PLANO-REPLICACAO-BITRIX.md) — 228 cartões RB-001 a RB-228 em 9 ondas, corte por área e as decisões DEC-01 a DEC-19
     - [Gestão de acessos](../anexos/GESTAO-DE-ACESSOS.md) — como o Bitrix decide quem vê o quê e o desenho para os 14 sistemas
-    - [Falhas e lacunas da arquitetura](../anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md) — FA-01 a FA-56, achadas nas conversas com IA, e as ações que só o dono pode fazer
+    - [Falhas e lacunas da arquitetura](../anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md) — FA-01 a FA-57, achadas nas conversas com IA, e as ações que só o dono pode fazer
     - [Bitrix24: automações e kanbans](../anexos/BITRIX24-AUTOMACOES-E-KANBANS.md) — inventário completo (SPAs, funis, campos, BizProc, robôs, tarefas, telefonia) e o mapa de herança
 15. **Fichas técnicas dos sistemas:** pasta [`sistemas/`](../sistemas/) (um arquivo por sistema)
-16. **Guia para agentes de IA:** [`LEIA-PRIMEIRO-AGENTES-IA.md`](../LEIA-PRIMEIRO-AGENTES-IA.md) e o índice de máquina [`indice-maquina.json`](indice-maquina.json)
-17. **Relatórios-fonte publicados:** pasta [`fontes/`](../fontes/) — cada achado do manual que cita um relatório (V1–V6, COB-C1 a C6, BX-B1 a B3, telas do Bitrix, N8N-N1 a N5, ANALISE-K1 a K6, MUDANCAS-E1 a E16) aponta para o arquivo de mesmo nome nesta pasta. Convenção: `fontes/` espelha a pasta de trabalho `fontes/` (mesmo nome e mesma subpasta). Lista:
+16. **Guia para agentes de IA:** [`LEIA-PRIMEIRO-AGENTES-IA.md`](../LEIA-PRIMEIRO-AGENTES-IA.md) e o índice de máquina [`indice-maquina.json`](../indice-maquina.json)
+17. **Relatórios-fonte publicados:** pasta [`fontes/`](../fontes/) — cada achado do manual que cita um relatório (V1–V6, COB-C1 a C6, BX-B1 a B3, telas do Bitrix, N8N-N1 a N5, ANALISE-K1 a K6, MUDANCAS-E1 a E17 e os `MUDANCAS-Fn` da revisão final) aponta para o arquivo de mesmo nome nesta pasta. Convenção: `fontes/` espelha a pasta de trabalho `fontes/` (mesmo nome e mesma subpasta). Lista:
     - **Validações da v1.1:** `V1-COMERCIAL.md` (+ `V1-COMERCIAL-frag-A` a `frag-D`), `V2-OPERACAO.md`, `V3-CONSISTENCIA.md`, `V4-DADOS.md`, `V5-ACERVO.md`, `V6-SERVIDOR-BITRIX.md`
-    - **Coberturas da v1.2:** `COB-C1.md` a `COB-C5.md`, `COB-C6.md` (+ `COB-C6-parteA` a `parteD`), `c5-partes/H0.md` a `H10.md`
-    - **Bitrix pela API:** `BX-B1.md` (+ `BX-B1-anexo-campos.md`, 2.366 campos; mapas de herança `bx2/B1/heranca-H-A.md` a `H-E.md`), `BX-B2.md`, `BX-B3.md`
+    - **Coberturas da v1.2:** `COB-C1.md` a `COB-C5.md`, `COB-C6.md` (+ `COB-C6-parteA` a `parteD`). As partes da C5 (`c5-partes`, H0 a H10) **não são publicadas**: ficam só na pasta de trabalho
+    - **Bitrix pela API:** `BX-B1.md` (+ `BX-B1-anexo-campos.md`, 2.366 campos), `BX-B2.md`, `BX-B3.md`. Os mapas de herança por área do B1 (`heranca-H-A` a `H-E`) **não são publicados**: ficam só na pasta de trabalho
     - **Bitrix pelas telas:** `bx2/VALIDACAO-TELAS.md`, `bx2/ACESSOS-TELAS.md`, `bx2/ROBOS/ROBOS-RESUMO.md` e `bx2/ROBOS/ROBOS-<entidade>.md` (128 arquivos, um por entidade); roteiro `ROTEIRO-BITRIX-ROBOS.md` e `ROTEIRO-BITRIX-ROBOS-lista.md`
     - **n8n (305 fluxos, nó a nó):** `n8n/N8N-N1.md` a `n8n/N8N-N5.md`
     - **Conversas com IA:** `conversas/ANALISE-K1.md` a `ANALISE-K6.md`
-    - **Regras e registros:** `REGRAS-PAGAMENTO-FORNECEDOR.md` (também em anexos), `MUDANCAS-E1.md` a `MUDANCAS-E16.md` e os briefs `BRIEF-*.md` (regras de edição de cada versão)
+    - **Regras e registros:** `REGRAS-PAGAMENTO-FORNECEDOR.md` (também em anexos), `MUDANCAS-E1.md` a `MUDANCAS-E17.md`, os `MUDANCAS-Fn.md` da revisão final, `BARRADOS.txt` (relatórios que a varredura de segredo barrou; vazio = nenhum) e os briefs `BRIEF-*.md` (regras de edição de cada versão)
     - Não são publicados: respostas cruas da API (`bx2/B1`, `B2`, `B3`, JSON), a lista de 3,9 MB `COB-C6-parteB-itens.tsv`, scripts e listas de segredos (só caminhos, nunca valores, ficam nos relatórios)
 
 ---
@@ -94,7 +97,7 @@
 
 ### Legenda usada em todo o manual
 
-**Critério do dono (06/12/2026): nenhum sistema está em produção; todos estão em implantação.** Por isso o manual avalia o que está **construído**, não o uso. Tabela vazia, "0 uso", dados de teste ou kanban parado **não** são falha. Números de registros só aparecem como prova de que algo já foi exercitado (por exemplo, "exercitado em teste: 160 análises de teste").
+**Critério do dono (06/12/2026): nenhum sistema está em produção; todos estão em implantação.** Por isso o manual avalia o que está **construído**, não o uso. Tabela vazia, "0 uso", dados de teste ou kanban parado **não** são falha. Números de registros só aparecem como prova de que algo já foi exercitado (por exemplo, "exercitado em teste: 160 análises de teste"). Os cartões das SPAs do Bitrix são **de teste** (DD-91): a contagem deles não prova uso real e não serve para priorizar.
 
 Só existem cinco marcas de situação:
 
@@ -136,7 +139,7 @@ Outras indicações:
 
 A Promo Brindes vende **brindes corporativos personalizados (B2B)**. Cada pedido passa por muitas mãos: vendedor, artes, financeiro, compras, logística, expedição, triagem, gravação, manuseio, faturamento e pós-venda — em **dois polos**: **Rio Verde (GO)**, o escritório, e **São Paulo (SP)**, a operação/fábrica.
 
-Antes dos sistemas próprios, esse caminho foi desenhado no **Bitrix24** (124 SPAs, 452 funis, 3.263 etapas — auditoria de 27/11/2026, conferida ao vivo em 06/12, Parte 8.5). O Bitrix24 **será aposentado** ao final da implantação: sai de toda integração e fica como arquivo só de leitura; nada de processo migra (plano-D9; DD-02). No lugar dele, cada departamento ganha um sistema próprio e **os sistemas conversam diretamente entre si**, com estas regras do dono:
+Antes dos sistemas próprios, esse caminho foi desenhado no **Bitrix24** (124 SPAs; 452 funis e 3.263 etapas na auditoria de 27/11/2026; ao vivo em 06/12: 456 funis pela API, 458 na lista das telas e 3.227 etapas — Parte 8.5). O Bitrix24 **será aposentado** ao final da implantação: sai de toda integração e fica como arquivo só de leitura; nada de processo migra (plano-D9; DD-02). No lugar dele, cada departamento ganha um sistema próprio e **os sistemas conversam diretamente entre si**, com estas regras do dono:
 
 1. **O Promo Champions V2.1 é o centro: ele é o dono do pedido** (arquitetura aprovada pelo dono em 25/11/2026; DD-01). Todo pedido nasce nele (a partir do orçamento aprovado) e todos os outros sistemas recebem o pedido — ou o item, que é a unidade que anda pela operação — dele e **devolvem o status** para ele. O vendedor acompanha tudo de lá.
 2. **Cada informação tem um único dono** (um único banco). Os outros sistemas **leem** do dono; nunca recadastram (DD-03). O CNPJ é a chave que liga os cadastros entre sistemas (plano-D34). (Parte 2.)
@@ -203,7 +206,7 @@ flowchart LR
   FIN -->|crédito decidido| CHAMP
   CHAMP -->|item do pedido| DESIGN
   CHAMP -->|item do pedido| SUP
-  DESIGN -->|"O.S. fechada — HOJE desligado desde 03/12; destino pendente DD-11"| SUP
+  DESIGN -->|"O.S. fechada — HOJE desligado desde 03/12; destino pendente DD-11 (recomendação: externa e fabricado → Supply, RB-068); cópia no Design (DEC-05)"| SUP
   DESIGN -->|O.S. gravação interna| FAST
   SUP -->|pedido de pagamento| FIN
   SUP -->|coleta autorizada| LOGGI
@@ -325,7 +328,7 @@ Fonte do papel: arquitetura aprovada pelo dono em 25/11/2026 e decisões do dono
 
 ## 1.4 Os 10 achados que mais importam (resumo executivo)
 
-1. **[DEFEITO] O orçamento sai do Gifts, mas não chega ao vendedor no Champions.** A ponte envia ao banco antigo do Champions (`Promo_Gifts_V4/supabase/functions/quote-sync-promo-champions/index.ts:16`) e, mesmo no banco certo, leva só o cabeçalho (sem itens, técnica, cores, arquivos) para uma tabela que só aparece numa tela de administrador.
+1. **[DEFEITO] O orçamento sai do Gifts, mas não chega ao vendedor no Champions.** A ponte envia ao banco antigo do Champions (`Promo_Gifts_V4/supabase/functions/quote-sync-promo-champions/index.ts:16`) e, mesmo no banco certo, leva só o cabeçalho (sem itens, técnica, cores, arquivos) para uma tabela que só aparece numa tela de administrador. Correção completa na Gifts #4529 (aberta em 06/12; antes de mesclar, o dono confere o segredo e o mapa de vendedores — DD-123); a #4523, que só trocava o endereço, foi fechada.
 2. **[A CONSTRUIR] As etapas do pedido não voltam para o Champions.** Ele mostra Criado → Confirmado → Em preparação → Enviado → Entregue, mas nenhum sistema grava além de "Confirmado" e dos eventos de crédito.
 3. **Nenhuma integração foi exercitada de ponta a ponta, na ida e na volta.** A mais adiantada é o crédito Champions ⇄ Finance **[PARCIAL]**: ida construída e exercitada em teste; volta construída e nunca testada. O item vai do Champions ao Supply sem valor e sem volta, e a O.S. pronta do Design cria ordem no Fast sem o arquivo (detalhe na nota do mapa, 1.2).
 4. **[A CONSTRUIR] Nenhum sistema consegue mandar mensagem pelo Zapp:** a porta de entrada para outros sistemas (API pública) está desligada e o Zapp só aceita envio de uma pessoa logada nele. Enquanto isso, **pelo menos 9 sistemas** têm código para mandar WhatsApp direto pela Evolution, sem o Zapp (Singu, Champions, Fator X, DP, Sentinela, Visão, Loggi, Lalamove como reserva e Match); o site Promo Brindes V1 tem envio pela API oficial da Meta pronto e desligado; e 4 automações de alerta do n8n também mandam direto (Parte 2.3; Parte 7 §5).

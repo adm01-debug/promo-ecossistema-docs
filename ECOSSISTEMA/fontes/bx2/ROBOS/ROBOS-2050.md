@@ -15,7 +15,7 @@ Tela: https://promobrindes.bitrix24.com.br/crm/type/2050/automation/1356/
 ### Etapa «⏱ Material | Agendado» (`DT2050_1356:CLIENT`)
 
 Modelo **3706** «⏱ MATERIAL | AGENDADO» — editado no Criador de Fluxo de Trabalho (a tela de robôs mostra só "configurável apenas no Criador"). Roda ao entrar na etapa (modelo de automação, autostart=8). 6 ações, 1 desligadas. Variáveis: Hora.
-- Chama webhook https://n8n.atomicabr.com.br/webhook-test/Buscar-DataeHora-Agendamento-Silk?ID-SPA=***&DATA-HORAAGENDAMENTO=*** **[DESLIGADO]**
+- Chama webhook [webhook-test n8n: Buscar-DataeHora-Agendamento-Silk]?ID-SPA=***&DATA-HORAAGENDAMENTO=*** **[DESLIGADO]**
 - **SE** «MATERIAL AGENDADO»
   - ramo «SEM AGENDAMENTO» quando «#AUTOMAÇÃO | MATERIAL AGENDADO» = N
     - **SE** «STUDIO»
@@ -67,7 +67,7 @@ Modelo **3740** «⚠ APROVAÇÃO | PEÇA PILOTO» — editado no Criador de Flu
       - ramo «TEM PEÇA PILOTO» quando «APROVAÇÃO | PEÇA PILOTO» !empty (vazio)
         - Atualiza item em «Silk | Decalque» (2050) onde ID = {«#AUTOMAÇÃO ¦ IDCARD ORIGINAL»}; campos: Etapa=«⚠ Aprovação ¦ Peça Piloto»
         - «APROVACAO » — Cria chat em grupo «{Título}» com Departamento - Tecnologia, {«VENDEDOR»}, Compras01, Deive Silva (Coordenação - Gravação), Matheus Santos (Coordenação - Arte - Final), {«RESPONSÁVEL ¦ GRAVAÇÃO»}
-        - Chama webhook https://n8n.atomicabr.com.br/webhook/Aprovacao-Peca-Piloto?ID-SPA=***&TypeId=***&IDGRUPO=***
+        - Chama webhook [webhook n8n: Aprovacao-Peca-Piloto]?ID-SPA=***&TypeId=***&IDGRUPO=***
         - Altera campos: «#AUTOMAÇÃO | FOTO PILOTO ENVIADA»=Y
       - ramo «A ramificação de condições é complexa» quando (sem condição)
         - Comentário na linha do tempo: «Ops! Faltou um detalhe... 🛑✋ ⏎  ⏎ Vi que o processo avançou, mas não encontrei a foto da peça piloto gravada. Sem ela, não conseguimos validar a qualidade. ⏎  ⏎ Por conta disso, voltei o card para a e…»

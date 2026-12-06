@@ -29,7 +29,7 @@ Modelo **3778** «⚠ APROVAÇÃO | PEÇA PILOTO» — editado no Criador de Flu
       - ramo «TEM PEÇA PILOTO» quando «APROVAÇÃO | PEÇA PILOTO» !empty (vazio)
         - Atualiza item em «Fiber | Laser» (1284) onde ID = {«#AUTOMAÇÃO ¦ IDCARD ORIGINAL»}; campos: Etapa=«⚠ Aprovação ¦ Peça Piloto»
         - «APROVACAO » — Cria chat em grupo «{Título}» com Departamento - Tecnologia, {«VENDEDOR»}, Compras01, Deive Silva (Coordenação - Gravação), Matheus Santos (Coordenação - Arte - Final), {«RESPONSÁVEL ¦ GRAVAÇÃO»}
-        - Chama webhook https://n8n.atomicabr.com.br/webhook/Aprovacao-Peca-Piloto?ID-SPA=***&TypeId=***&IDGRUPO=***
+        - Chama webhook [webhook n8n: Aprovacao-Peca-Piloto]?ID-SPA=***&TypeId=***&IDGRUPO=***
         - Altera campos: «#AUTOMAÇÃO | FOTO PILOTO ENVIADA»=Y
       - ramo «A ramificação de condições é complexa» quando (sem condição)
         - Comentário na linha do tempo: «Ops! Faltou um detalhe... 🛑✋ ⏎  ⏎ Vi que o processo avançou, mas não encontrei a foto da peça piloto gravada. Sem ela, não conseguimos validar a qualidade. ⏎  ⏎ Por conta disso, voltei o card para a e…»
@@ -61,7 +61,7 @@ Modelo **3792** «⚠ APROVAÇÃO | PEÇA PILOTO» — editado no Criador de Flu
       - ramo «TEM PEÇA PILOTO» quando «APROVAÇÃO | PEÇA PILOTO» !empty (vazio)
         - Atualiza item em «Fiber | Laser» (1284) onde ID = {«#AUTOMAÇÃO ¦ IDCARD ORIGINAL»}; campos: Etapa=«⚠ Aprovação ¦ Peça Piloto»
         - «APROVACAO » — Cria chat em grupo «{Título}» com Departamento - Tecnologia, {«VENDEDOR»}, Compras01, Deive Silva (Coordenação - Gravação), Matheus Santos (Coordenação - Arte - Final), {«RESPONSÁVEL ¦ GRAVAÇÃO»}
-        - Chama webhook https://n8n.atomicabr.com.br/webhook/Aprovacao-Peca-Piloto?ID-SPA=***&TypeId=***&IDGRUPO=***
+        - Chama webhook [webhook n8n: Aprovacao-Peca-Piloto]?ID-SPA=***&TypeId=***&IDGRUPO=***
         - Altera campos: «#AUTOMAÇÃO | FOTO PILOTO ENVIADA»=Y
       - ramo «A ramificação de condições é complexa» quando (sem condição)
         - Comentário na linha do tempo: «Ops! Faltou um detalhe... 🛑✋ ⏎  ⏎ Vi que o processo avançou, mas não encontrei a foto da peça piloto gravada. Sem ela, não conseguimos validar a qualidade. ⏎  ⏎ Por conta disso, voltei o card para a e…»
@@ -93,7 +93,7 @@ Modelo **3810** «⚠ APROVAÇÃO | PEÇA PILOTO» — editado no Criador de Flu
       - ramo «TEM PEÇA PILOTO» quando «APROVAÇÃO | PEÇA PILOTO» !empty (vazio)
         - Atualiza item em «Fiber | Laser» (1284) onde ID = {«#AUTOMAÇÃO ¦ IDCARD ORIGINAL»}; campos: Etapa=«⚠ Aprovação ¦ Peça Piloto»
         - «APROVACAO » — Cria chat em grupo «{Título}» com Departamento - Tecnologia, {«VENDEDOR»}, Compras01, Deive Silva (Coordenação - Gravação), Matheus Santos (Coordenação - Arte - Final), {«RESPONSÁVEL ¦ GRAVAÇÃO»}
-        - Chama webhook https://n8n.atomicabr.com.br/webhook/Aprovacao-Peca-Piloto?ID-SPA=***&TypeId=***&IDGRUPO=***
+        - Chama webhook [webhook n8n: Aprovacao-Peca-Piloto]?ID-SPA=***&TypeId=***&IDGRUPO=***
         - Altera campos: «#AUTOMAÇÃO | FOTO PILOTO ENVIADA»=Y
       - ramo «A ramificação de condições é complexa» quando (sem condição)
         - Comentário na linha do tempo: «Ops! Faltou um detalhe... 🛑✋ ⏎  ⏎ Vi que o processo avançou, mas não encontrei a foto da peça piloto gravada. Sem ela, não conseguimos validar a qualidade. ⏎  ⏎ Por conta disso, voltei o card para a e…»
@@ -125,7 +125,7 @@ Modelo **3828** «⚠ APROVAÇÃO | PEÇA PILOTO» — editado no Criador de Flu
       - ramo «TEM PEÇA PILOTO» quando «APROVAÇÃO | PEÇA PILOTO» !empty (vazio)
         - Atualiza item em «Fiber | Laser» (1284) onde ID = {«#AUTOMAÇÃO ¦ IDCARD ORIGINAL»}; campos: Etapa=«⚠ Aprovação ¦ Peça Piloto»
         - «APROVACAO » — Cria chat em grupo «{Título}» com Departamento - Tecnologia, {«VENDEDOR»}, Compras01, Deive Silva (Coordenação - Gravação), Matheus Santos (Coordenação - Arte - Final), {«RESPONSÁVEL ¦ GRAVAÇÃO»}
-        - Chama webhook https://n8n.atomicabr.com.br/webhook/Aprovacao-Peca-Piloto?ID-SPA=***&TypeId=***&IDGRUPO=***
+        - Chama webhook [webhook n8n: Aprovacao-Peca-Piloto]?ID-SPA=***&TypeId=***&IDGRUPO=***
         - Altera campos: «#AUTOMAÇÃO | FOTO PILOTO ENVIADA»=Y
       - ramo «A ramificação de condições é complexa» quando (sem condição)
         - Comentário na linha do tempo: «Ops! Faltou um detalhe... 🛑✋ ⏎  ⏎ Vi que o processo avançou, mas não encontrei a foto da peça piloto gravada. Sem ela, não conseguimos validar a qualidade. ⏎  ⏎ Por conta disso, voltei o card para a e…»

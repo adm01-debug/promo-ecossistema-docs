@@ -32,7 +32,7 @@ Modelo **1242** «EMISSÃO - AUTOMÁTICA» — editado no Criador de Fluxo de Tr
         - Chama webhook https://webhook.atomicabr.com.br/webhook/nfe-bling?entityTypeId=***&idCard=***&contaFaturar=***&naturezaOperacao=***&tipoNota=***&cnpjCliente=***&TipoFrete=***&IDTransportadora=***&qtdVolumes=***&pesoBruto=***&pesoLiquido=***&IDCliente=***
       - ramo «DIFERENTE» quando sempre (senão)
         - «OBTER DADOS TRANSPORTADORA ¦ DIFERENTE» — Lê item em «Empresa» (4) onde ID = {«TRANSPORTADORA»}; campos: ID
-        - Chama webhook https://n8n.atomicabr.com.br/webhook/nfe-bling-endereco-diferente?entityTypeId=***&idCard=***&contaFaturar=***&naturezaOperacao=***&tipoNota=***&TipoFrete=***&IDTransportadora=***&qtdVolumes=***&pesoBruto=***&pesoLiquido=***&cnpjCliente=***&RazaoSocial=***&IE=***&Endereço=***&Cep=***&Cidade=***&Estado=***
+        - Chama webhook [webhook n8n: nfe-bling-endereco-diferente]?entityTypeId=***&idCard=***&contaFaturar=***&naturezaOperacao=***&tipoNota=***&TipoFrete=***&IDTransportadora=***&qtdVolumes=***&pesoBruto=***&pesoLiquido=***&cnpjCliente=***&RazaoSocial=***&IE=***&Endereço=***&Cep=***&Cidade=***&Estado=***
     - **SE** «TIPO DE NOTA?» **[DESLIGADO]**
       - ramo «TRANSPORTE FATURADA» quando «#AUTOMAÇÃO | IDCARD EXPSAIDA» !empty (vazio)
       - ramo «FATURAMENTO» quando sempre (senão)

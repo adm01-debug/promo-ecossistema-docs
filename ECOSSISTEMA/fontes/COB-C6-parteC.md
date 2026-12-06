@@ -379,316 +379,316 @@ Siglas:
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/as-tendencias-de-brindes-promocionais-para-2025-sustentabili_d530ff7a.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/br-wikipedia-a-enciclopedia-livre_60c4b401.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/brindes-personalizados-conheca-as-5-melhores-empresas-seu-bo_8d339262.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/ciberseguranca-em-2025-principais-ameacas-e-como-proteger-su_c5cead13.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/guia-completo-de-tecnicas-de-personalizacao-de-brindes_7273fc12.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/minhaxbz-login_a54cc423.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/minhaxbz-xbz-ru-z_b20a9f71.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/o-site-minhaxbz-com-br-e-confiavel_e289afc3.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/o-site-xbzbrindes-com-br-e-confiavel_18be25c7.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/owasp-top-10-2025-as-principais-vulnerabilidades-da-web-e-co_7c445087.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/owasp-top-10-2025-principais-riscos-em-aplicacoes-web-metaco_29cda1cd.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/owasp-wikipedia-a-enciclopedia-livre_7bead4f8.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/promocao-de-vendas-wikipedia-a-enciclopedia-livre_0537d85a.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/retencao-do-iss-e-do-irrf-escola-de-governo_5fed9d63.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/vulnerabilidade-em-aplicacoes-da-web-wikipedia-a-enciclopedi_1f967bd7.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/xbz-api-guiaintegracao-v001-pdf_93b7cab7.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/xbz-brindes-por-dentro-da-empresa-infojobs_3fbde4db.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/xbz-sistemas-login_17a041c5.md | EST | guia de API de fornecedor (estrutura) |
+| validacao/as-tendencias-de-brindes-promocionais-para-2025-sustentabili_d530ff7a.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/br-wikipedia-a-enciclopedia-livre_60c4b401.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/brindes-personalizados-conheca-as-5-melhores-empresas-seu-bo_8d339262.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/ciberseguranca-em-2025-principais-ameacas-e-como-proteger-su_c5cead13.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/guia-completo-de-tecnicas-de-personalizacao-de-brindes_7273fc12.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/minhaxbz-login_a54cc423.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/minhaxbz-xbz-ru-z_b20a9f71.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/o-site-minhaxbz-com-br-e-confiavel_e289afc3.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/o-site-xbzbrindes-com-br-e-confiavel_18be25c7.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/owasp-top-10-2025-as-principais-vulnerabilidades-da-web-e-co_7c445087.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/owasp-top-10-2025-principais-riscos-em-aplicacoes-web-metaco_29cda1cd.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/owasp-wikipedia-a-enciclopedia-livre_7bead4f8.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/promocao-de-vendas-wikipedia-a-enciclopedia-livre_0537d85a.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/retencao-do-iss-e-do-irrf-escola-de-governo_5fed9d63.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/vulnerabilidade-em-aplicacoes-da-web-wikipedia-a-enciclopedi_1f967bd7.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/xbz-api-guiaintegracao-v001-pdf_93b7cab7.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/xbz-brindes-por-dentro-da-empresa-infojobs_3fbde4db.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/xbz-sistemas-login_17a041c5.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
 
 #### automacao-de-entrevistas-com-n8n_9d8a3240
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | EST | curso genérico de n8n |
-| fontes/aprenda-n8n-em-1-hora-curso-de-n8n_09047021.md | EST | curso genérico de n8n |
+| validacao/aprenda-n8n-em-1-hora-curso-de-n8n_09047021.md (arquivo de trabalho, não publicado) | EST | curso genérico de n8n |
 
 #### bitrix-2026_5ac1a6b3
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | LI | tutorial Bitrix (Fluxos/RPA); sem menção à Promo → C6-C-12 |
-| fontes/a-incrivel-ferramenta-de-fluxos-para-tarefas-e-projetos-no-b_f76a315f.md | LI | tutorial Bitrix (Fluxos/RPA); sem menção à Promo → C6-C-12 |
-| fontes/automacao-de-fluxos-no-bitrix24-tarefas-e-rpa_8b3ab096.md | LI | tutorial Bitrix (Fluxos/RPA); sem menção à Promo → C6-C-12 |
-| fontes/rpa-no-bitrix24-como-automatizar-tarefas-rotineiras-pdf_2dfc53bc.md | LI | tutorial Bitrix (Fluxos/RPA); sem menção à Promo → C6-C-12 |
+| validacao/a-incrivel-ferramenta-de-fluxos-para-tarefas-e-projetos-no-b_f76a315f.md (arquivo de trabalho, não publicado) | LI | tutorial Bitrix (Fluxos/RPA); sem menção à Promo → C6-C-12 |
+| validacao/automacao-de-fluxos-no-bitrix24-tarefas-e-rpa_8b3ab096.md (arquivo de trabalho, não publicado) | LI | tutorial Bitrix (Fluxos/RPA); sem menção à Promo → C6-C-12 |
+| validacao/rpa-no-bitrix24-como-automatizar-tarefas-rotineiras-pdf_2dfc53bc.md (arquivo de trabalho, não publicado) | LI | tutorial Bitrix (Fluxos/RPA); sem menção à Promo → C6-C-12 |
 
 #### bitrix24-demonstracao-completa-de-crm-e-gerenciame_3091f9e8
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | EST | demo genérica |
-| fontes/bitrix24-full-demo-2025-the-ultimate-crm-business-management_792536fa.md | EST | demo genérica |
+| validacao/bitrix24-full-demo-2025-the-ultimate-crm-business-management_792536fa.md (arquivo de trabalho, não publicado) | EST | demo genérica |
 
 #### copia-de-fluxos-de-trabalho-promobrindes_545d71e3
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | EST | 1,18 MB; mesmas fontes; lido por busca |
-| fontes/10-exemplos-de-diagramas-de-processos-de-negocio-bpmn-heflo_4a25347c.md | DUP(fluxos…/10-exemplos-de-diagramas-de-processos-de-negocio-bpmn-heflo) | conteúdo igual fora o cabeçalho |
-| fontes/584135441-alta-performace-pdf_763334d8.md | DUP(fluxos…/584135441-alta-performace-pdf) | conteúdo igual fora o cabeçalho |
-| fontes/605441029-gestao-por-processos-na-pratica-por-onde-comecar-s_384b0bfe.md | DUP(fluxos…/605441029-gestao-por-processos-na-pratica-por-onde-comecar-s) | conteúdo igual fora o cabeçalho |
-| fontes/605441029-gestao-por-processos-na-pratica-por-onde-comecar-s_859bccf2.md | DUP(fluxos…/605441029-gestao-por-processos-na-pratica-por-onde-comecar-s) | conteúdo igual fora o cabeçalho |
-| fontes/automacao-de-processos-na-promobrindes-com-bitrix24-e-ia_667e1349.md | DUP(fluxos…/automacao-de-processos-na-promobrindes-com-bitrix24-e-ia) | conteúdo igual fora o cabeçalho |
-| fontes/automacao-de-vendas-melhores-praticas-e-beneficios-para-sua_460f022d.md | DUP(fluxos…/automacao-de-vendas-melhores-praticas-e-beneficios-para-sua) | conteúdo igual fora o cabeçalho |
-| fontes/automatizando-tarefas-no-bitrix24_0869c1bd.md | DUP(fluxos…/automatizando-tarefas-no-bitrix24) | conteúdo igual fora o cabeçalho |
-| fontes/bitrix24-criando-seu-primeiro-fluxo-de-trabalho_fcb35ce6.md | DUP(fluxos…/bitrix24-criando-seu-primeiro-fluxo-de-trabalho) | conteúdo igual fora o cabeçalho |
-| fontes/bitrix24-rpa-no-bitrix24-como-automatizar-tarefas-rotineiras_0a1c25bf.md | DUP(fluxos…/bitrix24-rpa-no-bitrix24-como-automatizar-tarefas-rotineiras) | conteúdo igual fora o cabeçalho; só URLs de imagem diferem |
-| fontes/bitrix24-tarefas-no-bitrix24-pdf_b8d15fbf.md | DUP(fluxos…/bitrix24-tarefas-no-bitrix24-pdf) | conteúdo igual fora o cabeçalho; só URLs de imagem diferem |
-| fontes/bpmn-entenda-o-que-e-a-modelagem-de-processos-de-negocios-co_d8ec51de.md | DUP(fluxos…/bpmn-entenda-o-que-e-a-modelagem-de-processos-de-negocios-co) | conteúdo igual fora o cabeçalho |
-| fontes/chatbot-um-guia-de-boas-praticas-para-voce-aplicar-no-seu-ne_68560ad8.md | DUP(fluxos…/chatbot-um-guia-de-boas-praticas-para-voce-aplicar-no-seu-ne) | conteúdo igual fora o cabeçalho |
-| fontes/comecar-a-trabalhar-com-os-fluxos-bitrix24_bcab5774.md | DUP(fluxos…/comecar-a-trabalhar-com-os-fluxos-bitrix24) | conteúdo igual fora o cabeçalho |
-| fontes/como-fazer-um-fluxograma-5-passos-faceis-modelo-editavel-mir_ed1de686.md | DUP(fluxos…/como-fazer-um-fluxograma-5-passos-faceis-modelo-editavel-mir) | conteúdo igual fora o cabeçalho |
-| fontes/comparacao-entre-softexpert-bpm-vs-bitrix24-b2b-stack_0a0f9307.md | DUP(fluxos…/comparacao-entre-softexpert-bpm-vs-bitrix24-b2b-stack) | conteúdo igual fora o cabeçalho |
-| fontes/estrategia-automacao-promo-brindes-pdf_da920d13.md | DUP(fluxos…/estrategia-automacao-promo-brindes-pdf) | conteúdo igual fora o cabeçalho |
-| fontes/ferramentas-de-otimizacao-de-workflow-para-impulsionar-o-cre_25d53949.md | DUP(fluxos…/ferramentas-de-otimizacao-de-workflow-para-impulsionar-o-cre) | conteúdo igual fora o cabeçalho |
-| fontes/fluxo-de-pedidos-producao-embalagem-e-logistica_ad646e18.md | DUP(fluxos…/fluxo-de-pedidos-producao-embalagem-e-logistica) | conteúdo igual fora o cabeçalho |
-| fontes/fluxo-de-processos-promobrindes_a4b8f774.md | DUP(fluxos…/fluxo-de-processos-promobrindes) | conteúdo igual fora o cabeçalho |
-| fontes/fluxograma-bitrix-24-rpa-txt_ae9c3333.md | DUP(fluxos…/fluxograma-bitrix-24-rpa-txt) | conteúdo igual fora o cabeçalho |
-| fontes/fluxograma-on-line-e-gratuito-para-mapeamento-de-processos-e_a344feb7.md | DUP(fluxos…/fluxograma-on-line-e-gratuito-para-mapeamento-de-processos-e) | conteúdo igual fora o cabeçalho |
-| fontes/fluxos-operacionais-e-pessoal-da-promobrindes_945e8e1c.md | DUP(fluxos…/fluxos-operacionais-e-pessoal-da-promobrindes) | conteúdo igual fora o cabeçalho |
-| fontes/fluxos-operacionais-promobrindes_208da8f8.md | DUP(fluxos…/fluxos-operacionais-promobrindes) | conteúdo igual fora o cabeçalho |
-| fontes/fluxos-operacionais-promobrindes_cbbfb818.md | DUP(fluxos…/fluxos-operacionais-promobrindes) | conteúdo igual fora o cabeçalho |
-| fontes/fundamentos-da-transformacao-digital-mapeamento-e-automacao_168f09d7.md | DUP(fluxos…/fundamentos-da-transformacao-digital-mapeamento-e-automacao) | conteúdo igual fora o cabeçalho |
-| fontes/introducao-ao-bpm-e-modelagem-com-bpmn-2-0-esesp_58ea1d2b.md | DUP(fluxos…/introducao-ao-bpm-e-modelagem-com-bpmn-2-0-esesp) | conteúdo igual fora o cabeçalho |
-| fontes/manual-webservices-br-v1-0-pdf_f43d380a.md | DUP(fluxos…/manual-webservices-br-v1-0-pdf) | conteúdo igual fora o cabeçalho |
-| fontes/mapeamento-dos-processos-internos-da-promobrindes_1572c3b4.md | DUP(fluxos…/mapeamento-dos-processos-internos-da-promobrindes) | conteúdo igual fora o cabeçalho |
-| fontes/negocios-recorrentes-no-bitrix24-crm_021c4a7f.md | DUP(fluxos…/negocios-recorrentes-no-bitrix24-crm) | conteúdo igual fora o cabeçalho |
-| fontes/operacao-promobrindes-processos-e-funcoes_0e2c675e.md | DUP(fluxos…/operacao-promobrindes-processos-e-funcoes) | conteúdo igual fora o cabeçalho |
-| fontes/operacao-promobrindes-processos-e-funcoes_1486f0e0.md | DUP(fluxos…/operacao-promobrindes-processos-e-funcoes) | conteúdo igual fora o cabeçalho |
-| fontes/operacao-promobrindes-processos-e-funcoes_38b2d8c6.md | DUP(fluxos…/operacao-promobrindes-processos-e-funcoes) | conteúdo igual fora o cabeçalho |
-| fontes/operacao-promobrindes-processos-e-funcoes_a54d21f3.md | DUP(fluxos…/operacao-promobrindes-processos-e-funcoes) | conteúdo igual fora o cabeçalho |
-| fontes/operacao-promobrindes-processos-e-funcoes_e1bf977e.md | DUP(fluxos…/operacao-promobrindes-processos-e-funcoes) | conteúdo igual fora o cabeçalho |
-| fontes/otimizacao-de-processos-promobrindes-bpm-bpmn-e-automacao_69121664.md | DUP(fluxos…/otimizacao-de-processos-promobrindes-bpm-bpmn-e-automacao) | conteúdo igual fora o cabeçalho |
-| fontes/plano-automacao-completo-md_665f2a17.md | DUP(fluxos…/plano-automacao-completo-md) | conteúdo igual fora o cabeçalho |
-| fontes/portal-promo-doc-bpmn-pdf_eec2b6b6.md | DUP(fluxos…/portal-promo-doc-bpmn-pdf) | conteúdo igual fora o cabeçalho |
-| fontes/processo-criacao-artes-pdf_7fbd972c.md | DUP(fluxos…/processo-criacao-artes-pdf) | conteúdo igual fora o cabeçalho |
-| fontes/processos-artes-pdf_3a7ae245.md | DUP(fluxos…/processos-artes-pdf) | conteúdo igual fora o cabeçalho |
-| fontes/processos-compras-pdf_e00279d0.md | DUP(fluxos…/processos-compras-pdf) | conteúdo igual fora o cabeçalho |
-| fontes/processos-de-negocio-da-promobrindes_dca1a5c1.md | DUP(fluxos…/processos-de-negocio-da-promobrindes) | conteúdo igual fora o cabeçalho |
-| fontes/processos-financeiro-pdf_8f892d19.md | DUP(fluxos…/processos-financeiro-pdf) | conteúdo igual fora o cabeçalho |
-| fontes/processos-logistica-pdf_bdefefb8.md | DUP(fluxos…/processos-logistica-pdf) | conteúdo igual fora o cabeçalho |
-| fontes/processos-operacionais-da-promobrindes_152bc25b.md | DUP(fluxos…/processos-operacionais-da-promobrindes) | conteúdo igual fora o cabeçalho |
-| fontes/processos-prospec-ativa-pdf_db9b91de.md | DUP(fluxos…/processos-prospec-ativa-pdf) | conteúdo igual fora o cabeçalho |
-| fontes/sistema-para-gestao-de-tarefas-gratuito-para-empresas-de-qua_606507bd.md | DUP(fluxos…/sistema-para-gestao-de-tarefas-gratuito-para-empresas-de-qua) | conteúdo igual fora o cabeçalho |
-| fontes/tarefas-no-bitrix24_72e7a2a8.md | DUP(fluxos…/tarefas-no-bitrix24) | conteúdo igual fora o cabeçalho |
-| fontes/technicaldocumentation-pdf_f18b7a0a.md | DUP(fluxos…/technicaldocumentation-pdf) | conteúdo igual fora o cabeçalho |
-| fontes/todas-as-notas-17-05-2025_9942f44e.md | DUP(fluxos…/todas-as-notas-17-05-2025) | conteúdo igual fora o cabeçalho |
-| fontes/xbz-api-guiaintegracao-v001-pdf_18e95df1.md | DUP(fluxos…/xbz-api-guiaintegracao-v001-pdf) | conteúdo igual fora o cabeçalho |
+| validacao/10-exemplos-de-diagramas-de-processos-de-negocio-bpmn-heflo_4a25347c.md (arquivo de trabalho, não publicado) | DUP(fluxos…/10-exemplos-de-diagramas-de-processos-de-negocio-bpmn-heflo) | conteúdo igual fora o cabeçalho |
+| validacao/584135441-alta-performace-pdf_763334d8.md (arquivo de trabalho, não publicado) | DUP(fluxos…/584135441-alta-performace-pdf) | conteúdo igual fora o cabeçalho |
+| validacao/605441029-gestao-por-processos-na-pratica-por-onde-comecar-s_384b0bfe.md (arquivo de trabalho, não publicado) | DUP(fluxos…/605441029-gestao-por-processos-na-pratica-por-onde-comecar-s) | conteúdo igual fora o cabeçalho |
+| validacao/605441029-gestao-por-processos-na-pratica-por-onde-comecar-s_859bccf2.md (arquivo de trabalho, não publicado) | DUP(fluxos…/605441029-gestao-por-processos-na-pratica-por-onde-comecar-s) | conteúdo igual fora o cabeçalho |
+| validacao/automacao-de-processos-na-promobrindes-com-bitrix24-e-ia_667e1349.md (arquivo de trabalho, não publicado) | DUP(fluxos…/automacao-de-processos-na-promobrindes-com-bitrix24-e-ia) | conteúdo igual fora o cabeçalho |
+| validacao/automacao-de-vendas-melhores-praticas-e-beneficios-para-sua_460f022d.md (arquivo de trabalho, não publicado) | DUP(fluxos…/automacao-de-vendas-melhores-praticas-e-beneficios-para-sua) | conteúdo igual fora o cabeçalho |
+| validacao/automatizando-tarefas-no-bitrix24_0869c1bd.md (arquivo de trabalho, não publicado) | DUP(fluxos…/automatizando-tarefas-no-bitrix24) | conteúdo igual fora o cabeçalho |
+| validacao/bitrix24-criando-seu-primeiro-fluxo-de-trabalho_fcb35ce6.md (arquivo de trabalho, não publicado) | DUP(fluxos…/bitrix24-criando-seu-primeiro-fluxo-de-trabalho) | conteúdo igual fora o cabeçalho |
+| validacao/bitrix24-rpa-no-bitrix24-como-automatizar-tarefas-rotineiras_0a1c25bf.md (arquivo de trabalho, não publicado) | DUP(fluxos…/bitrix24-rpa-no-bitrix24-como-automatizar-tarefas-rotineiras) | conteúdo igual fora o cabeçalho; só URLs de imagem diferem |
+| validacao/bitrix24-tarefas-no-bitrix24-pdf_b8d15fbf.md (arquivo de trabalho, não publicado) | DUP(fluxos…/bitrix24-tarefas-no-bitrix24-pdf) | conteúdo igual fora o cabeçalho; só URLs de imagem diferem |
+| validacao/bpmn-entenda-o-que-e-a-modelagem-de-processos-de-negocios-co_d8ec51de.md (arquivo de trabalho, não publicado) | DUP(fluxos…/bpmn-entenda-o-que-e-a-modelagem-de-processos-de-negocios-co) | conteúdo igual fora o cabeçalho |
+| validacao/chatbot-um-guia-de-boas-praticas-para-voce-aplicar-no-seu-ne_68560ad8.md (arquivo de trabalho, não publicado) | DUP(fluxos…/chatbot-um-guia-de-boas-praticas-para-voce-aplicar-no-seu-ne) | conteúdo igual fora o cabeçalho |
+| validacao/comecar-a-trabalhar-com-os-fluxos-bitrix24_bcab5774.md (arquivo de trabalho, não publicado) | DUP(fluxos…/comecar-a-trabalhar-com-os-fluxos-bitrix24) | conteúdo igual fora o cabeçalho |
+| validacao/como-fazer-um-fluxograma-5-passos-faceis-modelo-editavel-mir_ed1de686.md (arquivo de trabalho, não publicado) | DUP(fluxos…/como-fazer-um-fluxograma-5-passos-faceis-modelo-editavel-mir) | conteúdo igual fora o cabeçalho |
+| validacao/comparacao-entre-softexpert-bpm-vs-bitrix24-b2b-stack_0a0f9307.md (arquivo de trabalho, não publicado) | DUP(fluxos…/comparacao-entre-softexpert-bpm-vs-bitrix24-b2b-stack) | conteúdo igual fora o cabeçalho |
+| validacao/estrategia-automacao-promo-brindes-pdf_da920d13.md (arquivo de trabalho, não publicado) | DUP(fluxos…/estrategia-automacao-promo-brindes-pdf) | conteúdo igual fora o cabeçalho |
+| validacao/ferramentas-de-otimizacao-de-workflow-para-impulsionar-o-cre_25d53949.md (arquivo de trabalho, não publicado) | DUP(fluxos…/ferramentas-de-otimizacao-de-workflow-para-impulsionar-o-cre) | conteúdo igual fora o cabeçalho |
+| validacao/fluxo-de-pedidos-producao-embalagem-e-logistica_ad646e18.md (arquivo de trabalho, não publicado) | DUP(fluxos…/fluxo-de-pedidos-producao-embalagem-e-logistica) | conteúdo igual fora o cabeçalho |
+| validacao/fluxo-de-processos-promobrindes_a4b8f774.md (arquivo de trabalho, não publicado) | DUP(fluxos…/fluxo-de-processos-promobrindes) | conteúdo igual fora o cabeçalho |
+| validacao/fluxograma-bitrix-24-rpa-txt_ae9c3333.md (arquivo de trabalho, não publicado) | DUP(fluxos…/fluxograma-bitrix-24-rpa-txt) | conteúdo igual fora o cabeçalho |
+| validacao/fluxograma-on-line-e-gratuito-para-mapeamento-de-processos-e_a344feb7.md (arquivo de trabalho, não publicado) | DUP(fluxos…/fluxograma-on-line-e-gratuito-para-mapeamento-de-processos-e) | conteúdo igual fora o cabeçalho |
+| validacao/fluxos-operacionais-e-pessoal-da-promobrindes_945e8e1c.md (arquivo de trabalho, não publicado) | DUP(fluxos…/fluxos-operacionais-e-pessoal-da-promobrindes) | conteúdo igual fora o cabeçalho |
+| validacao/fluxos-operacionais-promobrindes_208da8f8.md (arquivo de trabalho, não publicado) | DUP(fluxos…/fluxos-operacionais-promobrindes) | conteúdo igual fora o cabeçalho |
+| validacao/fluxos-operacionais-promobrindes_cbbfb818.md (arquivo de trabalho, não publicado) | DUP(fluxos…/fluxos-operacionais-promobrindes) | conteúdo igual fora o cabeçalho |
+| validacao/fundamentos-da-transformacao-digital-mapeamento-e-automacao_168f09d7.md (arquivo de trabalho, não publicado) | DUP(fluxos…/fundamentos-da-transformacao-digital-mapeamento-e-automacao) | conteúdo igual fora o cabeçalho |
+| validacao/introducao-ao-bpm-e-modelagem-com-bpmn-2-0-esesp_58ea1d2b.md (arquivo de trabalho, não publicado) | DUP(fluxos…/introducao-ao-bpm-e-modelagem-com-bpmn-2-0-esesp) | conteúdo igual fora o cabeçalho |
+| validacao/manual-webservices-br-v1-0-pdf_f43d380a.md (arquivo de trabalho, não publicado) | DUP(fluxos…/manual-webservices-br-v1-0-pdf) | conteúdo igual fora o cabeçalho |
+| validacao/mapeamento-dos-processos-internos-da-promobrindes_1572c3b4.md (arquivo de trabalho, não publicado) | DUP(fluxos…/mapeamento-dos-processos-internos-da-promobrindes) | conteúdo igual fora o cabeçalho |
+| validacao/negocios-recorrentes-no-bitrix24-crm_021c4a7f.md (arquivo de trabalho, não publicado) | DUP(fluxos…/negocios-recorrentes-no-bitrix24-crm) | conteúdo igual fora o cabeçalho |
+| validacao/operacao-promobrindes-processos-e-funcoes_0e2c675e.md (arquivo de trabalho, não publicado) | DUP(fluxos…/operacao-promobrindes-processos-e-funcoes) | conteúdo igual fora o cabeçalho |
+| validacao/operacao-promobrindes-processos-e-funcoes_1486f0e0.md (arquivo de trabalho, não publicado) | DUP(fluxos…/operacao-promobrindes-processos-e-funcoes) | conteúdo igual fora o cabeçalho |
+| validacao/operacao-promobrindes-processos-e-funcoes_38b2d8c6.md (arquivo de trabalho, não publicado) | DUP(fluxos…/operacao-promobrindes-processos-e-funcoes) | conteúdo igual fora o cabeçalho |
+| validacao/operacao-promobrindes-processos-e-funcoes_a54d21f3.md (arquivo de trabalho, não publicado) | DUP(fluxos…/operacao-promobrindes-processos-e-funcoes) | conteúdo igual fora o cabeçalho |
+| validacao/operacao-promobrindes-processos-e-funcoes_e1bf977e.md (arquivo de trabalho, não publicado) | DUP(fluxos…/operacao-promobrindes-processos-e-funcoes) | conteúdo igual fora o cabeçalho |
+| validacao/otimizacao-de-processos-promobrindes-bpm-bpmn-e-automacao_69121664.md (arquivo de trabalho, não publicado) | DUP(fluxos…/otimizacao-de-processos-promobrindes-bpm-bpmn-e-automacao) | conteúdo igual fora o cabeçalho |
+| validacao/plano-automacao-completo-md_665f2a17.md (arquivo de trabalho, não publicado) | DUP(fluxos…/plano-automacao-completo-md) | conteúdo igual fora o cabeçalho |
+| validacao/portal-promo-doc-bpmn-pdf_eec2b6b6.md (arquivo de trabalho, não publicado) | DUP(fluxos…/portal-promo-doc-bpmn-pdf) | conteúdo igual fora o cabeçalho |
+| validacao/processo-criacao-artes-pdf_7fbd972c.md (arquivo de trabalho, não publicado) | DUP(fluxos…/processo-criacao-artes-pdf) | conteúdo igual fora o cabeçalho |
+| validacao/processos-artes-pdf_3a7ae245.md (arquivo de trabalho, não publicado) | DUP(fluxos…/processos-artes-pdf) | conteúdo igual fora o cabeçalho |
+| validacao/processos-compras-pdf_e00279d0.md (arquivo de trabalho, não publicado) | DUP(fluxos…/processos-compras-pdf) | conteúdo igual fora o cabeçalho |
+| validacao/processos-de-negocio-da-promobrindes_dca1a5c1.md (arquivo de trabalho, não publicado) | DUP(fluxos…/processos-de-negocio-da-promobrindes) | conteúdo igual fora o cabeçalho |
+| validacao/processos-financeiro-pdf_8f892d19.md (arquivo de trabalho, não publicado) | DUP(fluxos…/processos-financeiro-pdf) | conteúdo igual fora o cabeçalho |
+| validacao/processos-logistica-pdf_bdefefb8.md (arquivo de trabalho, não publicado) | DUP(fluxos…/processos-logistica-pdf) | conteúdo igual fora o cabeçalho |
+| validacao/processos-operacionais-da-promobrindes_152bc25b.md (arquivo de trabalho, não publicado) | DUP(fluxos…/processos-operacionais-da-promobrindes) | conteúdo igual fora o cabeçalho |
+| validacao/processos-prospec-ativa-pdf_db9b91de.md (arquivo de trabalho, não publicado) | DUP(fluxos…/processos-prospec-ativa-pdf) | conteúdo igual fora o cabeçalho |
+| validacao/sistema-para-gestao-de-tarefas-gratuito-para-empresas-de-qua_606507bd.md (arquivo de trabalho, não publicado) | DUP(fluxos…/sistema-para-gestao-de-tarefas-gratuito-para-empresas-de-qua) | conteúdo igual fora o cabeçalho |
+| validacao/tarefas-no-bitrix24_72e7a2a8.md (arquivo de trabalho, não publicado) | DUP(fluxos…/tarefas-no-bitrix24) | conteúdo igual fora o cabeçalho |
+| validacao/technicaldocumentation-pdf_f18b7a0a.md (arquivo de trabalho, não publicado) | DUP(fluxos…/technicaldocumentation-pdf) | conteúdo igual fora o cabeçalho |
+| validacao/todas-as-notas-17-05-2025_9942f44e.md (arquivo de trabalho, não publicado) | DUP(fluxos…/todas-as-notas-17-05-2025) | conteúdo igual fora o cabeçalho |
+| validacao/xbz-api-guiaintegracao-v001-pdf_18e95df1.md (arquivo de trabalho, não publicado) | DUP(fluxos…/xbz-api-guiaintegracao-v001-pdf) | conteúdo igual fora o cabeçalho |
 
 #### documentacao-tecnica-do-webservice-stricker_a4facbce
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/manual-webservices-br-v1-0-pdf_5cb2683f.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/spot_32252b78.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/technicaldocumentation-pdf_37e361df.md | EST | guia de API de fornecedor (estrutura) |
+| validacao/manual-webservices-br-v1-0-pdf_5cb2683f.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/spot_32252b78.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/technicaldocumentation-pdf_37e361df.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
 
 #### estrutura-de-notebooks-promobrindes_c29e444a
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | V5 |  |
-| fontes/estrutura-de-notebooks-por-area-na-promobrindes_8628f948.md | V5 |  |
+| validacao/estrutura-de-notebooks-por-area-na-promobrindes_8628f948.md (arquivo de trabalho, não publicado) | V5 |  |
 
 #### fluxos-de-trabalho-promobrindes_8926772e
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | EST | 2,4 MB, 5.240 notas derivadas das fontes; lido por busca |
-| fontes/10-exemplos-de-diagramas-de-processos-de-negocio-bpmn-heflo_9125634b.md | EST | terceiros/genérico |
-| fontes/584135441-alta-performace-pdf_c0fb0dbc.md | EST | terceiros/genérico |
-| fontes/605441029-gestao-por-processos-na-pratica-por-onde-comecar-s_773f5bf0.md | EST | terceiros/genérico |
-| fontes/605441029-gestao-por-processos-na-pratica-por-onde-comecar-s_b3a2102b.md | DUP(…gestao-por-processos…_773f5bf0) |  |
-| fontes/automacao-de-processos-na-promobrindes-com-bitrix24-e-ia_3e92e9e2.md | LI | fonte da Promo |
-| fontes/automacao-de-vendas-melhores-praticas-e-beneficios-para-sua_2e8e3ecf.md | EST | terceiros/genérico |
-| fontes/automatizando-tarefas-no-bitrix24_a0e69474.md | EST | terceiros/genérico |
-| fontes/bitrix24-criando-seu-primeiro-fluxo-de-trabalho_a1733921.md | EST | terceiros/genérico |
-| fontes/bitrix24-rpa-no-bitrix24-como-automatizar-tarefas-rotineiras_22883348.md | EST | terceiros/genérico |
-| fontes/bitrix24-tarefas-no-bitrix24-pdf_0afe7e8c.md | EST | terceiros/genérico |
-| fontes/bpmn-entenda-o-que-e-a-modelagem-de-processos-de-negocios-co_121b8e81.md | EST | terceiros/genérico |
-| fontes/chatbot-um-guia-de-boas-praticas-para-voce-aplicar-no-seu-ne_5af7066b.md | EST | terceiros/genérico |
-| fontes/comecar-a-trabalhar-com-os-fluxos-bitrix24_11980d7b.md | EST | terceiros/genérico |
-| fontes/como-fazer-um-fluxograma-5-passos-faceis-modelo-editavel-mir_a79aa733.md | EST | terceiros/genérico |
-| fontes/comparacao-entre-softexpert-bpm-vs-bitrix24-b2b-stack_3573eaee.md | EST | terceiros/genérico |
-| fontes/estrategia-automacao-promo-brindes-pdf_611064a6.md | LI | fonte da Promo |
-| fontes/ferramentas-de-otimizacao-de-workflow-para-impulsionar-o-cre_46e69c47.md | EST | terceiros/genérico |
-| fontes/fluxo-de-pedidos-producao-embalagem-e-logistica_04757960.md | V5 |  |
-| fontes/fluxo-de-processos-promobrindes_8e573dde.md | LI | fonte da Promo |
-| fontes/fluxograma-bitrix-24-rpa-txt_79beb70f.md | LI | fonte da Promo |
-| fontes/fluxograma-on-line-e-gratuito-para-mapeamento-de-processos-e_07b445e7.md | EST | terceiros/genérico |
-| fontes/fluxos-operacionais-e-pessoal-da-promobrindes_1cf224b7.md | LI | fonte da Promo |
-| fontes/fluxos-operacionais-promobrindes_437cd7b3.md | V5 |  |
-| fontes/fluxos-operacionais-promobrindes_e20e4f3d.md | DUP(fluxos-operacionais-promobrindes_437cd7b3) |  |
-| fontes/fundamentos-da-transformacao-digital-mapeamento-e-automacao_c81179f4.md | EST | terceiros/genérico |
-| fontes/introducao-ao-bpm-e-modelagem-com-bpmn-2-0-esesp_c7c38653.md | EST | terceiros/genérico |
-| fontes/manual-webservices-br-v1-0-pdf_3ab407da.md | EST | terceiros/genérico (guia de API) |
-| fontes/mapeamento-dos-processos-internos-da-promobrindes_7ea9fcfd.md | V5 |  |
-| fontes/negocios-recorrentes-no-bitrix24-crm_5e383782.md | EST | terceiros/genérico |
-| fontes/operacao-promobrindes-processos-e-funcoes_4aef3dab.md | V5 |  |
-| fontes/operacao-promobrindes-processos-e-funcoes_5d8b1c42.md | DUP(operacao…_4aef3dab) |  |
-| fontes/operacao-promobrindes-processos-e-funcoes_7ac6d8f4.md | DUP(operacao…_4aef3dab) |  |
-| fontes/operacao-promobrindes-processos-e-funcoes_dce0e0c3.md | DUP(operacao…_4aef3dab) |  |
-| fontes/operacao-promobrindes-processos-e-funcoes_faae3c33.md | DUP(operacao…_4aef3dab) |  |
-| fontes/otimizacao-de-processos-promobrindes-bpm-bpmn-e-automacao_4106c2c7.md | LI | fonte da Promo |
-| fontes/plano-automacao-completo-md_736f6d46.md | LI | fonte da Promo |
-| fontes/portal-promo-doc-bpmn-pdf_0dee80aa.md | LI | fonte da Promo |
-| fontes/processo-criacao-artes-pdf_f5eb1e1a.md | LI | fonte da Promo |
-| fontes/processos-artes-pdf_a1da14ae.md | V5 |  |
-| fontes/processos-compras-pdf_0b329a19.md | DUP(manual-de-operacoes…/processos-compras-pdf_74414756 (lido pela V5)) |  |
-| fontes/processos-de-negocio-da-promobrindes_c713008b.md | LI | fonte da Promo |
-| fontes/processos-financeiro-pdf_d8ef8838.md | V5 |  |
-| fontes/processos-logistica-pdf_3fc8b969.md | V5 |  |
-| fontes/processos-operacionais-da-promobrindes_c91143e4.md | V5 |  |
-| fontes/processos-prospec-ativa-pdf_efc6055b.md | LI | fonte da Promo (relida; a V5 já lera) |
-| fontes/sistema-para-gestao-de-tarefas-gratuito-para-empresas-de-qua_57e5534b.md | EST | terceiros/genérico |
-| fontes/tarefas-no-bitrix24_ae539342.md | EST | terceiros/genérico |
-| fontes/technicaldocumentation-pdf_16a8bddf.md | EST | terceiros/genérico (guia de API) |
-| fontes/todas-as-notas-17-05-2025_cddf41d5.md | LI | fonte da Promo |
-| fontes/xbz-api-guiaintegracao-v001-pdf_fed18e05.md | EST | terceiros/genérico (guia de API) |
+| validacao/10-exemplos-de-diagramas-de-processos-de-negocio-bpmn-heflo_9125634b.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/584135441-alta-performace-pdf_c0fb0dbc.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/605441029-gestao-por-processos-na-pratica-por-onde-comecar-s_773f5bf0.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/605441029-gestao-por-processos-na-pratica-por-onde-comecar-s_b3a2102b.md (arquivo de trabalho, não publicado) | DUP(…gestao-por-processos…_773f5bf0) |  |
+| validacao/automacao-de-processos-na-promobrindes-com-bitrix24-e-ia_3e92e9e2.md (arquivo de trabalho, não publicado) | LI | fonte da Promo |
+| validacao/automacao-de-vendas-melhores-praticas-e-beneficios-para-sua_2e8e3ecf.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/automatizando-tarefas-no-bitrix24_a0e69474.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/bitrix24-criando-seu-primeiro-fluxo-de-trabalho_a1733921.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/bitrix24-rpa-no-bitrix24-como-automatizar-tarefas-rotineiras_22883348.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/bitrix24-tarefas-no-bitrix24-pdf_0afe7e8c.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/bpmn-entenda-o-que-e-a-modelagem-de-processos-de-negocios-co_121b8e81.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/chatbot-um-guia-de-boas-praticas-para-voce-aplicar-no-seu-ne_5af7066b.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/comecar-a-trabalhar-com-os-fluxos-bitrix24_11980d7b.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/como-fazer-um-fluxograma-5-passos-faceis-modelo-editavel-mir_a79aa733.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/comparacao-entre-softexpert-bpm-vs-bitrix24-b2b-stack_3573eaee.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/estrategia-automacao-promo-brindes-pdf_611064a6.md (arquivo de trabalho, não publicado) | LI | fonte da Promo |
+| validacao/ferramentas-de-otimizacao-de-workflow-para-impulsionar-o-cre_46e69c47.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/fluxo-de-pedidos-producao-embalagem-e-logistica_04757960.md (arquivo de trabalho, não publicado) | V5 |  |
+| validacao/fluxo-de-processos-promobrindes_8e573dde.md (arquivo de trabalho, não publicado) | LI | fonte da Promo |
+| validacao/fluxograma-bitrix-24-rpa-txt_79beb70f.md (arquivo de trabalho, não publicado) | LI | fonte da Promo |
+| validacao/fluxograma-on-line-e-gratuito-para-mapeamento-de-processos-e_07b445e7.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/fluxos-operacionais-e-pessoal-da-promobrindes_1cf224b7.md (arquivo de trabalho, não publicado) | LI | fonte da Promo |
+| validacao/fluxos-operacionais-promobrindes_437cd7b3.md (arquivo de trabalho, não publicado) | V5 |  |
+| validacao/fluxos-operacionais-promobrindes_e20e4f3d.md (arquivo de trabalho, não publicado) | DUP(fluxos-operacionais-promobrindes_437cd7b3) |  |
+| validacao/fundamentos-da-transformacao-digital-mapeamento-e-automacao_c81179f4.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/introducao-ao-bpm-e-modelagem-com-bpmn-2-0-esesp_c7c38653.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/manual-webservices-br-v1-0-pdf_3ab407da.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (guia de API) |
+| validacao/mapeamento-dos-processos-internos-da-promobrindes_7ea9fcfd.md (arquivo de trabalho, não publicado) | V5 |  |
+| validacao/negocios-recorrentes-no-bitrix24-crm_5e383782.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/operacao-promobrindes-processos-e-funcoes_4aef3dab.md (arquivo de trabalho, não publicado) | V5 |  |
+| validacao/operacao-promobrindes-processos-e-funcoes_5d8b1c42.md (arquivo de trabalho, não publicado) | DUP(operacao…_4aef3dab) |  |
+| validacao/operacao-promobrindes-processos-e-funcoes_7ac6d8f4.md (arquivo de trabalho, não publicado) | DUP(operacao…_4aef3dab) |  |
+| validacao/operacao-promobrindes-processos-e-funcoes_dce0e0c3.md (arquivo de trabalho, não publicado) | DUP(operacao…_4aef3dab) |  |
+| validacao/operacao-promobrindes-processos-e-funcoes_faae3c33.md (arquivo de trabalho, não publicado) | DUP(operacao…_4aef3dab) |  |
+| validacao/otimizacao-de-processos-promobrindes-bpm-bpmn-e-automacao_4106c2c7.md (arquivo de trabalho, não publicado) | LI | fonte da Promo |
+| validacao/plano-automacao-completo-md_736f6d46.md (arquivo de trabalho, não publicado) | LI | fonte da Promo |
+| validacao/portal-promo-doc-bpmn-pdf_0dee80aa.md (arquivo de trabalho, não publicado) | LI | fonte da Promo |
+| validacao/processo-criacao-artes-pdf_f5eb1e1a.md (arquivo de trabalho, não publicado) | LI | fonte da Promo |
+| validacao/processos-artes-pdf_a1da14ae.md (arquivo de trabalho, não publicado) | V5 |  |
+| validacao/processos-compras-pdf_0b329a19.md (arquivo de trabalho, não publicado) | DUP(manual-de-operacoes…/processos-compras-pdf_74414756 (lido pela V5)) |  |
+| validacao/processos-de-negocio-da-promobrindes_c713008b.md (arquivo de trabalho, não publicado) | LI | fonte da Promo |
+| validacao/processos-financeiro-pdf_d8ef8838.md (arquivo de trabalho, não publicado) | V5 |  |
+| validacao/processos-logistica-pdf_3fc8b969.md (arquivo de trabalho, não publicado) | V5 |  |
+| validacao/processos-operacionais-da-promobrindes_c91143e4.md (arquivo de trabalho, não publicado) | V5 |  |
+| validacao/processos-prospec-ativa-pdf_efc6055b.md (arquivo de trabalho, não publicado) | LI | fonte da Promo (relida; a V5 já lera) |
+| validacao/sistema-para-gestao-de-tarefas-gratuito-para-empresas-de-qua_57e5534b.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/tarefas-no-bitrix24_ae539342.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico |
+| validacao/technicaldocumentation-pdf_16a8bddf.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (guia de API) |
+| validacao/todas-as-notas-17-05-2025_cddf41d5.md (arquivo de trabalho, não publicado) | LI | fonte da Promo |
+| validacao/xbz-api-guiaintegracao-v001-pdf_fed18e05.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (guia de API) |
 
 #### guia-de-integracao-da-api-xbz-v-001_3f721d47
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/xbz-api-guiaintegracao-v001-pdf_47847b81.md | EST | guia de API de fornecedor (estrutura) |
+| validacao/xbz-api-guiaintegracao-v001-pdf_47847b81.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
 
 #### informacoes-do-website-spot-e-noticias_d95b4c93
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | EST | catálogos SPOT; terceiros |
-| fontes/cat-ournature-spot-2024-25-pdf_c82fc573.md | EST | catálogos SPOT; terceiros |
-| fontes/cat-spot-2024-25-pdf_c3c2476e.md | EST | catálogos SPOT; terceiros |
-| fontes/diaries-2025-spot-pdf_1b707a15.md | EST | catálogos SPOT; terceiros |
-| fontes/spot_e9426273.md | EST | catálogos SPOT; terceiros |
+| validacao/cat-ournature-spot-2024-25-pdf_c82fc573.md (arquivo de trabalho, não publicado) | EST | catálogos SPOT; terceiros |
+| validacao/cat-spot-2024-25-pdf_c3c2476e.md (arquivo de trabalho, não publicado) | EST | catálogos SPOT; terceiros |
+| validacao/diaries-2025-spot-pdf_1b707a15.md (arquivo de trabalho, não publicado) | EST | catálogos SPOT; terceiros |
+| validacao/spot_e9426273.md (arquivo de trabalho, não publicado) | EST | catálogos SPOT; terceiros |
 
 #### manual-de-operacoes-e-compras-promo-brindes_c0e9a783
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | V5 |  |
-| fontes/arquitetura-do-fluxo-de-compras-promo-brindes_6c4349eb.md | V5 |  |
-| fontes/arquitetura-do-fluxo-de-compras-promo-brindes_b53bced3.md | DUP(arquitetura…_6c4349eb) |  |
-| fontes/processos-compras-pdf_74414756.md | V5 |  |
+| validacao/arquitetura-do-fluxo-de-compras-promo-brindes_6c4349eb.md (arquivo de trabalho, não publicado) | V5 |  |
+| validacao/arquitetura-do-fluxo-de-compras-promo-brindes_b53bced3.md (arquivo de trabalho, não publicado) | DUP(arquitetura…_6c4349eb) |  |
+| validacao/processos-compras-pdf_74414756.md (arquivo de trabalho, não publicado) | V5 |  |
 
 #### manual-webservices-stricker-brasil-v1-0_afdbf85b
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/manual-webservices-br-v1-0-pdf_3f1af664.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/technicaldocumentation-pdf_20beecd8.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/webservice-stricker-brasil-cronograma-e-personagens_40d9d9ec.md | EST | guia de API de fornecedor (estrutura) |
+| validacao/manual-webservices-br-v1-0-pdf_3f1af664.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/technicaldocumentation-pdf_20beecd8.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
+| validacao/webservice-stricker-brasil-cronograma-e-personagens_40d9d9ec.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
 
 #### otimizando-fluxos-de-trabalho-no-bitrix24_294f6902
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
-| fontes/as-melhores-automacoes-para-impulsionar-seu-2025-com-bitrix2_214e6f89.md | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
-| fontes/bitrix24-automacoes-por-funil-para-melhor-organizacao_c9e86db2.md | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
-| fontes/bitrix24-em-foco-gestao-de-tarefas-e-projetos_e490cac4.md | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
-| fontes/bitrix24-helpdesk_0a95e763.md | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
-| fontes/bitrix24-parametros-de-modelos-para-automacoes-de-funil_0d6b231f.md | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
-| fontes/bitrix24-parametros-de-modelos-para-automacoes-de-funil_f67c6cbb.md | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
-| fontes/configuracao-de-automacoes-no-bitrix24_2e9db002.md | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
-| fontes/configuracao-de-automacoes-no-bitrix24_9145f9f7.md | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
-| fontes/gerenciamento-de-fluxos-de-trabalho-por-funil_6dac08d7.md | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
-| fontes/organize-seus-fluxos-de-trabalho-com-o-bitrix24-tutorial_0512b005.md | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
-| fontes/todas-as-notas-25-08-2025_a48b1062.md | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
+| validacao/as-melhores-automacoes-para-impulsionar-seu-2025-com-bitrix2_214e6f89.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
+| validacao/bitrix24-automacoes-por-funil-para-melhor-organizacao_c9e86db2.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
+| validacao/bitrix24-em-foco-gestao-de-tarefas-e-projetos_e490cac4.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
+| validacao/bitrix24-helpdesk_0a95e763.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
+| validacao/bitrix24-parametros-de-modelos-para-automacoes-de-funil_0d6b231f.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
+| validacao/bitrix24-parametros-de-modelos-para-automacoes-de-funil_f67c6cbb.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
+| validacao/configuracao-de-automacoes-no-bitrix24_2e9db002.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
+| validacao/configuracao-de-automacoes-no-bitrix24_9145f9f7.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
+| validacao/gerenciamento-de-fluxos-de-trabalho-por-funil_6dac08d7.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
+| validacao/organize-seus-fluxos-de-trabalho-com-o-bitrix24-tutorial_0512b005.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
+| validacao/todas-as-notas-25-08-2025_a48b1062.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix (funis, CoPilot); 0 menções à Promo |
 
 #### personalizar-nome-e-logo-no-bitrix24_2d132eed
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-adicionar-pixel-da-meta-ao-seu-site-pdf_85688c3c.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-adicionar-produtos-aos-cart-es-de-lead-neg-cio-or-a_73e9d64a.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-adicionar-seu-site-pesquisa-do-google-pdf_955bd98f.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-adicionar-uma-base-de-conhecimento-a-uma-se-o-do-bi_fa84a24c.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-agente-de-suporte-de-ia-em-chats-de-suporte-pdf_77ef9625.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-alterar-endere-o-ou-conectar-sua-conta-do-bitrix24_7c74b2c1.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-alterar-login-ou-senha-do-bitrix24-pdf_6e50ed80.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-alterar-nome-ou-logotipo-do-seu-bitrix24-pdf_462ff9ee.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-alterar-subdom-nio-bitrix24-para-sites-lojas-on-lin_d83b1315.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-alterar-t-tulo-nome-e-nome-da-p-gina-do-formul-rio_d045598e.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-alterar-tema-de-fundo-pdf_04ea63b3.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-alugar-um-n-mero-no-bitrix24-pdf_a1ab7074.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-an-lise-bi-pdf_a6a797e4.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-an-lise-de-conversa-e-scripts-de-vendas-com-ia-no-c_b0794e89.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-an-lise-de-leads-pdf_7d552128.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-an-lise-de-neg-cios-pdf_2c8127e1.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-analisar-custos-de-an-ncios-no-bitrix24-sales-intel_2cd0a438.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-aplicativo-do-bitrix24-para-linux-pdf_e4ee104b.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-aplicativo-m-vel-bitrix24-1-pdf_f0438309.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-aplicativo-m-vel-bitrix24-pdf_1d16b85a.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-aplicativo-m-vel-documento-de-baixa-pdf_0dfa92cb.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-aplicativo-m-vel-documento-de-transfer-ncia-pdf_25d2033a.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-apple-messages-for-business-pdf_1a85890e.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-aprova-o-de-licen-a-pdf_9e7c66ce.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-armazenamento-na-nuvem-pdf_b805f79b.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-assign-admin-permissions-pdf_5a74fde0.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-assinatura-do-produto-pdf_066132c2.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-assinatura-eletr-nica-como-o-cliente-assina-um-docu_969bf9f8.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-assinatura-eletr-nica-criar-e-enviar-um-documento-p_cdc3ec26.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-assinatura-eletr-nica-no-crm-pdf_014529a4.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-assinatura-limitada-do-bitrix24-on-premise-pdf_431fdbeb.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-ativar-e-desativar-o-gerenciamento-de-tempo-e-relat_de379d82.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-ativar-o-suporte-de-parceiros-do-bitrix24-pdf_752ef10f.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-atividades-inteligentes-no-crm-pdf_6de36725.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-atividades-universais-no-crm-pdf_27dd33e7.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-atribuir-permiss-es-de-administrador-a-usu-rio-pdf_02a1bb08.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-atualizar-o-aplicativo-bitrix24-messenger-pdf_ed4ed1fa.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-atualizar-vers-o-bitrix24-on-premise-pdf_56a9e035.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-automa-o-na-assinatura-eletr-nica-do-bitrix24-pdf_9bafa345.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-avaliar-a-carga-rest-no-bitrix24-pdf_c34b62c6.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-avaliar-a-qualidade-do-servi-o-em-canais-abertos-pd_10f433cc.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-baixar-e-instalar-o-aplicativo-bitrix24-messenger-n_a54dd371.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-base-de-conhecimento-da-empresa-pdf_906f42e4.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-base-de-conhecimento-em-grupos-de-trabalho-e-projet_5eea82a6.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-bases-de-conhecimento-pdf_b61f8264.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-bate-papo-ao-vivo-como-configur-lo-e-coloc-lo-em-se_d2c96994.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-bate-papo-com-o-copilot-pdf_1f2d4faa.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-bate-papo-geral-pdf_ffa86b6e.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-bate-papo-para-tarefas-atrasadas-pdf_5eec4467.md | EST | ajuda do Bitrix24; genérico |
-| fontes/bitrix24-bate-papos-no-bitrix24-como-escolher-o-tipo-mais-ad_0bfa68ed.md | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-adicionar-pixel-da-meta-ao-seu-site-pdf_85688c3c.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-adicionar-produtos-aos-cart-es-de-lead-neg-cio-or-a_73e9d64a.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-adicionar-seu-site-pesquisa-do-google-pdf_955bd98f.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-adicionar-uma-base-de-conhecimento-a-uma-se-o-do-bi_fa84a24c.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-agente-de-suporte-de-ia-em-chats-de-suporte-pdf_77ef9625.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-alterar-endere-o-ou-conectar-sua-conta-do-bitrix24_7c74b2c1.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-alterar-login-ou-senha-do-bitrix24-pdf_6e50ed80.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-alterar-nome-ou-logotipo-do-seu-bitrix24-pdf_462ff9ee.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-alterar-subdom-nio-bitrix24-para-sites-lojas-on-lin_d83b1315.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-alterar-t-tulo-nome-e-nome-da-p-gina-do-formul-rio_d045598e.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-alterar-tema-de-fundo-pdf_04ea63b3.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-alugar-um-n-mero-no-bitrix24-pdf_a1ab7074.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-an-lise-bi-pdf_a6a797e4.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-an-lise-de-conversa-e-scripts-de-vendas-com-ia-no-c_b0794e89.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-an-lise-de-leads-pdf_7d552128.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-an-lise-de-neg-cios-pdf_2c8127e1.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-analisar-custos-de-an-ncios-no-bitrix24-sales-intel_2cd0a438.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-aplicativo-do-bitrix24-para-linux-pdf_e4ee104b.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-aplicativo-m-vel-bitrix24-1-pdf_f0438309.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-aplicativo-m-vel-bitrix24-pdf_1d16b85a.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-aplicativo-m-vel-documento-de-baixa-pdf_0dfa92cb.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-aplicativo-m-vel-documento-de-transfer-ncia-pdf_25d2033a.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-apple-messages-for-business-pdf_1a85890e.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-aprova-o-de-licen-a-pdf_9e7c66ce.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-armazenamento-na-nuvem-pdf_b805f79b.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-assign-admin-permissions-pdf_5a74fde0.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-assinatura-do-produto-pdf_066132c2.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-assinatura-eletr-nica-como-o-cliente-assina-um-docu_969bf9f8.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-assinatura-eletr-nica-criar-e-enviar-um-documento-p_cdc3ec26.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-assinatura-eletr-nica-no-crm-pdf_014529a4.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-assinatura-limitada-do-bitrix24-on-premise-pdf_431fdbeb.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-ativar-e-desativar-o-gerenciamento-de-tempo-e-relat_de379d82.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-ativar-o-suporte-de-parceiros-do-bitrix24-pdf_752ef10f.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-atividades-inteligentes-no-crm-pdf_6de36725.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-atividades-universais-no-crm-pdf_27dd33e7.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-atribuir-permiss-es-de-administrador-a-usu-rio-pdf_02a1bb08.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-atualizar-o-aplicativo-bitrix24-messenger-pdf_ed4ed1fa.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-atualizar-vers-o-bitrix24-on-premise-pdf_56a9e035.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-automa-o-na-assinatura-eletr-nica-do-bitrix24-pdf_9bafa345.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-avaliar-a-carga-rest-no-bitrix24-pdf_c34b62c6.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-avaliar-a-qualidade-do-servi-o-em-canais-abertos-pd_10f433cc.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-baixar-e-instalar-o-aplicativo-bitrix24-messenger-n_a54dd371.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-base-de-conhecimento-da-empresa-pdf_906f42e4.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-base-de-conhecimento-em-grupos-de-trabalho-e-projet_5eea82a6.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-bases-de-conhecimento-pdf_b61f8264.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-bate-papo-ao-vivo-como-configur-lo-e-coloc-lo-em-se_d2c96994.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-bate-papo-com-o-copilot-pdf_1f2d4faa.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-bate-papo-geral-pdf_ffa86b6e.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-bate-papo-para-tarefas-atrasadas-pdf_5eec4467.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
+| validacao/bitrix24-bate-papos-no-bitrix24-como-escolher-o-tipo-mais-ad_0bfa68ed.md (arquivo de trabalho, não publicado) | EST | ajuda do Bitrix24; genérico |
 
 #### solucoes-sm-revenda-para-brindes-corporativos-whit_27c73bf4
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | LI | → C6-C-13 |
-| fontes/como-se-destacar-e-vender-mais-em-um-marketplace-smplaces_9ed693a6.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/conheca-os-15-melhores-produtos-para-revender-em-2025-e-faze_b6efb640.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/dropi-dropshipping-automatizado-da-empreender_c2001587.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/fornecedor-speed-meeting_bc41bfa7.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/https-revendedor-smrevenda-com-br_72771a90.md | LI | → C6-C-13 |
-| fontes/manual-global-de-fornecedores-de-embalagens-da-general-mills_628f140b.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/nossa-historia-so-marcas-brindes-personalizados-e-brindes-co_3a4532d4.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/qual-a-comissao-de-uma-revendedora-que-vai-revender-suas-pec_77fd7061.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/quem-somos-so-marcas-brindes_3e785d33.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/s-m-comercio-de-brindes-ltda-epp-17803832000149-consulte-aqu_33e37f34.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/saiba-como-calcular-a-comissao-dos-vendedores_878164ab.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/sm-brindes-corporativos-ltda-me-37642257000157-consulte-aqui_0b700d68.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/sm-empreendimentos-farmaceuticos-ltda-emissions-breakdown-cl_56fafb8c.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/sm-revenda-ltda-me-54512304000167-consulte-aqui-serasa-exper_d9772672.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/sm-revenda-solucoes-para-empresas-de-brindes-corporativos_672145b0.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/sm-revenda-solucoes-para-empresas-de-brindes-corporativos_a95e4f65.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/smplaces-seu-marketplace-100-gerenciavel-e-totalmente-pronto_cb7a2233.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/so-marcas-brindes-personalizados-e-brindes-corporativos-sm-r_5026610f.md | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
-| fontes/strategic-feasibility-and-operational-assessment-of-the-sm-r_8275c7c7.md | LT | início e conclusões → C6-C-13 |
+| validacao/como-se-destacar-e-vender-mais-em-um-marketplace-smplaces_9ed693a6.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/conheca-os-15-melhores-produtos-para-revender-em-2025-e-faze_b6efb640.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/dropi-dropshipping-automatizado-da-empreender_c2001587.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/fornecedor-speed-meeting_bc41bfa7.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/https-revendedor-smrevenda-com-br_72771a90.md (arquivo de trabalho, não publicado) | LI | → C6-C-13 |
+| validacao/manual-global-de-fornecedores-de-embalagens-da-general-mills_628f140b.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/nossa-historia-so-marcas-brindes-personalizados-e-brindes-co_3a4532d4.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/qual-a-comissao-de-uma-revendedora-que-vai-revender-suas-pec_77fd7061.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/quem-somos-so-marcas-brindes_3e785d33.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/s-m-comercio-de-brindes-ltda-epp-17803832000149-consulte-aqu_33e37f34.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/saiba-como-calcular-a-comissao-dos-vendedores_878164ab.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/sm-brindes-corporativos-ltda-me-37642257000157-consulte-aqui_0b700d68.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/sm-empreendimentos-farmaceuticos-ltda-emissions-breakdown-cl_56fafb8c.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/sm-revenda-ltda-me-54512304000167-consulte-aqui-serasa-exper_d9772672.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/sm-revenda-solucoes-para-empresas-de-brindes-corporativos_672145b0.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/sm-revenda-solucoes-para-empresas-de-brindes-corporativos_a95e4f65.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/smplaces-seu-marketplace-100-gerenciavel-e-totalmente-pronto_cb7a2233.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/so-marcas-brindes-personalizados-e-brindes-corporativos-sm-r_5026610f.md (arquivo de trabalho, não publicado) | EST | terceiros/genérico (consulta de CNPJ, dropshipping, comissão genérica) |
+| validacao/strategic-feasibility-and-operational-assessment-of-the-sm-r_8275c7c7.md (arquivo de trabalho, não publicado) | LT | início e conclusões → C6-C-13 |
 
 #### tecnicas-de-venda_da9175c7
 
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | EST | Dale Carnegie/persuasão; genérico |
-| fontes/como-fazer-amigos-e-influenciar-pessoas-dale-carnegie-audio_5204ad0e.md | EST | Dale Carnegie/persuasão; genérico |
-| fontes/persuasao-a-tecnica-secreta-para-sucesso-em-vendas_5df2de82.md | EST | Dale Carnegie/persuasão; genérico |
+| validacao/como-fazer-amigos-e-influenciar-pessoas-dale-carnegie-audio_5204ad0e.md (arquivo de trabalho, não publicado) | EST | Dale Carnegie/persuasão; genérico |
+| validacao/persuasao-a-tecnica-secreta-para-sucesso-em-vendas_5df2de82.md (arquivo de trabalho, não publicado) | EST | Dale Carnegie/persuasão; genérico |
 
 #### untitled-notebook_37171765
 
@@ -725,7 +725,7 @@ Siglas:
 | Arquivo | Situação | Nota |
 |---|---|---|
 | NOTEBOOK.md | EST | guia de API de fornecedor (estrutura) |
-| fontes/xbz-api-guiaintegracao-v001-pdf_9948ca79.md | EST | guia de API de fornecedor (estrutura) |
+| validacao/xbz-api-guiaintegracao-v001-pdf_9948ca79.md (arquivo de trabalho, não publicado) | EST | guia de API de fornecedor (estrutura) |
 
 **Totais da lista (c):** DUP: 58 · EST: 148 · LI: 18 · LT: 1 · V5: 13 · VAZIO: 5 · total: 243
 

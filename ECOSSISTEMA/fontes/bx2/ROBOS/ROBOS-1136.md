@@ -111,13 +111,13 @@ Modelo **1746** «▶ ENVIAR | COMPROVANTE | PAG» — editado no Criador de Flu
     - **SE** «TIPO DE ENVIO»
       - ramo «WHATSAPP» quando «ENVIAR | PEDIDO | FORNECEDOR» = «WHATSAPP»
         - «OBTER INFORMACAO DE CONTATO» — Lê item em «Contato» (3) onde ID = {«CONTATOS ¦ FORNECEDOR»}; campos: «Primeiro nome», «Celular»
-        - Chama webhook https://n8n.atomicabr.com.br/webhook/Enviar-Comprovante-fornecedor?ID-SPA=***&Nome=***&Telefone=***
+        - Chama webhook [webhook n8n: Enviar-Comprovante-fornecedor]?ID-SPA=***&Nome=***&Telefone=***
       - ramo «EMAIL» quando «ENVIAR | PEDIDO | FORNECEDOR» = «E-MAIL»
         - «EMAIL» — Inicia o BizProc 3214 **— MODELO APAGADO** (não está entre os 170 da API e o editor abre vazio em 06/12) no documento {«CONTATOS ¦ FORNECEDOR»}; parâmetros: mensagem=Prontinho! 🚀 PIX realizado com sucesso! ⏎  ⏎ 👇 Segue o comprovante em anexo. ⏎  ⏎ Assim que confirmar por aí, me avisa para eu pedir para o pessoal ir coletar? 🚚💨 ⏎  ⏎ Valeu!; arquivo={«COMPR…
       - ramo «WHATSAPP» quando «ENVIAR | PEDIDO | FORNECEDOR» = «WHATSAPP», «E-MAIL»
         - «EMAIL» — Inicia o BizProc 3214 **— MODELO APAGADO** (não está entre os 170 da API e o editor abre vazio em 06/12) no documento {«CONTATOS ¦ FORNECEDOR»}; parâmetros: mensagem=Prontinho! 🚀 PIX realizado com sucesso! ⏎  ⏎ 👇 Segue o comprovante em anexo. ⏎  ⏎ Assim que confirmar por aí, me avisa para eu pedir para o pessoal ir coletar? 🚚💨 ⏎  ⏎ Valeu!; arquivo={«COMPR…
         - «OBTER INFORMACAO DE CONTATO WHATSEMAIL» — Lê item em «Contato» (3) onde ID = {«CONTATOS ¦ FORNECEDOR»}; campos: «Primeiro nome», «Celular»
-        - Chama webhook https://n8n.atomicabr.com.br/webhook/Enviar-Comprovante-fornecedor?ID-SPA=***&Nome=***&Telefone=***
+        - Chama webhook [webhook n8n: Enviar-Comprovante-fornecedor]?ID-SPA=***&Nome=***&Telefone=***
   - ramo «VALE» quando «#AUTOMAÇÃO | TIPO PAGAMENTO» = «VALE»
     - Mensagem no chat de {Responsável} para {«#AUTOMACAO ¦ COLABORADOR»}: «🔔 VOCÊ RECEBEU UMA TRANSFERÊNCIA! ⏎  ⏎ 🤑 Origem: Promo Brindes ⏎ 📉 Status: Confirmadíssimo ⏎  ⏎ Pode abrir o app do banco para confirmar a alegria! 🏦💃🕺 ⏎ Valeu pelo empenho de sempre!»
 

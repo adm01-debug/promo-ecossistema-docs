@@ -1,15 +1,24 @@
 {
  "versao_manual": "1.3",
- "gerado_em": "2026-12-06T22:58Z",
- "gerado_por": "fontes/e16/gera_indice.py (E16), lendo as tabelas de 00-CAPA §1.3, 10-DECISOES, anexo-PLANO-REPLICACAO-BITRIX, anexo-FALHAS-E-LACUNAS, B-MATRIZ §3",
+ "gerado_em": "2026-12-06T23:45Z",
+ "gerado_por": "_fonte/scripts/gera_indice.py do repositório privado adm01-debug/promo-ecossistema-docs (E16; revisado por F3 em 06/12/2026), lendo as tabelas de 00-CAPA §1.3, 10-DECISOES, anexo-PLANO-REPLICACAO-BITRIX, anexo-FALHAS-E-LACUNAS, anexo-AUTOMACAO-POR-ETAPA §2, B-MATRIZ §3, LEIA-PRIMEIRO §5 e a regra de publicação do publicar-fontes.sh",
  "aviso": "Índice derivado; em divergência vale o capítulo. Sem segredos: projeto_supabase é só o identificador público do projeto.",
  "contagens": {
-  "sistemas": 29,
-  "decisoes": 139,
+  "sistemas": 35,
+  "decisoes": 144,
   "cartoes": 228,
-  "falhas": 56,
+  "falhas": 57,
   "eventos": 47,
-  "arquivos": 239
+  "travas": 54,
+  "arquivos": 293
+ },
+ "faixas_de_travas": {
+  "T": "T1–T9",
+  "D": "D1–D14",
+  "F": "F1–F10",
+  "C": "C1–C6",
+  "K": "K1–K8",
+  "O": "O1–O7"
  },
  "sistemas": [
   {
@@ -18,6 +27,7 @@
    "repo": "adm01-debug/Promo_Champions_V2.1",
    "projeto_supabase": "usyxfpqlsspldubptrdl",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Promo_Champions_V2.1.md",
    "papel": "Dono do pedido: pipeline, envio do orçamento, follow-up, aprovação por e-mail, conversão em pedido, acompanhamento de todas as etapas, pós-venda, metas, ranking e gamificação de vendas (plano-D24), comissão, histórico de vendas",
    "departamento": "Comercial",
    "dono_de": [
@@ -32,6 +42,7 @@
    "repo": "adm01-debug/Promo_Gifts_V4",
    "projeto_supabase": "doufsxqlfjyuvxuezpln",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Promo_Gifts_V4.md",
    "papel": "Dono de produtos e de como cada produto pode ser personalizado (técnicas, locais, cores, preços de gravação); monta o orçamento",
    "departamento": "Produtos",
    "dono_de": [
@@ -47,6 +58,7 @@
    "repo": "adm01-debug/Singu_V2",
    "projeto_supabase": "pgxfvjmuubtbowutlide",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Singu_V2.md",
    "papel": "Dono de clientes, fornecedores e transportadoras (empresas e contatos, telefones, WhatsApp, e-mail, carteira por vendedor, enriquecimento). Transportadoras no Singu pela DD-03 (o plano-D34, que punha no Loggi, foi superado: DD-36). Guarda para sempre toda interação com o contato (DD-45) e recebe o que o Lux acha em fontes públicas (DD-46)",
    "departamento": "Comercial – Inteligência de Dados",
    "dono_de": [
@@ -66,6 +78,7 @@
    "repo": "adm01-debug/Departamento_Pessoal_V3",
    "projeto_supabase": "frjbfeamybqsejlvmqbl",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Departamento_Pessoal_V3.md",
    "papel": "Dono de colaboradores, cargos e departamentos; admissão, ponto, folha, férias, desligamento, recrutamento; absorve o People Hub e o My Place sem perder nada (plano-D25, plano-D26, RN-31); dá e tira o acesso a todos os sistemas (plano-D36)",
    "departamento": "DP / RH",
    "dono_de": [
@@ -82,6 +95,7 @@
    "repo": "adm01-debug/Fator_X_V2",
    "projeto_supabase": "qdlnzopxrlsoljcrcmzv",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Fator_X_V2.md",
    "papel": "Fábrica de agentes de IA de todos os sistemas (criar, gerenciar, treinar) e serviço central de IA (plano-D22, plano-D27, RN-29)",
    "departamento": "TI",
    "dono_de": [
@@ -94,6 +108,7 @@
    "repo": "adm01-debug/Zapp_Web_V2",
    "projeto_supabase": "tnnnlkbymytvtqngbbqh",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Zapp_Web_V2.md",
    "papel": "Toda a comunicação por WhatsApp e chat com clientes, fornecedores, transportadoras e comunicação interna, humana ou automática; um número por vendedor (plano-D7); tela ajustada a cada departamento (RN-30). E-mail: ver conflito na regra 3 de 1.1",
    "departamento": "Comercial / todos",
    "dono_de": [
@@ -107,6 +122,7 @@
    "repo": "adm01-debug/Hello_V3",
    "projeto_supabase": "cfmlmcdyjuotqobjapng",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Hello_V3.md",
    "papel": "Telefonia (ligações, discador, gravação), lendo telefones do Singu (plano-D8)",
    "departamento": "Comercial",
    "dono_de": [
@@ -119,6 +135,7 @@
    "repo": "adm01-debug/Fuxico_V2",
    "projeto_supabase": "xmyvefffgltlrobazrmg",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Fuxico_V2.md",
    "papel": "Lê o Gmail e entrega informações aos sistemas (Champions, Supply etc.) (DD-03). O conflito com o plano-D8, que punha o e-mail no Zapp, foi resolvido a favor da DD-03 (DD-35)",
    "departamento": "Comercial",
    "dono_de": [
@@ -131,6 +148,7 @@
    "repo": "adm01-debug/Promo_Lux_V2",
    "projeto_supabase": "pttzwlbidamibjssqiqb",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Promo_Lux_V2.md",
    "papel": "Encontra empresas e contatos que se encaixam no ICP e cadastra no Singu; operado só pela coordenação comercial e pela inteligência comercial — o vendedor não entra no Lux (RN-27)",
    "departamento": "Comercial – Inteligência de Dados",
    "dono_de": []
@@ -141,6 +159,7 @@
    "repo": "adm01-debug/Sales_Machine_V1",
    "projeto_supabase": "twkajyybcwvideusutsb",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Sales_Machine_V1.md",
    "papel": "Prospecção; será portado para dentro do Champions (plano-D21; DD-05)",
    "departamento": "Comercial",
    "dono_de": []
@@ -151,6 +170,7 @@
    "repo": "adm01-debug/Promo_Design_V2",
    "projeto_supabase": "fygxlswpkjtjpcefjfty",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Promo_Design_V2.md",
    "papel": "Criação de mockup/arte (pré-venda) e fechamento de O.S. (pós-venda)",
    "departamento": "Artes",
    "dono_de": [
@@ -164,6 +184,7 @@
    "repo": "adm01-debug/Promo_Finance_V2",
    "projeto_supabase": "bwwbeyolnnzppeuhgkcd",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Promo_Finance_V2.md",
    "papel": "Análise de crédito, contas a pagar (autoriza e paga o fornecedor — plano-D1), contas a receber, NF, boleto, cobrança, conciliação, controladoria, tributário; patrimônio, suprimentos internos e assinaturas (RN-32)",
    "departamento": "Financeiro",
    "dono_de": [
@@ -180,6 +201,7 @@
    "repo": "adm01-debug/Promo_Supply_V2",
    "projeto_supabase": "lmypcdfsrgfftzhxawao",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Promo_Supply_V2.md",
    "papel": "Compras: cotação, seleção de fornecedor, ordem de compra, acompanhamento de produção no fornecedor, homologação, gravação terceirizada, liberação para coleta",
    "departamento": "Compras",
    "dono_de": [
@@ -193,6 +215,7 @@
    "repo": "adm01-debug/Loggi_Flow_V2",
    "projeto_supabase": "jvfhclubfpxrtrrazrgr",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Loggi_Flow_V2.md",
    "papel": "Logística: decide o modal, cota frete (entrada e saída), coleta no fornecedor, despacho, rastreio, comprovante de entrega; aciona o Lalamove (plano-D2)",
    "departamento": "Logística",
    "dono_de": [
@@ -206,6 +229,7 @@
    "repo": "adm01-debug/Lalamove_V2",
    "projeto_supabase": "iecgydonctmabiijadsf",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Lalamove_V2.md",
    "papel": "Executa as corridas urbanas em SP (coleta em fornecedor/gravadora e entregas rápidas), acionadas pelo Loggi (plano-D2)",
    "departamento": "Logística",
    "dono_de": [
@@ -218,6 +242,7 @@
    "repo": "adm01-debug/Estoki_V2",
    "projeto_supabase": "ookjbflsnoefnsixrspc",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Estoki_V2.md",
    "papel": "Recebimento físico, conferência, triagem/controle de qualidade, armazenagem endereçada, reserva por pedido, conferência final, romaneio e expedição física (plano-D5)",
    "departamento": "Estoque e Triagem; Expedição – Entrada; Expedição – Saída (SP)",
    "dono_de": [
@@ -233,6 +258,7 @@
    "repo": "adm01-debug/Fast_Gravacoes_V2",
    "projeto_supabase": "uoujzvpecohinketylud",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Fast_Gravacoes_V2.md",
    "papel": "Gravação (fila por técnica/estúdio/máquina, registro e aprovação da primeira peça de toda O.S. — DD-39 —, perdas) e manuseio/embalagem (plano-D32)",
    "departamento": "Gravação / Manuseio (SP)",
    "dono_de": [
@@ -248,6 +274,7 @@
    "repo": "adm01-debug/Task_Gifts_V2",
    "projeto_supabase": "eidsaqymojyuhprobfpn",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Task_Gifts_V2.md",
    "papel": "Gamificação (pontos por tarefa concluída no prazo; perde pontos com atraso); não é sistema de tarefas — as tarefas ficam no módulo de cada sistema e no Zapp (DD-88; TG-01; DEC-15 pendente). A gamificação de vendas fica no Champions (plano-D24)",
    "departamento": "Gestão",
    "dono_de": []
@@ -258,6 +285,7 @@
    "repo": "adm01-debug/Visao_V2",
    "projeto_supabase": "pmzxbffnbenkmzpnbehb",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Visao_V2.md",
    "papel": "Videomonitoramento com IA (câmeras, reconhecimento facial, EPI) usando as pessoas do DP (ALVO, DD-03; hoje não lê o DP)",
    "departamento": "TI / Direção",
    "dono_de": []
@@ -268,6 +296,7 @@
    "repo": "adm01-debug/Sentinela_V2",
    "projeto_supabase": "jgnmwvzephsozsqmcpzb",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Sentinela_V2.md",
    "papel": "Monitoramento de estações e celulares de colaboradores, ligado ao DP (DD-03)",
    "departamento": "TI / Direção",
    "dono_de": []
@@ -278,6 +307,7 @@
    "repo": "adm01-debug/Match",
    "projeto_supabase": null,
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Match.md",
    "papel": "Recrutamento (pendente: Match ou módulo do DP V3 — DD-09)",
    "departamento": "RH",
    "dono_de": []
@@ -288,6 +318,7 @@
    "repo": "adm01-debug/Multiplixe_V2",
    "projeto_supabase": "ywsblgsikhiscvpmopkp",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Multiplixe_V2.md",
    "papel": "Treinamento interno (cursos, playbooks, gamificação)",
    "departamento": "RH",
    "dono_de": []
@@ -296,8 +327,9 @@
    "nome": "Promo Brindes V1",
    "camada": "Sites do cliente",
    "repo": "adm01-debug/Promo_Brindes_V1",
-   "projeto_supabase": null,
-   "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "projeto_supabase": "xlzmclcjdncjfdrjxclt",
+   "projeto_fonte": "AGENTS.md do repo (Supabase isolado do site; o catálogo é lido do Gifts, só leitura)",
+   "dossie": "sistemas/Promo_Brindes_V1.md",
    "papel": "Vitrines e portais que o cliente acessa: catálogo (do Gifts), pedido de orçamento, área do cliente (DD-04). Atenção: o Brindes Sicoob V2 já faz orçamento, pedido, aprovação, arte, cobrança e envio por conta própria, sem falar com o Champions — é o maior pedido paralelo fora do centro (DD-19, pendente)",
    "departamento": "Marketing / Comercial",
    "dono_de": []
@@ -306,8 +338,9 @@
    "nome": "Promo Brindes Premium V1",
    "camada": "Sites do cliente",
    "repo": "adm01-debug/Promo_Brindes_Premium_V1",
-   "projeto_supabase": null,
-   "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "projeto_supabase": "whwloseshzraipljisqo",
+   "projeto_fonte": "AGENTS.md do repo (banco dedicado à vitrine; o catálogo é lido do Gifts, só leitura)",
+   "dossie": "sistemas/Promo_Brindes_Premium_V1.md",
    "papel": "Vitrines e portais que o cliente acessa: catálogo (do Gifts), pedido de orçamento, área do cliente (DD-04). Atenção: o Brindes Sicoob V2 já faz orçamento, pedido, aprovação, arte, cobrança e envio por conta própria, sem falar com o Champions — é o maior pedido paralelo fora do centro (DD-19, pendente)",
    "departamento": "Marketing / Comercial",
    "dono_de": []
@@ -318,6 +351,7 @@
    "repo": "adm01-debug/Brindes_Sicoob_V2",
    "projeto_supabase": "cfmzkthhgliqelozlmwu",
    "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Brindes_Sicoob_V2.md",
    "papel": "Vitrines e portais que o cliente acessa: catálogo (do Gifts), pedido de orçamento, área do cliente (DD-04). Atenção: o Brindes Sicoob V2 já faz orçamento, pedido, aprovação, arte, cobrança e envio por conta própria, sem falar com o Champions — é o maior pedido paralelo fora do centro (DD-19, pendente)",
    "departamento": "Marketing / Comercial",
    "dono_de": []
@@ -334,17 +368,6 @@
    "dono_de": []
   },
   {
-   "nome": "Sistemas fora do fluxo do pedido",
-   "camada": "Fora do fluxo do pedido",
-   "repo": null,
-   "projeto_supabase": null,
-   "projeto_fonte": null,
-   "itens": "Brindes Web V1 (BrindesHub), Promo Hub \\*, Tributus (virou módulo do Finance), Cérebro, hermes-promo, People Hub / My Place (entram no DP — plano-D25, plano-D26)",
-   "papel": "Ver Parte 6",
-   "departamento": "—",
-   "dono_de": []
-  },
-  {
    "nome": "Sistemas sem ficha neste manual",
    "camada": "Sem ficha neste manual",
    "repo": null,
@@ -352,6 +375,83 @@
    "projeto_fonte": null,
    "itens": "Zapp Web V3 (o V2 é o definitivo; o V3 é congelado e aposentado depois do porte das melhorias — plano-D20), Evolution_Api_Stack (servidor de WhatsApp; no ALVO só o Zapp fala com ele), Singu V1, promo-site-porto",
    "papel": "Papel resumido aqui; demais detalhes NÃO VERIFICADO",
+   "departamento": "—",
+   "dono_de": []
+  },
+  {
+   "nome": "Brindes Web V1 (\"BrindesHub\", portal/marketplace de empresas de brindes)",
+   "camada": "Fora do fluxo do pedido (ficha só no dossiê)",
+   "repo": "adm01-debug/Brindes_Web_V1",
+   "projeto_supabase": "styrwgbaiexckidrmnha",
+   "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/Brindes_Web_V1.md",
+   "papel": "Ver o dossiê e a Parte 6",
+   "departamento": "—",
+   "dono_de": []
+  },
+  {
+   "nome": "Cérebro (memória/RAG dos agentes de IA)",
+   "camada": "Fora do fluxo do pedido (ficha só no dossiê)",
+   "repo": null,
+   "projeto_supabase": null,
+   "projeto_fonte": null,
+   "dossie": "sistemas/Cerebro.md",
+   "papel": "É infraestrutura de memória para os assistentes de IA do dono. Entra no manual só para não ser confundido com um",
+   "departamento": "—",
+   "dono_de": []
+  },
+  {
+   "nome": "40 - SISTEMAS\\_Ideias de Novos Sistemas",
+   "camada": "Fora do fluxo do pedido (ficha só no dossiê)",
+   "repo": null,
+   "projeto_supabase": null,
+   "projeto_fonte": null,
+   "dossie": "sistemas/Ideias_de_Novos_Sistemas.md",
+   "papel": "Ver o dossiê e a Parte 6",
+   "departamento": "—",
+   "dono_de": []
+  },
+  {
+   "nome": "People Hub V2 e My Place V2 (absorvidos pelo Departamento Pessoal V3)",
+   "camada": "Fora do fluxo do pedido (ficha só no dossiê)",
+   "repo": "adm01-debug/People_Hub_V2",
+   "projeto_supabase": "smcbyapunlwwukpoixrj",
+   "projeto_fonte": "supabase/config.toml em origin/main (conferir no AGENTS.md do repo, que vence)",
+   "dossie": "sistemas/People_Hub_V2.md",
+   "papel": "Este dossiê cobre os dois sistemas que o servidor declara \"absorvidos\" pelo DP V3. O DP V3 está em Departamento_Pessoal_V3.md.",
+   "departamento": "—",
+   "dono_de": []
+  },
+  {
+   "nome": "Promo Hub (PROMO-HUB / Promo_Hub_V1)",
+   "camada": "Fora do fluxo do pedido (ficha só no dossiê)",
+   "repo": null,
+   "projeto_supabase": null,
+   "projeto_fonte": null,
+   "dossie": "sistemas/Promo_Hub.md",
+   "papel": "Existem duas coisas diferentes com o nome \"Promo Hub\": (A) o monorepo PROMO-HUB de dez/2025 (abandonado) e",
+   "departamento": "—",
+   "dono_de": []
+  },
+  {
+   "nome": "Tributus (Motor Tributário)",
+   "camada": "Fora do fluxo do pedido (ficha só no dossiê)",
+   "repo": null,
+   "projeto_supabase": null,
+   "projeto_fonte": null,
+   "dossie": "sistemas/Tributus.md",
+   "papel": "Achado principal: o Tributus não virou sistema separado. O que foi planejado como \"Tributus / Motor Tributário\"",
+   "departamento": "—",
+   "dono_de": []
+  },
+  {
+   "nome": "hermes-promo (só identificação — não trabalhar nele, ordem do dono)",
+   "camada": "Fora do fluxo do pedido (ficha só no dossiê)",
+   "repo": "adm01-debug/hermes-promo",
+   "projeto_supabase": null,
+   "projeto_fonte": null,
+   "dossie": "sistemas/hermes-promo.md",
+   "papel": "Ver o dossiê e a Parte 6",
    "departamento": "—",
    "dono_de": []
   },
@@ -385,7 +485,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.1",
-   "fonte": "plano-D9 (26/11, README:236); plano de desligamento do Bitrix (claude-planos-13-Bitrix24.md); plano-D31 (26/11, README:263)"
+   "fonte": "plano-D9 (26/11, README:236); plano de desligamento do Bitrix (claude-planos-13-Bitrix24.md); plano-D31 (26/11, README:263)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-03",
@@ -412,7 +513,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.1",
-   "fonte": "plano-D21 (26/11, README:248)"
+   "fonte": "plano-D21 (26/11, README:248)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-06",
@@ -421,7 +523,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.1",
-   "fonte": "plano-D6 (25/11, README:233)"
+   "fonte": "plano-D6 (25/11, README:233)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-07",
@@ -439,7 +542,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.1",
-   "fonte": "plano-D1 (25/11, README:228)"
+   "fonte": "plano-D1 (25/11, README:228)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-12",
@@ -448,7 +552,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.1",
-   "fonte": "plano-D2 (25/11, README:229)"
+   "fonte": "plano-D2 (25/11, README:229)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-16",
@@ -457,7 +562,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.1",
-   "fonte": "plano-D25 e plano-D26 (README:252–253) e RN-31 (README:308), 26/11"
+   "fonte": "plano-D25 e plano-D26 (README:252–253) e RN-31 (README:308), 26/11",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-17",
@@ -475,7 +581,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.1",
-   "fonte": "plano-D8 (26/11, README:235) + DD-03"
+   "fonte": "plano-D8 (26/11, README:235) + DD-03",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-20",
@@ -484,7 +591,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.1",
-   "fonte": "RN-24 (26/11, README:331); fluxo real do pedido (README:94)"
+   "fonte": "RN-24 (26/11, README:331); fluxo real do pedido (README:94)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-21",
@@ -493,7 +601,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.1",
-   "fonte": "plano-D10 (README:237), RN-01, RN-02 e RN-25 (README:298–299, 332), 26/11; conversa ~/Acervo-IA/conversas/claude/Joaquim995/2026-10/2026-10-26_vendedora-com-vendas-forjadas_8c9694d7.md:1589"
+   "fonte": "plano-D10 (README:237), RN-01, RN-02 e RN-25 (README:298–299, 332), 26/11; conversa ~/Acervo-IA/conversas/claude/Joaquim995/2026-10/2026-10-26_vendedora-com-vendas-forjadas_8c9694d7.md:1589",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-22",
@@ -502,7 +611,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.1",
-   "fonte": "RN-08 (26/11, README:315); tabela de crédito (README:104–113)"
+   "fonte": "RN-08 (26/11, README:315); tabela de crédito (README:104–113)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-25",
@@ -511,7 +621,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.1",
-   "fonte": "plano-D20 (26/11, README:247)"
+   "fonte": "plano-D20 (26/11, README:247)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-34",
@@ -613,6 +724,15 @@
    "fonte": "Mensagem do dono, 06/12/2026"
   },
   {
+   "codigo": "DD-48",
+   "titulo": "2º pagamento (50%) do fabricado: depois da triagem aprovada no Estoki (RN-21; decisão do dono, 06/12/2026: \"o certo é depois da triagem\"). O \"fim da fabricação\" (documentos de Compras de 2024/2025) e o pedido do saldo an…",
+   "status": "decidida",
+   "data": "2026-12-06",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.1",
+   "fonte": "Mensagem do dono, 06/12/2026; fontes/REGRAS-PAGAMENTO-FORNECEDOR.md C1; COB-C3 C3-F15"
+  },
+  {
    "codigo": "DD-88",
    "titulo": "Tarefas, kanban, calendário e robôs por etapa em todos os sistemas. (a) Cada sistema tem um mini módulo de tarefas + kanban + calendário; um gatilho num sistema cria a tarefa do próximo colaborador ou time (ex.: Compras …",
    "status": "decidida",
@@ -673,7 +793,26 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.1",
-   "fonte": "Decisões do dono de fev a nov/2026, citadas em anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md FA-50 (artefato Ti01 2bbf7b4c… de 04/11, lido no backup)"
+   "fonte": "Decisões do dono de fev a nov/2026, citadas em anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md FA-50 (artefato Ti01 2bbf7b4c… de 04/11, lido no backup)",
+   "data_motivo": "sem data na fonte"
+  },
+  {
+   "codigo": "DD-101",
+   "titulo": "Registros de voz do Zapp ficam guardados para sempre (decisão do dono, 06/12/2026): a gravação e o registro de ligação (calls, que já não expiravam — regra do Zapp de 03/11, regras.md §7) e também os comandos de voz dado…",
+   "status": "decidida",
+   "data": "2026-12-06",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.1",
+   "fonte": "Mensagem do dono, 06/12/2026"
+  },
+  {
+   "codigo": "DD-102",
+   "titulo": "Vale do colaborador: o colaborador solicita no dia 14 e o vale é pago no dia 15 (decisão do dono, 06/12/2026; resolve o 12 × 14 do n8n — nem 12 nem 14 para pagamento). Teto: 30% do salário, 1 vale por mês, sem teto extra…",
+   "status": "decidida",
+   "data": "2026-12-06",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.1",
+   "fonte": "Mensagem do dono, 06/12/2026"
   },
   {
    "codigo": "DD-118",
@@ -700,7 +839,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2",
-   "fonte": "O Champions já recebe tudo do pedido; evita mais um sistema. O painel está [A CONSTRUIR] em todos os sistemas"
+   "fonte": "O Champions já recebe tudo do pedido; evita mais um sistema. O painel está [A CONSTRUIR] em todos os sistemas",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-09",
@@ -709,7 +849,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2",
-   "fonte": "Hoje há dois sistemas e nenhum entrega o contratado à admissão. O planejamento também previa um agente de IA de pré-entrevista pelo WhatsApp (nota do currículo, tom por tipo de vaga, cobrança de quem não responde): qualquer que seja a escolha, ele nasce no Fator X (RN-29) e conversa pelo Zapp (COB-C…"
+   "fonte": "Hoje há dois sistemas e nenhum entrega o contratado à admissão. O planejamento também previa um agente de IA de pré-entrevista pelo WhatsApp (nota do currículo, tom por tipo de vaga, cobrança de quem não responde): qualquer que seja a escolha, ele nasce no Fator X (RN-29) e conversa pelo Zapp (COB-C…",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-13",
@@ -718,7 +859,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2",
-   "fonte": "Valor sugerido no plano; precisa do dono. Outras despesas pequenas da operação sem teto: DD-66"
+   "fonte": "Valor sugerido no plano; precisa do dono. Outras despesas pequenas da operação sem teto: DD-66",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-15",
@@ -727,7 +869,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2",
-   "fonte": "Evita dois rastreadores do mesmo e-mail"
+   "fonte": "Evita dois rastreadores do mesmo e-mail",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-19",
@@ -736,7 +879,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2",
-   "fonte": "Sem isso, operação, NF e cobrança ficam paralelas"
+   "fonte": "Sem isso, operação, NF e cobrança ficam paralelas",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-23",
@@ -745,7 +889,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2",
-   "fonte": "Dependências físicas do dono"
+   "fonte": "Dependências físicas do dono",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-24",
@@ -754,7 +899,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2",
-   "fonte": "Evita retrabalho no desligamento"
+   "fonte": "Evita retrabalho no desligamento",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-32",
@@ -763,7 +909,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2",
-   "fonte": "Sem o %, a provisão da DD-21 não tem valor. Premiação de incentivo (fora da comissão): DD-55"
+   "fonte": "Sem o %, a provisão da DD-21 não tem valor. Premiação de incentivo (fora da comissão): DD-55",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-33",
@@ -781,16 +928,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2",
-   "fonte": "Hoje só o caso (1) é regra do dono; os demais são recomendação da engenharia. Sem a lista, cada vendedor decide sozinho quando incomodar o cliente"
-  },
-  {
-   "codigo": "DD-48",
-   "titulo": "Quando pagar o 2º 50% do fabricado: no fim da fabricação (documentos de Compras de 2024/2025) ou depois da triagem aprovada no Estoki (RN-21)?",
-   "status": "decidida",
-   "data": "2026-12-06",
-   "data_regra": "data mais recente citada na linha",
-   "secao": "Parte 10.2",
-   "fonte": "Protege a empresa contra defeito e é o que a DD-43 já diz. Fecha também o conflito DD-29 (10.3). Fonte: fontes/REGRAS-PAGAMENTO-FORNECEDOR.md C1; COB-C3 C3-F15"
+   "fonte": "Hoje só o caso (1) é regra do dono; os demais são recomendação da engenharia. Sem a lista, cada vendedor decide sozinho quando incomodar o cliente",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-49",
@@ -799,7 +938,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2",
-   "fonte": "COB-C3 C3-F15; REGRAS-PAGAMENTO C2"
+   "fonte": "COB-C3 C3-F15; REGRAS-PAGAMENTO C2",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-50",
@@ -808,7 +948,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2",
-   "fonte": "Com a DD-44 a compra para gravação externa também sai só com +2%; sem a RN-13, a perda maior que a gravadora avisa (LTP: até 15–20%) ficaria com a Promo (COB-C3 C3-F01)"
+   "fonte": "Com a DD-44 a compra para gravação externa também sai só com +2%; sem a RN-13, a perda maior que a gravadora avisa (LTP: até 15–20%) ficaria com a Promo (COB-C3 C3-F01)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-51",
@@ -817,7 +958,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2",
-   "fonte": "Mantém a DD-45 e dá resposta ao titular. Pendência jurídica"
+   "fonte": "Mantém a DD-45 e dá resposta ao titular. Pendência jurídica",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-52",
@@ -835,7 +977,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.1",
-   "fonte": "É regra escrita pelo dono e não contradiz a DD-41. COB-C4 C11"
+   "fonte": "É regra escrita pelo dono e não contradiz a DD-41. COB-C4 C11",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-54",
@@ -853,7 +996,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.1",
-   "fonte": "Hoje roda num fluxo do n8n com aviso pelo bot do Bitrix (Parte 8-B). COB-C6 C6-C-04; COB-C4 C02; COB-C2 C2-20; COB-C1 C1-B-09; N8N-N5 §3 e §4 itens 1, 2 e 4"
+   "fonte": "Hoje roda num fluxo do n8n com aviso pelo bot do Bitrix (Parte 8-B). COB-C6 C6-C-04; COB-C4 C02; COB-C2 C2-20; COB-C1 C1-B-09; N8N-N5 §3 e §4 itens 1, 2 e 4",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-56",
@@ -862,7 +1006,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.1",
-   "fonte": "Sem isso, o preço de venda de um fornecedor fica abaixo da margem mínima. COB-C5 C5-GS-01; COB-C3 C3-E-05"
+   "fonte": "Sem isso, o preço de venda de um fornecedor fica abaixo da margem mínima. COB-C5 C5-GS-01; COB-C3 C3-E-05",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-57",
@@ -880,7 +1025,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.1",
-   "fonte": "A Promo vende só para empresas (Parte 1.1). COB-C5 C5-ME-21"
+   "fonte": "A Promo vende só para empresas (Parte 1.1). COB-C5 C5-ME-21",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-59",
@@ -889,7 +1035,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.1",
-   "fonte": "COB-C1 C1-A-14; taxas de urgência da LTP em COB-C3 C3-F01"
+   "fonte": "COB-C1 C1-A-14; taxas de urgência da LTP em COB-C3 C3-F01",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-60",
@@ -898,7 +1045,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.1",
-   "fonte": "Hoje a 88 Brindes tem ~40 itens sem carga ativa e a União tem só uma raspagem sem preço. COB-C5 C5-CT-11"
+   "fonte": "Hoje a 88 Brindes tem ~40 itens sem carga ativa e a União tem só uma raspagem sem preço. COB-C5 C5-CT-11",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-61",
@@ -907,7 +1055,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.1",
-   "fonte": "Hoje todos os 7.994 produtos estão como \"pronta entrega liso\". COB-C5 C5-E1-15"
+   "fonte": "Hoje todos os 7.994 produtos estão como \"pronta entrega liso\". COB-C5 C5-E1-15",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-62",
@@ -916,7 +1065,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.2",
-   "fonte": "Pula a triagem e a Promo perde o direito de reclamar com o fornecedor (peça já personalizada por terceiro). COB-C3 C3-C12"
+   "fonte": "Pula a triagem e a Promo perde o direito de reclamar com o fornecedor (peça já personalizada por terceiro). COB-C3 C3-C12",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-63",
@@ -925,7 +1075,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.2",
-   "fonte": "Junta as duas fontes. COB-C5 C5-E2-12"
+   "fonte": "Junta as duas fontes. COB-C5 C5-E2-12",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-64",
@@ -934,7 +1085,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.2",
-   "fonte": "O custo de manutenção precisa entrar no \"substituir ou manter\" de cada bem. COB-C5 C5-PL-01"
+   "fonte": "O custo de manutenção precisa entrar no \"substituir ou manter\" de cada bem. COB-C5 C5-PL-01",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-65",
@@ -943,7 +1095,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.2",
-   "fonte": "Desenho do dono de 2023–24 para Compras e Artes. COB-C2 C2-10; COB-C1 C1-A-01"
+   "fonte": "Desenho do dono de 2023–24 para Compras e Artes. COB-C2 C2-10; COB-C1 C1-A-01",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-66",
@@ -952,7 +1105,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.2",
-   "fonte": "COB-C1 C1-A-06"
+   "fonte": "COB-C1 C1-A-06",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-67",
@@ -961,7 +1115,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.2",
-   "fonte": "A plano-D26 diz \"o Finance processa\", mas o DP V3 já tem tabelas próprias de adiantamento e consignado: dado em dois bancos, contra a DD-03. COB-C5 C5-ME-06"
+   "fonte": "A plano-D26 diz \"o Finance processa\", mas o DP V3 já tem tabelas próprias de adiantamento e consignado: dado em dois bancos, contra a DD-03. COB-C5 C5-ME-06",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-68",
@@ -970,7 +1125,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.2",
-   "fonte": "COB-C5 C5-E3-18"
+   "fonte": "COB-C5 C5-E3-18",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-69",
@@ -979,7 +1135,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.2",
-   "fonte": "COB-C3 C3-F06"
+   "fonte": "COB-C3 C3-F06",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-70",
@@ -988,7 +1145,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.3",
-   "fonte": "DD-03 (um dono por dado); evita duas portas para o mesmo cadastro"
+   "fonte": "DD-03 (um dono por dado); evita duas portas para o mesmo cadastro",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-71",
@@ -997,7 +1155,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.3",
-   "fonte": "Hoje qualquer atendente que vê a conversa vê tudo. Anexo do Zapp; COB-C5 C5-ME-21"
+   "fonte": "Hoje qualquer atendente que vê a conversa vê tudo. Anexo do Zapp; COB-C5 C5-ME-21",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-72",
@@ -1006,7 +1165,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.3",
-   "fonte": "A DD-45 pede o registro completo; a mídia por referência evita duplicar arquivos (~9 mil mensagens por semana, medidas em 06/12)"
+   "fonte": "A DD-45 pede o registro completo; a mídia por referência evita duplicar arquivos (~9 mil mensagens por semana, medidas em 06/12)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-73",
@@ -1015,7 +1175,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.3",
-   "fonte": "Hoje há duas entradas de WhatsApp no Singu; vai duplicar"
+   "fonte": "Hoje há duas entradas de WhatsApp no Singu; vai duplicar",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-74",
@@ -1024,7 +1185,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.3",
-   "fonte": "Evita reabrir o conflito resolvido na DD-35"
+   "fonte": "Evita reabrir o conflito resolvido na DD-35",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-75",
@@ -1033,7 +1195,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.3",
-   "fonte": "Zapp é o dono de toda comunicação. Tem custo de provedor: precisa do OK do dono. COB-C6 C6-D-09"
+   "fonte": "Zapp é o dono de toda comunicação. Tem custo de provedor: precisa do OK do dono. COB-C6 C6-D-09",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-76",
@@ -1042,7 +1205,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.3",
-   "fonte": "Hoje só há cores livres e 3 logos; Design, Fast e Zapp precisam do mesmo formato"
+   "fonte": "Hoje só há cores livres e 3 logos; Design, Fast e Zapp precisam do mesmo formato",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-77",
@@ -1051,7 +1215,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.3",
-   "fonte": "Hoje são três lugares decidindo quem atende o cliente (Singu, Zapp, Champions)"
+   "fonte": "Hoje são três lugares decidindo quem atende o cliente (Singu, Zapp, Champions)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-78",
@@ -1060,12 +1225,13 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.3",
-   "fonte": "Trocar de sistema sem migrar o número deixa o atendimento sem histórico. Complementa a DD-25. COB-C5 C5-LG-15 e C5-E3-03"
+   "fonte": "Trocar de sistema sem migrar o número deixa o atendimento sem histórico. Complementa a DD-25. COB-C5 C5-LG-15 e C5-E3-03",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-79",
    "titulo": "CSAT e SLA do atendimento: escala da nota e o que conta como atraso",
-   "status": "decidida",
+   "status": "decidida_em_parte",
    "data": "2026-11-03",
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.3",
@@ -1078,7 +1244,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.3",
-   "fonte": "É o 3º conceito para o mesmo nome. COB-C4 M01"
+   "fonte": "É o 3º conceito para o mesmo nome. COB-C4 M01",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-81",
@@ -1087,7 +1254,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.4",
-   "fonte": "Hoje estão só em planilhas e placas. COB-C1 C1-A-21, C1-B-04 e C1-C-04"
+   "fonte": "Hoje estão só em planilhas e placas. COB-C1 C1-A-21, C1-B-04 e C1-C-04",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-82",
@@ -1096,7 +1264,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.4",
-   "fonte": "Decisão de custo. COB-C5 C5-LG-17"
+   "fonte": "Decisão de custo. COB-C5 C5-LG-17",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-83",
@@ -1105,7 +1274,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.4",
-   "fonte": "Ponto sensível. COB-C1 C1-C-19"
+   "fonte": "Ponto sensível. COB-C1 C1-C-19",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-84",
@@ -1114,7 +1284,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.5",
-   "fonte": "São metas desenhadas pelo dono e hoje não estão no manual. COB-C1 C1-A-11 e C1-A-13"
+   "fonte": "São metas desenhadas pelo dono e hoje não estão no manual. COB-C1 C1-A-11 e C1-A-13",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-85",
@@ -1123,7 +1294,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.5",
-   "fonte": "Hoje não tem dono. COB-C1 C1-C-14"
+   "fonte": "Hoje não tem dono. COB-C1 C1-C-14",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-86",
@@ -1132,7 +1304,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.5",
-   "fonte": "Regra fiscal. COB-C3 C3-D13"
+   "fonte": "Regra fiscal. COB-C3 C3-D13",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-87",
@@ -1141,7 +1314,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.5",
-   "fonte": "COB-C1 C1-B-11; COB-C2 C2-32"
+   "fonte": "COB-C1 C1-B-11; COB-C2 C2-32",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-95",
@@ -1150,7 +1324,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.7",
-   "fonte": "No Bitrix todas as SPAs nascem \"abertas\" e o papel Closer vê \"próprios\" no CRM (anexos/GESTAO-DE-ACESSOS.md §2.3 e §6 item 1; fontes/bx2/ACESSOS-TELAS.md §0 itens 1–3)"
+   "fonte": "No Bitrix todas as SPAs nascem \"abertas\" e o papel Closer vê \"próprios\" no CRM (anexos/GESTAO-DE-ACESSOS.md §2.3 e §6 item 1; fontes/bx2/ACESSOS-TELAS.md §0 itens 1–3)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-96",
@@ -1159,7 +1334,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.7",
-   "fonte": "§6 item 2; RN-36 (tudo registrado). Hoje, no Bitrix, o Coord. de Tecnologia e Processos está no papel Administrador do CRM"
+   "fonte": "§6 item 2; RN-36 (tudo registrado). Hoje, no Bitrix, o Coord. de Tecnologia e Processos está no papel Administrador do CRM",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-97",
@@ -1168,7 +1344,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.7",
-   "fonte": "DD-07 (nenhuma informação sai do sistema); §6 item 3. Hoje no Bitrix o papel Colaborador de Tarefas exporta e importa tarefas (ACESSOS-TELAS.md §0 item 6)"
+   "fonte": "DD-07 (nenhuma informação sai do sistema); §6 item 3. Hoje no Bitrix o papel Colaborador de Tarefas exporta e importa tarefas (ACESSOS-TELAS.md §0 item 6)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-98",
@@ -1177,7 +1354,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.7",
-   "fonte": "anexos/GESTAO-DE-ACESSOS.md §0 item 8 (12 contas paradas há mais de 90 dias, 2 nunca entraram) e §6 item 4 (cita 10) — a diferença entre 10 e 12 não foi conferida"
+   "fonte": "anexos/GESTAO-DE-ACESSOS.md §0 item 8 (12 contas paradas há mais de 90 dias, 2 nunca entraram) e §6 item 4 (cita 10) — a diferença entre 10 e 12 não foi conferida",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-119",
@@ -1186,7 +1364,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.7",
-   "fonte": "Evita que a carteira de um vendedor seja mexida por outro. fontes/bx2/ACESSOS-TELAS.md §0 item 2 e §1; anexos/GESTAO-DE-ACESSOS.md §2.6 e §4.10 (\"SDR edita todos = divergência\"); fontes/MUDANCAS-E12.md (linhas 52 e 82)"
+   "fonte": "Evita que a carteira de um vendedor seja mexida por outro. fontes/bx2/ACESSOS-TELAS.md §0 item 2 e §1; anexos/GESTAO-DE-ACESSOS.md §2.6 e §4.10 (\"SDR edita todos = divergência\"); fontes/MUDANCAS-E12.md (linhas 52 e 82)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-99",
@@ -1195,7 +1374,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.7",
-   "fonte": "É mudança de arquitetura (repositório novo e regra única de RLS acesso_pode(...) em todos os bancos). anexos/GESTAO-DE-ACESSOS.md §0 e §4"
+   "fonte": "É mudança de arquitetura (repositório novo e regra única de RLS acesso_pode(...) em todos os bancos). anexos/GESTAO-DE-ACESSOS.md §0 e §4",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-100",
@@ -1204,25 +1384,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.8",
-   "fonte": "Sem prazo o vigia do promo-tarefas não tem o que cobrar. anexos/AUTOMACAO-POR-ETAPA.md §5 item 4 e riscos (\"Design, Fast e Estoki sem rotina agendada\")"
-  },
-  {
-   "codigo": "DD-101",
-   "titulo": "Registros de voz do Zapp ficam para sempre? A gravação de chamada (tabela calls) já não expira (regra do Zapp de 03/11, regras.md §7) e a DD-45 guarda toda ligação. Mas os comandos de voz dados ao copiloto do Zapp (voice…",
-   "status": "pendente",
-   "data": null,
-   "data_regra": "data mais recente citada na linha",
-   "secao": "Parte 10.2.9",
-   "fonte": "Evita guardar para sempre áudio interno sem valor e não perde nada do cliente"
-  },
-  {
-   "codigo": "DD-102",
-   "titulo": "Vale do colaborador: dia e teto. Dia: o n8n pergunta no dia 14 às 08h, com lembretes às 13h e 17h (fluxo ativo VALE RH - Disparo Dia 14), mas o fluxo que responde no chat só aceita o dia 12 (inativo; fontes/n8n/N8N-N3.md…",
-   "status": "pendente",
-   "data": "2026-12-06",
-   "data_regra": "data mais recente citada na linha",
-   "secao": "Parte 10.2.9",
-   "fonte": "Fecha a divergência 12 × 14 e o \"sem teto\" do legado. Cartão RB-178"
+   "fonte": "Sem prazo o vigia do promo-tarefas não tem o que cobrar. anexos/AUTOMACAO-POR-ETAPA.md §5 item 4 e riscos (\"Design, Fast e Estoki sem rotina agendada\")",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-103",
@@ -1231,7 +1394,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.9",
-   "fonte": "Esforço dobrado e vendedor sem saber onde ligar. fontes/conversas/ANALISE-K3.md K3-11; anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md §6 bloco 6 item 8"
+   "fonte": "Esforço dobrado e vendedor sem saber onde ligar. fontes/conversas/ANALISE-K3.md K3-11; anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md §6 bloco 6 item 8",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-104",
@@ -1240,7 +1404,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.9",
-   "fonte": "Risco de bloqueio da conta e risco jurídico. fontes/n8n/N8N-N5.md §1 item 5 e §4 item 5; N8N-N3.md 188, 222, 225; anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md §6 bloco 6 item 4"
+   "fonte": "Risco de bloqueio da conta e risco jurídico. fontes/n8n/N8N-N5.md §1 item 5 e §4 item 5; N8N-N3.md 188, 222, 225; anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md §6 bloco 6 item 4",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-105",
@@ -1249,7 +1414,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.10",
-   "fonte": "Decisão de custo. FA-02, FA-05"
+   "fonte": "Decisão de custo. FA-02, FA-05",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-106",
@@ -1258,13 +1424,14 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.10",
-   "fonte": "Risco de autuação e de glosa. FA-11"
+   "fonte": "Risco de autuação e de glosa. FA-11",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-107",
-   "titulo": "WhatsApp num fio só: número reserva pareado; roteiro para bloqueio da Meta; número oficial da Meta para marketing; reconfirmar \"todos aptos\" (campanha a ~55 mil contatos pelo único número do atendimento — o manual ainda …",
+   "titulo": "WhatsApp num fio só: o WhatsApp está parado desde 05/12/2026 17:36 (nenhuma mensagem gravada depois disso; Parte 9.8, item 2); número reserva pareado; roteiro para bloqueio da Meta; número oficial da Meta para marketing;…",
    "status": "pendente",
-   "data": null,
+   "data": "2026-12-05",
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.10",
    "fonte": "Em 06/12 o Zapp gravou 0 mensagens; a empresa depende de 1 número, 1 servidor, 1 chave e 1 pessoa. FA-53, FA-46, FA-47, FA-52"
@@ -1276,7 +1443,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.10",
-   "fonte": "Pedido de titular atendido de forma ilegal ou contra o dono. FA-48; DD-51"
+   "fonte": "Pedido de titular atendido de forma ilegal ou contra o dono. FA-48; DD-51",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-109",
@@ -1285,7 +1453,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.10",
-   "fonte": "O mesmo dado com vários donos gera números diferentes e retrabalho. FA-14"
+   "fonte": "O mesmo dado com vários donos gera números diferentes e retrabalho. FA-14",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-110",
@@ -1294,7 +1463,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.10",
-   "fonte": "O manual descartava o que a operação faz. FA-51"
+   "fonte": "O manual descartava o que a operação faz. FA-51",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-111",
@@ -1303,7 +1473,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.10",
-   "fonte": "Conflito do próprio dono. FA-50; DD-53"
+   "fonte": "Conflito do próprio dono. FA-50; DD-53",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-112",
@@ -1312,7 +1483,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.10",
-   "fonte": "Sem regra, o custo por pedido fica errado. FA-12"
+   "fonte": "Sem regra, o custo por pedido fica errado. FA-12",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-113",
@@ -1330,7 +1502,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.10",
-   "fonte": "Agente pode retomar uma decisão morta. FA-52"
+   "fonte": "Agente pode retomar uma decisão morta. FA-52",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-115",
@@ -1339,7 +1512,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.10",
-   "fonte": "Zapp_Web_V2/docs/contexto/regras/manual/regras.md §8 e §9"
+   "fonte": "Zapp_Web_V2/docs/contexto/regras/manual/regras.md §8 e §9",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-116",
@@ -1348,7 +1522,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.10",
-   "fonte": "Dado que só existe no legado se perde no corte. FA-16, FA-26, FA-31, FA-17; DD-90 (exceção 2)"
+   "fonte": "Dado que só existe no legado se perde no corte. FA-16, FA-26, FA-31, FA-17; DD-90 (exceção 2)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-117",
@@ -1357,16 +1532,48 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.10",
-   "fonte": "Pontos únicos de falha e fila parada. FA-33, FA-39, FA-43, FA-55; §6 bloco 6 item 11"
+   "fonte": "Pontos únicos de falha e fila parada. FA-33, FA-39, FA-43, FA-55; §6 bloco 6 item 11",
+   "data_motivo": "sem data na fonte"
+  },
+  {
+   "codigo": "DD-121",
+   "titulo": "Quem ocupa cada papel da alçada de pagamento na Finance #772: analista financeiro = Clarkson Gabriel (aprova até R$ 5.000) e coordenadora financeira = Danila Silva (aprova acima de R$ 5.000). No Bitrix os cargos cadastra…",
+   "status": "pendente",
+   "data": null,
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.11",
+   "fonte": "DD-43; anexos/AUTOMACAO-POR-ETAPA.md §2.2 (T8)",
+   "data_motivo": "sem data na fonte",
+   "tipo": "acao_do_dono"
+  },
+  {
+   "codigo": "DD-122",
+   "titulo": "Aprovar por lote as PRs com migration que aguardam o dono (conferido com gh em 06/12/2026 23:31 UTC): Finance #768, #772, #776 e #777; Supply #865; DP #1038, #1045 e #1051; Singu #561, #562 e #569; Champions #1079",
+   "status": "pendente",
+   "data": "2026-12-06",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.11",
+   "fonte": "Regra do dono: DDL e migration em produção só com ele; LEIA-PRIMEIRO-AGENTES-IA.md §5; Parte 9.7",
+   "tipo": "acao_do_dono"
+  },
+  {
+   "codigo": "DD-123",
+   "titulo": "Gifts #4529 (orçamento chega ao Champions com itens e vira pedido): conferir que o segredo QUOTE_SYNC_API_KEY do Gifts é o mesmo do Champions e preencher o mapa external_seller_map (vendedor do Gifts → vendedor do Champi…",
+   "status": "pendente",
+   "data": "2026-12-06",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.11",
+   "fonte": "Corpo da #4529 (linhas 14 e 33–34). A #4523, que ela substitui, foi fechada em 06/12/2026 23:23 UTC, com o conteúdo guardado nas tags arquivo/2026-12-06/claude-fix-champions-url-261206-1830 e arquivo/2026-12-06/pr4523-head-final",
+   "tipo": "acao_do_dono"
   },
   {
    "codigo": "DD-11",
    "titulo": "Destino da O.S. fechada",
-   "status": "decidida",
+   "status": "conflito_pendente",
    "data": "2026-12-06",
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.3",
-   "fonte": "Lado A — ambos, conforme o destino da gravação. Religar o envio ao Supply só para gravação externa e fabricado, com o campo \"destino da produção\" na O.S. Sem isso, a O.S. de fabricado e de gravação terceirizada não chega a quem produz"
+   "fonte": "Lado A — ambos, conforme o destino da gravação: gravação interna → Fast; gravação externa e fabricado → Supply; o Design guarda a O.S. fechada e a envia a quem executa. Religar o envio ao Supply só para gravação externa e fabricado (RB-068), com o campo \"destino da produção\" na O.S. Sem isso, a O.S.…"
   },
   {
    "codigo": "DD-26",
@@ -1393,7 +1600,8 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.3",
-   "fonte": "Lado A (50%): é a regra mais recente e expressa. Os 30% ficam como histórico. Cliente com restrição já cai na RN-09 (só pagamento antecipado)"
+   "fonte": "Lado A (50%): é a regra mais recente e expressa. Os 30% ficam como histórico. Cliente com restrição já cai na RN-09 (só pagamento antecipado)",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-29",
@@ -1402,7 +1610,7 @@
    "data": "2026-12-06",
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.3",
-   "fonte": "Lado A (RN-21): protege a empresa contra defeito. Quando o fabricante só libera a coleta com o saldo pago, o Coordenador de Compras registra a exceção e a diretoria aprova. Pergunta formal ao dono: DD-48"
+   "fonte": "Lado A (RN-21): protege a empresa contra defeito. Quando o fabricante só libera a coleta com o saldo pago, o Coordenador de Compras registra a exceção e a diretoria aprova. Decidido pelo dono na DD-48 (06/12/2026: depois da triagem)"
   },
   {
    "codigo": "DD-30",
@@ -1416,7 +1624,7 @@
   {
    "codigo": "DD-35",
    "titulo": "Dono do e-mail (Gmail) — resolvido a favor da DD-03",
-   "status": "conflito_pendente",
+   "status": "decidida",
    "data": "2026-12-06",
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.3",
@@ -1425,7 +1633,7 @@
   {
    "codigo": "DD-36",
    "titulo": "Dono do cadastro de transportadoras — resolvido a favor da DD-03",
-   "status": "conflito_pendente",
+   "status": "decidida",
    "data": "2026-12-06",
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.3",
@@ -1441,9 +1649,27 @@
    "fonte": "Manter a RN-02 (decisão expressa e mais recente), com 3 travas que fecham a brecha sem mudar a regra: (1) só fica firme se a formalização veio do e-mail corporativo de um contato que já estava no Singu antes do pedido (RN-24); (2) só fica firme se o Financeiro aprovou o pedido; (3) pedido sem compra…"
   },
   {
+   "codigo": "DD-124",
+   "titulo": "Envio da proposta por e-mail",
+   "status": "conflito_pendente",
+   "data": "2026-12-06",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.3",
+   "fonte": "O Zapp é a tela que envia; o e-mail sai pela conta Gmail corporativa do vendedor, integrada ao Zapp, e o Fuxico rastreia (abriu/clicou) e registra no Singu. O dono confirma"
+  },
+  {
+   "codigo": "DD-125",
+   "titulo": "Teto do rodízio da carteira",
+   "status": "conflito_pendente",
+   "data": "2026-12-06",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.3",
+   "fonte": "100 por semana, por closer (cabe nos dois textos e no que o #561 já faz). O dono confirma"
+  },
+  {
    "codigo": "DD-14",
    "titulo": "Resolvido pela DD-45: guarda para sempre; a purga foi desligada por decisão do dono (Z-D1 do anexo do Zapp, decidida). A regra vale para mensagens, mídia e contatos, não para logs técnicos; a auditoria fica guardada sem …",
-   "status": "conflito_pendente",
+   "status": "decidida",
    "data": "2026-12-06",
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.3.1",
@@ -1459,7 +1685,7 @@
    "cartoes": [
     "RB-001"
    ],
-   "fonte": "anexos/PLANO-REPLICACAO-BITRIX.md §4; aprovada pelo dono em 06/12/2026 (fontes/BRIEF-EXECUCAO.md)"
+   "fonte": "anexos/PLANO-REPLICACAO-BITRIX.md §4; aprovada pelo dono em 06/12/2026 (registro: BRIEF-EXECUCAO.md)"
   },
   {
    "codigo": "DEC-02",
@@ -1471,7 +1697,7 @@
    "cartoes": [
     "RB-005"
    ],
-   "fonte": "anexos/PLANO-REPLICACAO-BITRIX.md §4; aprovada pelo dono em 06/12/2026 (fontes/BRIEF-EXECUCAO.md)"
+   "fonte": "anexos/PLANO-REPLICACAO-BITRIX.md §4; aprovada pelo dono em 06/12/2026 (registro: BRIEF-EXECUCAO.md)"
   },
   {
    "codigo": "DEC-03",
@@ -1485,7 +1711,7 @@
     "RB-021",
     "RB-130"
    ],
-   "fonte": "anexos/PLANO-REPLICACAO-BITRIX.md §4; aprovada pelo dono em 06/12/2026 (fontes/BRIEF-EXECUCAO.md)"
+   "fonte": "anexos/PLANO-REPLICACAO-BITRIX.md §4; aprovada pelo dono em 06/12/2026 (registro: BRIEF-EXECUCAO.md)"
   },
   {
    "codigo": "DEC-04",
@@ -1498,20 +1724,20 @@
     "RB-132",
     "RB-133"
    ],
-   "fonte": "anexos/PLANO-REPLICACAO-BITRIX.md §4; aprovada pelo dono em 06/12/2026 (fontes/BRIEF-EXECUCAO.md)"
+   "fonte": "anexos/PLANO-REPLICACAO-BITRIX.md §4; aprovada pelo dono em 06/12/2026 (registro: BRIEF-EXECUCAO.md)"
   },
   {
    "codigo": "DEC-05",
-   "titulo": "Destino da O.S. fechada (DD-11)",
+   "titulo": "Cópia da O.S. fechada guardada no Promo Design (aprovada). O destino da O.S. (interna → Fast; externa e fabricado → Supply) NÃO foi decidido: é a DD-11, pendente",
    "status": "decidida",
    "data": "2026-12-06",
    "secao": "Parte 10.1/10.3",
-   "recomendacao": "Gravação interna → Fast; externa e fabricado → Supply",
+   "recomendacao": "— (aprovada como está)",
    "cartoes": [
-    "RB-068",
     "RB-076"
    ],
-   "fonte": "anexos/PLANO-REPLICACAO-BITRIX.md §4; aprovada pelo dono em 06/12/2026 (fontes/BRIEF-EXECUCAO.md)"
+   "fonte": "anexos/PLANO-REPLICACAO-BITRIX.md §4; aprovada pelo dono em 06/12/2026 (registro: BRIEF-EXECUCAO.md)",
+   "nota": "Os cartões RB-068 e RB-076 seguem travados pela DD-11"
   },
   {
    "codigo": "DEC-06",
@@ -1711,13 +1937,22 @@
    "repo_sigla": "PT",
    "tamanho": "G",
    "onda": 0,
-   "o_que": "Criar o repositório-fonte promo-tarefas a partir do Tarefas do Zapp (WorkItem): ZA:src/components/tasks/board/TasksBoardMode.tsx:1, ZA:src/hooks/tasks/workItemMachine.ts, ZA:src/hooks/tasks/workItem.t…",
+   "o_que": "Feito: promo-tarefas #1, mesclada 06/12/2026 22:39 UTC. Criar o repositório-fonte promo-tarefas a partir do Tarefas do Zapp (WorkItem): ZA:src/components/tasks/board/TasksBoardMode.tsx:1, ZA:src/hooks…",
    "chama_o_dono": true,
    "flags_dono": [
     "DEC-01"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [
+    {
+     "pr": "promo-tarefas #1",
+     "url": "https://github.com/adm01-debug/promo-tarefas/pull/1",
+     "estado": "mesclada",
+     "parcial": false
+    }
+   ],
+   "estado": "mesclado"
   },
   {
    "id": "RB-002",
@@ -1730,54 +1965,83 @@
    "depende": [
     "RB-001"
    ],
-   "depende_texto": "RB-001"
+   "depende_texto": "RB-001",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-003",
    "repo_sigla": "PT",
    "tamanho": "G",
    "onda": 0,
-   "o_que": "Migration-modelo (tarefas, tarefa_quadros, tarefa_colunas, tarefa_checklist, tarefa_comentarios, tarefa_anexos, tarefa_eventos, regras_tarefa, tarefa_inbox) com GRANT + RLS + policy juntos; Edge taref…",
+   "o_que": "Feito: promo-tarefas #2, mesclada 06/12/2026 22:49 UTC (migration-modelo; cada sistema aplica a sua cópia na PR de adoção). Migration-modelo (tarefas, tarefa_quadros, tarefa_colunas, tarefa_checklist,…",
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [
     "RB-001"
    ],
-   "depende_texto": "RB-001"
+   "depende_texto": "RB-001",
+   "prs": [
+    {
+     "pr": "promo-tarefas #2",
+     "url": "https://github.com/adm01-debug/promo-tarefas/pull/2",
+     "estado": "mesclada",
+     "parcial": false
+    }
+   ],
+   "estado": "mesclado"
   },
   {
    "id": "RB-004",
    "repo_sigla": "PT",
    "tamanho": "M",
    "onda": 0,
-   "o_que": "Kit de eventos copiado por versão junto do promo-tarefas: tabela outbox + despachante assinado + recebedor (inbox), a partir do que já funciona: CH:supabase/migrations/20261208530000_webhook_outbox_ge…",
+   "o_que": "Feito: promo-tarefas #3, mesclada 06/12/2026 22:55 UTC. Kit de eventos copiado por versão junto do promo-tarefas: tabela outbox + despachante assinado + recebedor (inbox), a partir do que já funciona:…",
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [
     "RB-003"
    ],
-   "depende_texto": "RB-003"
+   "depende_texto": "RB-003",
+   "prs": [
+    {
+     "pr": "promo-tarefas #3",
+     "url": "https://github.com/adm01-debug/promo-tarefas/pull/3",
+     "estado": "mesclada",
+     "parcial": false
+    }
+   ],
+   "estado": "mesclado"
   },
   {
    "id": "RB-005",
    "repo_sigla": "DP",
    "tamanho": "M",
    "onda": 0,
-   "o_que": "Feriados e horas úteis com uma fonte só: expor feriados (DP:supabase/migrations/20251216170303_…sql:71) e eh_dia_util_br() (DP:supabase/migrations/20261111000000_ferias_art145_antecipacao_oj123.sql:39…",
+   "o_que": "Em andamento: DP #1045 (aberta, aguarda o dono). Feriados e horas úteis com uma fonte só: expor feriados (DP:supabase/migrations/20251216170303_…sql:71) e eh_dia_util_br() (DP:supabase/migrations/2026…",
    "chama_o_dono": true,
    "flags_dono": [
     "DDL",
     "DEC-02"
    ],
    "depende": [],
-   "depende_texto": "— · DP #1038 (42 migrations aguardando) vai antes"
+   "depende_texto": "— · DP #1038 (42 migrations aguardando) vai antes",
+   "prs": [
+    {
+     "pr": "Departamento_Pessoal_V3 #1045",
+     "url": "https://github.com/adm01-debug/Departamento_Pessoal_V3/pull/1045",
+     "estado": "aberta",
+     "parcial": false
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-006",
    "repo_sigla": "DP",
    "tamanho": "M",
    "onda": 0,
-   "o_que": "Fila de saída de colaborador (evento #39 colaborador.criado/atualizado/desligado) + leitura assinada de colaborador, cargo e departamento (V4-14), reaproveitando disparo-webhooks (existe, sem assinant…",
+   "o_que": "Em andamento: DP #1051 (aberta, aguarda o dono). Fila de saída de colaborador (evento #39 colaborador.criado/atualizado/desligado) + leitura assinada de colaborador, cargo e departamento (V4-14), reap…",
    "chama_o_dono": true,
    "flags_dono": [
     "DDL"
@@ -1785,27 +2049,52 @@
    "depende": [
     "RB-004"
    ],
-   "depende_texto": "RB-004 · Hello #636 e Estoki #694 já leem o DP: alinhar o contrato"
+   "depende_texto": "RB-004 · Hello #636 e Estoki #694 já leem o DP: alinhar o contrato",
+   "prs": [
+    {
+     "pr": "Departamento_Pessoal_V3 #1051",
+     "url": "https://github.com/adm01-debug/Departamento_Pessoal_V3/pull/1051",
+     "estado": "aberta",
+     "parcial": false
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-007",
    "repo_sigla": "ZA",
    "tamanho": "M",
    "onda": 0,
-   "o_que": "O Zapp passa a usar a cópia src/vendor/promo-tarefas/ no lugar de src/components/tasks/, sem mudar comportamento",
+   "o_que": "Em execução: worktree rb007 (branch claude/feat-adota-promo-tarefas-261206-1956), sem PR em 06/12 23:32 UTC. O Zapp passa a usar a cópia src/vendor/promo-tarefas/ no lugar de src/components/tasks/, se…",
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [
     "RB-003"
    ],
-   "depende_texto": "RB-003 · 52 PRs abertas no Zapp: conferir que nenhuma toca src/components/tasks"
+   "depende_texto": "RB-003 · 52 PRs abertas no Zapp: conferir que nenhuma toca src/components/tasks",
+   "prs": [
+    {
+     "pr": "promo-tarefas #4",
+     "url": "https://github.com/adm01-debug/promo-tarefas/pull/4",
+     "estado": "mesclada",
+     "parcial": true
+    },
+    {
+     "pr": null,
+     "url": null,
+     "estado": "em_execucao",
+     "parcial": false,
+     "nota": "Zapp_Web_V2 — worktree ~/projetos/_worktrees/Zapp_Web_V2/rb007, branch claude/feat-adota-promo-tarefas-261206-1956"
+    }
+   ],
+   "estado": "mesclado_em_parte"
   },
   {
    "id": "RB-008",
    "repo_sigla": "SU",
    "tamanho": "G",
    "onda": 1,
-   "o_que": "O Supply deixa de pagar: tirar markAsPaid e approvePagamento (SU:src/hooks/usePagamentos.ts:221-239, aprova com o próprio usuário e marca pago) e trocar o gatilho auto_create_pagamento_on_delivery (SU…",
+   "o_que": "Em andamento: Supply #865 (aberta, lote Supply onda 1). O Supply deixa de pagar: tirar markAsPaid e approvePagamento (SU:src/hooks/usePagamentos.ts:221-239, aprova com o próprio usuário e marca pago) …",
    "chama_o_dono": true,
    "flags_dono": [
     "DDL"
@@ -1813,14 +2102,29 @@
    "depende": [
     "RB-004"
    ],
-   "depende_texto": "RB-004"
+   "depende_texto": "RB-004",
+   "prs": [
+    {
+     "pr": "Promo_Finance_V2 #777",
+     "url": "https://github.com/adm01-debug/Promo_Finance_V2/pull/777",
+     "estado": "aberta",
+     "parcial": true
+    },
+    {
+     "pr": "Promo_Supply_V2 #865",
+     "url": "https://github.com/adm01-debug/Promo_Supply_V2/pull/865",
+     "estado": "aberta",
+     "parcial": false
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-009",
    "repo_sigla": "FI",
    "tamanho": "G",
    "onda": 1,
-   "o_que": "O Finance recebe pagamento.solicitado (inbox assinada) e cria a conta a pagar ligada à OC e à parcela, com o gatilho de liberação de cada parcela; abate crédito do fornecedor (hoje no Supply: SU:supab…",
+   "o_que": "Em andamento: Finance #777 (aberta, lote Finance onda 1). O Finance recebe pagamento.solicitado (inbox assinada) e cria a conta a pagar ligada à OC e à parcela, com o gatilho de liberação de cada parc…",
    "chama_o_dono": true,
    "flags_dono": [
     "DDL"
@@ -1828,7 +2132,16 @@
    "depende": [
     "RB-008"
    ],
-   "depende_texto": "RB-008 · Finance #768 (7 migrations de produção) entra antes"
+   "depende_texto": "RB-008 · Finance #768 (7 migrations de produção) entra antes",
+   "prs": [
+    {
+     "pr": "Promo_Finance_V2 #777",
+     "url": "https://github.com/adm01-debug/Promo_Finance_V2/pull/777",
+     "estado": "aberta",
+     "parcial": false
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-010",
@@ -1843,7 +2156,16 @@
    "depende": [
     "RB-009"
    ],
-   "depende_texto": "RB-009"
+   "depende_texto": "RB-009",
+   "prs": [
+    {
+     "pr": "Promo_Finance_V2 #772",
+     "url": "https://github.com/adm01-debug/Promo_Finance_V2/pull/772",
+     "estado": "aberta",
+     "parcial": true
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-011",
@@ -1858,7 +2180,9 @@
    "depende": [
     "RB-009"
    ],
-   "depende_texto": "RB-009"
+   "depende_texto": "RB-009",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-012",
@@ -1874,7 +2198,9 @@
     "RB-004",
     "RB-009"
    ],
-   "depende_texto": "RB-009, RB-004"
+   "depende_texto": "RB-009, RB-004",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-013",
@@ -1890,7 +2216,9 @@
     "RB-012",
     "RB-025"
    ],
-   "depende_texto": "RB-012, RB-025"
+   "depende_texto": "RB-012, RB-025",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-014",
@@ -1905,14 +2233,23 @@
    "depende": [
     "RB-004"
    ],
-   "depende_texto": "RB-004 · Singu #554 e #552 abertas: alinhar"
+   "depende_texto": "RB-004 · Singu #554 e #552 abertas: alinhar",
+   "prs": [
+    {
+     "pr": "Singu_V2 #569",
+     "url": "https://github.com/adm01-debug/Singu_V2/pull/569",
+     "estado": "aberta",
+     "parcial": true
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-015",
    "repo_sigla": "SI",
    "tamanho": "G",
    "onda": 1,
-   "o_que": "Chave PIX do fornecedor na ficha do Singu: tabela de chaves com titular = CNPJ do fornecedor, histórico de troca, espera de 24 h, videochamada gravada anexada (Storage do Singu), estados (cadastrada, …",
+   "o_que": "Em andamento: Singu #569 (aberta, lote Singu onda 1). Chave PIX do fornecedor na ficha do Singu: tabela de chaves com titular = CNPJ do fornecedor, histórico de troca, espera de 24 h, videochamada gra…",
    "chama_o_dono": true,
    "flags_dono": [
     "DDL"
@@ -1920,7 +2257,16 @@
    "depende": [
     "RB-014"
    ],
-   "depende_texto": "RB-014"
+   "depende_texto": "RB-014",
+   "prs": [
+    {
+     "pr": "Singu_V2 #569",
+     "url": "https://github.com/adm01-debug/Singu_V2/pull/569",
+     "estado": "aberta",
+     "parcial": false
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-016",
@@ -1936,7 +2282,16 @@
     "RB-010",
     "RB-015"
    ],
-   "depende_texto": "RB-015, RB-010"
+   "depende_texto": "RB-015, RB-010",
+   "prs": [
+    {
+     "pr": "Promo_Finance_V2 #772",
+     "url": "https://github.com/adm01-debug/Promo_Finance_V2/pull/772",
+     "estado": "aberta",
+     "parcial": true
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-228",
@@ -1950,7 +2305,9 @@
     "RB-010",
     "RB-016"
    ],
-   "depende_texto": "Finance #772 mergeada e migration aplicada (dono), Finance #750, RB-010, RB-016"
+   "depende_texto": "Finance #772 mergeada e migration aplicada (dono), Finance #750, RB-010, RB-016",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-017",
@@ -1963,7 +2320,9 @@
    "depende": [
     "RB-009"
    ],
-   "depende_texto": "RB-009"
+   "depende_texto": "RB-009",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-018",
@@ -1978,7 +2337,9 @@
     "DEC-03"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-019",
@@ -1991,7 +2352,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-020",
@@ -2008,7 +2371,9 @@
     "RB-002",
     "RB-025"
    ],
-   "depende_texto": "RB-002, RB-025"
+   "depende_texto": "RB-002, RB-025",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-021",
@@ -2024,7 +2389,9 @@
    "depende": [
     "RB-008"
    ],
-   "depende_texto": "RB-008"
+   "depende_texto": "RB-008",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-022",
@@ -2037,7 +2404,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-023",
@@ -2050,7 +2419,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "— · CH #1079 mexe em outra função"
+   "depende_texto": "— · CH #1079 mexe em outra função",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-024",
@@ -2068,7 +2439,16 @@
     "RB-016",
     "RB-218"
    ],
-   "depende_texto": "RB-003, RB-009, RB-016, RB-218"
+   "depende_texto": "RB-003, RB-009, RB-016, RB-218",
+   "prs": [
+    {
+     "pr": "Promo_Finance_V2 #777",
+     "url": "https://github.com/adm01-debug/Promo_Finance_V2/pull/777",
+     "estado": "aberta",
+     "parcial": true
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-025",
@@ -2083,7 +2463,9 @@
    "depende": [
     "RB-003"
    ],
-   "depende_texto": "RB-003"
+   "depende_texto": "RB-003",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-026",
@@ -2099,7 +2481,9 @@
     "RB-007",
     "RB-024"
    ],
-   "depende_texto": "RB-007, RB-024"
+   "depende_texto": "RB-007, RB-024",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-027",
@@ -2115,7 +2499,9 @@
    "depende": [
     "RB-014"
    ],
-   "depende_texto": "RB-014"
+   "depende_texto": "RB-014",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-028",
@@ -2132,7 +2518,9 @@
     "RB-027",
     "RB-049"
    ],
-   "depende_texto": "RB-027, RB-049, RB-005"
+   "depende_texto": "RB-027, RB-049, RB-005",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-029",
@@ -2147,7 +2535,9 @@
    "depende": [
     "RB-027"
    ],
-   "depende_texto": "RB-027 · Hello #636"
+   "depende_texto": "RB-027 · Hello #636",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-030",
@@ -2161,7 +2551,9 @@
     "DEC-17"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-031",
@@ -2176,7 +2568,9 @@
    "depende": [
     "RB-027"
    ],
-   "depende_texto": "RB-027 · Zapp #3663 desliga o crm.lead.add (não duplicar)"
+   "depende_texto": "RB-027 · Zapp #3663 desliga o crm.lead.add (não duplicar)",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-032",
@@ -2189,7 +2583,9 @@
    "depende": [
     "RB-027"
    ],
-   "depende_texto": "RB-027"
+   "depende_texto": "RB-027",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-033",
@@ -2200,20 +2596,38 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": "Gifts #4529"
+   "depende_texto": "Gifts #4529",
+   "prs": [
+    {
+     "pr": "Promo_Gifts_V4 #4529",
+     "url": "https://github.com/adm01-debug/Promo_Gifts_V4/pull/4529",
+     "estado": "aberta",
+     "parcial": false
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-034",
    "repo_sigla": "GI",
    "tamanho": "M",
    "onda": 2,
-   "o_que": "Validade de 7 dias sem cair para 30 (GI:src/hooks/quotes/useQuoteBuilderState.helpers.ts:516; modelo padrão 30 em GI:src/hooks/quotes/useQuoteTemplates.ts:36,222) e desconto padrão 15% (GI:supabase/mi…",
+   "o_que": "Em andamento: Gifts #4537 (aberta). Validade de 7 dias sem cair para 30 (GI:src/hooks/quotes/useQuoteBuilderState.helpers.ts:516; modelo padrão 30 em GI:src/hooks/quotes/useQuoteTemplates.ts:36,222) e…",
    "chama_o_dono": true,
    "flags_dono": [
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "— · Gifts #4492 e #4519 mexem na validade: conferir antes; se cobrirem, o cartão fica só com o desconto"
+   "depende_texto": "— · Gifts #4492 e #4519 mexem na validade: conferir antes; se cobrirem, o cartão fica só com o desconto",
+   "prs": [
+    {
+     "pr": "Promo_Gifts_V4 #4537",
+     "url": "https://github.com/adm01-debug/Promo_Gifts_V4/pull/4537",
+     "estado": "aberta",
+     "parcial": true
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-035",
@@ -2229,7 +2643,9 @@
    "depende": [
     "RB-005"
    ],
-   "depende_texto": "RB-005"
+   "depende_texto": "RB-005",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-036",
@@ -2242,7 +2658,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-037",
@@ -2255,7 +2673,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-038",
@@ -2268,7 +2688,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-039",
@@ -2281,7 +2703,9 @@
     "$"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-040",
@@ -2296,7 +2720,9 @@
    "depende": [
     "RB-073"
    ],
-   "depende_texto": "RB-073 (envio pelo Zapp) para a lista de transmissão"
+   "depende_texto": "RB-073 (envio pelo Zapp) para a lista de transmissão",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-041",
@@ -2309,20 +2735,31 @@
    "depende": [
     "RB-040"
    ],
-   "depende_texto": "RB-040"
+   "depende_texto": "RB-040",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-042",
    "repo_sigla": "CH",
    "tamanho": "P",
    "onda": 2,
-   "o_que": "Motivo de perda do dono (Valor, Prazo, Atendimento, Desistiu da compra) e obrigatório no /pipeline e no \"Rejeitar\" (CH:src/components/pipeline/motivoDePerda.ts:38-48; rejection_reason livre em CH:supa…",
+   "o_que": "Em andamento: Champions #1081 (aberta). Motivo de perda do dono (Valor, Prazo, Atendimento, Desistiu da compra) e obrigatório no /pipeline e no \"Rejeitar\" (CH:src/components/pipeline/motivoDePerda.ts:…",
    "chama_o_dono": true,
    "flags_dono": [
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [
+    {
+     "pr": "Promo_Champions_V2.1 #1081",
+     "url": "https://github.com/adm01-debug/Promo_Champions_V2.1/pull/1081",
+     "estado": "aberta",
+     "parcial": false
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-043",
@@ -2338,7 +2775,9 @@
    "depende": [
     "RB-035"
    ],
-   "depende_texto": "RB-035 · CH #1076 mexe no follow-up: rebase depois"
+   "depende_texto": "RB-035 · CH #1076 mexe no follow-up: rebase depois",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-044",
@@ -2353,7 +2792,9 @@
    "depende": [
     "RB-043"
    ],
-   "depende_texto": "RB-043"
+   "depende_texto": "RB-043",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-045",
@@ -2368,7 +2809,9 @@
    "depende": [
     "RB-014"
    ],
-   "depende_texto": "RB-014 · Singu #554"
+   "depende_texto": "RB-014 · Singu #554",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-046",
@@ -2383,7 +2826,9 @@
    "depende": [
     "RB-045"
    ],
-   "depende_texto": "RB-045"
+   "depende_texto": "RB-045",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-047",
@@ -2396,7 +2841,9 @@
    "depende": [
     "RB-048"
    ],
-   "depende_texto": "RB-048"
+   "depende_texto": "RB-048",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-048",
@@ -2411,7 +2858,9 @@
    "depende": [
     "RB-004"
    ],
-   "depende_texto": "RB-004"
+   "depende_texto": "RB-004",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-049",
@@ -2426,7 +2875,9 @@
    "depende": [
     "RB-003"
    ],
-   "depende_texto": "RB-003"
+   "depende_texto": "RB-003",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-050",
@@ -2439,7 +2890,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "— · Singu #557 (rodízio) em andamento: não mexer no rodízio"
+   "depende_texto": "— · Singu #557 (rodízio) em andamento: não mexer no rodízio",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-051",
@@ -2454,7 +2907,9 @@
     "$"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-052",
@@ -2467,7 +2922,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-223",
@@ -2483,7 +2940,9 @@
     "RB-003",
     "RB-218"
    ],
-   "depende_texto": "RB-003, RB-218"
+   "depende_texto": "RB-003, RB-218",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-224",
@@ -2499,7 +2958,9 @@
     "RB-003",
     "RB-218"
    ],
-   "depende_texto": "RB-003, RB-218 · Singu #557 (rodízio) antes"
+   "depende_texto": "RB-003, RB-218 · Singu #557 (rodízio) antes",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-053",
@@ -2515,7 +2976,9 @@
     "RB-023",
     "RB-038"
    ],
-   "depende_texto": "RB-023 (mesmo arquivo de migration: depois dele), RB-038"
+   "depende_texto": "RB-023 (mesmo arquivo de migration: depois dele), RB-038",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-054",
@@ -2530,7 +2993,9 @@
    "depende": [
     "RB-053"
    ],
-   "depende_texto": "RB-053"
+   "depende_texto": "RB-053",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-055",
@@ -2545,7 +3010,9 @@
    "depende": [
     "RB-053"
    ],
-   "depende_texto": "RB-053"
+   "depende_texto": "RB-053",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-056",
@@ -2560,7 +3027,9 @@
    "depende": [
     "RB-055"
    ],
-   "depende_texto": "RB-055"
+   "depende_texto": "RB-055",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-057",
@@ -2575,7 +3044,9 @@
    "depende": [
     "RB-056"
    ],
-   "depende_texto": "RB-056"
+   "depende_texto": "RB-056",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-058",
@@ -2591,7 +3062,9 @@
    "depende": [
     "RB-056"
    ],
-   "depende_texto": "RB-056"
+   "depende_texto": "RB-056",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-059",
@@ -2604,7 +3077,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-060",
@@ -2619,7 +3094,9 @@
     "RB-059",
     "RB-061"
    ],
-   "depende_texto": "RB-057, RB-059, RB-061"
+   "depende_texto": "RB-057, RB-059, RB-061",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-061",
@@ -2632,7 +3109,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-062",
@@ -2648,7 +3127,9 @@
    "depende": [
     "RB-056"
    ],
-   "depende_texto": "RB-056"
+   "depende_texto": "RB-056",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-063",
@@ -2663,7 +3144,9 @@
    "depende": [
     "RB-056"
    ],
-   "depende_texto": "RB-056"
+   "depende_texto": "RB-056",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-064",
@@ -2678,7 +3161,9 @@
    "depende": [
     "RB-066"
    ],
-   "depende_texto": "RB-066"
+   "depende_texto": "RB-066",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-065",
@@ -2694,7 +3179,9 @@
     "RB-003",
     "RB-064"
    ],
-   "depende_texto": "RB-003, RB-064"
+   "depende_texto": "RB-003, RB-064",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-066",
@@ -2710,7 +3197,9 @@
     "RB-004",
     "RB-036"
    ],
-   "depende_texto": "RB-004, RB-036"
+   "depende_texto": "RB-004, RB-036",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-067",
@@ -2725,22 +3214,24 @@
    "depende": [
     "RB-064"
    ],
-   "depende_texto": "RB-064"
+   "depende_texto": "RB-064",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-068",
    "repo_sigla": "DS",
    "tamanho": "M",
    "onda": 3,
-   "o_que": "Religar os.fechada ao Supply (desligado de propósito em 03/12, PND-10), conforme a decisão sobre o destino da O.S. Legado ensina: Artes - Fechamento Concluído → Bitrix24 (N1-25)",
-   "chama_o_dono": true,
-   "flags_dono": [
-    "DEC-05"
-   ],
+   "o_que": "Religar os.fechada ao Supply (desligado de propósito em 03/12, PND-10), conforme a decisão sobre o destino da O.S. (DD-11, pendente — este cartão fica travado até o dono decidir). Legado ensina: Artes…",
+   "chama_o_dono": false,
+   "flags_dono": [],
    "depende": [
     "RB-057"
    ],
-   "depende_texto": "RB-057"
+   "depende_texto": "RB-057",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-069",
@@ -2755,7 +3246,9 @@
    "depende": [
     "RB-053"
    ],
-   "depende_texto": "RB-053 · Supply #860 (types)"
+   "depende_texto": "RB-053 · Supply #860 (types)",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-070",
@@ -2771,7 +3264,9 @@
    "depende": [
     "RB-069"
    ],
-   "depende_texto": "RB-069"
+   "depende_texto": "RB-069",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-071",
@@ -2786,7 +3281,9 @@
    "depende": [
     "RB-069"
    ],
-   "depende_texto": "RB-069"
+   "depende_texto": "RB-069",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-072",
@@ -2801,7 +3298,9 @@
    "depende": [
     "RB-071"
    ],
-   "depende_texto": "RB-071"
+   "depende_texto": "RB-071",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-073",
@@ -2815,7 +3314,9 @@
     "RB-048",
     "RB-072"
    ],
-   "depende_texto": "RB-048, RB-072"
+   "depende_texto": "RB-048, RB-072",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-074",
@@ -2830,7 +3331,9 @@
    "depende": [
     "RB-004"
    ],
-   "depende_texto": "RB-004"
+   "depende_texto": "RB-004",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-075",
@@ -2843,7 +3346,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-076",
@@ -2854,14 +3359,15 @@
    "chama_o_dono": true,
    "flags_dono": [
     "DDL",
-    "DEC-05",
     "DEC-12"
    ],
    "depende": [
     "RB-008",
     "RB-068"
    ],
-   "depende_texto": "RB-068, RB-008"
+   "depende_texto": "RB-068, RB-008",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-077",
@@ -2876,7 +3382,9 @@
    "depende": [
     "RB-074"
    ],
-   "depende_texto": "RB-074"
+   "depende_texto": "RB-074",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-078",
@@ -2891,7 +3399,9 @@
    "depende": [
     "RB-025"
    ],
-   "depende_texto": "RB-025"
+   "depende_texto": "RB-025",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-079",
@@ -2904,7 +3414,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-080",
@@ -2918,7 +3430,9 @@
     "RB-056",
     "RB-079"
    ],
-   "depende_texto": "RB-079, RB-056"
+   "depende_texto": "RB-079, RB-056",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-081",
@@ -2931,7 +3445,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "— · Fast #572, #562, #539 mexem na ficha: depois delas"
+   "depende_texto": "— · Fast #572, #562, #539 mexem na ficha: depois delas",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-082",
@@ -2946,7 +3462,9 @@
    "depende": [
     "RB-069"
    ],
-   "depende_texto": "RB-069"
+   "depende_texto": "RB-069",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-083",
@@ -2961,7 +3479,9 @@
    "depende": [
     "RB-074"
    ],
-   "depende_texto": "RB-074"
+   "depende_texto": "RB-074",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-084",
@@ -2977,7 +3497,9 @@
    "depende": [
     "RB-083"
    ],
-   "depende_texto": "RB-083"
+   "depende_texto": "RB-083",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-225",
@@ -2995,7 +3517,9 @@
     "RB-084",
     "RB-089"
    ],
-   "depende_texto": "RB-083, RB-084, RB-089 · RB-048 (envio pelo Zapp)"
+   "depende_texto": "RB-083, RB-084, RB-089 · RB-048 (envio pelo Zapp)",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-085",
@@ -3011,7 +3535,9 @@
    "depende": [
     "RB-084"
    ],
-   "depende_texto": "RB-084"
+   "depende_texto": "RB-084",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-086",
@@ -3026,7 +3552,9 @@
    "depende": [
     "RB-046"
    ],
-   "depende_texto": "RB-046"
+   "depende_texto": "RB-046",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-087",
@@ -3041,7 +3569,9 @@
    "depende": [
     "RB-084"
    ],
-   "depende_texto": "RB-084"
+   "depende_texto": "RB-084",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-088",
@@ -3056,7 +3586,9 @@
    "depende": [
     "RB-004"
    ],
-   "depende_texto": "RB-004"
+   "depende_texto": "RB-004",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-089",
@@ -3071,7 +3603,9 @@
    "depende": [
     "RB-090"
    ],
-   "depende_texto": "RB-090"
+   "depende_texto": "RB-090",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-090",
@@ -3087,7 +3621,9 @@
    "depende": [
     "RB-004"
    ],
-   "depende_texto": "RB-004"
+   "depende_texto": "RB-004",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-091",
@@ -3102,7 +3638,9 @@
    "depende": [
     "RB-002"
    ],
-   "depende_texto": "RB-002"
+   "depende_texto": "RB-002",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-092",
@@ -3117,7 +3655,9 @@
    "depende": [
     "RB-020"
    ],
-   "depende_texto": "RB-020 (mesmo modelo de checklist)"
+   "depende_texto": "RB-020 (mesmo modelo de checklist)",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-093",
@@ -3132,7 +3672,9 @@
    "depende": [
     "RB-009"
    ],
-   "depende_texto": "RB-009"
+   "depende_texto": "RB-009",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-094",
@@ -3148,7 +3690,9 @@
    "depende": [
     "RB-090"
    ],
-   "depende_texto": "RB-090"
+   "depende_texto": "RB-090",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-095",
@@ -3162,7 +3706,9 @@
     "DEC-11"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-096",
@@ -3177,7 +3723,9 @@
    "depende": [
     "RB-090"
    ],
-   "depende_texto": "RB-090"
+   "depende_texto": "RB-090",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-097",
@@ -3192,7 +3740,9 @@
    "depende": [
     "RB-088"
    ],
-   "depende_texto": "RB-088"
+   "depende_texto": "RB-088",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-098",
@@ -3207,7 +3757,9 @@
    "depende": [
     "RB-097"
    ],
-   "depende_texto": "RB-097"
+   "depende_texto": "RB-097",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-099",
@@ -3218,7 +3770,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-100",
@@ -3234,7 +3788,9 @@
    "depende": [
     "RB-098"
    ],
-   "depende_texto": "RB-098"
+   "depende_texto": "RB-098",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-101",
@@ -3249,7 +3805,9 @@
    "depende": [
     "RB-100"
    ],
-   "depende_texto": "RB-100"
+   "depende_texto": "RB-100",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-102",
@@ -3264,7 +3822,9 @@
    "depende": [
     "RB-100"
    ],
-   "depende_texto": "RB-100"
+   "depende_texto": "RB-100",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-103",
@@ -3279,7 +3839,9 @@
    "depende": [
     "RB-102"
    ],
-   "depende_texto": "RB-102"
+   "depende_texto": "RB-102",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-104",
@@ -3294,7 +3856,9 @@
    "depende": [
     "RB-102"
    ],
-   "depende_texto": "RB-102 · Estoki #687 (trocas) e #694 (cadastros do Singu) antes"
+   "depende_texto": "RB-102 · Estoki #687 (trocas) e #694 (cadastros do Singu) antes",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-105",
@@ -3309,7 +3873,9 @@
    "depende": [
     "RB-100"
    ],
-   "depende_texto": "RB-100"
+   "depende_texto": "RB-100",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-106",
@@ -3324,7 +3890,9 @@
    "depende": [
     "RB-098"
    ],
-   "depende_texto": "RB-098"
+   "depende_texto": "RB-098",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-107",
@@ -3339,7 +3907,9 @@
    "depende": [
     "RB-106"
    ],
-   "depende_texto": "RB-106"
+   "depende_texto": "RB-106",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-108",
@@ -3355,7 +3925,9 @@
    "depende": [
     "RB-106"
    ],
-   "depende_texto": "RB-106"
+   "depende_texto": "RB-106",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-109",
@@ -3369,7 +3941,9 @@
     "DEC-10"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-110",
@@ -3382,7 +3956,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-111",
@@ -3397,7 +3973,9 @@
    "depende": [
     "RB-004"
    ],
-   "depende_texto": "RB-004"
+   "depende_texto": "RB-004",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-112",
@@ -3412,7 +3990,9 @@
    "depende": [
     "RB-111"
    ],
-   "depende_texto": "RB-111"
+   "depende_texto": "RB-111",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-113",
@@ -3427,7 +4007,9 @@
    "depende": [
     "RB-061"
    ],
-   "depende_texto": "RB-061"
+   "depende_texto": "RB-061",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-114",
@@ -3443,7 +4025,9 @@
    "depende": [
     "RB-113"
    ],
-   "depende_texto": "RB-113"
+   "depende_texto": "RB-113",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-115",
@@ -3459,7 +4043,9 @@
    "depende": [
     "RB-113"
    ],
-   "depende_texto": "RB-113"
+   "depende_texto": "RB-113",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-116",
@@ -3474,7 +4060,9 @@
    "depende": [
     "RB-004"
    ],
-   "depende_texto": "RB-004"
+   "depende_texto": "RB-004",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-117",
@@ -3487,7 +4075,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-118",
@@ -3502,7 +4092,9 @@
    "depende": [
     "RB-113"
    ],
-   "depende_texto": "RB-113"
+   "depende_texto": "RB-113",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-119",
@@ -3517,7 +4109,9 @@
    "depende": [
     "RB-114"
    ],
-   "depende_texto": "RB-114"
+   "depende_texto": "RB-114",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-120",
@@ -3532,7 +4126,9 @@
    "depende": [
     "RB-003"
    ],
-   "depende_texto": "RB-003"
+   "depende_texto": "RB-003",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-121",
@@ -3547,7 +4143,9 @@
    "depende": [
     "RB-003"
    ],
-   "depende_texto": "RB-003"
+   "depende_texto": "RB-003",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-122",
@@ -3562,7 +4160,9 @@
    "depende": [
     "RB-003"
    ],
-   "depende_texto": "RB-003"
+   "depende_texto": "RB-003",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-123",
@@ -3579,7 +4179,9 @@
     "RB-101",
     "RB-102"
    ],
-   "depende_texto": "RB-009, RB-101, RB-102"
+   "depende_texto": "RB-009, RB-101, RB-102",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-124",
@@ -3595,7 +4197,9 @@
    "depende": [
     "RB-119"
    ],
-   "depende_texto": "RB-119"
+   "depende_texto": "RB-119",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-125",
@@ -3610,7 +4214,9 @@
    "depende": [
     "RB-121"
    ],
-   "depende_texto": "RB-121 · Estoki #698 (picking) antes"
+   "depende_texto": "RB-121 · Estoki #698 (picking) antes",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-126",
@@ -3625,7 +4231,9 @@
    "depende": [
     "RB-125"
    ],
-   "depende_texto": "RB-125"
+   "depende_texto": "RB-125",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-127",
@@ -3641,7 +4249,9 @@
    "depende": [
     "RB-125"
    ],
-   "depende_texto": "RB-125"
+   "depende_texto": "RB-125",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-128",
@@ -3656,7 +4266,9 @@
    "depende": [
     "RB-127"
    ],
-   "depende_texto": "RB-127"
+   "depende_texto": "RB-127",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-129",
@@ -3669,7 +4281,9 @@
    "depende": [
     "RB-137"
    ],
-   "depende_texto": "RB-137"
+   "depende_texto": "RB-137",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-130",
@@ -3686,7 +4300,9 @@
     "RB-018",
     "RB-126"
    ],
-   "depende_texto": "RB-018, RB-126"
+   "depende_texto": "RB-018, RB-126",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-131",
@@ -3701,7 +4317,9 @@
    "depende": [
     "RB-130"
    ],
-   "depende_texto": "RB-130"
+   "depende_texto": "RB-130",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-132",
@@ -3717,7 +4335,9 @@
    "depende": [
     "RB-130"
    ],
-   "depende_texto": "RB-130"
+   "depende_texto": "RB-130",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-133",
@@ -3733,7 +4353,9 @@
    "depende": [
     "RB-132"
    ],
-   "depende_texto": "RB-132"
+   "depende_texto": "RB-132",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-134",
@@ -3748,7 +4370,9 @@
    "depende": [
     "RB-130"
    ],
-   "depende_texto": "RB-130"
+   "depende_texto": "RB-130",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-135",
@@ -3764,7 +4388,9 @@
    "depende": [
     "RB-085"
    ],
-   "depende_texto": "RB-085"
+   "depende_texto": "RB-085",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-136",
@@ -3780,7 +4406,9 @@
     "RB-048",
     "RB-135"
    ],
-   "depende_texto": "RB-135, RB-048"
+   "depende_texto": "RB-135, RB-048",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-137",
@@ -3795,7 +4423,9 @@
    "depende": [
     "RB-004"
    ],
-   "depende_texto": "RB-004"
+   "depende_texto": "RB-004",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-138",
@@ -3810,7 +4440,9 @@
    "depende": [
     "RB-090"
    ],
-   "depende_texto": "RB-090"
+   "depende_texto": "RB-090",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-139",
@@ -3823,7 +4455,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-140",
@@ -3838,7 +4472,9 @@
    "depende": [
     "RB-137"
    ],
-   "depende_texto": "RB-137"
+   "depende_texto": "RB-137",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-141",
@@ -3851,7 +4487,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "CH #1079"
+   "depende_texto": "CH #1079",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-142",
@@ -3866,7 +4504,9 @@
    "depende": [
     "RB-048"
    ],
-   "depende_texto": "RB-048"
+   "depende_texto": "RB-048",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-143",
@@ -3881,7 +4521,9 @@
    "depende": [
     "RB-141"
    ],
-   "depende_texto": "RB-141"
+   "depende_texto": "RB-141",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-144",
@@ -3896,7 +4538,9 @@
    "depende": [
     "RB-048"
    ],
-   "depende_texto": "RB-048"
+   "depende_texto": "RB-048",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-145",
@@ -3911,7 +4555,9 @@
    "depende": [
     "RB-093"
    ],
-   "depende_texto": "RB-093"
+   "depende_texto": "RB-093",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-146",
@@ -3924,7 +4570,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-147",
@@ -3939,7 +4587,9 @@
    "depende": [
     "RB-024"
    ],
-   "depende_texto": "RB-024"
+   "depende_texto": "RB-024",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-148",
@@ -3955,7 +4605,9 @@
    "depende": [
     "RB-004"
    ],
-   "depende_texto": "RB-004"
+   "depende_texto": "RB-004",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-149",
@@ -3971,7 +4623,9 @@
    "depende": [
     "RB-054"
    ],
-   "depende_texto": "RB-054"
+   "depende_texto": "RB-054",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-150",
@@ -3986,7 +4640,9 @@
     "DEC-17"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-151",
@@ -3999,7 +4655,9 @@
    "depende": [
     "RB-054"
    ],
-   "depende_texto": "RB-054"
+   "depende_texto": "RB-054",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-152",
@@ -4015,7 +4673,9 @@
     "RB-054",
     "RB-141"
    ],
-   "depende_texto": "RB-054, RB-141"
+   "depende_texto": "RB-054, RB-141",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-153",
@@ -4031,7 +4691,9 @@
     "RB-014",
     "RB-051"
    ],
-   "depende_texto": "RB-014, RB-051"
+   "depende_texto": "RB-014, RB-051",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-154",
@@ -4046,7 +4708,9 @@
    "depende": [
     "RB-153"
    ],
-   "depende_texto": "RB-153"
+   "depende_texto": "RB-153",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-155",
@@ -4061,7 +4725,9 @@
    "depende": [
     "RB-014"
    ],
-   "depende_texto": "RB-014"
+   "depende_texto": "RB-014",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-156",
@@ -4076,7 +4742,9 @@
    "depende": [
     "RB-155"
    ],
-   "depende_texto": "RB-155"
+   "depende_texto": "RB-155",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-157",
@@ -4092,7 +4760,9 @@
    "depende": [
     "RB-153"
    ],
-   "depende_texto": "RB-153"
+   "depende_texto": "RB-153",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-158",
@@ -4108,7 +4778,9 @@
    "depende": [
     "RB-155"
    ],
-   "depende_texto": "RB-155"
+   "depende_texto": "RB-155",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-159",
@@ -4123,7 +4795,9 @@
    "depende": [
     "RB-006"
    ],
-   "depende_texto": "RB-006 · DP #1038, #1035"
+   "depende_texto": "RB-006 · DP #1038, #1035",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-160",
@@ -4138,7 +4812,9 @@
    "depende": [
     "RB-006"
    ],
-   "depende_texto": "RB-006"
+   "depende_texto": "RB-006",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-161",
@@ -4153,7 +4829,9 @@
    "depende": [
     "RB-160"
    ],
-   "depende_texto": "RB-160"
+   "depende_texto": "RB-160",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-162",
@@ -4168,7 +4846,9 @@
    "depende": [
     "RB-160"
    ],
-   "depende_texto": "RB-160"
+   "depende_texto": "RB-160",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-163",
@@ -4183,7 +4863,9 @@
    "depende": [
     "RB-160"
    ],
-   "depende_texto": "RB-160"
+   "depende_texto": "RB-160",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-164",
@@ -4198,7 +4880,9 @@
    "depende": [
     "RB-160"
    ],
-   "depende_texto": "RB-160"
+   "depende_texto": "RB-160",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-165",
@@ -4213,7 +4897,9 @@
    "depende": [
     "RB-160"
    ],
-   "depende_texto": "RB-160 · Hello #636"
+   "depende_texto": "RB-160 · Hello #636",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-166",
@@ -4228,7 +4914,9 @@
    "depende": [
     "RB-160"
    ],
-   "depende_texto": "RB-160"
+   "depende_texto": "RB-160",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-167",
@@ -4243,7 +4931,9 @@
    "depende": [
     "RB-160"
    ],
-   "depende_texto": "RB-160"
+   "depende_texto": "RB-160",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-168",
@@ -4258,7 +4948,9 @@
    "depende": [
     "RB-160"
    ],
-   "depende_texto": "RB-160"
+   "depende_texto": "RB-160",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-169",
@@ -4273,7 +4965,9 @@
    "depende": [
     "RB-160"
    ],
-   "depende_texto": "RB-160"
+   "depende_texto": "RB-160",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-170",
@@ -4288,7 +4982,9 @@
    "depende": [
     "RB-160"
    ],
-   "depende_texto": "RB-160 · Estoki #694"
+   "depende_texto": "RB-160 · Estoki #694",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-171",
@@ -4303,7 +4999,9 @@
    "depende": [
     "RB-160"
    ],
-   "depende_texto": "RB-160"
+   "depende_texto": "RB-160",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-172",
@@ -4318,7 +5016,9 @@
    "depende": [
     "RB-160"
    ],
-   "depende_texto": "RB-160"
+   "depende_texto": "RB-160",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-173",
@@ -4331,7 +5031,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-174",
@@ -4346,7 +5048,9 @@
    "depende": [
     "RB-006"
    ],
-   "depende_texto": "RB-006"
+   "depende_texto": "RB-006",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-175",
@@ -4360,7 +5064,9 @@
     "$"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-176",
@@ -4373,7 +5079,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-177",
@@ -4386,7 +5094,9 @@
     "DEC-14"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-178",
@@ -4401,7 +5111,16 @@
    "depende": [
     "RB-048"
    ],
-   "depende_texto": "RB-048"
+   "depende_texto": "RB-048",
+   "prs": [
+    {
+     "pr": "Departamento_Pessoal_V3 #1042",
+     "url": "https://github.com/adm01-debug/Departamento_Pessoal_V3/pull/1042",
+     "estado": "mesclada",
+     "parcial": true
+    }
+   ],
+   "estado": "mesclado_em_parte"
   },
   {
    "id": "RB-226",
@@ -4416,7 +5135,9 @@
    "depende": [
     "RB-178"
    ],
-   "depende_texto": "RB-178"
+   "depende_texto": "RB-178",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-227",
@@ -4431,7 +5152,9 @@
    "depende": [
     "RB-178"
    ],
-   "depende_texto": "RB-178"
+   "depende_texto": "RB-178",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-179",
@@ -4447,7 +5170,9 @@
    "depende": [
     "RB-009"
    ],
-   "depende_texto": "RB-009"
+   "depende_texto": "RB-009",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-180",
@@ -4463,7 +5188,9 @@
    "depende": [
     "RB-179"
    ],
-   "depende_texto": "RB-179"
+   "depende_texto": "RB-179",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-181",
@@ -4476,7 +5203,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-182",
@@ -4491,7 +5220,9 @@
    "depende": [
     "RB-187"
    ],
-   "depende_texto": "RB-187"
+   "depende_texto": "RB-187",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-183",
@@ -4506,7 +5237,9 @@
    "depende": [
     "RB-159"
    ],
-   "depende_texto": "RB-159 · DP #1035"
+   "depende_texto": "RB-159 · DP #1035",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-184",
@@ -4520,7 +5253,9 @@
     "DEC-14"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-185",
@@ -4536,7 +5271,9 @@
    "depende": [
     "RB-159"
    ],
-   "depende_texto": "RB-159"
+   "depende_texto": "RB-159",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-186",
@@ -4552,7 +5289,9 @@
    "depende": [
     "RB-185"
    ],
-   "depende_texto": "RB-185"
+   "depende_texto": "RB-185",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-187",
@@ -4568,7 +5307,9 @@
    "depende": [
     "RB-003"
    ],
-   "depende_texto": "RB-003"
+   "depende_texto": "RB-003",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-188",
@@ -4581,7 +5322,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "—"
+   "depende_texto": "—",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-189",
@@ -4596,7 +5339,9 @@
    "depende": [
     "RB-111"
    ],
-   "depende_texto": "RB-111 (retirada no Estoki)"
+   "depende_texto": "RB-111 (retirada no Estoki)",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-190",
@@ -4612,7 +5357,9 @@
    "depende": [
     "RB-026"
    ],
-   "depende_texto": "RB-026"
+   "depende_texto": "RB-026",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-191",
@@ -4627,7 +5374,9 @@
    "depende": [
     "RB-190"
    ],
-   "depende_texto": "RB-190"
+   "depende_texto": "RB-190",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-192",
@@ -4642,7 +5391,9 @@
    "depende": [
     "RB-048"
    ],
-   "depende_texto": "RB-048"
+   "depende_texto": "RB-048",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-193",
@@ -4655,7 +5406,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "Corte Comercial"
+   "depende_texto": "Corte Comercial",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-194",
@@ -4666,7 +5419,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": "Corte Orçamento"
+   "depende_texto": "Corte Orçamento",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-195",
@@ -4677,7 +5432,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": "Zapp #3663"
+   "depende_texto": "Zapp #3663",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-196",
@@ -4692,7 +5449,9 @@
    "depende": [
     "RB-029"
    ],
-   "depende_texto": "RB-029, corte Telefonia"
+   "depende_texto": "RB-029, corte Telefonia",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-197",
@@ -4703,7 +5462,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": "Corte Cadastros"
+   "depende_texto": "Corte Cadastros",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-198",
@@ -4716,7 +5477,9 @@
    "depende": [
     "RB-153"
    ],
-   "depende_texto": "RB-153"
+   "depende_texto": "RB-153",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-199",
@@ -4729,7 +5492,9 @@
     "DDL"
    ],
    "depende": [],
-   "depende_texto": "Corte Comercial"
+   "depende_texto": "Corte Comercial",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-200",
@@ -4740,7 +5505,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": "Corte Artes"
+   "depende_texto": "Corte Artes",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-201",
@@ -4751,7 +5518,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": "Corte Gravação"
+   "depende_texto": "Corte Gravação",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-202",
@@ -4762,7 +5531,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": "Corte Estoque"
+   "depende_texto": "Corte Estoque",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-203",
@@ -4773,7 +5544,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": "Corte Logística"
+   "depende_texto": "Corte Logística",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-204",
@@ -4789,7 +5562,9 @@
     "RB-089",
     "RB-090"
    ],
-   "depende_texto": "RB-089, RB-090, corte Logística"
+   "depende_texto": "RB-089, RB-090, corte Logística",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-205",
@@ -4800,7 +5575,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": "Corte Financeiro"
+   "depende_texto": "Corte Financeiro",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-206",
@@ -4811,7 +5588,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": "Corte RH"
+   "depende_texto": "Corte RH",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-207",
@@ -4824,7 +5603,9 @@
    "depende": [
     "RB-190"
    ],
-   "depende_texto": "RB-190"
+   "depende_texto": "RB-190",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-208",
@@ -4837,7 +5618,9 @@
    "depende": [
     "RB-192"
    ],
-   "depende_texto": "RB-192"
+   "depende_texto": "RB-192",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-209",
@@ -4848,7 +5631,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": "decisão do dono nos passos de remoção do Sicoob"
+   "depende_texto": "decisão do dono nos passos de remoção do Sicoob",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-210",
@@ -4859,7 +5644,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": ""
+   "depende_texto": "",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-211",
@@ -4870,7 +5657,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": ""
+   "depende_texto": "",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-212",
@@ -4881,7 +5670,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": ""
+   "depende_texto": "",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-213",
@@ -4892,7 +5683,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": ""
+   "depende_texto": "",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-214",
@@ -4903,7 +5696,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": ""
+   "depende_texto": "",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-215",
@@ -4914,7 +5709,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": ""
+   "depende_texto": "",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-216",
@@ -4925,7 +5722,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": ""
+   "depende_texto": "",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-217",
@@ -4936,7 +5735,9 @@
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [],
-   "depende_texto": ""
+   "depende_texto": "",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-218",
@@ -4950,7 +5751,9 @@
     "RB-003",
     "RB-004"
    ],
-   "depende_texto": "RB-003, RB-004"
+   "depende_texto": "RB-003, RB-004",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-222",
@@ -4965,7 +5768,9 @@
    "depende": [
     "RB-218"
    ],
-   "depende_texto": "RB-218"
+   "depende_texto": "RB-218",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-219",
@@ -4981,7 +5786,9 @@
     "RB-027",
     "RB-029"
    ],
-   "depende_texto": "RB-027, RB-029"
+   "depende_texto": "RB-027, RB-029",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-220",
@@ -4994,7 +5801,9 @@
    "depende": [
     "RB-003"
    ],
-   "depende_texto": "RB-003, adoção de tarefas do time"
+   "depende_texto": "RB-003, adoção de tarefas do time",
+   "prs": [],
+   "estado": "a_fazer"
   },
   {
    "id": "RB-221",
@@ -5011,7 +5820,9 @@
     "RB-029",
     "RB-030"
    ],
-   "depende_texto": "RB-029, RB-030"
+   "depende_texto": "RB-029, RB-030",
+   "prs": [],
+   "estado": "a_fazer"
   }
  ],
  "falhas": [
@@ -5086,6 +5897,15 @@
    "grupo_nome": "Segurança e segredos",
    "titulo": "Não existe governança de LGPD, e houve incidentes sem registro.",
    "quem": "DONO (encarregado, decisão) + AGENTE"
+  },
+  {
+   "id": "FA-57",
+   "gravidade": "média",
+   "gravidade_texto": "média",
+   "grupo": "A",
+   "grupo_nome": "Segurança e segredos",
+   "titulo": "Dado pessoal e financeiro viaja na URL.",
+   "quem": "AGENTE"
   },
   {
    "id": "FA-09",
@@ -5413,12 +6233,12 @@
   },
   {
    "id": "FA-45",
-   "gravidade": "crítica",
-   "gravidade_texto": "crítica (prazo: 07/12 04:17 UTC = 01:17 de Brasília)",
+   "gravidade": "crítica — resolvida em 06/12",
+   "gravidade_texto": "crítica — resolvida em 06/12 (9.7)",
    "grupo": "H",
    "grupo_nome": "Decisões do dono perdidas ou contrariadas no código ou no manual",
-   "titulo": "A limpeza de 730 dias do Zapp está ligada em produção",
-   "quem": "DONO (hoje) + AGENTE"
+   "titulo": "RESOLVIDO em 06/12/2026 22:09 UTC",
+   "quem": "AGENTE"
   },
   {
    "id": "FA-46",
@@ -6052,6 +6872,431 @@
    "marca": "A CONSTRUIR"
   }
  ],
+ "travas": [
+  {
+   "id": "T1",
+   "grupo": "T",
+   "grupo_nome": "mover para pagar (Contas a Pagar)",
+   "texto": "chave PIX = a cadastrada e validada no Singu?",
+   "estado_06_12": null
+  },
+  {
+   "id": "T2",
+   "grupo": "T",
+   "grupo_nome": "mover para pagar (Contas a Pagar)",
+   "texto": "titular da chave = CNPJ do fornecedor?",
+   "estado_06_12": null
+  },
+  {
+   "id": "T3",
+   "grupo": "T",
+   "grupo_nome": "mover para pagar (Contas a Pagar)",
+   "texto": "chave trocada há < 24 h ou sem videochamada gravada?",
+   "estado_06_12": null
+  },
+  {
+   "id": "T4",
+   "grupo": "T",
+   "grupo_nome": "mover para pagar (Contas a Pagar)",
+   "texto": "fornecedor homologado? (provisório: só na entrega, ≤ R$ 5.000, 15 dias)",
+   "estado_06_12": null
+  },
+  {
+   "id": "T5",
+   "grupo": "T",
+   "grupo_nome": "mover para pagar (Contas a Pagar)",
+   "texto": "gatilho da parcela cumprido? (saldo do fabricado: triagem.ok; liso: recebimento conferido;",
+   "estado_06_12": null
+  },
+  {
+   "id": "T6",
+   "grupo": "T",
+   "grupo_nome": "mover para pagar (Contas a Pagar)",
+   "texto": "há OCF aberta deste fornecedor/compra?",
+   "estado_06_12": null
+  },
+  {
+   "id": "T7",
+   "grupo": "T",
+   "grupo_nome": "mover para pagar (Contas a Pagar)",
+   "texto": "já existe pagamento desta compra:parcela?",
+   "estado_06_12": null
+  },
+  {
+   "id": "T8",
+   "grupo": "T",
+   "grupo_nome": "mover para pagar (Contas a Pagar)",
+   "texto": "alçada: quem moveu pode aprovar este valor?",
+   "estado_06_12": null
+  },
+  {
+   "id": "T9",
+   "grupo": "T",
+   "grupo_nome": "mover para pagar (Contas a Pagar)",
+   "texto": "quem aprova não é quem pediu (Compras nunca aprova)",
+   "estado_06_12": null
+  },
+  {
+   "id": "D1",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Só o Finance executa pagamento; robô de outro sistema só pede (pagamento.solicitado)",
+   "fonte": "A1, D1",
+   "estado_06_12": "DEFEITO"
+  },
+  {
+   "id": "D2",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Beneficiário cadastrado no Singu e homologado (coord. de compras ou diretor comercial); provisório só na entrega, até R$ 5.000, 1 compra, 15 dias, nunca antecipado",
+   "fonte": "A6, A7",
+   "estado_06_12": "PARCIAL"
+  },
+  {
+   "id": "D3",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Chave PIX = a cadastrada e validada; titular = CNPJ do fornecedor; mesma checagem para favorecido e CNPJ de boleto; a chave usada fica gravada no pagamento",
+   "fonte": "A10",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "D4",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Troca de chave: 24 h de espera E videochamada gravada guardada para sempre na ficha do Singu; as duas valem juntas",
+   "fonte": "A10, C3",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "D5",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Alçada registrada antes de pagar: até R$ 5.000 Clarkson; acima, só Danila; sobre o total da OC e a soma do dia do mesmo fornecedor",
+   "fonte": "A9, DD-43",
+   "estado_06_12": "PARCIAL"
+  },
+  {
+   "id": "D6",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Quem pediu não aprova; Compras não aprova nem vê a visão do Financeiro",
+   "fonte": "D1, DD-43; segregação: check_workflow_sod do Supply",
+   "estado_06_12": "PARCIAL"
+  },
+  {
+   "id": "D7",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Gatilho da parcela: sinal do fabricado até 50 %; saldo só depois da triagem aprovada; liso: recebimento conferido; gravação externa: coleta liberada; importadoras pela condição delas (XBZ/SPOT integra",
+   "fonte": "A3, A5, B1, DD-48",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "D8",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Sem OCF aberta: saldo retido enquanto houver ocorrência do fornecedor",
+   "fonte": "A4, RN-34",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "D9",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Sem duplicidade: uma conta por parcela (compra:parcela única) e idempotency_key no banco; manual só fecha com comprovante",
+   "fonte": "B1, B3",
+   "estado_06_12": "PARCIAL"
+  },
+  {
+   "id": "D10",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Valor = o da parcela da OC, já abatido o crédito com o fornecedor",
+   "fonte": "B7 (tolerância zero: proposta)",
+   "estado_06_12": null
+  },
+  {
+   "id": "D11",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Empresa pagadora = a que o fornecedor exige (ex.: SPOT paga pela empresa que comprou)",
+   "fonte": "B6",
+   "estado_06_12": null
+  },
+  {
+   "id": "D12",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Sem teto de valor (o robô não inventa teto; o de R$ 3.000 está revogado)",
+   "fonte": "A8",
+   "estado_06_12": null
+  },
+  {
+   "id": "D13",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Recusa exige motivo e avisa quem pediu; sem aprovação o sistema não deixa marcar \"pago\"",
+   "fonte": "B4",
+   "estado_06_12": null
+  },
+  {
+   "id": "D14",
+   "grupo": "D",
+   "grupo_nome": "dinheiro",
+   "texto": "Interruptor \"pagamento automático\" no Finance: desligado, os robôs só criam a tarefa",
+   "fonte": "proposta",
+   "estado_06_12": null
+  },
+  {
+   "id": "F1",
+   "grupo": "F",
+   "grupo_nome": "NF",
+   "texto": "Só o Finance (Faturamento) emite; o Estoki só pede (pedido.completo)",
+   "fonte": "D1, regra 28 do anexo de tarefas",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "F2",
+   "grupo": "F",
+   "grupo_nome": "NF",
+   "texto": "Pedido completo e conferido antes de emitir: contagem ≥ pedido (\"não lacre a caixa\", R-08); todos os itens chegaram (R-09)",
+   "fonte": "BX-B2 R-08, R-09",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "F3",
+   "grupo": "F",
+   "grupo_nome": "NF",
+   "texto": "Natureza da operação = modo fiscal do pedido × empresa emissora × UF, da tabela empresas do Finance homologada com o contador; não copiar o 4760. Enquanto o conflito RN-18 × D16 estiver aberto, a emis",
+   "fonte": "D16, D18, BX-B2 D-05",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "F4",
+   "grupo": "F",
+   "grupo_nome": "NF",
+   "texto": "Emissora e certificado/token da empresa certa (hoje o Bling tem um token para 3 empresas: [DEFEITO] no herdeiro)",
+   "fonte": "anexo Bitrix §1 item 8",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "F5",
+   "grupo": "F",
+   "grupo_nome": "NF",
+   "texto": "Quantidade e valor = os do pedido formalizado (a tiragem +2 % é compra, não faturamento)",
+   "fonte": "DD-34 (proposta de leitura)",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "F6",
+   "grupo": "F",
+   "grupo_nome": "NF",
+   "texto": "Cadastro do cliente completo vindo do Singu; entrega em outro CNPJ usa o endereço desse CNPJ",
+   "fonte": "R-15",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "F7",
+   "grupo": "F",
+   "grupo_nome": "NF",
+   "texto": "Uma NF por pedido:remessa",
+   "fonte": "idempotência",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "F8",
+   "grupo": "F",
+   "grupo_nome": "NF",
+   "texto": "Cancelar NF só pelo Faturamento, com motivo, dentro do prazo legal; alerta às 20 h se ainda cancelável",
+   "fonte": "FI-38",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "F9",
+   "grupo": "F",
+   "grupo_nome": "NF",
+   "texto": "Portão: sem nf.autorizada, Estoki e Loggi não despacham",
+   "fonte": "regra 28–29",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "F10",
+   "grupo": "F",
+   "grupo_nome": "NF",
+   "texto": "NF de transporte com valor = ¼ do valor",
+   "fonte": "DD-30",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "C1",
+   "grupo": "C",
+   "grupo_nome": "cancelamento",
+   "texto": "Depois de compra.criada o cliente não cancela; exceção só pelo coordenador comercial. Robô nunca cancela pedido sozinho",
+   "fonte": "RN-11, A11",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "C2",
+   "grupo": "C",
+   "grupo_nome": "cancelamento",
+   "texto": "Motivo obrigatório; nada é excluído (hoje o Supply deixa excluir pedido cancelado: Promo_Supply_V2/src/features/pedidos/exclusaoPedido.ts:9 [DEFEITO]); histórico permanente",
+   "fonte": "RN-11, RN-36",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "C3",
+   "grupo": "C",
+   "grupo_nome": "cancelamento",
+   "texto": "Sinal pago vira nota de crédito, não estorno automático",
+   "fonte": "A11",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "C4",
+   "grupo": "C",
+   "grupo_nome": "cancelamento",
+   "texto": "Cancelar emite pedido.cancelado (#33) a todos; cada sistema mostra o custo do que já foi feito (compra paga, gravação feita)",
+   "fonte": "malha #33",
+   "estado_06_12": null
+  },
+  {
+   "id": "C5",
+   "grupo": "C",
+   "grupo_nome": "cancelamento",
+   "texto": "Corrida/coleta: cancelar só com motivo, taxa avisada",
+   "fonte": "lalamove-api/index.ts:1000, src/lib/lalamoveReasons",
+   "estado_06_12": "PARCIAL"
+  },
+  {
+   "id": "C6",
+   "grupo": "C",
+   "grupo_nome": "cancelamento",
+   "texto": "Pagamento enviado não se cancela: vira estorno = novo pagamento com a coordenadora financeira",
+   "fonte": "D5",
+   "estado_06_12": null
+  },
+  {
+   "id": "K1",
+   "grupo": "K",
+   "grupo_nome": "cadastro, dados de cliente e mensagens",
+   "texto": "Cadastro é do Singu: robô de outro sistema não grava cliente/fornecedor, pede por evento; CNPJ gravado nunca é sobrescrito (divergência vai para revisão)",
+   "fonte": "DD-03, P01",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "K2",
+   "grupo": "K",
+   "grupo_nome": "cadastro, dados de cliente e mensagens",
+   "texto": "Dono da carteira só muda pelo rodízio e pelas regras da carteira; robô não troca vendedor",
+   "fonte": "DD-41, RN-19",
+   "estado_06_12": null
+  },
+  {
+   "id": "K3",
+   "grupo": "K",
+   "grupo_nome": "cadastro, dados de cliente e mensagens",
+   "texto": "Mensagem a cliente só pelo Zapp, com modelo aprovado, na janela de horário, respeitando opt-out",
+   "fonte": "RN-17, malha #41",
+   "estado_06_12": "A CONSTRUIR"
+  },
+  {
+   "id": "K4",
+   "grupo": "K",
+   "grupo_nome": "cadastro, dados de cliente e mensagens",
+   "texto": "Só dado profissional; nenhum robô exporta, baixa ou manda lista de contatos",
+   "fonte": "LGPD, regra \"nenhuma informação sai do sistema\"",
+   "estado_06_12": null
+  },
+  {
+   "id": "K5",
+   "grupo": "K",
+   "grupo_nome": "cadastro, dados de cliente e mensagens",
+   "texto": "Valor e dados de fornecedor de uma tarefa do Financeiro não vão para cópia/mensagem de quem não é do Financeiro (campos_visiveis por papel)",
+   "fonte": "anexo de tarefas §2.4.6",
+   "estado_06_12": null
+  },
+  {
+   "id": "K6",
+   "grupo": "K",
+   "grupo_nome": "cadastro, dados de cliente e mensagens",
+   "texto": "Mensagem ao fornecedor só pelo canal do cadastro; comprovante uma vez só, pelo Compras",
+   "fonte": "B2 (o Bitrix mandava duas vezes: robôs 1746 + 3096)",
+   "estado_06_12": null
+  },
+  {
+   "id": "K7",
+   "grupo": "K",
+   "grupo_nome": "cadastro, dados de cliente e mensagens",
+   "texto": "Robô não formaliza pelo cliente: \"pode fechar\" no WhatsApp não é formalização",
+   "fonte": "RN-24",
+   "estado_06_12": null
+  },
+  {
+   "id": "K8",
+   "grupo": "K",
+   "grupo_nome": "cadastro, dados de cliente e mensagens",
+   "texto": "Nunca dado pessoal ou financeiro em URL (nome, telefone, chave PIX, favorecido, valor): chamada entre sistemas só por POST com o dado no corpo assinado (despachante do kit de eventos, RB-004); log de ",
+   "fonte": "Legado ensina: o robô Enviar-Mensagem-Ordem-Compras-Fornecedor do Bitrix manda Nome, Telefone, Chave, Pix, Favorecido e ",
+   "estado_06_12": "PARCIAL"
+  },
+  {
+   "id": "O1",
+   "grupo": "O",
+   "grupo_nome": "operação física",
+   "texto": "Material não anda sem bipe: robô não move cartão de estoque sem leitura",
+   "fonte": "RN-33",
+   "estado_06_12": null
+  },
+  {
+   "id": "O2",
+   "grupo": "O",
+   "grupo_nome": "operação física",
+   "texto": "Chegou menos do que saiu → motorista retido até liberação; chegou mais → não finaliza",
+   "fonte": "R-07 (BizProc 4578)",
+   "estado_06_12": "PARCIAL"
+  },
+  {
+   "id": "O3",
+   "grupo": "O",
+   "grupo_nome": "operação física",
+   "texto": "Contagem menor que o pedido → \"não lacre a caixa\"",
+   "fonte": "R-08 (4618)",
+   "estado_06_12": "PARCIAL"
+  },
+  {
+   "id": "O4",
+   "grupo": "O",
+   "grupo_nome": "operação física",
+   "texto": "Quantidade ajustada − perdas < pedido → lote parado e reposição",
+   "fonte": "R-10 (4706–4724), RN-13",
+   "estado_06_12": "PARCIAL"
+  },
+  {
+   "id": "O5",
+   "grupo": "O",
+   "grupo_nome": "operação física",
+   "texto": "Primeira peça aprovada antes do lote",
+   "fonte": "DD-39, DD-40",
+   "estado_06_12": null
+  },
+  {
+   "id": "O6",
+   "grupo": "O",
+   "grupo_nome": "operação física",
+   "texto": "Duas gravações não ocupam a mesma máquina no mesmo horário",
+   "fonte": "check_job_overlap",
+   "estado_06_12": "CONSTRUÍDO"
+  },
+  {
+   "id": "O7",
+   "grupo": "O",
+   "grupo_nome": "operação física",
+   "texto": "Tudo passa pelo estoque; fornecedor não entrega direto na gravadora",
+   "fonte": "D19, RN-33, BX-B2 D-04",
+   "estado_06_12": null
+  }
+ ],
  "arquivos": [
   {
    "caminho": "MANUAL-ECOSSISTEMA-PROMO-BRINDES.md",
@@ -6101,7 +7346,7 @@
   {
    "caminho": "capitulos/B-MATRIZ-DE-INTEGRACOES.md",
    "tipo": "capitulo",
-   "descricao": "Parte 7: integrações e malha de 45 eventos"
+   "descricao": "Parte 7: integrações e malha de 47 eventos"
   },
   {
    "caminho": "capitulos/08-BITRIX24-DE-PARA.md",
@@ -6126,12 +7371,12 @@
   {
    "caminho": "anexos/PLANO-REPLICACAO-BITRIX.md",
    "tipo": "anexo",
-   "descricao": "224 cartões RB, ondas, corte, DEC-01..19"
+   "descricao": "228 cartões RB, ondas 0–8, corte, DEC-01..19"
   },
   {
    "caminho": "anexos/TAREFAS-KANBAN-CALENDARIO.md",
    "tipo": "anexo",
-   "descricao": "DD-88: componente promo-tarefas e regras R-01..31"
+   "descricao": "DD-88: componente promo-tarefas e regras gatilho → tarefa nº 1–31"
   },
   {
    "caminho": "anexos/AUTOMACAO-POR-ETAPA.md",
@@ -6146,7 +7391,7 @@
   {
    "caminho": "anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md",
    "tipo": "anexo",
-   "descricao": "FA-01..56 e ações do dono"
+   "descricao": "FA e ações do dono"
   },
   {
    "caminho": "anexos/BITRIX24-AUTOMACOES-E-KANBANS.md",
@@ -6209,999 +7454,184 @@
    "descricao": "Mudanças 1.2→1.3"
   },
   {
-   "caminho": "sistemas/",
-   "tipo": "dossies",
-   "descricao": "Um dossiê técnico por sistema (32)"
+   "caminho": "LEIAME.md",
+   "tipo": "guia",
+   "descricao": "Leia-me da pasta publicada"
   },
   {
-   "caminho": "fontes/V1-COMERCIAL.md",
-   "tipo": "fonte",
-   "descricao": "Validação da v1.1"
+   "caminho": "sistemas/Brindes_Sicoob_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Brindes_Sicoob_V2"
   },
   {
-   "caminho": "fontes/V2-OPERACAO.md",
-   "tipo": "fonte",
-   "descricao": "Validação da v1.1"
+   "caminho": "sistemas/Brindes_Web_V1.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Brindes_Web_V1"
   },
   {
-   "caminho": "fontes/V3-CONSISTENCIA.md",
-   "tipo": "fonte",
-   "descricao": "Validação da v1.1"
+   "caminho": "sistemas/Cerebro.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Cerebro"
   },
   {
-   "caminho": "fontes/V4-DADOS.md",
-   "tipo": "fonte",
-   "descricao": "Validação da v1.1"
+   "caminho": "sistemas/Departamento_Pessoal_V3.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Departamento_Pessoal_V3"
   },
   {
-   "caminho": "fontes/V5-ACERVO.md",
-   "tipo": "fonte",
-   "descricao": "Validação da v1.1"
+   "caminho": "sistemas/Estoki_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Estoki_V2"
   },
   {
-   "caminho": "fontes/V6-SERVIDOR-BITRIX.md",
-   "tipo": "fonte",
-   "descricao": "Validação da v1.1"
+   "caminho": "sistemas/Fast_Gravacoes_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Fast_Gravacoes_V2"
   },
   {
-   "caminho": "fontes/V1-COMERCIAL-frag-A.md",
-   "tipo": "fonte",
-   "descricao": "Fragmento da V1"
+   "caminho": "sistemas/Fator_X_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Fator_X_V2"
   },
   {
-   "caminho": "fontes/V1-COMERCIAL-frag-B.md",
-   "tipo": "fonte",
-   "descricao": "Fragmento da V1"
+   "caminho": "sistemas/Fuxico_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Fuxico_V2"
   },
   {
-   "caminho": "fontes/V1-COMERCIAL-frag-C.md",
-   "tipo": "fonte",
-   "descricao": "Fragmento da V1"
+   "caminho": "sistemas/Hello_V3.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Hello_V3"
   },
   {
-   "caminho": "fontes/V1-COMERCIAL-frag-D.md",
-   "tipo": "fonte",
-   "descricao": "Fragmento da V1"
+   "caminho": "sistemas/Ideias_de_Novos_Sistemas.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Ideias_de_Novos_Sistemas"
   },
   {
-   "caminho": "fontes/COB-C1.md",
-   "tipo": "fonte",
-   "descricao": "Cobertura v1.2"
+   "caminho": "sistemas/Lalamove_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Lalamove_V2"
   },
   {
-   "caminho": "fontes/COB-C2.md",
-   "tipo": "fonte",
-   "descricao": "Cobertura v1.2"
+   "caminho": "sistemas/Loggi_Flow_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Loggi_Flow_V2"
   },
   {
-   "caminho": "fontes/COB-C3.md",
-   "tipo": "fonte",
-   "descricao": "Cobertura v1.2"
+   "caminho": "sistemas/Match.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Match"
   },
   {
-   "caminho": "fontes/COB-C4.md",
-   "tipo": "fonte",
-   "descricao": "Cobertura v1.2"
+   "caminho": "sistemas/Multiplixe_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Multiplixe_V2"
   },
   {
-   "caminho": "fontes/COB-C5.md",
-   "tipo": "fonte",
-   "descricao": "Cobertura v1.2"
+   "caminho": "sistemas/People_Hub_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema People_Hub_V2"
   },
   {
-   "caminho": "fontes/COB-C6.md",
-   "tipo": "fonte",
-   "descricao": "Cobertura v1.2"
+   "caminho": "sistemas/Promo_Brindes_Premium_V1.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Promo_Brindes_Premium_V1"
   },
   {
-   "caminho": "fontes/COB-C6-parteA.md",
-   "tipo": "fonte",
-   "descricao": "Cobertura C6, parte"
+   "caminho": "sistemas/Promo_Brindes_V1.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Promo_Brindes_V1"
   },
   {
-   "caminho": "fontes/COB-C6-parteB.md",
-   "tipo": "fonte",
-   "descricao": "Cobertura C6, parte"
+   "caminho": "sistemas/Promo_Champions_V2.1.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Promo_Champions_V2.1"
   },
   {
-   "caminho": "fontes/COB-C6-parteC.md",
-   "tipo": "fonte",
-   "descricao": "Cobertura C6, parte"
+   "caminho": "sistemas/Promo_Design_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Promo_Design_V2"
   },
   {
-   "caminho": "fontes/COB-C6-parteD.md",
-   "tipo": "fonte",
-   "descricao": "Cobertura C6, parte"
+   "caminho": "sistemas/Promo_Finance_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Promo_Finance_V2"
   },
   {
-   "caminho": "fontes/c5-partes/H0.md",
-   "tipo": "fonte",
-   "descricao": "Parte da cobertura C5"
+   "caminho": "sistemas/Promo_Gifts_V4.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Promo_Gifts_V4"
   },
   {
-   "caminho": "fontes/c5-partes/H1.md",
-   "tipo": "fonte",
-   "descricao": "Parte da cobertura C5"
+   "caminho": "sistemas/Promo_Hub.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Promo_Hub"
   },
   {
-   "caminho": "fontes/c5-partes/H2.md",
-   "tipo": "fonte",
-   "descricao": "Parte da cobertura C5"
+   "caminho": "sistemas/Promo_Lux_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Promo_Lux_V2"
   },
   {
-   "caminho": "fontes/c5-partes/H3.md",
-   "tipo": "fonte",
-   "descricao": "Parte da cobertura C5"
+   "caminho": "sistemas/Promo_Supply_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Promo_Supply_V2"
   },
   {
-   "caminho": "fontes/c5-partes/H4.md",
-   "tipo": "fonte",
-   "descricao": "Parte da cobertura C5"
+   "caminho": "sistemas/Sales_Machine_V1.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Sales_Machine_V1"
   },
   {
-   "caminho": "fontes/c5-partes/H5.md",
-   "tipo": "fonte",
-   "descricao": "Parte da cobertura C5"
+   "caminho": "sistemas/Sentinela_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Sentinela_V2"
   },
   {
-   "caminho": "fontes/c5-partes/H6.md",
-   "tipo": "fonte",
-   "descricao": "Parte da cobertura C5"
+   "caminho": "sistemas/Singu_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Singu_V2"
   },
   {
-   "caminho": "fontes/c5-partes/H7.md",
-   "tipo": "fonte",
-   "descricao": "Parte da cobertura C5"
+   "caminho": "sistemas/Task_Gifts_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Task_Gifts_V2"
   },
   {
-   "caminho": "fontes/c5-partes/H8.md",
-   "tipo": "fonte",
-   "descricao": "Parte da cobertura C5"
+   "caminho": "sistemas/Tributus.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Tributus"
   },
   {
-   "caminho": "fontes/c5-partes/H9.md",
-   "tipo": "fonte",
-   "descricao": "Parte da cobertura C5"
+   "caminho": "sistemas/Visao_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Visao_V2"
   },
   {
-   "caminho": "fontes/c5-partes/H10.md",
-   "tipo": "fonte",
-   "descricao": "Parte da cobertura C5"
+   "caminho": "sistemas/Zapp_Web_V2.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema Zapp_Web_V2"
   },
   {
-   "caminho": "fontes/BX-B1.md",
-   "tipo": "fonte",
-   "descricao": "Bitrix pela API: inventário e herança"
+   "caminho": "sistemas/hermes-promo.md",
+   "tipo": "dossie",
+   "descricao": "Dossiê técnico do sistema hermes-promo"
   },
   {
-   "caminho": "fontes/BX-B1-anexo-campos.md",
-   "tipo": "fonte",
-   "descricao": "Bitrix: 2.366 campos"
+   "caminho": "versoes/MANUAL-v1.0.md",
+   "tipo": "versao",
+   "descricao": "Versão anterior do manual MANUAL-v1.0"
   },
   {
-   "caminho": "fontes/BX-B2.md",
-   "tipo": "fonte",
-   "descricao": "Bitrix: 170 BizProc"
+   "caminho": "versoes/MANUAL-v1.1.md",
+   "tipo": "versao",
+   "descricao": "Versão anterior do manual MANUAL-v1.1"
   },
   {
-   "caminho": "fontes/BX-B3.md",
-   "tipo": "fonte",
-   "descricao": "Bitrix: tarefas, telefonia, webhooks"
-  },
-  {
-   "caminho": "fontes/bx2/VALIDACAO-TELAS.md",
-   "tipo": "fonte",
-   "descricao": "Bitrix pelas telas: afirmações conferidas"
-  },
-  {
-   "caminho": "fontes/bx2/ACESSOS-TELAS.md",
-   "tipo": "fonte",
-   "descricao": "Bitrix pelas telas: permissões"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-RESUMO.md",
-   "tipo": "fonte",
-   "descricao": "Robôs de todos os funis: resumo"
-  },
-  {
-   "caminho": "fontes/ROTEIRO-BITRIX-ROBOS.md",
-   "tipo": "fonte",
-   "descricao": "Roteiro da leitura de telas"
-  },
-  {
-   "caminho": "fontes/ROTEIRO-BITRIX-ROBOS-lista.md",
-   "tipo": "fonte",
-   "descricao": "Lista de funis do roteiro"
-  },
-  {
-   "caminho": "fontes/REGRAS-PAGAMENTO-FORNECEDOR.md",
-   "tipo": "fonte",
-   "descricao": "Regras de pagamento (DD-43)"
-  },
-  {
-   "caminho": "fontes/bx2/B1/heranca-H-A.md",
-   "tipo": "fonte",
-   "descricao": "Mapa de herança por área (B1)"
-  },
-  {
-   "caminho": "fontes/bx2/B1/heranca-H-B.md",
-   "tipo": "fonte",
-   "descricao": "Mapa de herança por área (B1)"
-  },
-  {
-   "caminho": "fontes/bx2/B1/heranca-H-C.md",
-   "tipo": "fonte",
-   "descricao": "Mapa de herança por área (B1)"
-  },
-  {
-   "caminho": "fontes/bx2/B1/heranca-H-D.md",
-   "tipo": "fonte",
-   "descricao": "Mapa de herança por área (B1)"
-  },
-  {
-   "caminho": "fontes/bx2/B1/heranca-H-E.md",
-   "tipo": "fonte",
-   "descricao": "Mapa de herança por área (B1)"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1114.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1114"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1118.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1118"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1136.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1136"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1140.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1140"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1186.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1186"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1218.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1218"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1222.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1222"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1226.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1226"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1230.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1230"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1234.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1234"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1238.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1238"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1242.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1242"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1246.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1246"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1258.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1258"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1262.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1262"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1266.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1266"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1270.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1270"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1276.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1276"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1280.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1280"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1284.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1284"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1288.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1288"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1292.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1292"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1296.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1296"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1300.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1300"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1304.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1304"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1308.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1308"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1312.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1312"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1316.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1316"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1320.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1320"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1324.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1324"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1328.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1328"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1332.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1332"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1338.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1338"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1350.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1350"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1362.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1362"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1366.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1366"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1370.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1370"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1388.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1388"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1404.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1404"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1412.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1412"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1428.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1428"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1432.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1432"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1440.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1440"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1444.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1444"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1452.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1452"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1466.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1466"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1470.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1470"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1474.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1474"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1478.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1478"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1482.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1482"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1486.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1486"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1494.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1494"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1502.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1502"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1506.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1506"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1510.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1510"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1514.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1514"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1518.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1518"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1530.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1530"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1534.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1534"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1538.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1538"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1550.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1550"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1556.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1556"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1560.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1560"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1566.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1566"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1570.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1570"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1604.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1604"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1612.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1612"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1616.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1616"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1674.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1674"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1686.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1686"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1690.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1690"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1698.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1698"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1702.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1702"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1744.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1744"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1752.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1752"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1756.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1756"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1778.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1778"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1782.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1782"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1786.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1786"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1790.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1790"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1794.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1794"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1798.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1798"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1802.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1802"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1806.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1806"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1810.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1810"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1816.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1816"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1820.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1820"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1824.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1824"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1878.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1878"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1886.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1886"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1946.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1946"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1954.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1954"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1958.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1958"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1970.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1970"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1974.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1974"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1978.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1978"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1988.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1988"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1992.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1992"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-1998.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 1998"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2002.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2002"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2006.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2006"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2010.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2010"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2018.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2018"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2034.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2034"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2038.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2038"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2042.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2042"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2046.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2046"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2050.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2050"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2054.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2054"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2060.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2060"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2068.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2068"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2074.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2074"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2178.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2178"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2186.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2186"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2194.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2194"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2212.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2212"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2216.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2216"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2226.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2226"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2264.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2264"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2268.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2268"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2272.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2272"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2274.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2274"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2280.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2280"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-2284.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 2284"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-31.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 31"
-  },
-  {
-   "caminho": "fontes/bx2/ROBOS/ROBOS-7.md",
-   "tipo": "fonte",
-   "descricao": "Robôs do Bitrix por entidade 7"
-  },
-  {
-   "caminho": "fontes/n8n/N8N-N1.md",
-   "tipo": "fonte",
-   "descricao": "Estudo do n8n nó a nó"
-  },
-  {
-   "caminho": "fontes/n8n/N8N-N2.md",
-   "tipo": "fonte",
-   "descricao": "Estudo do n8n nó a nó"
-  },
-  {
-   "caminho": "fontes/n8n/N8N-N3.md",
-   "tipo": "fonte",
-   "descricao": "Estudo do n8n nó a nó"
-  },
-  {
-   "caminho": "fontes/n8n/N8N-N4.md",
-   "tipo": "fonte",
-   "descricao": "Estudo do n8n nó a nó"
-  },
-  {
-   "caminho": "fontes/n8n/N8N-N5.md",
-   "tipo": "fonte",
-   "descricao": "Estudo do n8n nó a nó"
-  },
-  {
-   "caminho": "fontes/conversas/ANALISE-K1.md",
-   "tipo": "fonte",
-   "descricao": "Análise de conversas com IA"
-  },
-  {
-   "caminho": "fontes/conversas/ANALISE-K2.md",
-   "tipo": "fonte",
-   "descricao": "Análise de conversas com IA"
-  },
-  {
-   "caminho": "fontes/conversas/ANALISE-K3.md",
-   "tipo": "fonte",
-   "descricao": "Análise de conversas com IA"
-  },
-  {
-   "caminho": "fontes/conversas/ANALISE-K4.md",
-   "tipo": "fonte",
-   "descricao": "Análise de conversas com IA"
-  },
-  {
-   "caminho": "fontes/conversas/ANALISE-K5.md",
-   "tipo": "fonte",
-   "descricao": "Análise de conversas com IA"
-  },
-  {
-   "caminho": "fontes/conversas/ANALISE-K6.md",
-   "tipo": "fonte",
-   "descricao": "Análise de conversas com IA"
-  },
-  {
-   "caminho": "fontes/MUDANCAS-E1.md",
-   "tipo": "fonte",
-   "descricao": "Registro do editor E1"
-  },
-  {
-   "caminho": "fontes/MUDANCAS-E2.md",
-   "tipo": "fonte",
-   "descricao": "Registro do editor E2"
-  },
-  {
-   "caminho": "fontes/MUDANCAS-E3.md",
-   "tipo": "fonte",
-   "descricao": "Registro do editor E3"
-  },
-  {
-   "caminho": "fontes/MUDANCAS-E4.md",
-   "tipo": "fonte",
-   "descricao": "Registro do editor E4"
-  },
-  {
-   "caminho": "fontes/MUDANCAS-E5.md",
-   "tipo": "fonte",
-   "descricao": "Registro do editor E5"
-  },
-  {
-   "caminho": "fontes/MUDANCAS-E6.md",
-   "tipo": "fonte",
-   "descricao": "Registro do editor E6"
-  },
-  {
-   "caminho": "fontes/MUDANCAS-E7.md",
-   "tipo": "fonte",
-   "descricao": "Registro do editor E7"
-  },
-  {
-   "caminho": "fontes/MUDANCAS-E8.md",
-   "tipo": "fonte",
-   "descricao": "Registro do editor E8"
-  },
-  {
-   "caminho": "fontes/MUDANCAS-E9.md",
-   "tipo": "fonte",
-   "descricao": "Registro do editor E9"
-  },
-  {
-   "caminho": "fontes/MUDANCAS-E10.md",
-   "tipo": "fonte",
-   "descricao": "Registro do editor E10"
-  },
-  {
-   "caminho": "fontes/MUDANCAS-E11.md",
-   "tipo": "fonte",
-   "descricao": "Registro do editor E11"
-  },
-  {
-   "caminho": "fontes/MUDANCAS-E12.md",
-   "tipo": "fonte",
-   "descricao": "Registro do editor E12"
-  },
-  {
-   "caminho": "fontes/MUDANCAS-E16.md",
-   "tipo": "fonte",
-   "descricao": "Registro do editor E16"
+   "caminho": "versoes/MANUAL-v1.2.md",
+   "tipo": "versao",
+   "descricao": "Versão anterior do manual MANUAL-v1.2"
   },
   {
    "caminho": "fontes/BRIEF-BITRIX.md",
@@ -7247,6 +7677,1091 @@
    "caminho": "fontes/BRIEF-VALIDACAO.md",
    "tipo": "fonte",
    "descricao": "Brief de edição/execução"
+  },
+  {
+   "caminho": "fontes/BX-B1-anexo-campos.md",
+   "tipo": "fonte",
+   "descricao": "Bitrix: 2.366 campos"
+  },
+  {
+   "caminho": "fontes/BX-B1.md",
+   "tipo": "fonte",
+   "descricao": "Bitrix pela API: inventário e herança"
+  },
+  {
+   "caminho": "fontes/BX-B2.md",
+   "tipo": "fonte",
+   "descricao": "Bitrix: 170 BizProc"
+  },
+  {
+   "caminho": "fontes/BX-B3.md",
+   "tipo": "fonte",
+   "descricao": "Bitrix: tarefas, telefonia, webhooks"
+  },
+  {
+   "caminho": "fontes/COB-C1.md",
+   "tipo": "fonte",
+   "descricao": "Cobertura v1.2"
+  },
+  {
+   "caminho": "fontes/COB-C2.md",
+   "tipo": "fonte",
+   "descricao": "Cobertura v1.2"
+  },
+  {
+   "caminho": "fontes/COB-C3.md",
+   "tipo": "fonte",
+   "descricao": "Cobertura v1.2"
+  },
+  {
+   "caminho": "fontes/COB-C4.md",
+   "tipo": "fonte",
+   "descricao": "Cobertura v1.2"
+  },
+  {
+   "caminho": "fontes/COB-C5.md",
+   "tipo": "fonte",
+   "descricao": "Cobertura v1.2"
+  },
+  {
+   "caminho": "fontes/COB-C6-parteA.md",
+   "tipo": "fonte",
+   "descricao": "Cobertura C6, parte"
+  },
+  {
+   "caminho": "fontes/COB-C6-parteB.md",
+   "tipo": "fonte",
+   "descricao": "Cobertura C6, parte"
+  },
+  {
+   "caminho": "fontes/COB-C6-parteC.md",
+   "tipo": "fonte",
+   "descricao": "Cobertura C6, parte"
+  },
+  {
+   "caminho": "fontes/COB-C6-parteD.md",
+   "tipo": "fonte",
+   "descricao": "Cobertura C6, parte"
+  },
+  {
+   "caminho": "fontes/COB-C6.md",
+   "tipo": "fonte",
+   "descricao": "Cobertura v1.2"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E1.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E10.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E11.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E12.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E13.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E14.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E15.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E16.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E17.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E2.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E3.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E4.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E5.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E6.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E7.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E8.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-E9.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-F1.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor da revisão final"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-F2.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor da revisão final"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-F3.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor da revisão final"
+  },
+  {
+   "caminho": "fontes/MUDANCAS-F4.md",
+   "tipo": "fonte",
+   "descricao": "Registro do editor da revisão final"
+  },
+  {
+   "caminho": "fontes/REGRAS-PAGAMENTO-FORNECEDOR.md",
+   "tipo": "fonte",
+   "descricao": "Regras de pagamento (DD-43)"
+  },
+  {
+   "caminho": "fontes/ROTEIRO-BITRIX-ROBOS-lista.md",
+   "tipo": "fonte",
+   "descricao": "Roteiro da leitura de telas do Bitrix"
+  },
+  {
+   "caminho": "fontes/ROTEIRO-BITRIX-ROBOS.md",
+   "tipo": "fonte",
+   "descricao": "Roteiro da leitura de telas do Bitrix"
+  },
+  {
+   "caminho": "fontes/V1-COMERCIAL-frag-A.md",
+   "tipo": "fonte",
+   "descricao": "Fragmento da V1"
+  },
+  {
+   "caminho": "fontes/V1-COMERCIAL-frag-B.md",
+   "tipo": "fonte",
+   "descricao": "Fragmento da V1"
+  },
+  {
+   "caminho": "fontes/V1-COMERCIAL-frag-C.md",
+   "tipo": "fonte",
+   "descricao": "Fragmento da V1"
+  },
+  {
+   "caminho": "fontes/V1-COMERCIAL-frag-D.md",
+   "tipo": "fonte",
+   "descricao": "Fragmento da V1"
+  },
+  {
+   "caminho": "fontes/V1-COMERCIAL.md",
+   "tipo": "fonte",
+   "descricao": "Validação da v1.1"
+  },
+  {
+   "caminho": "fontes/V2-OPERACAO.md",
+   "tipo": "fonte",
+   "descricao": "Validação da v1.1"
+  },
+  {
+   "caminho": "fontes/V3-CONSISTENCIA.md",
+   "tipo": "fonte",
+   "descricao": "Validação da v1.1"
+  },
+  {
+   "caminho": "fontes/V4-DADOS.md",
+   "tipo": "fonte",
+   "descricao": "Validação da v1.1"
+  },
+  {
+   "caminho": "fontes/V5-ACERVO.md",
+   "tipo": "fonte",
+   "descricao": "Validação da v1.1"
+  },
+  {
+   "caminho": "fontes/V6-SERVIDOR-BITRIX.md",
+   "tipo": "fonte",
+   "descricao": "Validação da v1.1"
+  },
+  {
+   "caminho": "fontes/bx2/ACESSOS-TELAS.md",
+   "tipo": "fonte",
+   "descricao": "Bitrix pelas telas: permissões"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1114.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1118.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1136.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1140.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1186.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1218.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1222.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1226.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1230.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1234.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1238.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1242.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1246.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1258.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1262.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1266.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1270.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1276.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1280.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1284.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1288.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1292.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1296.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1300.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1304.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1308.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1312.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1316.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1320.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1324.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1328.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1332.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1338.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1350.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1362.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1366.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1370.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1388.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1404.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1412.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1428.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1432.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1440.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1444.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1452.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1466.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1470.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1474.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1478.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1482.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1486.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1494.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1502.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1506.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1510.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1514.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1518.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1530.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1534.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1538.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1550.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1556.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1560.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1566.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1570.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1604.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1612.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1616.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1674.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1686.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1690.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1698.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1702.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1744.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1752.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1756.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1778.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1782.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1786.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1790.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1794.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1798.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1802.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1806.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1810.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1816.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1820.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1824.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1878.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1886.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1946.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1954.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1958.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1970.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1974.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1978.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1988.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1992.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-1998.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2002.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2006.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2010.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2018.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2034.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2038.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2042.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2046.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2050.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2054.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2060.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2068.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2074.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2178.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2186.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2194.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2212.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2216.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2226.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2264.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2268.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2272.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2274.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2280.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-2284.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-31.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-7.md",
+   "tipo": "fonte",
+   "descricao": "Robôs do Bitrix por entidade"
+  },
+  {
+   "caminho": "fontes/bx2/ROBOS/ROBOS-RESUMO.md",
+   "tipo": "fonte",
+   "descricao": "Robôs de todos os funis: resumo"
+  },
+  {
+   "caminho": "fontes/bx2/VALIDACAO-TELAS.md",
+   "tipo": "fonte",
+   "descricao": "Bitrix pelas telas: afirmações conferidas"
+  },
+  {
+   "caminho": "fontes/conversas/ANALISE-K1.md",
+   "tipo": "fonte",
+   "descricao": "Análise de conversas com IA"
+  },
+  {
+   "caminho": "fontes/conversas/ANALISE-K2.md",
+   "tipo": "fonte",
+   "descricao": "Análise de conversas com IA"
+  },
+  {
+   "caminho": "fontes/conversas/ANALISE-K3.md",
+   "tipo": "fonte",
+   "descricao": "Análise de conversas com IA"
+  },
+  {
+   "caminho": "fontes/conversas/ANALISE-K4.md",
+   "tipo": "fonte",
+   "descricao": "Análise de conversas com IA"
+  },
+  {
+   "caminho": "fontes/conversas/ANALISE-K5.md",
+   "tipo": "fonte",
+   "descricao": "Análise de conversas com IA"
+  },
+  {
+   "caminho": "fontes/conversas/ANALISE-K6.md",
+   "tipo": "fonte",
+   "descricao": "Análise de conversas com IA"
+  },
+  {
+   "caminho": "fontes/conversas/k2/BRIEF-SUBFATIA.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k2/PARCIAL-A.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k2/PARCIAL-C1.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k4/BRIEF-SUBFATIA.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k4/PARCIAL-A.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k4/PARCIAL-B.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k4/PARCIAL-D.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k4/PARCIAL-E1.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k4/PARCIAL-E2.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k4/PARCIAL-F1.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k4/PARCIAL-F2.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k5/BRIEF-SUBFATIA.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k5/achados-G1a1.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k5/achados-G1a2.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k5/achados-G1b.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k5/achados-G2.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k5/achados-G3.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k5/achados-G4.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k5/achados-G5.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/e13/automacao-tarefas.md",
+   "tipo": "fonte",
+   "descricao": "Rascunho de trabalho do editor E13"
+  },
+  {
+   "caminho": "fontes/e13/bitrix-robos.md",
+   "tipo": "fonte",
+   "descricao": "Rascunho de trabalho do editor E13"
+  },
+  {
+   "caminho": "fontes/e13/falhas-fa.md",
+   "tipo": "fonte",
+   "descricao": "Rascunho de trabalho do editor E13"
+  },
+  {
+   "caminho": "fontes/e13/n8n-A.md",
+   "tipo": "fonte",
+   "descricao": "Rascunho de trabalho do editor E13"
+  },
+  {
+   "caminho": "fontes/e13/n8n-B.md",
+   "tipo": "fonte",
+   "descricao": "Rascunho de trabalho do editor E13"
+  },
+  {
+   "caminho": "fontes/e13/novo-9.4.md",
+   "tipo": "fonte",
+   "descricao": "Rascunho de trabalho do editor E13"
+  },
+  {
+   "caminho": "fontes/e13/plano-rb.md",
+   "tipo": "fonte",
+   "descricao": "Rascunho de trabalho do editor E13"
+  },
+  {
+   "caminho": "fontes/n8n/N8N-N1.md",
+   "tipo": "fonte",
+   "descricao": "Estudo do n8n nó a nó"
+  },
+  {
+   "caminho": "fontes/n8n/N8N-N2.md",
+   "tipo": "fonte",
+   "descricao": "Estudo do n8n nó a nó"
+  },
+  {
+   "caminho": "fontes/n8n/N8N-N3.md",
+   "tipo": "fonte",
+   "descricao": "Estudo do n8n nó a nó"
+  },
+  {
+   "caminho": "fontes/n8n/N8N-N4.md",
+   "tipo": "fonte",
+   "descricao": "Estudo do n8n nó a nó"
+  },
+  {
+   "caminho": "fontes/n8n/N8N-N5.md",
+   "tipo": "fonte",
+   "descricao": "Estudo do n8n nó a nó"
+  },
+  {
+   "caminho": "fontes/BARRADOS.txt",
+   "tipo": "fonte",
+   "descricao": "Relatórios-fonte barrados pela varredura de segredo (vazio = nenhum)"
   }
  ]
 }

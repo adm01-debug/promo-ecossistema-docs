@@ -43,10 +43,10 @@ Modelo **1202** «EMISSÃO - AUTOMÁTICA» — editado no Criador de Fluxo de Tr
       - ramo «FATURADO» quando «ENDEREÇO DE ENTREGA É O MESMO DE FATURAMENTO?» = «SIM»
         - «OBTER DADOS DA EMPRESA» — Lê dados de COMPANY {Empresa}
         - «OBTER DADOS TRANSPORTADORA» — Lê item em «Empresa» (4) onde ID = {«TRANSPORTADORA»}; campos: ID
-        - Chama webhook https://n8n.atomicabr.com.br/webhook-test/nfe-bling?entityTypeId=***&idCard=***&contaFaturar=***&naturezaOperacao=***&tipoNota=***&cnpjCliente=***&TipoFrete=***&IDTransportadora=***&qtdVolumes=***&pesoBruto=***&pesoLiquido=***&IDCliente=***&ValorFrete=***
+        - Chama webhook [webhook-test n8n: nfe-bling]?entityTypeId=***&idCard=***&contaFaturar=***&naturezaOperacao=***&tipoNota=***&cnpjCliente=***&TipoFrete=***&IDTransportadora=***&qtdVolumes=***&pesoBruto=***&pesoLiquido=***&IDCliente=***&ValorFrete=***
       - ramo «DIFERENTE» quando sempre (senão)
         - «OBTER DADOS TRANSPORTADORA ¦ DIFERENTE» — Lê item em «Empresa» (4) onde ID = {«TRANSPORTADORA»}; campos: ID
-        - Chama webhook https://n8n.atomicabr.com.br/webhook-test/nfe-bling-endereco-diferente?entityTypeId=***&idCard=***&contaFaturar=***&naturezaOperacao=***&tipoNota=***&TipoFrete=***&IDTransportadora=***&qtdVolumes=***&pesoBruto=***&pesoLiquido=***&cnpjCliente=***&RazaoSocial=***&IE=***&Endereço=***&Cep=***&Cidade=***&Estado=***&ValorFrete=***
+        - Chama webhook [webhook-test n8n: nfe-bling-endereco-diferente]?entityTypeId=***&idCard=***&contaFaturar=***&naturezaOperacao=***&tipoNota=***&TipoFrete=***&IDTransportadora=***&qtdVolumes=***&pesoBruto=***&pesoLiquido=***&cnpjCliente=***&RazaoSocial=***&IE=***&Endereço=***&Cep=***&Cidade=***&Estado=***&ValorFrete=***
   - ramo «NOTA EMITIDA» quando sempre (senão)
 
 ### Etapa «NF | Faturamento | Emitida» (`DT1474_452:UC_SAAZCT`)

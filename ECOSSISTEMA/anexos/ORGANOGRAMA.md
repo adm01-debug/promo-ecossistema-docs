@@ -268,7 +268,7 @@ Conclusão: **o organograma real (§2–§3) não está em nenhum sistema.** Par
 | Prospecção ativa | SDR (Assistente de Vendas) | Comercial / RV | Promo Champions (cadências), Sales Machine, Hello | Bitrix24 |
 | Atendimento e orçamento | Closer (Executivo de Vendas) | Comercial / RV | Promo Gifts V4 (orçamento) + Champions (dono) + Zapp V2 | Bitrix24 (negócio) |
 | Layout/mockup | Designer + Coordenador de Criação | Artes / RV | Promo Design V2 | Bitrix24 |
-| Análise de crédito | Financeiro (Contas a Receber) / Diretora Financeira | Financeiro / RV | Promo Finance V2 | Bitrix24 + planilha |
+| Análise de crédito | Financeiro (Contas a Receber) / coordenadora financeira (Danila; no Bitrix: Diretora - Financeiro) | Financeiro / RV | Promo Finance V2 | Bitrix24 + planilha |
 | Pedido de venda e desagrupamento | Closer | Comercial / RV | Promo Champions V2.1 | Bitrix24 |
 | Fechamento de O.S. | Coordenador de Fechamento de Arquivos / Arte Final | Artes / RV | Promo Design V2 | Bitrix24 |
 | Compra e acompanhamento no fornecedor | Comprador / Coordenador de Compras | Compras / RV | Promo Supply V2 | Bitrix24 + planilhas |

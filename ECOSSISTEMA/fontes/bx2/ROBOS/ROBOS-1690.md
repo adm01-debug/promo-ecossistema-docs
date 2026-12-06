@@ -15,7 +15,7 @@ Tela: https://promobrindes.bitrix24.com.br/crm/type/1690/automation/730/
 ### Etapa «Agrupar | Pedidos» (`DT1690_730:UC_3P1NZT`)
 
 Modelo **4336** «AGRUPAR | PEDIDOS» — editado no Criador de Fluxo de Trabalho (a tela de robôs mostra só "configurável apenas no Criador"). Roda ao entrar na etapa (modelo de automação, autostart=8). 1 ações, 0 desligadas.
-- Chama webhook https://n8n.atomicabr.com.br/webhook/Agrupar-Pedidos-Lalamove?type=***&IDCard=***&QuantidadeVolumes=***&Coleta=***&IDEMPRESACOLETA=***&Entrega=***&IDEMPRESAENTREGA=***&OrdemCompra=***&NumeroPedido=***
+- Chama webhook [webhook n8n: Agrupar-Pedidos-Lalamove]?type=***&IDCard=***&QuantidadeVolumes=***&Coleta=***&IDEMPRESACOLETA=***&Entrega=***&IDEMPRESAENTREGA=***&OrdemCompra=***&NumeroPedido=***
 
 ### Etapa «Pedido | Lalamove» (`DT1690_730:NEW`)
 

@@ -570,3 +570,285 @@ Também atualizados no plano: resumo §0 itens 1, 4, 5, 6 (PRs DP #1042, Finance
 1. Decidir onde fica o cadastro da chave PIX do fornecedor (Finance pela #772 × Singu pelo RB-015) antes de mergear a #772 — dono/coordenador · `capitulos/anexo-PLANO-REPLICACAO-BITRIX.md` RB-015/016/228.
 2. Conferir o deploy da edge `adiantamento-salarial` do DP com o teto 30% (log ou chamada de teste) e marcar a DD-118 como verificada · `capitulos/10-DECISOES-E-GLOSSARIO.md` DD-118.
 3. Levar os números das telas (246/107/457, 1.620 ações, 54 apagados, 65 manuais) aos demais capítulos que ainda citam "20 robôs em 14 funis" ou "21 chamadas ao n8n" — `grep -rn "20 robôs\|21 chamadas" capitulos/`.
+
+---
+
+## MUDANCAS-F1 — correções da revisão final em `03-JORNADA-DO-PEDIDO.md` e `09-ESTADO-REAL-E-PLANO.md` (06/12/2026)
+
+Editor: F1. Brief: `revisao/BRIEF-CORRECAO.md`. Estados de PR conferidos com `gh pr view` às 23:32 UTC de 06/12/2026
+(promo-tarefas #1–#4 MERGED 22:39/22:49/22:55/22:58; Gifts #4523 CLOSED 23:23:49Z, tags `arquivo/2026-12-06/claude-fix-champions-url-261206-1830`
+e `arquivo/2026-12-06/pr4523-head-final` existem no GitHub; Finance #777 OPEN; #770 CLOSED 20:10:56Z; #750/#776 OPEN; Zapp #3714 MERGED 22:09:31Z;
+#3709/#3713 OPEN com o alerta da 058; Singu #561/#562 OPEN). Cópias antes da edição: `~/projetos/_tmp/claude/f1/03.bak`, `09.bak`.
+Linhas abaixo = linha atual no arquivo editado (03 manteve o número de linhas; 09 cresceu ~14 linhas na 9.7).
+
+## R1 (ordens do dono)
+
+| Achado | Resultado | Onde |
+|---|---|---|
+| R1-02 | APLICADO | 09:272 (alerta da #3709 cita `lgpd-purge-voice-logs` e a DD-101; acrescida a #3713) |
+| R1-05 | APLICADO | 03:212, 213, 244, 351, 365, 1499 (texto do dono: 2º 50% depois da triagem aprovada no Estoki, DD-48 decidida 06/12); 09:277 (tirado "DD-48" dos pendentes) |
+| R1-08 | APLICADO na parte do cap. 9 | P4 na 9.8 linha FA-53 ("parado desde 05/12/2026 17:36"); P9 na linha da #772 (papéis Clarkson/Danila); P10 na "Leitura para o dono" da 9.7; P11 na linha da #4529 (`QUOTE_SYNC_API_KEY`, `external_seller_map`). A subseção nova da 10.2 é do editor da Parte 10 |
+| R1-09 | APLICADO (com estado novo) | 9.7: linha nova da Gifts #4523 — **FECHADA** 23:23 UTC, com as 2 tags (o R1 a viu aberta) |
+| R1-10 | APLICADO | 03:153 (2 vezes), 03:171 ("PR em andamento" → #3714 mesclada e aplicada); FA-45 marcada "RESOLVIDO" em 03:674, 2501 e também 2631 |
+| R1-12, R1-13, R1-24 | NÃO APLICÁVEL aqui (09 só citado como evidência); por coerência, 09 9.3 C5 e 9.5 (Design) deixam de dizer "depende da DD-11" → DEC-05 aprovada, leitura a confirmar no RB-068 |
+| R1-14 | APLICADO no cap. 3 | 03:170 (P11): nota de pendência com a recomendação do coordenador (Zapp é a tela; e-mail pela conta Gmail do vendedor integrada ao Zapp; Fuxico rastreia; confirmar). O registro na 10.3 é do editor da Parte 10 (sem número DD, para não colidir) |
+| R1-15 | APLICADO como pendência | 03:150 (teto de 100: recomendação 100 por semana por closer; confirmar, Parte 10.3); 09, 9.7 linha da #561 |
+| R1-16 | APLICADO | 03:196 ("coordenadora financeira (Danila Silva; no Bitrix "Diretora - Financeiro")"), 03:1372 |
+| R1-18 | APLICADO | 03:151 (180 dias riscado: recusado pelo dono, "todos aptos", FA-46, DD-93 c) |
+| R1-30 | APLICADO | 03:1465 (videochamada ao Compras, recomendação da DEC-19, pendente) |
+| Demais R1 | NÃO APLICÁVEL | não caem nos arquivos do F1 |
+
+## R2 (consistência)
+
+| Achado | Resultado | Onde |
+|---|---|---|
+| R2-01 | APLICADO | mesmo que R1-05 |
+| R2-02 | APLICADO (parte do 03) | 03:674, 2501, 2631 |
+| R2-04 | APLICADO | 09:272, 09:362 (9.6), 9.7 linhas #3709 e #3713 (nova), 9.8 FA-45 ("vigiar #3709 e #3713") |
+| R2-06 | JÁ ESTAVA no 09 (09 só evidência) |
+| R2-07 | APLICADO | 09:26-27 (47 eventos: 1/1/15/2/28) |
+| R2-08 | APLICADO | 09:40 e 09:130 (228 cartões); tabela de ondas (20/18, 43/41, 36/32; unidades 12 / 25,5 / 15,75; % da Onda 3 = 14% como o anexo §5); total 228 (171), ≈ 121 unidades (121,25); lotes "48 para 171" com nota de que RB-225 (Loggi onda 4) e RB-226/227 (DP onda 7) caem em lotes que já existiam; DP onda 7 = 16, Loggi onda 4 = 10; 03:391 ("150 dos 224 cartões RB da v1.2") |
+| R2-09 | APLICADO | 03:199, 03:1205; 09:54, 09:286 (9.5 Champions), 09:383 (governança); 9.7 linha #1079/#776/#750 com o aviso das 2 funções para o mesmo evento |
+| R2-10 | APLICADO | 09:32-38 (promo-tarefas #1–#4, RB-001/003/004); 9.7: 3 linhas novas (#2, #3, #4) |
+| R2-15 | APLICADO | 03:196, 03:212 (1ª menção do Clarkson com o cargo do Bitrix), 03:1153, 03:1372 |
+| R2-16, R2-21, R2-23, R2-27, R2-29 | NÃO APLICÁVEL | 03/09 só citados como evidência |
+| R2-17 | APLICADO (com estado novo) | 9.7 linha #4523 FECHADA |
+| R2-26 | APLICADO | 9.7: cabeçalho diz "retrato às 23:32 UTC" e todas as colunas CI atualizadas; 09:74 e 9.3 C1 (#4529: 9 ok, 3 pendentes, 0 falha) |
+| R2-28 | APLICADO | 09:32-38 e 9.7 (linha nova Singu #562) |
+| R2-30 | APLICADO | aviso no início do bloco "Plano da v1.2" (09:247-248) |
+
+## R3 (provas no código)
+
+| Achado | Resultado | Onde |
+|---|---|---|
+| R3-03 | APLICADO | 03:1721 e 03:2526 → [PARCIAL]; a linha do `USER_REQUESTED` é **:1018** na origin/main `a7078c86` (o R3 dizia :1017) |
+| R3-04 | APLICADO | 03:1720 (arquivos `cancel-204.test.ts` e `priority-fee.test.ts` conferidos na origin/main) |
+| R3-05 | APLICADO | 03:1086 e também 03:1081 (mesmo erro `/credito`); rota `/clientes/analise-credito` conferida em `financeiroRoutes.tsx:175` |
+| R3-06 | APLICADO | 03:166 (migration `20260426102150_…sql:16-25` conferida) |
+| R3-12 | APLICADO | 03:166 (`useQuoteBuilderState.ts:768` conferido) |
+| C096/C097 (03:2660) | NÃO APLICADO | veredito só automático ("palavra-chave não achada"), sem erro apontado |
+
+## R4 (segurança e guia IA)
+
+| Achado | Resultado | Onde |
+|---|---|---|
+| R4-07 (nota sobre 09:26) | APLICADO | via R2-07 |
+| R4-10 | APLICADO na fonte do 03 | 03:387 (`gera_311.py`), 03:161 (`quote-templates.json`), 03:137 (`stages*.txt`) como "não publicado — na pasta de trabalho `~/projetos/_tmp/claude/manual/validacao/…`". **Depende** do ajuste do `fix()` do `montar-v1.3.sh` (troca de volta `…/manual/fontes/` → `…/manual/validacao/`), que não é arquivo do F1 |
+
+## Resoluções do coordenador
+
+| Item | Resultado |
+|---|---|
+| Cargos Danila/Clarkson | APLICADO no 03 (196, 212, 1153, 1372); 09 já usava "analista/coordenadora financeira"; 9.7 #772 cita os nomes |
+| DD-48 decidida | APLICADO (03 e 09) |
+| DD-101 (voz para sempre) | APLICADO nos alertas da 058 (09:272, 362, 9.7) |
+| DD-102 | NÃO APLICÁVEL (03/09 não falam do dia do vale) |
+| DEC-01..05 | JÁ ESTAVA (9.4); 9.3 C5 e 9.5 ajustados para DEC-05 |
+| DD-120 | APLICADO (09:277 e 9.7 #772: divergência da chave resolvida — dono Singu, cópia de leitura no Finance) |
+| Limpeza 730 / #3709 / #3713 | APLICADO ("NÃO mesclar a 058 com esses jobs" nas linhas das duas PRs) |
+| Gifts #4523 | APLICADO (FECHADA + tags) |
+| promo-tarefas #1–#4, Finance #777 | APLICADO (09:32-38, 9.4 lotes Finance, 9.4 "onde entram", 9.7) |
+| Totais 47 / 228 / 171 / ≈121,25 | APLICADO |
+| R1-14, R1-15, P9, P10, P11, P4 | refletidos no 03/09 como pendência com recomendação; o registro formal na 10.2/10.3 é do editor da Parte 10 |
+| DD-90 (não consertar legado) | APLICADO em 09:335-336 (n8n: "passar para credenciais do n8n" e "exigir segredo antes de herdar" → requisito do herdeiro, RB-004; risco até o corte = DEC-18) |
+| DD-91 (cartões de teste) | JÁ ESTAVA (09:209; 03:417); nenhuma frase "contagens provam uso" no 03/09 |
+
+## Riscos e pendências do F1
+
+- A seção 3.11 do cap. 3 é gerada por `validacao/e13/gera_311.py`; as edições de FA-45 (03:674, 2501, 2631), da regra 24 (03:1499) e das travas C5 (03:1720-1721, 2526) se perdem se alguém regenerar a seção sem corrigir as extrações.
+- 03:150 ainda diz que o motor do Singu "não tem as 20 protegidas" — escrito antes do merge da Singu #557 (22:25 UTC); não estava nos relatórios, não foi mexido.
+
+---
+
+## MUDANCAS-F2 — correções da revisão final (06/12/2026)
+
+Editor: F2. Arquivos: `capitulos/02-FONTES-DA-VERDADE.md`, `04-DEPARTAMENTOS.md`, `05-COLABORADORES.md`, `A-CATALOGO-DE-SISTEMAS.md`, `B-MATRIZ-DE-INTEGRACOES.md`.
+Estados de PR conferidos com `gh pr view` em 06/12/2026 (noite): promo-tarefas #1–#4 MERGED (22:39/22:49/22:55/22:58 UTC); Finance #777, #772, #768, #750, #776 OPEN; Finance #770 CLOSED 20:10 UTC; Zapp #3714 MERGED 22:09 UTC; Zapp #3709 e #3713 OPEN; Gifts #4523 CLOSED 23:23 UTC; Gifts #4529 OPEN; Champions #1079 OPEN; DP #1045 e #1038 OPEN; Supply #865 OPEN; Singu #561 OPEN. `promo-tarefas` origin/main `6090035`, VERSION 0.3.1.
+
+## Achados dos relatórios
+
+| Achado | Resultado | Onde |
+|---|---|---|
+| R1-02 | APLICADO (parte do catálogo) | A:780 — alerta da #3709 e #3713: a 058 religaria `lgpd-purge-talkx-dados` e `lgpd-purge-voice-logs`; DD-101, não mesclar. 09 e LEIA-PRIMEIRO são de outro editor |
+| R1-04 | APLICADO | 04 vale (dia 14 pede, dia 15 paga, DD-102; quem valida = coordenadora financeira); 05:129; 04:493 "dia 14 pedido, dia 15 pagamento"; 05:57. RB-178 é de outro editor |
+| R1-05 / R2-01 | APLICADO | 04:297, 494, 513; 05:96, 157; A:1344 — DD-48 decidida (2º 50% depois da triagem aprovada no Estoki) |
+| R1-08 | NÃO APLICADO (10.2 é do cap. 10) | complemento nos meus arquivos: P11 (`QUOTE_SYNC_API_KEY`, `external_seller_map`) em 04 tabela de PRs, A:238, B:623 |
+| R1-09 | APLICADO (complemento) | a #4523 já está FECHADA (23:23 UTC, tags `arquivo/2026-12-06/claude-fix-champions-url-261206-1830` e `…/pr4523-head-final`): 04 tabela de PRs, A:238, B:623 |
+| R1-10 | APLICADO | 02:22, 02:82, A:662, A:756, B:607 — "(PR em andamento)" → #3714 mesclada 22:09 UTC e aplicada (0 rotinas `lgpd-*`, prazos 36.500 dias). Linhas do 03 e anexos: outros editores |
+| R1-15 | APLICADO (complemento) | 04:234 — não corrigir a DD-41 por conta própria; recomendação 100 por semana por closer, o dono confirma na 10.3; B:612 idem |
+| R1-16 / R2-15 | APLICADO | Danila = coordenadora financeira, Clarkson = analista financeiro, com o cargo do Bitrix entre parênteses: 05:18, 57, 120, 129, 234; 04:122, 124, 289, 465, 473, 493, 501, 514 (2×), 545, 1067 |
+| R1-17 | APLICADO | 04:527 (RH "Task Gifts · pontos"), 04:536 e 05:56 (lista semanal → mini módulo do sistema do time + "Minhas tarefas" do Zapp, DD-88), 05:74 |
+| R1-18 | APLICADO | A:702 — "180 dias" riscado: recusado pelo dono, "todos aptos" (ADR-007, FA-46), revogado nunca recebe (DD-93 c). 04:530/549: JÁ ESTAVA |
+| R1-22 | APLICADO | A:393 "rodízio dos ex-clientes (DD-41)"; 04:1136 R-N3-05 "superada pela DD-41" |
+| R1-25 | APLICADO | A ficha promo-tarefas: `tarefas_meu_colaborador_id()` (README:51, sql:46) |
+| R1-30 | NÃO APLICADO | só no 03 (fora do meu escopo) |
+| R2-07 | APLICADO | B:561 "47 avisos" (B:621-623 JÁ ESTAVA com 47) |
+| R2-08 | APLICADO | A:2980 "228 cartões"; 04:5 "RB-001..228"; fichas do catálogo ganharam RB-225 (Loggi), RB-226/227 (DP), RB-228 (Finance) com contagem por onda e DDL |
+| R2-09 | APLICADO | A:186, 1649, 1670, 1704; B:20, 153, 583; 04:143, 477 — #770 fechada; #750 (`receber-venda-aprovada`) × #776 (`receber-venda`), escolher uma antes de mesclar |
+| R2-10 | APLICADO | 02:37; 04:80 e tabela de PRs; A:64, ficha promo-tarefas (PR #3, #4, versão 0.3.1) e 12 linhas "PR #1 e #2" → "#1 a #4" |
+| R2-13 | NÃO APLICADO | é do `montar-v1.3.sh` |
+| R2-14 | APLICADO | 04:946 "[DEFEITO] (se o nó for alcançado)"; 04:985 "[DEFEITO] (provável — NÃO VERIFICADO em execução)" |
+| R2-22 | APLICADO | 04:118 "robô 1202 da SPA 1474 NF" |
+| R4-07 | JÁ ESTAVA | B já dizia 47; o erro é do LEIA-PRIMEIRO |
+| R4-10 | APLICADO (texto) | 05:5 e 04:5 sem caminho `validacao/bx/…` publicável; ajuste do script `fix()` é de outro editor |
+| R4-11 | APLICADO | 05:5 "cópia crua só na pasta de trabalho, não publicada (dado pessoal)"; 04:5 idem |
+| R4-26 | NÃO APLICADO | a correção é a regra do LEIA-PRIMEIRO; os e-mails funcionais de A e B ficam |
+| R3-01 | APLICADO | B:728 Fator X `bitrix24-webhook` → [PARCIAL] (`:302-345`) |
+| R3-02 | APLICADO | A:819 barra de chamada ativa → [CONSTRUÍDO] (`Hello_V3/…/ActiveCallBar.tsx:58-60`) |
+| R3-05 | APLICADO | 05:119 `/credito` → `/clientes/analise-credito` |
+| R3-07 | APLICADO | A:718, 2591, 2593 (linhas do `datahub-query`) |
+| R3-08 | APLICADO | B:117 |
+| R3-09 | APLICADO | B:366 |
+| R3-10 | APLICADO | A:593, B:201 |
+| R3-11 | APLICADO | A:1285 "alerta de conflito, não impede" |
+| R3-13 | APLICADO | A:291 |
+| R3-17 | APLICADO | B:729 `:1-16,70-83` |
+| R3-18 | APLICADO | A:157, A:873 (repositório explícito) |
+| R3-20 | APLICADO | A:2466 `Brindes_Sicoob_V2/…:484-485` |
+
+## Resoluções do coordenador
+
+| Item | Resultado | Onde |
+|---|---|---|
+| DEC-01..05 aprovadas | APLICADO | DEC-03 (04:485 Bling 3 contas); DEC-04 resolve DD-27 (02:16, 04:470, 04:481, 05:39, 05:67, 05:120, 05:148, A:115); DEC-05 resolve DD-11 (A:93, A:1028, A:1037, B:172, 05:88). DEC-01/02 JÁ ESTAVAM |
+| DD-120 | APLICADO | 02:17 "(06/12/2026, DD-120, …)" |
+| DD-101 / limpeza 730 / 058 | APLICADO | 02:22, 04 tabela de PRs (#3714 + alerta #3709/#3713), A:780 |
+| DD-102 | APLICADO | 04:493, 04:501, 05:57, 05:129 |
+| Finance #777 (RB-009) | APLICADO | 04 tabela de PRs; A ficha Finance |
+| DD-90 (não consertar legado) | APLICADO | 04:740 Graph Sync — "Corrigir" → requisito do herdeiro |
+| DD-91 (contagens provam uso) | JÁ ESTAVA | nada nos 5 arquivos (04:118 já diz "cartões de teste"; "mais usado" em 04:349/651 é de execuções do n8n) |
+| Totais 47 / 228 / 171 | APLICADO | ver R2-07 e R2-08 |
+
+---
+
+## MUDANÇAS — F3 (revisão final, 06/12/2026)
+
+Escopo: `capitulos/10-DECISOES-E-GLOSSARIO.md`, `00-CAPA-E-VISAO-GERAL.md`, `anexo-COBERTURA-DAS-FONTES.md`, `LEIA-PRIMEIRO-AGENTES-IA.md`, o gerador `validacao/e16/gera_indice.py` e o `capitulos/indice-maquina.json` (regerado). Estado das PRs conferido com `gh pr view` / `gh search prs` às 23:31 UTC de 06/12/2026. Correções do coordenador aplicadas durante o trabalho: (1) a DEC-05 aprovou **só** a cópia da O.S. fechada no Promo Design; o destino da O.S. segue pendente na DD-11; (2) FA-57 e trava K8 (do F4); PRs novas DP #1051, Singu #569, Gifts #4537, Champions #1081, Finance #777; RB-007 em worktree sem PR.
+
+## Achados dos relatórios
+
+| Achado | Resultado | Onde / observação |
+|---|---|---|
+| R1-01 | APLICADO | DD-101 movida para a 10.1 como decidida (voz para sempre; `lgpd-purge-voice-logs` não pode ser ligada; #3709 e #3713); capa item 2; índice `decidida` |
+| R1-02 | APLICADO (LEIA) | LEIA §5 linha da #3709/#3713: "não mesclar com a 058"; §6 nova proibição. 09 e A-CATALOGO: outros editores |
+| R1-03 | APLICADO | DD-102 na 10.1 (pede dia 14, recebe dia 15); 10:45 (DD-118), 10.3.1 e 10.3.2 ajustados; índice `decidida` |
+| R1-06 | APLICADO | 10.3.2: "peça piloto sempre" e "RN-12 + DD-39" retirados; nota "a primeira peça em toda O.S. é a regra atual" |
+| R1-08 | APLICADO | Nova 10.2.11 com DD-121 (papéis da alçada #772), DD-122 (lotes de migration, lista atualizada com #776, #777, #1051, #562, #569, #1079), DD-123 (segredo e `external_seller_map` da #4529); P4 completo na DD-107 (parado desde 05/12 17:36; pedir à TI a conferência) |
+| R1-09 | APLICADO (com estado novo) | #4523 **fechada** 06/12 23:23 UTC, tags `…claude-fix-champions-url-261206-1830` (13cf6a6) e `…pr4523-head-final` (f1e53cd) — LEIA §5, capa, DD-123 |
+| R1-13 | APLICADO conforme correção do coordenador | DD-11 volta a **pendente** na 10.3 (a DEC-05 só aprovou a cópia da O.S. no Design); recomendação: interna → Fast, externa e fabricado → Supply, o Design guarda e envia; linha "Destino da O.S." retirada da 10.3.1; 10.2.6, 10.2.10 e intro da 10.3 ajustados; capa item 1 e diagrama; índice DEC-05 com título corrigido |
+| R1-14 | APLICADO | DD-124 na 10.3 (recomendação do coordenador: o Zapp é a tela que envia; e-mail pela conta Gmail do vendedor integrada ao Zapp; Fuxico rastreia); liga à DD-74/Z-D7 |
+| R1-15 | APLICADO | DD-125 na 10.3 (100 por semana, por closer; liga à FA-49); DD-41 deixa de dizer "corrigir" e aponta a DD-125 |
+| R1-17 | APLICADO (parte da Parte 10) | DD-85: calendário do sistema do Marketing (DD-88), Task Gifts só pontos. Demais arquivos: outros editores |
+| R1-19 | APLICADO (LEIA) | LEIA §3.1: aviso de que os dossiês são de 16:18, anteriores às decisões; vale a Parte 10. LEIAME e dossiês: fora do escopo |
+| R1-24 | APLICADO conforme correção | Diagrama da capa: "destino pendente DD-11 (recomendação: externa e fabricado → Supply, RB-068); cópia no Design (DEC-05)" |
+| R1-26 | APLICADO | Repositório privado `adm01-debug/promo-ecossistema-docs` na capa e no LEIA §3 (fonte em `_fonte/capitulos/`, scripts em `_fonte/scripts/`). LEIAME: fora do escopo |
+| R1-27 | APLICADO | 10.3.2: chave e validação no Singu (DD-120; até o RB-015 no Finance); videochamada pelo Compras (recomendação da DEC-19, pendente) |
+| R1-28 | APLICADO | Índice regerado: DD-101/102/48 `decidida` (10.1); DD-14 `decidida` (10.3.1); DD-35/36 `decidida` (✅ na 1ª coluna); DD-79 `decidida_em_parte`; DD-11 `conflito_pendente` |
+| R1-29 | APLICADO | DD-48 movida para a 10.1; frase repetida removida; DD-29 diz "decidido pelo dono na DD-48" |
+| R1-32 | APLICADO | DEC-10: nota de que o exemplo do dono põe a expedição no Loggi; recomendação precisa do OK |
+| R1-04, R1-05, R1-07, R1-10, R1-11, R1-12, R1-16, R1-18, R1-20–R1-23, R1-25, R1-30, R1-31, R1-33 | NÃO APLICADO | Fora dos meus arquivos (outros editores / memória). Na Parte 10 não havia "Diretora Financeira" nem "Assistente Administrativo"; a DD-121 registra coordenadora financeira (Danila) e analista financeiro (Clarkson), com nota do cargo no Bitrix |
+| R2-04 | APLICADO (LEIA) | #3713 no LEIA §5 e na DD-45/DD-101 |
+| R2-05, R2-11 | APLICADO | = R1-01 e R1-03 |
+| R2-06 | APLICADO (capa) conforme correção | Capa:206; anexo do plano: outro editor |
+| R2-07 | APLICADO (LEIA) | 47 eventos em §1 e §3.1; descrição do índice |
+| R2-08 | APLICADO (LEIA/índice) | 228 cartões; descrição do anexo no índice |
+| R2-10 | APLICADO | promo-tarefas #1–#4 mescladas (capa, LEIA §5, DD-88, glossário); RB-003/004 fora de "Próximos cartões" |
+| R2-12 | APLICADO | Âncora da Parte 8-B no sumário da capa |
+| R2-13 | NÃO APLICADO | É do `montar-v1.3.sh` (coordenador) |
+| R2-16 | APLICADO | Cobertura linhas 28–29 marcadas como superadas; §8 item 3 com "Superado na v1.3" |
+| R2-18 | APLICADO | = R1-28 |
+| R2-20 | APLICADO | Cobertura: "59 aberturas de BizProc… (54 distintos, todos apagados)" |
+| R2-23 | APLICADO | Capa 1.1: 452/3.263 (27/11) × 456 API / 458 telas / 3.227 etapas (06/12) |
+| R2-24 | APLICADO | E1–E17 na capa, no LEIA e no glossário (+ `MUDANCAS-Fn`) |
+| R2-25 | APLICADO (texto) | Capa: `c5-partes` e `heranca-H-*` marcados como não publicados. Publicar ou não é do `publicar-fontes.sh` (coordenador) |
+| R2-26 | APLICADO | LEIA §5 com CI conferido às 23:31 UTC por PR |
+| R2-27 | APLICADO (LEIA) | "6 ondas absorvidas pelas ondas 0–8 do plano" |
+| R2-29 | NÃO APLICADO | Suspeita; o dono respondeu "todos aprovados!" à lista com as recomendações; DD-26/DD-30 já dizem que falta o contador |
+| R2-01, R2-02, R2-03, R2-09, R2-14, R2-15, R2-17, R2-19, R2-21, R2-22, R2-28, R2-30 | NÃO APLICADO | Fora dos meus arquivos |
+| R3-01..R3-20 | NÃO APLICADO | Nenhum cai nos meus arquivos |
+| R4-01 | APLICADO | LEIA §5 refeito (23:31 UTC), com #2/#3/#4, #776/#777, #562/#569, #1051, #4537, #1081; próximos cartões sem RB-003/004 |
+| R4-02 | APLICADO (estado novo) | #4523 já fechada e com tag no `f1e53cd` |
+| R4-03 | APLICADO | = R1-01/R1-03 + índice |
+| R4-04 | APLICADO | LEIA §3: repositório oficial, `_fonte/`, `_tmp` é rascunho; gerador aceita rodar de `_fonte/scripts/` |
+| R4-05 | APLICADO | LEIA §5 "não mesclar com a 058" |
+| R4-06 | APLICADO | CI por PR, inclusive checks vermelhos nas mescladas (herdado? NÃO VERIFICADO) |
+| R4-07 | APLICADO | 47 eventos |
+| R4-08 | APLICADO | Travas T1–T9, D1–D14, F1–F10, C1–C6, **K1–K8**, O1–O7 (K8 já está no anexo, F4) no LEIA, DD-88 e glossário; índice com `travas` e `faixas_de_travas` |
+| R4-09 | APLICADO | LEIA §4: "Regra nº 1–31" × "R-nn (BX-B1/BX-B2)" |
+| R4-10 | APLICADO no texto | LEIA:101 e cobertura (41, 102, 252, 297, 349, 360, 367) sem caminho `validacao/` que vire `fontes/` inexistente. O `sed` de volta no `montar-v1.3.sh` e a lista do `publicar-fontes.sh` são do coordenador |
+| R4-13 | JÁ ESTAVA | A frase "caminhos com UUID" do `anexo-BITRIX24-AUTOMACOES-E-KANBANS.md:2139` já tinha sido corrigida por outro editor; acrescentei no LEIA §6 a proibição de chamar/divulgar webhook (caminhos legíveis, sem autenticação) |
+| R4-15 | APLICADO | LEIA §1.15 (quando chamar o dono) e §2 com GRANT+RLS na mesma migration, plano de bot não é ordem do dono, Git (branch `claude/<tipo>-<slug>-<AAMMDD-HHMM>`, CI verde para mesclar, tag `arquivo/<data>/<nome>`) |
+| R4-16 | APLICADO | Índice: 0 caminho inexistente (os 16 saíram); todo arquivo publicado listado (297; 0 publicado fora do índice); os 3 `MUDANCAS-F1/F2/F4` entram na próxima publicação |
+| R4-17 | APLICADO | Índice: uma entrada por dossiê (`dossie`), projeto do Promo Brindes V1 e Premium V1 pelo AGENTS.md; cartões com `estado` e `prs` (do LEIA §5 e do anexo do plano §0.1) |
+| R4-19 | APLICADO | E17 descrito no LEIA |
+| R4-20 | APLICADO | `data_motivo` quando a fonte não tem data; `gerado_por` aponta `_fonte/scripts/gera_indice.py` |
+| R4-21 | APLICADO | LEIA §3.2 linha de acessos |
+| R4-22 | APLICADO | `BARRADOS.txt` no LEIA e na capa |
+| R4-23 | APLICADO em parte | LEIA §1.2 com 124 SPAs/128 entidades e 456/458/457 funis. LEIAME: fora do escopo |
+| R4-25 | APLICADO como recomendação | Capa e LEIA §3: cópia do servidor só para Diretoria e TI (quem acessa hoje: NÃO VERIFICADO) |
+| R4-26 | APLICADO | LEIA §2: e-mail funcional da empresa pode aparecer |
+| R4-11, R4-12, R4-14, R4-18, R4-24 | NÃO APLICADO | Fora dos meus arquivos (scripts de publicação, anexos de outros editores, processo de commit) |
+
+## Pedidos do prompt fora dos relatórios
+
+- Resoluções do brief na Parte 10: DD-48, DD-101, DD-102 decididas (10.1); DEC-01..05 aprovadas (com a DEC-05 corrigida); DD-120 decidida; pendências novas DD-121..DD-125; FA-01..FA-57.
+- Gerador `validacao/e16/gera_indice.py`: caminhos por variável/local do script; sistemas por dossiê; status das decisões (10.3.1 = decidida; "pendente" no ✅ = decidida_em_parte; `tipo: acao_do_dono` na 10.2.11; DEC-05 com título corrigido); cartões sem duplicata (só tabelas com cabeçalho "ID"); `estado`/`prs`; `travas` + `faixas_de_travas`; arquivos pela regra do `publicar-fontes.sh` + sistemas/versões/LEIAME publicados. Resultado: sistemas 35, decisões 144 (125 DD + 19 DEC; 87 pendentes, 52 decididas/em parte, 5 conflitos: DD-11, DD-28, DD-31, DD-124, DD-125), cartões 228, falhas 57, eventos 47, travas 54, arquivos ≈298.
+
+---
+
+## MUDANCAS-F4 — correções da revisão final (06/12/2026, ~23:45 UTC)
+
+Arquivos editados (só estes): `capitulos/anexo-AUTOMACAO-POR-ETAPA.md`, `anexo-TAREFAS-KANBAN-CALENDARIO.md`, `anexo-BITRIX24-AUTOMACOES-E-KANBANS.md`, `anexo-GESTAO-DE-ACESSOS.md`, `anexo-PLANO-REPLICACAO-BITRIX.md`, `anexo-FALHAS-E-LACUNAS-DA-ARQUITETURA.md`, `anexo-ZAPP-CONTEXTO-CHAMPIONS-SINGU.md`, `08-BITRIX24-DE-PARA.md`, `08b-N8N-AUTOMACOES.md`, `validacao/REGRAS-PAGAMENTO-FORNECEDOR.md`.
+Estado de PR conferido com `gh pr view` às 23:32 UTC. Tabelas conferidas por script (colunas iguais ao cabeçalho, pipes escapados): 0 tabela quebrada. Marcas fora das 5 oficiais nos 10 arquivos: 0.
+
+## Achados
+
+| Achado | Resultado | Onde / observação |
+|---|---|---|
+| R1-04 | APLICADO (parte minha) | PLANO RB-178: pagamento no dia 15 (DD-102) no texto e no critério "pedido no dia 14 e pagamento no dia 15; pedido de 35% recusado". 04/05 são de outro editor |
+| R1-05 | APLICADO (parte minha) | TAREFAS regra 24: DD-48 decidida (2º 50% depois da triagem aprovada); "ainda está pendente" removido |
+| R1-07 | APLICADO | AUTOMACAO Próximos passos 2: "Não corrigir o n8n `PIX - Validacao` (DD-90)…"; PLANO item 10 e §6 registram a correção |
+| R1-10 | APLICADO (parte minha) | FALHAS 21/163/206/256 com "RESOLVIDO 06/12 22:09 UTC"; ZAPP Z-D1 decidida e aplicada, itens 209/245 feitos |
+| R1-11 | APLICADO | BITRIX :10, :24 (DD-91, cartões de teste), :1284 e :1454 sem "a mais usada" |
+| R1-12 | APLICADO, com a correção do coordenador | PLANO item 7 e §4: DEC-01..05 ✅ aprovadas; DEC-05 = só "O.S. fechada guardada no Promo Design"; **DD-11 (destino) separada e pendente**, travando RB-068 (flag do RB-068 e do RB-076 trocada de DEC-05 para DD-11) |
+| R1-15 | APLICADO | FALHAS FA-49 e ação 18: "levar ao dono o teto do rodízio (DD-125)" em vez de "corrigir DD-41" |
+| R1-17 | APLICADO (parte minha) | 08b:428 (herdeiro = `promo-tarefas`/Zapp; Task Gifts só pontos); ACESSOS matriz "Task Gifts · pontos" |
+| R1-22 | APLICADO (parte minha) | 08b R-N3-05: "superada pela DD-41" |
+| R1-23 | APLICADO | BITRIX :1518 [CONSTRUÍDO] teto 30% (DP #1042); :1985/:2047 "corrigido pela DP #1042, DD-118" |
+| R1-25 | APLICADO | ACESSOS §5 (modelo de migration) e TAREFAS (`responsavel_id`): `tarefas_meu_colaborador_id()` devolve nulo para conta inativa/vencida (`promo-tarefas` README:51, sql:46, conferido em origin/main) |
+| R1-31 | APLICADO | AUTOMACAO §5: item 1 condição cumprida pela DEC-04; item 5 pendente na DEC-19 |
+| R2-01 | APLICADO (parte minha) | igual R1-05 |
+| R2-02 | APLICADO | FALHAS 21, 64, 163 (gravidade "resolvida em 06/12"), 206, 256; alerta #3709/#3713 (migration 058) |
+| R2-03 | APLICADO | ZAPP §5: resolvido + atenção #3709/#3713; Z-D1 ✅; item 1 dos Próximos passos retirado (entrou o alerta da 058 como 3º) |
+| R2-06 | APLICADO (parte minha) | PLANO §0 item 7 e §4 (ver R1-12). Capa é de outro editor |
+| R2-07 | APLICADO (parte minha) | AUTOMACAO :4 "47 eventos (1/1/15/2/28)" e riscos "28 de 47 a construir" |
+| R2-09 | APLICADO (coerência, fora da lista do achado) | AUTOMACAO :491 e TAREFAS :334: Finance #750/#776; #770 fechada sem merge |
+| R2-14 | APLICADO (parte minha) | ACESSOS :6, :233, :251 (**Risco:** por extenso); BITRIX :1552 "[CONSTRUÍDO, SEM TESTE] 1"; também PLANO "[CONSTRUÍDO com lacuna]" → [PARCIAL] |
+| R2-15 | APLICADO (parte minha) | ACESSOS :173, :174, :176, :194, :408, :458 → "coordenadora financeira" (nota do cargo do Bitrix "Diretora - Financeiro"; DD-121) |
+| R2-17 | APLICADO | PLANO §0 item 6 e nova §0.1 (tabela de execução); a #4523 já está **FECHADA** (23:23 UTC) com as 2 tags |
+| R2-19 | APLICADO | FALHAS FA-36: `\|\| true` escapado (2×) |
+| R2-21 | APLICADO | 08:126 "em 14 modelos (a V-25 dizia 13…)" |
+| R2-27 | APLICADO | AUTOMACAO :4 e §5: 6 ondas absorvidas pelas ondas 0–8 do plano |
+| R3-03 | APLICADO (parte minha) | AUTOMACAO §2.4 C5 → [PARCIAL] (motivo só na tela `OrderDetailModal.tsx:433`; função aceita sem motivo `lalamove-api/index.ts:1017`; taxa [A CONSTRUIR]); conferido no clone |
+| R3-04 | APLICADO | AUTOMACAO :78 (testes `cancel-204.test.ts` e `priority-fee.test.ts` existem em origin/main) |
+| R3-05 | APLICADO (parte minha) | TAREFAS :330 rota `/clientes/analise-credito` (`financeiroRoutes.tsx:175`, conferido) |
+| R3-14 | APLICADO | AUTOMACAO :170 e :539 → `…tasks_notify_due_cron.sql:54` |
+| R3-15 | APLICADO | AUTOMACAO :333 → `useAnalisesCredito.ts:146-175` |
+| R3-16 | APLICADO | PLANO RB-142 → `executar-regua-cobranca/index.ts:253-260` + `whatsapp-ia-proativo/index.ts:678` (conferido) |
+| R3-19 | APLICADO | TAREFAS :55 e PLANO RB-001 → `workItem.types.ts:1-77` |
+| R4-10 | APLICADO só na fonte (parte minha) | BITRIX :1684 "dado cru não publicado, na pasta de trabalho…". Script `montar-v1.3.sh`: NÃO APLICADO (fora do meu escopo) |
+| R4-13 | APLICADO no texto | BITRIX :2139 (caminhos legíveis, sem autenticação, risco aceito P12). Troca do host nos `fontes/bx2/ROBOS` publicados: NÃO APLICADO (é no `publicar-fontes.sh`, fora do escopo) |
+| R4-14 | APLICADO | AUTOMACAO nova trava **K8** (+ estado [PARCIAL] na §2.4: kit de eventos POST assinado em `promo-tarefas/edge/_shared/promo-tarefas/eventos.ts:78-104`); FALHAS novo **FA-57**; PLANO §7 linha nova, RB-004 e §6 (C1–C6, K1–K8, O1–O7) |
+
+## Pedidos do prompt (além dos achados)
+
+- PLANO: DEC-01..05 aprovadas (DEC-05 corrigida pela mensagem do coordenador); RB-001/003/004 **feitos** com links (promo-tarefas #1/#2/#3; #4 vendor-sync); RB-005 DP #1045; RB-006 DP #1051; RB-007 em execução (worktree `rb007`, sem PR às 23:32); RB-008 Supply #865; RB-009 Finance #777; RB-010/016 Finance #772; RB-015 Singu #569; RB-034 Gifts #4537; RB-042 Champions #1081 — na §0.1 e no início de cada cartão. Singu #557 marcada como mesclada (22:25 UTC). Total "≈ 121,25".
+- REGRAS-PAGAMENTO §D: `pix_accounts` existe no Singu (a leitura "nenhuma tabela" estava errada) → [PARCIAL]; DD-120; PRs #772/#865/#777/#569 em andamento; DD-121.
+- 08b: vale — dia 14 pede, dia 15 paga (DD-102); teto 30% (DD-118); recomendação de "corrigir" fluxo 172 trocada por "sem conserto (DD-90)".
+- ZAPP Z-D7: e-mail sai pela conta Gmail corporativa do vendedor integrada ao Zapp (DD-124, confirmar com o dono).
+
+## Para o coordenador propagar (fora dos meus arquivos)
+
+1. **FA-57** é novo: a Parte 9.8, o `indice-maquina.json` (FA 1..57) e o LEIA-PRIMEIRO precisam incluí-lo; FALHAS §2 já diz "total 57".
+2. LEIA-PRIMEIRO:125 (R4-08) deve dizer **K1–K8** (não K1–K7), C1–C6, O1–O7.
+3. RB-007 ainda sem PR: quando abrir, atualizar a §0.1 do plano.

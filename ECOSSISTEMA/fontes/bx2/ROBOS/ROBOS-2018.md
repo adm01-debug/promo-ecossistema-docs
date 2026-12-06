@@ -116,10 +116,10 @@ Modelo **3216** «REALIZAR COTAÇÃO» — editado no Criador de Fluxo de Trabal
 - **SE** «CARD CRIADO?»
   - ramo «NAO» quando «#AUTOMAÇÃO | CARD CRIADO?» = N
     - Lê linha de produto {«Produtos»}
-    - Chama webhook https://n8n.atomicabr.com.br/webhook/busca-fornecedores-gravacao?ID-SPA=***&TECNICAGRAVA=***
+    - Chama webhook [webhook n8n: busca-fornecedores-gravacao]?ID-SPA=***&TECNICAGRAVA=***
     - Altera campos: «#AUTOMAÇÃO | QUANTIDADE»={=A4811_73091_39859_86020:RowQuantity}; «VENDEDOR | CLOSER»={Criado por}; Título=COT ¦ GRAVA ¦ COMERCIAL ¦ {ID}; «#AUTOMAÇÃO | IDCARDORIGINAL»={ID}; «#AUTOMAÇÃO | CARD CRIADO?»=Y
     - Inicia o BizProc 3234 **— MODELO APAGADO** (não está entre os 170 da API e o editor abre vazio em 06/12) no documento {ID}; parâmetros: 
-    - Chama webhook https://n8n.atomicabr.com.br/webhook/busca-fornecedores-gravacao-totoSKU?ID_SPA=***&ID_PRODUTO_SPA=***
+    - Chama webhook [webhook n8n: busca-fornecedores-gravacao-totoSKU]?ID_SPA=***&ID_PRODUTO_SPA=***
   - ramo «JA CRIADO» quando sempre (senão)
 
 ### Etapa «⚡ Levantamento | Fornecedores» (`DT2018_1322:PREPARATION`)

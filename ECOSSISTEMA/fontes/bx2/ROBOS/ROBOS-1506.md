@@ -20,7 +20,7 @@ Modelo **3282** «AGRUPAR | ÍTENS | PEDIDO» — editado no Criador de Fluxo de
     - **SE** «PRODUTO JA AGRUPADO?»
       - ramo «NÃO» quando «#AUTOMAÇÃO | AGRUPADOS» = N
         - «PRODUTO PARCIAL» — Lê linha de produto {«Produtos»}
-        - Chama webhook https://n8n.atomicabr.com.br/webhook/Agrupar-pedidos-exp-saida?ID-SPA=***&ID-NEGOCIO=***&IDPRODUTO=***&QUANTIDADE=***&VALOR=***
+        - Chama webhook [webhook n8n: Agrupar-pedidos-exp-saida]?ID-SPA=***&ID-NEGOCIO=***&IDPRODUTO=***&QUANTIDADE=***&VALOR=***
         - Altera campos: «#AUTOMAÇÃO | AGRUPADOS»=Y
       - ramo «JA AGRUPADOS» quando «#AUTOMAÇÃO | AGRUPADOS» = Y
         - Comentário na linha do tempo: «🚫 AÇÃO BLOQUEADA: Card já Agrupado! ⏎  ⏎ ⚠️ Atenção: Você tentou mover um ITEM que já está consolidado e pronto para envio.  ⏎ 🔙 O sistema retornou o card para a fase de AGRUPAR ¦ ÍTENS ¦ PEDIDO autom…»
@@ -29,7 +29,7 @@ Modelo **3282** «AGRUPAR | ÍTENS | PEDIDO» — editado no Criador de Fluxo de
     - **SE** «PRODUTO JA AGRUPADO?»
       - ramo «NÃO» quando «#AUTOMAÇÃO | AGRUPADOS» = N
         - «PRODUTO TOTAL» — Lê linha de produto {«Produtos»}
-        - Chama webhook https://n8n.atomicabr.com.br/webhook/Agrupar-pedidos-exp-saida?ID-SPA=***&ID-NEGOCIO=***&IDPRODUTO=***&QUANTIDADE=***&VALOR=***
+        - Chama webhook [webhook n8n: Agrupar-pedidos-exp-saida]?ID-SPA=***&ID-NEGOCIO=***&IDPRODUTO=***&QUANTIDADE=***&VALOR=***
         - Altera campos: «#AUTOMAÇÃO | AGRUPADOS»=Y
       - ramo «JA AGRUPADOS» quando «#AUTOMAÇÃO | AGRUPADOS» = Y
         - Comentário na linha do tempo: «🚫 AÇÃO BLOQUEADA: Card já Agrupado! ⏎  ⏎ ⚠️ Atenção: Você tentou mover um ITEM que já está consolidado e pronto para envio.  ⏎ 🔙 O sistema retornou o card para a fase de AGRUPAR ¦ ÍTENS ¦ PEDIDO autom…»

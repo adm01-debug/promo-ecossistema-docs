@@ -2,6 +2,8 @@
 
 **Agentes de IA: comecem por `LEIA-PRIMEIRO-AGENTES-IA.md` e `indice-maquina.json`.**
 
+**Repositório oficial (privado):** `adm01-debug/promo-ecossistema-docs`. A fonte editável fica em `_fonte/capitulos/` e os scripts de montagem em `_fonte/scripts/`; mudanças só por PR.
+
 **Comece por:** `MANUAL-ECOSSISTEMA-PROMO-BRINDES.md` (documento único, com sumário navegável no início).
 
 | Arquivo / pasta | O que é |
@@ -13,7 +15,7 @@
 | `anexos/FICHAS-POR-TECNICA.md` | As 79 técnicas de personalização, campo a campo |
 | `anexos/COBERTURA-DAS-FONTES.md` | O que foi lido (e o que não foi) para escrever o manual |
 | `anexos/REGISTRO-DE-MUDANCAS-1.3.md` | Tudo o que mudou da 1.2 para a 1.3 e por quê |
-| `anexos/BITRIX24-AUTOMACOES-E-KANBANS.md` | Bitrix24 inteiro (API + telas): 128 quadros, 458 funis, 170 BizProc, robôs de etapa, herança para os sistemas novos |
+| `anexos/BITRIX24-AUTOMACOES-E-KANBANS.md` | Bitrix24 inteiro (API + telas): 124 SPAs (128 entidades com Lead, Negócio, Orçamento e Fatura), 456 funis pela API (458 na lista das telas, 457 lidos), 170 BizProc, robôs de etapa, herança para os sistemas novos |
 | `anexos/TAREFAS-KANBAN-CALENDARIO.md` | Componente comum `promo-tarefas` (DD-88): tarefas, kanban, calendário, 31 regras gatilho→tarefa |
 | `anexos/AUTOMACAO-POR-ETAPA.md` | Motor de robôs por etapa, travas que nunca são puladas, 122 robôs por quadro |
 | `anexos/GESTAO-DE-ACESSOS.md` | Modelo de acessos no estilo Bitrix, melhorado; DP V3 como fonte única |
