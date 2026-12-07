@@ -1,0 +1,78 @@
+# ANEXO — ANDAMENTO DA EXECUÇÃO DO PLANO (06–07/12/2026)
+
+> Versão 1.4 do manual. Retrato conferido com `gh pr view` em **07/12/2026, 05:15 UTC**. Estado de PR muda rápido: antes de agir, confira de novo.
+> Regra de leitura: "mesclada" não prova que a migration foi aplicada em produção; só onde está escrito "aplicada" há prova lida no banco.
+> Tabela por cartão: [anexos/PLANO-REPLICACAO-BITRIX.md §0.1](PLANO-REPLICACAO-BITRIX.md). Regras de execução: `fontes/BRIEF-EXECUCAO.md`.
+
+## 1. Resumo para o dono
+
+- **Em produção (mesclado e publicado):** limpeza de 730 dias do Zapp desligada e aplicada (Zapp #3714); módulo comum `promo-tarefas` (#1–#4); Zapp usando a cópia do `promo-tarefas` (RB-007, Zapp #3717); motivo de perda obrigatório no Champions (RB-042, #1081); vale de 30% no DP (#1042).
+- **Mesclado, migration ainda não aplicada:** Loggi #708 (RB-092) — mesclada em 07/12 03:06 UTC pela conta `adm01-debug`; o banco de produção ainda não tem as colunas novas (lido em 07/12). A tela não depende delas.
+- **Prontas, esperando o dono aprovar o lote (têm migration):** DP #1045 e #1051; Supply #865; Finance #772 e #777; Singu #569; Champions #1083; Estoki #703; Fast #578 e #577; Design #261.
+- **Prontas sem migration, esperando o CI:** Gifts #4529 e #4537 — a fila do GitHub Actions do Gifts tinha **mais de 100 execuções na fila e 1 rodando** em 07/12 (provável limite de minutos/gastos da conta; NÃO VERIFICADO — só o dono vê o faturamento).
+- **Travado:** commit da assinatura do Supply (`51474787`) está só no disco: o hook pre-push da máquina exige que `scripts/check-promo-tarefas.mjs` esteja no perfil `~/.local/share/repo-maintenance/automation-profiles/Promo_Supply_V2.json`. Sem ele o Finance recusa (401) todo pedido de pagamento do Supply.
+
+## 2. Ordem obrigatória de aplicação (dependências entre PRs)
+
+| Ordem | PR | Por quê |
+|---|---|---|
+| 1 | promo-tarefas (feito) | Base de tarefas e do kit de eventos copiada para cada sistema |
+| 2 | DP #1045 → #1051 | Fonte única de feriados/horas úteis (Champions #1083 lê daqui; sem ela usa seg–sex 08–18 sem feriado) |
+| 3 | Finance #777 → #772 | O Finance precisa receber antes de o Supply enviar; #772 depois de #777 (falta a #772 checar "parcela liberada" ao reservar o PIX) |
+| 4 | Supply #865 (com o commit `51474787`) | Só depois do segredo compartilhado nos dois lados |
+| 5 | Singu #569 | Chave PIX com dono no Singu (DD-120) |
+| 6 | Fast #578 → Design #261 | Se a #261 entrar antes, O.S. com técnica nova dá erro no Fast |
+| 7 | Fast #577 | Ficha técnica estruturada ligada à O.S. |
+| 8 | Champions #1083, Estoki #703, Loggi #708 (aplicar a migration) | Independentes entre si |
+
+## 3. Segredos novos (só os nomes; o valor é do dono)
+
+| Sistema | Nome | Para quê |
+|---|---|---|
+| Finance | `PROMO_EVENTOS_WEBHOOK_SECRETS` (edge `eventos-inbox`) | Confere a assinatura dos eventos recebidos |
+| Supply | `PROMO_EVENTOS_WEBHOOK_SECRET_FINANCE` (mesmo valor do Finance) e `FINANCE_INBOX_URL` | Assinar e endereçar o `pagamento.solicitado` |
+| Champions | `CALENDARIO_DP_URL`, `CALENDARIO_DP_SEGREDO`, `CALENDARIO_DP_EMPRESA_ID` | Ler feriados e horas úteis do DP (depois da #1045) |
+| DP | `CALENDARIO_API_SECRETS` | Mesmo valor de `CALENDARIO_DP_SEGREDO` |
+| Gifts | `QUOTE_SYNC_API_KEY` e `external_seller_map` | Orçamento → Champions (#4529) |
+
+## 4. Descobertas durante a execução (viram cartões ou decisões)
+
+| Código | Onde | O que foi achado | Destino |
+|---|---|---|---|
+| EX-01 | Supply #865 | O `process-outbox` do Supply enviava sem assinatura; o Finance responde 401 | Corrigido no commit `51474787` (falta o push) |
+| EX-02 | Finance #772 | `reservar_pix_fornecedor` não checa se a parcela está liberada; a trava só atua ao marcar "pago" | Cartão novo na branch da #772 ou PR nova, depois da #777 |
+| EX-03 | promo-tarefas | Edges sem proteção `import.meta.main` deixam a `eventos-inbox` na lista de pendentes do gate E-160 do Finance | Cartão novo no `promo-tarefas` + novo vendor-sync |
+| EX-04 | Champions | Todo orçamento matriculado ganhava cada passo de follow-up em dobro (função + gatilho) | Corrigido na #1083 |
+| EX-05 | Champions | No retrato do banco, a regra de status das tarefas de cadência recusa `processing`/`failed` que o processador grava; em produção: NÃO VERIFICADO (conector do Champions V2.1 responde 401) | Ler `cadence_tasks_status_check` em produção quando o conector voltar |
+| EX-06 | Champions | O motivo é pedido logo depois de mover para "Perdido"; recarregar a página escapa | Cartão depois das #1007/#1020/#1074 |
+| EX-07 | Champions | Rejeição põe a venda em `cancelled` sem `loss_reason` | Levar o motivo à venda (`useQuotes.ts`) |
+| EX-08 | Design × Fast | 11 técnicas do seed do Fast não existem no banco de produção | Fast #578 |
+| EX-09 | Fast | Digital UV, Adesivo Resinado e Filme de Recorte não têm técnica no Fast | Decisão do dono (nome/id) |
+| EX-10 | Fast | Fórmula de cor (Pantone × tinta) pertence à O.S., não à ficha | Cartão depois do RB-080 |
+| EX-11 | Loggi | Homologação de transportadora deve chegar do Singu por evento do kit, não com chave de administrador do Singu no Loggi | Cartão Singu → Loggi; enquanto isso toda transportadora nova fica "a validar" |
+| EX-12 | Loggi | Tela de envios (`Envios.tsx:398`) ainda lista transportadora não homologada | Cartão: trava também em envio/entrega |
+| EX-13 | Design | Migration `20261124111500` grava em tabela criada em `20261125120000` — banco novo quebra | Cartão de ordem das migrations |
+| EX-14 | Gifts | `quote_templates.validity_days` e desconto padrão 15% (RN-04) e recálculo de `valid_until` ao aplicar o modelo | Cartão depois da #4537 |
+| EX-15 | Repositórios | Alguns clones gravam o autor dos commits como "Copilot App" (config local do git) | Ajustar a config dos clones |
+| EX-16 | GitHub Actions | Fila de CI parada nos repositórios privados (Gifts: >100 na fila, 1 rodando) | Dono confere faturamento de Actions |
+| EX-17 | Main de 3 sistemas | 12 workflows vermelhos na main (DP 5, Loggi 1, Zapp 6), issues `[falha-main]` | Investigar antes da próxima onda |
+
+## 5. Decisões do dono abertas nesta execução
+
+| Código | Pergunta | Recomendação |
+|---|---|---|
+| DX-01 | "Concorrência" e "Comprou de outro fornecedor" viram **Valor** na lista de motivos de perda? | Sim (o nome do concorrente continua em `competitor_name`) |
+| DX-02 | Follow-up 24 h / 48 h: horas **úteis** ou **corridas**? | Úteis (implementado); trocar é só configuração |
+| DX-03 | Nome e id de Digital UV, Adesivo Resinado e Filme de Recorte no Fast | Criar três técnicas novas com esses nomes |
+| DX-04 | Liberar o push do Supply: registrar o script no perfil da máquina ou enviar sem a checagem | Registrar no perfil |
+| DX-05 | Aprovar os lotes de migration na ordem da §2 | — |
+
+As demais pendências seguem na Parte 10.2 (DD-11 destino da O.S., DD-124 e-mail da proposta, DD-125 limite de 100 por semana por closer, horário de trabalho, DEC-06..19, papéis, rotação de chaves, repositórios públicos).
+
+## 6. Fila de próximos cartões (abrir depois do cartão em curso no mesmo repositório)
+
+Fonte viva: `validacao/FILA-CARTOES-NOVOS.md (arquivo de trabalho, não publicado)`. Itens: Estoki RB-101 (`triagem.ok`) e RB-098 depois da #703; Singu RB-014 despachante depois da #569; Gifts EX-14 depois da #4537; DP tela de chefe/e-mail; Finance EX-02; promo-tarefas EX-03; Champions EX-06/EX-07 e 2ª PR do RB-043 (campos do follow-up e estudo do comprador); Fast EX-10 e foto da tinta × estoque de insumos; Singu → Loggi EX-11 e EX-12; Design EX-13.
+
+## 7. Conectores sem acesso em 07/12 (impedem conferir produção)
+
+Champions V2.1 (401), Fast (404), Estoki (401), Lalamove (404), Singu (falha ao conectar para um dos agentes). Reconectar pelo `/mcp`.

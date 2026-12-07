@@ -220,7 +220,7 @@ ANX={'PLANO-REPLICACAO-BITRIX':'228 cartões RB, ondas 0–8, corte, DEC-01..19'
  'GESTAO-DE-ACESSOS':'Acessos estilo Bitrix melhorado','FALHAS-E-LACUNAS-DA-ARQUITETURA':'FA e ações do dono','BITRIX24-AUTOMACOES-E-KANBANS':'Inventário do Bitrix e mapa de herança',
  'ZAPP-CONTEXTO-CHAMPIONS-SINGU':'DD-47 e Z-D1..10','COBERTURA-DAS-FONTES':'O que foi lido e o que ficou de fora','FICHA-TECNICA-DESIGN-FAST':'Ficha produto × técnica','FICHAS-POR-TECNICA':'Técnicas de gravação',
  'REGRAS-PAGAMENTO-FORNECEDOR':'DD-43 por extenso','AUDITORIA-DUPLICACAO-DADOS':'Duplicação tabela a tabela','BITRIX24-LINHA-DO-TEMPO':'Histórico do desenho no Bitrix','ORGANOGRAMA':'Organograma',
- 'REGISTRO-DE-MUDANCAS-1.1':'Mudanças 1.0→1.1','REGISTRO-DE-MUDANCAS-1.2':'Mudanças 1.1→1.2','REGISTRO-DE-MUDANCAS-1.3':'Mudanças 1.2→1.3'}
+ 'REGISTRO-DE-MUDANCAS-1.1':'Mudanças 1.0→1.1','REGISTRO-DE-MUDANCAS-1.2':'Mudanças 1.1→1.2','REGISTRO-DE-MUDANCAS-1.3':'Mudanças 1.2→1.3','REGISTRO-DE-MUDANCAS-1.4':'Mudanças 1.3→1.4','ANDAMENTO-EXECUCAO':'Andamento da execução do plano (07/12/2026)'}
 arquivos=[{'caminho':'MANUAL-ECOSSISTEMA-PROMO-BRINDES.md','tipo':'manual','descricao':'Todos os capítulos num arquivo'},
  {'caminho':'LEIA-PRIMEIRO-AGENTES-IA.md','tipo':'guia','descricao':'Guia para agentes de IA'},{'caminho':'indice-maquina.json','tipo':'indice','descricao':'Este índice'}]
 arquivos+=[{'caminho':f'capitulos/{k}.md','tipo':'capitulo','descricao':v} for k,v in DESC.items()]
@@ -245,7 +245,7 @@ DF=[(r'^V1-COMERCIAL-frag','Fragmento da V1'),(r'^V[1-6]-','Validação da v1.1'
 for rel in sorted(set(pub)-barrados):
     arquivos.append({'caminho':'fontes/'+rel,'tipo':'fonte','descricao':next((d for p,d in DF if re.search(p,rel)),'Relatório-fonte')})
 arquivos.append({'caminho':'fontes/BARRADOS.txt','tipo':'fonte','descricao':'Relatórios-fonte barrados pela varredura de segredo (vazio = nenhum)'})
-idx={'versao_manual':'1.3','gerado_em':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
+idx={'versao_manual':'1.4','gerado_em':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
  'gerado_por':'_fonte/scripts/gera_indice.py do repositório privado adm01-debug/promo-ecossistema-docs (E16; revisado por F3 em 06/12/2026), lendo as tabelas de 00-CAPA §1.3, 10-DECISOES, anexo-PLANO-REPLICACAO-BITRIX, anexo-FALHAS-E-LACUNAS, anexo-AUTOMACAO-POR-ETAPA §2, B-MATRIZ §3, LEIA-PRIMEIRO §5 e a regra de publicação do publicar-fontes.sh',
  'aviso':'Índice derivado; em divergência vale o capítulo. Sem segredos: projeto_supabase é só o identificador público do projeto.',
  'contagens':{},'faixas_de_travas':faixas(travas),'sistemas':sistemas,'decisoes':decisoes,'cartoes':cartoes,'falhas':falhas,'eventos':eventos,'travas':travas,'arquivos':arquivos}
