@@ -1,6 +1,6 @@
 {
- "versao_manual": "1.3",
- "gerado_em": "2026-12-06T23:45Z",
+ "versao_manual": "1.4",
+ "gerado_em": "2026-12-07T05:19Z",
  "gerado_por": "_fonte/scripts/gera_indice.py do repositório privado adm01-debug/promo-ecossistema-docs (E16; revisado por F3 em 06/12/2026), lendo as tabelas de 00-CAPA §1.3, 10-DECISOES, anexo-PLANO-REPLICACAO-BITRIX, anexo-FALHAS-E-LACUNAS, anexo-AUTOMACAO-POR-ETAPA §2, B-MATRIZ §3, LEIA-PRIMEIRO §5 e a regra de publicação do publicar-fontes.sh",
  "aviso": "Índice derivado; em divergência vale o capítulo. Sem segredos: projeto_supabase é só o identificador público do projeto.",
  "contagens": {
@@ -10,7 +10,7 @@
   "falhas": 57,
   "eventos": 47,
   "travas": 54,
-  "arquivos": 293
+  "arquivos": 301
  },
  "faixas_de_travas": {
   "T": "T1–T9",
@@ -2065,7 +2065,7 @@
    "repo_sigla": "ZA",
    "tamanho": "M",
    "onda": 0,
-   "o_que": "Em execução: worktree rb007 (branch claude/feat-adota-promo-tarefas-261206-1956), sem PR em 06/12 23:32 UTC. O Zapp passa a usar a cópia src/vendor/promo-tarefas/ no lugar de src/components/tasks/, se…",
+   "o_que": "Feito: Zapp #3717 (mesclada 07/12 01:37 UTC); antes: worktree rb007 (branch claude/feat-adota-promo-tarefas-261206-1956), sem PR em 06/12 23:32 UTC. O Zapp passa a usar a cópia src/vendor/promo-tarefa…",
    "chama_o_dono": false,
    "flags_dono": [],
    "depende": [
@@ -2080,14 +2080,13 @@
      "parcial": true
     },
     {
-     "pr": null,
-     "url": null,
-     "estado": "em_execucao",
-     "parcial": false,
-     "nota": "Zapp_Web_V2 — worktree ~/projetos/_worktrees/Zapp_Web_V2/rb007, branch claude/feat-adota-promo-tarefas-261206-1956"
+     "pr": "Zapp_Web_V2 #3717",
+     "url": "https://github.com/adm01-debug/Zapp_Web_V2/pull/3717",
+     "estado": "mesclada",
+     "parcial": false
     }
    ],
-   "estado": "mesclado_em_parte"
+   "estado": "mesclado"
   },
   {
    "id": "RB-008",
@@ -2744,7 +2743,7 @@
    "repo_sigla": "CH",
    "tamanho": "P",
    "onda": 2,
-   "o_que": "Em andamento: Champions #1081 (aberta). Motivo de perda do dono (Valor, Prazo, Atendimento, Desistiu da compra) e obrigatório no /pipeline e no \"Rejeitar\" (CH:src/components/pipeline/motivoDePerda.ts:…",
+   "o_que": "Feito: Champions #1081 (mesclada 07/12 00:17 UTC). Motivo de perda do dono (Valor, Prazo, Atendimento, Desistiu da compra) e obrigatório no /pipeline e no \"Rejeitar\" (CH:src/components/pipeline/motivo…",
    "chama_o_dono": true,
    "flags_dono": [
     "DDL"
@@ -2755,11 +2754,11 @@
     {
      "pr": "Promo_Champions_V2.1 #1081",
      "url": "https://github.com/adm01-debug/Promo_Champions_V2.1/pull/1081",
-     "estado": "aberta",
+     "estado": "mesclada",
      "parcial": false
     }
    ],
-   "estado": "pr_aberta"
+   "estado": "mesclado"
   },
   {
    "id": "RB-043",
@@ -2776,8 +2775,15 @@
     "RB-035"
    ],
    "depende_texto": "RB-035 · CH #1076 mexe no follow-up: rebase depois",
-   "prs": [],
-   "estado": "a_fazer"
+   "prs": [
+    {
+     "pr": "Promo_Champions_V2.1 #1083",
+     "url": "https://github.com/adm01-debug/Promo_Champions_V2.1/pull/1083",
+     "estado": "aberta",
+     "parcial": false
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-044",
@@ -3078,8 +3084,21 @@
    ],
    "depende": [],
    "depende_texto": "—",
-   "prs": [],
-   "estado": "a_fazer"
+   "prs": [
+    {
+     "pr": "Promo_Design_V2 #261",
+     "url": "https://github.com/adm01-debug/Promo_Design_V2/pull/261",
+     "estado": "aberta",
+     "parcial": false
+    },
+    {
+     "pr": "Fast_Gravacoes_V2 #578",
+     "url": "https://github.com/adm01-debug/Fast_Gravacoes_V2/pull/578",
+     "estado": "aberta",
+     "parcial": true
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-060",
@@ -3446,8 +3465,15 @@
    ],
    "depende": [],
    "depende_texto": "— · Fast #572, #562, #539 mexem na ficha: depois delas",
-   "prs": [],
-   "estado": "a_fazer"
+   "prs": [
+    {
+     "pr": "Fast_Gravacoes_V2 #577",
+     "url": "https://github.com/adm01-debug/Fast_Gravacoes_V2/pull/577",
+     "estado": "aberta",
+     "parcial": false
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-082",
@@ -3656,8 +3682,15 @@
     "RB-020"
    ],
    "depende_texto": "RB-020 (mesmo modelo de checklist)",
-   "prs": [],
-   "estado": "a_fazer"
+   "prs": [
+    {
+     "pr": "Loggi_Flow_V2 #708",
+     "url": "https://github.com/adm01-debug/Loggi_Flow_V2/pull/708",
+     "estado": "mesclada",
+     "parcial": false
+    }
+   ],
+   "estado": "mesclado"
   },
   {
    "id": "RB-093",
@@ -3789,8 +3822,15 @@
     "RB-098"
    ],
    "depende_texto": "RB-098",
-   "prs": [],
-   "estado": "a_fazer"
+   "prs": [
+    {
+     "pr": "Estoki_V2 #703",
+     "url": "https://github.com/adm01-debug/Estoki_V2/pull/703",
+     "estado": "aberta",
+     "parcial": false
+    }
+   ],
+   "estado": "pr_aberta"
   },
   {
    "id": "RB-101",
@@ -7454,6 +7494,16 @@
    "descricao": "Mudanças 1.2→1.3"
   },
   {
+   "caminho": "anexos/REGISTRO-DE-MUDANCAS-1.4.md",
+   "tipo": "anexo",
+   "descricao": "Mudanças 1.3→1.4"
+  },
+  {
+   "caminho": "anexos/ANDAMENTO-EXECUCAO.md",
+   "tipo": "anexo",
+   "descricao": "Andamento da execução do plano (07/12/2026)"
+  },
+  {
    "caminho": "LEIAME.md",
    "tipo": "guia",
    "descricao": "Leia-me da pasta publicada"
@@ -7632,6 +7682,11 @@
    "caminho": "versoes/MANUAL-v1.2.md",
    "tipo": "versao",
    "descricao": "Versão anterior do manual MANUAL-v1.2"
+  },
+  {
+   "caminho": "versoes/MANUAL-v1.3.md",
+   "tipo": "versao",
+   "descricao": "Versão anterior do manual MANUAL-v1.3"
   },
   {
    "caminho": "fontes/BRIEF-BITRIX.md",
@@ -8614,7 +8669,27 @@
    "descricao": "Parte de uma análise de conversas"
   },
   {
+   "caminho": "fontes/conversas/k2/PARCIAL-B.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
    "caminho": "fontes/conversas/k2/PARCIAL-C1.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k2/PARCIAL-C2.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k2/PARCIAL-D.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k2/PARCIAL-E.md",
    "tipo": "fonte",
    "descricao": "Parte de uma análise de conversas"
   },
@@ -8630,6 +8705,11 @@
   },
   {
    "caminho": "fontes/conversas/k4/PARCIAL-B.md",
+   "tipo": "fonte",
+   "descricao": "Parte de uma análise de conversas"
+  },
+  {
+   "caminho": "fontes/conversas/k4/PARCIAL-C.md",
    "tipo": "fonte",
    "descricao": "Parte de uma análise de conversas"
   },

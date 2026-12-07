@@ -385,6 +385,8 @@ conferir com o dono antes de qualquer limpeza.
 
 ## 9.7 O que já foi executado em 06/12/2026 (plano de replicação e decisões do dono)
 
+> **Atualização da 1.4 (07/12/2026):** desde este retrato foram mescladas Zapp #3717 (RB-007), Champions #1081 (RB-042) e Loggi #708 (RB-092, migration ainda não aplicada) e abertas Finance #777, Champions #1083, Fast #577/#578, Design #261, Loggi #708 e Estoki #703. Estado atual, ordem de aplicação e descobertas: [anexo-ANDAMENTO-EXECUCAO.md](anexo-ANDAMENTO-EXECUCAO.md).
+
 Conferido com `gh pr view` / `gh pr list` em 06/12/2026, à noite (estado e data de merge); coluna CI = retrato de `statusCheckRollup`
 às 23:32 UTC de 06/12/2026 (muda a cada execução). "Merge" de PR com
 migration não prova aplicação em produção: só onde a tabela diz "aplicado" há prova.

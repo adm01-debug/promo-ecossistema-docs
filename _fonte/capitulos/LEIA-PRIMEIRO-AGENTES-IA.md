@@ -1,6 +1,6 @@
 # LEIA PRIMEIRO — guia para o agente de IA que vai continuar este trabalho
 
-Versão do manual: **1.3, 06/12/2026**. Escrito para ser lido por outro agente de IA (Claude, Codex, Copilot, Cursor, Devin…) antes de tocar em qualquer coisa do ecossistema Promo Brindes. Responda e escreva sempre em **português do Brasil**.
+Versão do manual: **1.4, 07/12/2026** (a 1.4 acrescenta o anexo `anexos/ANDAMENTO-EXECUCAO.md`; o resto é o texto da 1.3). Escrito para ser lido por outro agente de IA (Claude, Codex, Copilot, Cursor, Devin…) antes de tocar em qualquer coisa do ecossistema Promo Brindes. Responda e escreva sempre em **português do Brasil**.
 
 Este arquivo **não traz regra nova**: ele aponta onde cada coisa está. Se este guia e um capítulo discordarem, vale o capítulo; se o capítulo e uma decisão do dono discordarem, vale a decisão do dono (Parte 10).
 
@@ -51,7 +51,7 @@ Se você não tem acesso a `~/REGRAS-DOS-AGENTES.md` (agente na nuvem que só l�
 
 ## 3. Mapa dos arquivos
 
-**Versão oficial:** repositório **privado** [`adm01-debug/promo-ecossistema-docs`](https://github.com/adm01-debug/promo-ecossistema-docs) (aprovado pelo dono em 06/12/2026). Nele ficam o manual publicado (os caminhos das tabelas abaixo), a **fonte editável** em `_fonte/capitulos/` (capítulos, anexos `anexo-*.md`, este guia) e os **scripts** que montam e publicam em `_fonte/scripts/` (`montar-v1.3.sh`, `publicar-fontes.sh`, `gera_indice.py`). Mudar o manual = PR nesse repositório, editando `_fonte/` e rodando os scripts; nunca editar só o publicado. Espelho local: `~/projetos/_docs/ECOSSISTEMA/`; cópia de consulta no servidor `\\192.168.1.200\Gestão\40 - SISTEMAS` (recomendação: pasta só de Diretoria e TI — o manual traz o mapa dos arquivos com segredo e caminhos de webhook sem autenticação; quem acessa hoje: NÃO VERIFICADO). A pasta de trabalho `~/projetos/_tmp/claude/manual/` é rascunho: nada vive só lá; os relatórios crus da subpasta `validacao` (2,6 GB, com dado pessoal) não vão ao repositório.
+**Versão oficial:** repositório **privado** [`adm01-debug/promo-ecossistema-docs`](https://github.com/adm01-debug/promo-ecossistema-docs) (aprovado pelo dono em 06/12/2026). Nele ficam o manual publicado (os caminhos das tabelas abaixo), a **fonte editável** em `_fonte/capitulos/` (capítulos, anexos `anexo-*.md`, este guia) e os **scripts** que montam e publicam em `_fonte/scripts/` (`montar-v1.4.sh`, `montar-v1.3.sh`, `publicar-fontes.sh`, `gera_indice.py`). Mudar o manual = PR nesse repositório, editando `_fonte/` e rodando os scripts; nunca editar só o publicado. Espelho local: `~/projetos/_docs/ECOSSISTEMA/`; cópia de consulta no servidor `\\192.168.1.200\Gestão\40 - SISTEMAS` (recomendação: pasta só de Diretoria e TI — o manual traz o mapa dos arquivos com segredo e caminhos de webhook sem autenticação; quem acessa hoje: NÃO VERIFICADO). A pasta de trabalho `~/projetos/_tmp/claude/manual/` é rascunho: nada vive só lá; os relatórios crus da subpasta `validacao` (2,6 GB, com dado pessoal) não vão ao repositório.
 
 Caminhos abaixo = **publicados**. Entre parênteses, o nome na fonte editável quando é diferente.
 
@@ -90,7 +90,8 @@ Caminhos abaixo = **publicados**. Entre parênteses, o nome na fonte editável q
 | `anexos/COBERTURA-DAS-FONTES.md` | O que foi lido, em parte e não lido, com motivo; **§10 soma da v1.3**; §9.3 caminhos de segredos a trocar |
 | `anexos/FICHA-TECNICA-DESIGN-FAST.md` · `anexos/FICHAS-POR-TECNICA.md` | Ficha produto × técnica; todas as técnicas de gravação campo a campo |
 | `anexos/AUDITORIA-DUPLICACAO-DADOS.md` · `anexos/BITRIX24-LINHA-DO-TEMPO.md` · `anexos/ORGANOGRAMA.md` | Duplicação tabela a tabela; histórico do desenho no Bitrix; organograma |
-| `anexos/REGISTRO-DE-MUDANCAS-1.1.md` · `1.2.md` · `1.3.md` | O que mudou em cada versão, com o código do achado de origem |
+| `anexos/ANDAMENTO-EXECUCAO.md` | Andamento da execução do plano: PRs em produção e à espera do dono, ordem de aplicação, segredos, descobertas EX-01..17, decisões DX-01..05 |
+| `anexos/REGISTRO-DE-MUDANCAS-1.1.md` · `1.2.md` · `1.3.md` · `1.4.md` | O que mudou em cada versão, com o código do achado de origem |
 
 ### 3.3 Relatórios-fonte (`fontes/`, espelho de `validacao/`)
 
@@ -140,6 +141,8 @@ Não são publicados (ficam só na pasta de trabalho `~/projetos/_tmp/claude/man
 
 ## 5. Estado da execução (conferido com `gh` em 06/12/2026, 23:31 UTC)
 
+> **Mais recente (07/12/2026, 05:15 UTC):** use `anexos/ANDAMENTO-EXECUCAO.md` e a tabela §0.1 de `anexos/PLANO-REPLICACAO-BITRIX.md`; a tabela abaixo é o retrato de 06/12. Mudou desde então: Zapp #3717 (RB-007), Champions #1081 (RB-042) e Loggi #708 (RB-092, migration não aplicada) mescladas; abertas Finance #777, Champions #1083, Fast #577/#578, Design #261, Estoki #703.
+
 Dono aprovou o plano e as DEC-01 a DEC-05 em 06/12/2026 (a DEC-05 aprovou só a cópia da O.S. fechada no Promo Design; o destino da O.S. segue pendente na DD-11). "Mesclada" e o CI foram conferidos com `gh pr view` às 23:31 UTC; aplicação em banco e comportamento só onde está dito. CI muda a cada push: confira de novo antes de agir.
 
 | Repositório · PR | Cartão / decisão | Estado (CI às 23:31 UTC) | Observação |
@@ -166,7 +169,7 @@ Dono aprovou o plano e as DEC-01 a DEC-05 em 06/12/2026 (a DEC-05 aprovou só a 
 | [Promo_Gifts_V4 #4523](https://github.com/adm01-debug/Promo_Gifts_V4/pull/4523) | — | **Fechada** 06/12 23:23 UTC (o dono aprovou) | Só trocava a URL; substituída pela #4529. Conteúdo guardado nas tags `arquivo/2026-12-06/claude-fix-champions-url-261206-1830` (`13cf6a6`) e `arquivo/2026-12-06/pr4523-head-final` (`f1e53cd`) |
 | [Promo_Gifts_V4 #4537](https://github.com/adm01-debug/Promo_Gifts_V4/pull/4537) | RB-034 (parte) | Aberta (CI rodando) | Validade da proposta fica em 7 dias em todo o sistema (RN-05) |
 | [Promo_Champions_V2.1 #1079](https://github.com/adm01-debug/Promo_Champions_V2.1/pull/1079) | evento 9 (venda → Finance) | Aberta (1 falha `Supabase Types Drift`) | Venda aprovada vai para o Finance |
-| [Promo_Champions_V2.1 #1081](https://github.com/adm01-debug/Promo_Champions_V2.1/pull/1081) | RB-042 | Aberta (CI rodando) | Motivo de perda com a lista do dono, obrigatório no pipeline e no Rejeitar |
+| [Promo_Champions_V2.1 #1081](https://github.com/adm01-debug/Promo_Champions_V2.1/pull/1081) | RB-042 | Mesclada 07/12 00:17 UTC (deploy Vercel `success`) | Motivo de perda com a lista do dono, obrigatório no pipeline e no Rejeitar |
 | [Singu_V2 #557](https://github.com/adm01-debug/Singu_V2/pull/557) | DD-41 | **Mesclada** 06/12 22:25 UTC — com `rls-baseline` vermelho (herdado? NÃO VERIFICADO) | Rodízio: trava sem compras, gira para sempre, teto 100, 20 protegidas, validação da IC |
 | [Singu_V2 #561](https://github.com/adm01-debug/Singu_V2/pull/561) | DD-41 · DD-125 | Aberta (1 falha `rls-baseline`) | Teto real por closer (o teto "por semana × por closer" é a DD-125) |
 | [Singu_V2 #562](https://github.com/adm01-debug/Singu_V2/pull/562) | DD-41 | Aberta, **aguarda o dono** (migration; 1 falha `rls-baseline`) | Carteira: pesquisa de existência, fila da IC, 20 protegidas, selos e alertas (empilhada na #557) |
