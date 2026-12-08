@@ -182,7 +182,7 @@ A DD-101 (voz do Zapp para sempre) e a DD-102 (vale: pede no dia 14, recebe no d
 
 ### 10.2.10 Decisões vindas das falhas e lacunas da arquitetura (FA)
 
-Fonte de todas: `anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md` (FA-01 a FA-57), §6 "Ações que só o dono pode fazer". As já cobertas por outra DD não se repetem: rotação de segredos = DD-23; NF de remessa com 1/4 = DD-30; LGPD eliminar × guardar = DD-51; TG-01 = DEC-15; PND-10 × DE-19 = DD-11 (pendente; a DEC-05 só aprovou a cópia da O.S. no Design); motorista novato 70 × 100 = DEC-11; e-mail = DD-74; risco do legado até o corte = DEC-18.
+Fonte de todas: `anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md` (FA-01 a FA-58), §6 "Ações que só o dono pode fazer". As já cobertas por outra DD não se repetem: rotação de segredos = DD-23; NF de remessa com 1/4 = DD-30; LGPD eliminar × guardar = DD-51; TG-01 = DEC-15; PND-10 × DE-19 = DD-11 (pendente; a DEC-05 só aprovou a cópia da O.S. no Design); motorista novato 70 × 100 = DEC-11; e-mail = DD-74; risco do legado até o corte = DEC-18.
 
 | # | Pergunta | Recomendação | Por quê / fonte |
 |---|---|---|---|
@@ -315,6 +315,9 @@ Documento antigo que diz outra coisa. **Vale a regra do dono** citada; a linha f
 | POP 001 do vendedor e mapeamento HEFLO (nov/2025; C9, v1.6, C9-A-19) | Na negociação, o vendedor tinha autonomia total para ajustar preço e prazo, sem aprovação | Alçada de desconto por vendedor (padrão 5%/10%); acima dela, o orçamento trava e pede aprovação em 2 h úteis (regra 7, P12) |
 | Testes de agentes de IA na API do Bitrix (06–07/12/2025; C9, v1.6, C9-A-26) | Agentes gravaram dados de teste no portal de produção (campos, negócios, funil na SPA 1114, modelos BizProc, robôs) e alteraram registros reais | Agente lê produção, não grava (regras dos agentes; DD-23 para credenciais). Os itens de teste já não aparecem em nov–dez/2026 |
 | Pedido de pagamento dentro da planilha de OC (2025; C9, v1.6, C9-B-04) | Prioridade Alta/Média/Baixa; solicitante; aguardando → pagando → pago; nenhum registro de quem aprovou | DD-43: prioridade Urgente/Diário; o Supply pede e o Finance paga com a aprovação registrada; o Compras manda o comprovante ao fornecedor uma vez, pelo Zapp |
+| Quadro "Solicitações de criação" do Design (ago/2025, ferramenta à parte do Bitrix; C10, v1.7, C10-5-02) | Cada tipo de solicitação (Proposta simples, Mockup, Fechamento, Juntar propostas, Falta informação) com tempo-padrão de 2 h; no Bitrix a coordenação definia tempo de criação padrão de 15 min | RN-16: prazo de 8 h úteis para o layout; o tempo por tipo serve só como referência de estimativa (Parte 4.4) |
+| SPA Conciliação – Bancária no Bitrix (set/2025; C10, v1.7, C10-5-04) | 3 funis, um por conta Sicoob, só com etapas-modelo e sem cartões | Funis Pagar e Receber do anexo BITRIX24-AUTOMACOES-E-KANBANS (SPA 1432) e DD-68/P40: conciliação única no Finance, com filtro por conta bancária |
+| Numeração do pedido desagrupado por item (vídeo Loom de out/2025; C10, v1.7, C10-V, vídeo 01) | Base "26 01", itens "26 01 1/2/3", volta a "26 01" ao reagrupar na Expedição | P14: número C<nº do vendedor>-<sequência>-<item>; desagrupar (P18) e reagrupar (P34) seguem os passos do manual |
 
 ## 10.4 Propostas herdadas do planejamento de 26/11
 
@@ -425,7 +428,7 @@ O planejamento de 26/11 deixou **19 propostas com recomendação**, ainda sem re
 | **Onda** | Grupo de cartões do plano, na ordem: 0 fundação, 1 dinheiro seguro, 2 venda, 3 pedido → O.S. → compra, 4 material e produção, 5 faturar e entregar, 6 cadastros, 7 pessoas e TI, 8 corte |
 | **Lote de migrations** | PRs com mudança no banco de produção de um sistema numa onda, aprovadas juntas pelo dono (≈ 48 aprovações no plano, em vez de 171) |
 | **DEC-nn** | Decisão do dono que trava cartões do plano (DEC-01 a DEC-19; 01 a 05 aprovadas em 06/12/2026) |
-| **FA-nn** | Falha ou lacuna da arquitetura de implementação (FA-01 a FA-57), achada nas conversas com IA (`anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md`) |
+| **FA-nn** | Falha ou lacuna da arquitetura de implementação (FA-01 a FA-58), achada nas conversas com IA (`anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md`) |
 | **K, C, N, B, V, E (códigos de relatório)** | K1–K6 = análises das conversas com IA; COB-C1 a C6 = leituras de cobertura do servidor e do Acervo; N1–N5 = estudos do n8n; B1–B3 = estudos do Bitrix pela API (BX-B1 a BX-B3); V1–V6 = validações da v1.1; E1–E17 = editores do manual (registros `MUDANCAS-Enn`); R1–R4 = revisores finais de 06/12 e F1… = editores das correções da revisão (registros `MUDANCAS-Fn`). Onde procurar cada um: `LEIA-PRIMEIRO-AGENTES-IA.md` §4 |
 | **Alçada (de pagamento)** | Quem pode aprovar cada valor: até R$ 5.000 o analista financeiro; acima, só a coordenadora financeira; **sem teto** de valor (DD-43). No quadro Contas a Pagar, quem tem a alçada aprova e paga ao arrastar o cartão para "Pagar" |
 | **Homologação de fornecedor** | Aprovação do cadastro de um fornecedor novo, feita pelo coordenador de compras ou pelo diretor comercial, com checklist (Receita, processos etc. — RB-020) |

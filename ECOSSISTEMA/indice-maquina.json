@@ -1,16 +1,16 @@
 {
  "versao_manual": "1.4",
- "gerado_em": "2026-12-08T18:57Z",
+ "gerado_em": "2026-12-08T19:13Z",
  "gerado_por": "_fonte/scripts/gera_indice.py do repositório privado adm01-debug/promo-ecossistema-docs (E16; revisado por F3 em 06/12/2026), lendo as tabelas de 00-CAPA §1.3, 10-DECISOES, anexo-PLANO-REPLICACAO-BITRIX, anexo-FALHAS-E-LACUNAS, anexo-AUTOMACAO-POR-ETAPA §2, B-MATRIZ §3, LEIA-PRIMEIRO §5 e a regra de publicação do publicar-fontes.sh",
  "aviso": "Índice derivado; em divergência vale o capítulo. Sem segredos: projeto_supabase é só o identificador público do projeto.",
  "contagens": {
   "sistemas": 35,
   "decisoes": 158,
   "cartoes": 228,
-  "falhas": 57,
+  "falhas": 58,
   "eventos": 47,
   "travas": 54,
-  "arquivos": 303
+  "arquivos": 304
  },
  "faixas_de_travas": {
   "T": "T1–T9",
@@ -6235,6 +6235,15 @@
    "quem": "AGENTE + DONO"
   },
   {
+   "id": "FA-58",
+   "gravidade": "média",
+   "gravidade_texto": "média",
+   "grupo": "D",
+   "grupo_nome": "Integrações e eventos",
+   "titulo": "O Lalamove V2 libera troca de motorista e taxa de urgência fora da janela que a Lalamove aceita.",
+   "quem": "AGENTE"
+  },
+  {
    "id": "FA-26",
    "gravidade": "crítica",
    "gravidade_texto": "crítica",
@@ -7831,6 +7840,11 @@
    "caminho": "versoes/MANUAL-v1.5.md",
    "tipo": "versao",
    "descricao": "Versão anterior do manual MANUAL-v1.5"
+  },
+  {
+   "caminho": "versoes/MANUAL-v1.6.md",
+   "tipo": "versao",
+   "descricao": "Versão anterior do manual MANUAL-v1.6"
   },
   {
    "caminho": "fontes/BRIEF-BITRIX.md",

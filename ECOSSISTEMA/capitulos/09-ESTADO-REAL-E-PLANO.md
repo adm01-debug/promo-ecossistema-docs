@@ -121,6 +121,13 @@ negócio; 1,2% das 51.846 empresas estava ativa. Medidas a acompanhar no Singu/C
 lead → orçamento → pedido por origem (Lux, site, WhatsApp, indicação). Fonte: `Acervo-IA/projetos-claude/Adm01/ASAAS - N8N -
 BITRIX24/docs/CAMADA6-DADOS-INTELIGENCIA-BITRIX24.md:36-230`.
 
+**Uso do Bitrix por ferramenta (painel "Tarefas e projetos", visão empresa, set/2024–set/2025; print de 13/09/2025; C10-2-01):**
+Chat e vídeo 91% de uso, aplicativo móvel 53%, CRM 35%, curtidas 19%, Tarefas e projetos 14%, rede social 13%, arquivos 5%.
+Taxa de atividade em tarefas no ano: 901, com picos em out/2024 e jan–fev/2025 e quase zero de mar a set/2025. Leitura: a equipe
+usava o Bitrix como chat e CRM, não como gestor de tarefas. Serve de linha de base para medir a adoção do mini módulo de Tarefas
+de cada sistema (DD-88) e do Zapp como chat interno. Retrato de 2025: conferir de novo antes do corte. (fonte: servidor
+`…\Departamento Pessoal\01 - Ideias e Requisitos\My Place\00 - Portal do Colaborador\WhatsApp Image 2025-09-13 at 11.38.08.jpeg`) (C10, v1.7)
+
 **Espinha de eventos:** o padrão "cada dono publica seus eventos numa fila (outbox) e os outros assinam" já existe no
 Champions, Design, Gifts, Supply e Zapp. **Singu e DP ainda não têm fila nem API de leitura** (V4-14). Por isso o primeiro
 trabalho no Singu (Onda 1, RB-014) e no DP (Onda 0, RB-006 — v1.3; era a Onda 5 na v1.2) é criar essa saída; até lá, os outros sistemas leem o banco deles direto.

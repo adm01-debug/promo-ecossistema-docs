@@ -326,9 +326,11 @@ Com isso ficaram cobertas as lacunas listadas no §4.3 (`Visão\Gestão`, "Gest�
 > **Versão 1.5 (08/12/2026):** a cobertura C7 (§9.4) leu os projetos Ti01 com nome de sistema e os planos 01, 03 e 04. Ficam de fora só o áudio, os vídeos, imagens e zips e a base de conhecimento do Lovable. (C7, v1.5) Os diagramas de processo do servidor foram lidos depois, na cobertura C8 (§9.5). (C8, v1.5)
 >
 > **Versão 1.6 (08/12/2026):** os documentos dentro dos zips (backups dos agentes e servidor) foram lidos pela cobertura C9 (§9.6). Ficam de fora só as imagens e os vídeos (vistos pelo nome) e a base de conhecimento do Lovable. (C9, v1.6)
+>
+> **Versão 1.7 (08/12/2026):** as imagens e os vídeos de processo restantes do servidor foram lidos pela cobertura C10 (§9.7): 752 imagens únicas, uma a uma, e as 6 gravações da Promo sobre processo. Ficam de fora só: imagens e vídeos sem regra de processo, por natureza (catálogos de fornecedor, fotos e vídeos de produto, gravações de produção do Fast, marketing, fontes e ícones, código, sites e portal, contratos digitalizados, notas fiscais e documentos pessoais, base de clientes, obras e infraestrutura do prédio, instaladores, cursos e vídeos de terceiros, templates de n8n — lista no §9.7); 2 imagens não abertas por serem documento pessoal pelo nome do arquivo; e a base de conhecimento do Lovable. (C10, v1.7)
 
 - ~~O áudio `Visão\Gestão\Avulsos 2025\Fluxos de Trabalho PromoBrindes.wav`~~ **transcrito na v1.5** (C7-C, 08/12/2026, transcrição local com faster-whisper `small`, sem envio a serviço externo): 7,6 min, 162 linhas em `fontes/C7-C-audio-fluxos.md`. É um resumo em forma de conversa gerado por IA (NotebookLM) a partir dos documentos de processo de 2024 (Artes, Compras, Tratamento, Expedição, Logística, Financeiro), já lidos pela COB-C1. Conferido fato a fato com o manual: redesenho de logo, Trello com cor por designer, nacional × importado, laser sem linhas sobrepostas, DTF UV em CMYK, prova em tamanho real, foto da primeira peça, QR nas caixas, Lalamove com checagem do motorista, ônibus e aéreo pelo Melhor Envio, retenção na SEFAZ e NF/etiqueta pelo Bling já estão no manual. Único complemento (C7-C-01): a decisão de mandar parcial ou esperar é da Gestão Administrativa **com o Financeiro** (Parte 3, regra "Pedido incompleto na hora de despachar").
-- **Diagramas de processo do servidor lidos na v1.5** pela cobertura C8 (§9.5; `fontes/C8-1.md` a `C8-5.md`): 155 imagens abertas uma a uma. Continuam fora 3.823 imagens restantes (telas, fotos, mockups) e 890 vídeos, vistos só pelo nome; os zips foram abertos pela cobertura C9 (§9.6). (C8, v1.5; C9, v1.6)
+- **Diagramas de processo do servidor lidos na v1.5** pela cobertura C8 (§9.5; `fontes/C8-1.md` a `C8-5.md`): 155 imagens abertas uma a uma. As imagens e vídeos de processo restantes foram lidos na v1.7 pela cobertura C10 (§9.7); continuam fora só os sem regra de processo, por natureza (lista no §9.7). Os zips foram abertos pela cobertura C9 (§9.6). (C8, v1.5; C9, v1.6; C10, v1.7)
 - **Lidos na v1.5** pela cobertura C7 (§9.4; `fontes/C7-B.md`; antes, não abertos): cerca de 20 projetos da conta Ti01 com nome de sistema (29 pastas, 146 arquivos): SINGU, HELLO, MATCH, MULTIPLIXE, SENTINELA, LOGGI, ZAPP WEB, ESTOKI, TASK GIFTS, FAST GRAVA, MY PLACE, FINANCE HUB, Bitrix, GITHUB - PROMO BRINDES, Painel Financeiro, QDRANT, API - EVOLUTION API e os MCPs de Sentinela e Match.
 - **Lidos na v1.5** pela cobertura C7 (§9.4; `fontes/C7-A.md`; antes, citados só pelo código): os planos 01, 03 e 04 do projeto principal, inteiros, conferidos com o código de 07–08/12/2026. Itens cortados dos planos de execução E01–E17: os de Champions, Supply e Gifts (CH-89/90, SU-44..50, GI-34) estão nesses três planos; os demais têm o texto completo nos planos 11, 13, 14 e 24, lidos pela COB-C5 (o 24 por estrutura).
 - A base de conhecimento do Lovable (~1.834 memórias em 13/04/2026): nenhuma cópia foi achada no Acervo (NÃO VERIFICADO). Exportar antes de encerrar a conta (COB-C5 C5-IF-05).
@@ -461,6 +463,47 @@ Leitura só de leitura dos documentos guardados dentro de arquivos zip, em duas 
 - **C9-B-14** — dados para a DEC-11 e a Q59 → DEC-11; P26; dossiê Lalamove §7.
 - **C9-B-15** — grupo de material do produto (vidro, porcelana) → P22.
 - **C9-B-16** (decisão do dono) — CNPJ no rodapé da proposta → P10; DD-133.
+
+### 9.7 Cobertura C10 — imagens e vídeos restantes do servidor (v1.7)
+
+Leitura só de leitura das imagens e dos vídeos de processo que sobraram em `\\192.168.1.200\Gestão\40 - SISTEMAS` depois da C8. Relatórios publicados em `fontes/C10-1.md` a `fontes/C10-6.md` (imagens) e `fontes/C10-V.md` (vídeos). Cada achado entrou no manual com a marca "(C10, v1.7)". Pessoas só por cargo; nenhum nome de cliente, segredo ou dado pessoal copiado; imagem com dado pessoal foi excluída sem descrição. (C10, v1.7)
+
+**Imagens.** O servidor `40 - SISTEMAS` tem cerca de 300 mil imagens. Ficaram fora por natureza (sem regra de processo ou com dado pessoal): catálogos de fornecedor, fotos de produto, marketing, fontes e ícones, código (`node_modules`, versões antigas), sites e portal, contratos digitalizados, notas fiscais e documentos pessoais, base de clientes, obras e infraestrutura do prédio e instaladores. Nas pastas de ideias, requisitos, processos e Bitrix sobraram 1.006 imagens: 146 já lidas na C8 (§9.5), 860 copiadas (2 falharam na cópia) e, das 858 copiadas, 106 duplicatas; as **752 únicas** foram abertas uma a uma, em 6 partes.
+
+| Parte | Pastas principais | Imagens | Lidas | Ilegíveis | Excluídas (dado pessoal) | Achados |
+|---|---|---|---|---|---|---|
+| **C10-1** | Bitrix24 (Projeto Bitrix 2026, "44 - Material a Processar", Vision360), DP | 127 | 127 | 1 | 0 | 1 |
+| **C10-2** | DP, RH, My Place | 120 | 120 | 0 | 1 | 1 |
+| **C10-3** | My Place, RH, Fast (modelo de O.S.), kit de imprensa do Bitrix24 | 127 | 127 | 0 | 3 | 2 |
+| **C10-4** | Fator X (kit do Bitrix24), Lalamove (API), Loggi Flow, Champions | 127 | 127 | 0 | 2 | 3 |
+| **C10-5** | Champions (Comercial), Design, Finance, Supply, Gifts | 126 | 124 | 0 | 8 (2 não abertas: documento pessoal pelo nome do arquivo) | 5 |
+| **C10-6** | Visão (Gestão, departamentos de Importação e Manutenção) | 125 | 125 | 0 | 1 | 2 |
+| **Total** | | **752** | **750** | **1** | **15** | **14** |
+
+**Resultado geral das imagens:** quase tudo é referência de mercado (telas de demonstração de software, propaganda, infográficos de blog, tutoriais do Bitrix24 com portal de demonstração). O que é da Promo: o teste do PowerZap (2023), o painel de uso do Bitrix (2025), a O.S. impressa e a prova virtual do Fast (2024), os diagramas da documentação da API da Lalamove, o quadro de solicitações de criação do Design e o quadro "COD" do Trello (2025), uma tela do Bitrix do Financeiro (2025) e a tabela de campos XBZ (2025).
+
+**Vídeos.** O servidor tem 891 vídeos. Ficaram fora por natureza: 360 de catálogos de fornecedor, cerca de 320 de produção e gravação de produtos do Fast, fotos e vídeos de produto, cursos e vídeos de terceiros (vendas, tutoriais de máquina CNC, demonstrações Convenia/Kiip), gravações de tela de análise de template do site (2023) e templates de n8n. As **6 gravações da Promo sobre processo** foram lidas (→ `fontes/C10-V.md`): 3 Looms do Bitrix de out/2025, transcritos localmente com faster-whisper, sem envio a serviço externo; 2 vídeos do modelo de O.S. do Fast e 1 do fluxo de Compras (animação de produto de mercado), sem fala, lidos por quadros. Achados: 4.
+
+**Achados e onde entraram:**
+- **C10-1-01** (histórico) — teste do conector PowerZap (WhatsApp API) no Bitrix em 09/10/2023, não adotado → anexo BITRIX24-LINHA-DO-TEMPO §3.0.
+- **C10-2-01** — uso real do Bitrix por ferramenta (set/2024–set/2025): chat e CRM, quase nada de Tarefas → Parte 9.4 (linha de base da Fase 0).
+- **C10-3-01** — a O.S. impressa do Fast tem blocos por setor (Troca, Gravação, Expedição, Retirada) que o sistema não tem → dossiê Fast Gravações §3.4.
+- **C10-3-02** (novo) — prova virtual do Fast: modelo fixo e regras de cor e de responsabilidade → P08.
+- **C10-4-01** (CONTRADIÇÃO, corrigida) — troca de motorista só depois de 15 min do aceite (o dossiê dizia "até 15 min"); o código não trava → dossiê Lalamove §3.4 e §8; FA-58.
+- **C10-4-02** (CONTRADIÇÃO código × documentação) — taxa de urgência só enquanto a Lalamove procura motorista; o código libera até a coleta → dossiê Lalamove §3.4 e §8; FA-58.
+- **C10-4-03** — edição do pedido só em andamento e sem mudar os dados da coleta → dossiê Lalamove §3.4.
+- **C10-5-01** (histórico) — quadro "Solicitações de criação" do Design fora do Bitrix (2025) → Parte 4.4.
+- **C10-5-02** (novo + divergência histórica) — tipos de solicitação de criação e 2 h por tipo → Parte 4.4; 10.3.2.
+- **C10-5-03** — quadro "COD" do Trello com o número da proposta de cada vendedor → Parte 4.4 (numeração).
+- **C10-5-04** (DIVERGÊNCIA HISTÓRICA) — conciliação bancária com um funil por conta Sicoob (set/2025) → anexo BITRIX24-AUTOMACOES-E-KANBANS (SPA 1432); 10.3.2.
+- **C10-5-05** — campos essenciais do produto XBZ e quais são críticos → Parte 6, Promo Gifts (regras do catálogo).
+- **C10-6-01** — modelo de referência da importação própria (Logcomex) → Parte 4.15 (Importação).
+- **C10-6-02** — modelo de referência do chamado de manutenção (Trilogo) → Parte 4.14 (Manutenção de máquinas e bens).
+- **C10-V-01** — campos do cadastro conforme a categoria do fornecedor → anexo PLANO-REPLICACAO-BITRIX (RB-155); dossiê Singu (`/parceiros`).
+- **C10-V-02** — reserva de estúdio de gravação por horário, feita pelo coordenador → P31.
+- **C10-V-03** — consulta de antecedentes do candidato em duas etapas, com dados completos antes → Parte 4.15 (RH – Gestão de Talentos).
+- **C10-V-04** — modelo impresso da "Ordem de Produção – Laser" (set/2024) → dossiê Fast Gravações §3.4 (junto da C10-3-01).
+- **C10-V, vídeo 01** (DIVERGÊNCIA HISTÓRICA) — numeração do pedido desagrupado "26 01 1/2/3" → 10.3.2 (vale o P14).
 
 ---
 
