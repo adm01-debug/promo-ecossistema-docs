@@ -324,9 +324,11 @@ Com isso ficaram cobertas as lacunas listadas no §4.3 (`Visão\Gestão`, "Gest�
 ### 9.2 O que ainda ficou de fora
 
 > **Versão 1.5 (08/12/2026):** a cobertura C7 (§9.4) leu os projetos Ti01 com nome de sistema e os planos 01, 03 e 04. Ficam de fora só o áudio, os vídeos, imagens e zips e a base de conhecimento do Lovable. (C7, v1.5) Os diagramas de processo do servidor foram lidos depois, na cobertura C8 (§9.5). (C8, v1.5)
+>
+> **Versão 1.6 (08/12/2026):** os documentos dentro dos zips (backups dos agentes e servidor) foram lidos pela cobertura C9 (§9.6). Ficam de fora só as imagens e os vídeos (vistos pelo nome) e a base de conhecimento do Lovable. (C9, v1.6)
 
 - ~~O áudio `Visão\Gestão\Avulsos 2025\Fluxos de Trabalho PromoBrindes.wav`~~ **transcrito na v1.5** (C7-C, 08/12/2026, transcrição local com faster-whisper `small`, sem envio a serviço externo): 7,6 min, 162 linhas em `fontes/C7-C-audio-fluxos.md`. É um resumo em forma de conversa gerado por IA (NotebookLM) a partir dos documentos de processo de 2024 (Artes, Compras, Tratamento, Expedição, Logística, Financeiro), já lidos pela COB-C1. Conferido fato a fato com o manual: redesenho de logo, Trello com cor por designer, nacional × importado, laser sem linhas sobrepostas, DTF UV em CMYK, prova em tamanho real, foto da primeira peça, QR nas caixas, Lalamove com checagem do motorista, ônibus e aéreo pelo Melhor Envio, retenção na SEFAZ e NF/etiqueta pelo Bling já estão no manual. Único complemento (C7-C-01): a decisão de mandar parcial ou esperar é da Gestão Administrativa **com o Financeiro** (Parte 3, regra "Pedido incompleto na hora de despachar").
-- **Diagramas de processo do servidor lidos na v1.5** pela cobertura C8 (§9.5; `fontes/C8-1.md` a `C8-5.md`): 155 imagens abertas uma a uma. Continuam fora 3.823 imagens restantes (telas, fotos, mockups), 890 vídeos e 4.342 zips, vistos só pelo nome. (C8, v1.5)
+- **Diagramas de processo do servidor lidos na v1.5** pela cobertura C8 (§9.5; `fontes/C8-1.md` a `C8-5.md`): 155 imagens abertas uma a uma. Continuam fora 3.823 imagens restantes (telas, fotos, mockups) e 890 vídeos, vistos só pelo nome; os zips foram abertos pela cobertura C9 (§9.6). (C8, v1.5; C9, v1.6)
 - **Lidos na v1.5** pela cobertura C7 (§9.4; `fontes/C7-B.md`; antes, não abertos): cerca de 20 projetos da conta Ti01 com nome de sistema (29 pastas, 146 arquivos): SINGU, HELLO, MATCH, MULTIPLIXE, SENTINELA, LOGGI, ZAPP WEB, ESTOKI, TASK GIFTS, FAST GRAVA, MY PLACE, FINANCE HUB, Bitrix, GITHUB - PROMO BRINDES, Painel Financeiro, QDRANT, API - EVOLUTION API e os MCPs de Sentinela e Match.
 - **Lidos na v1.5** pela cobertura C7 (§9.4; `fontes/C7-A.md`; antes, citados só pelo código): os planos 01, 03 e 04 do projeto principal, inteiros, conferidos com o código de 07–08/12/2026. Itens cortados dos planos de execução E01–E17: os de Champions, Supply e Gifts (CH-89/90, SU-44..50, GI-34) estão nesses três planos; os demais têm o texto completo nos planos 11, 13, 14 e 24, lidos pela COB-C5 (o 24 por estrutura).
 - A base de conhecimento do Lovable (~1.834 memórias em 13/04/2026): nenhuma cópia foi achada no Acervo (NÃO VERIFICADO). Exportar antes de encerrar a conta (COB-C5 C5-IF-05).
@@ -405,6 +407,60 @@ Cinco leitores, só leitura, abriram cada imagem de processo copiada de `\\192.1
 - **C8-4-03** — mesmo assunto da C8-1-02 (cópia do BPMN em `Visão\Gestão\Departamentos\Material - Diversos\`) → junto da C8-1-02; DD-130.
 - **C8-5-01** — parte boa de um lote com defeito: liberar ou segurar → P29, P31; DD-129.
 - **C8-5-02** — mockup ou foto do catálogo, item a item, no PDF da proposta → P10.
+
+### 9.6 Cobertura C9 — documentos dentro dos zips (v1.6)
+
+Leitura só de leitura dos documentos guardados dentro de arquivos zip, em duas fatias. Relatórios publicados em `fontes/C9-A.md` (backups dos agentes) e `fontes/C9-B.md` (servidor). Cada achado entrou no manual com a marca "(C9, v1.6)". Pessoas só por cargo; nenhum segredo, nome de cliente ou valor de pedido copiado. (C9, v1.6)
+
+**Backups dos agentes (C9-A):** 436 zips, com 22.616 documentos. Ficaram fora 1.920 documentos de plugins de terceiros e 570 de código (que já está em `~/projetos`). O resto já estava no Acervo-IA (conferido por conteúdo, por nome e por busca de texto); sobraram **180 documentos**, lidos na C9-A: 106 inteiros, 32 por estrutura (abas, cabeçalhos, contagens), 5 por `diff` com uma versão lida inteira, 35 duplicatas (md5 igual) e 2 excluídos por serem só credencial (não abertos). Achados: 26 (C9-A-01 a C9-A-26).
+
+**Servidor (C9-B):** 4.428 zips em `\\192.168.1.200\Gestão\40 - SISTEMAS`. Ficaram fora por natureza (sem regra de processo ou com dado pessoal): 3.009 catálogos de fornecedor, cerca de 1.000 fotos de produto, versões antigas de código, fontes e gabaritos, a base comercial de clientes e documentos pessoais. **34 zips** com possível processo foram abertos: 773 documentos, dos quais 708 já estavam no Acervo-IA ou na C9-A; os **65 restantes** foram lidos na C9-B (18 inteiros, 47 por estrutura). Achados: 16 (C9-B-01 a C9-B-16).
+
+**Segredos:** os zips trazem chaves e senhas de fornecedores (SPOT, XBZ, Só Marcas, Asia Import), da Lalamove, do serviço de geocodificação e webhooks do Bitrix; nenhum valor foi copiado. A troca segue a DD-23 (caminhos em `fontes/C9-A.md` §5 e `fontes/C9-B.md` §5).
+
+**Achados e onde entraram:**
+- **C9-A-01** — "Price" × "YourPrice" na API da SPOT (custo do Gifts) → P07, complementos.
+- **C9-A-02** — estoque do fornecedor que não é firme (Stockout da SPOT, confiabilidade e ponta de estoque da XBZ) → P07, complementos; regra C5-ME-01 do Gifts (Parte 6).
+- **C9-A-03** (decisão do dono) — preço promocional do fornecedor → P07, complementos; DD-131.
+- **C9-A-04** — Só Marcas: preço para uma quantidade de referência; desconto por tiragem → P07, complementos; DD-134.
+- **C9-A-05** (CONTRADIÇÃO, corrigida) — IPI da Só Marcas × padrão "IPI 0%" → regras de cadastro do Gifts (Parte 6, C5-ME-02); P07, complementos.
+- **C9-A-06** — Asia Import: matriz em Joinville, estoque em SP à parte → P25; Parte 2.1 (unidade que fatura).
+- **C9-A-07** (complemento + divergência histórica) — XBZ: um produto por pedido, recusa sem estoque, pedido em dobro → Parte 4.6 (trava do pedido automático); 10.3.2.
+- **C9-A-08** — API da XBZ bloqueia servidor em nuvem (pista da cópia parada) → Parte 4.6 (Hoje).
+- **C9-A-09** — variações além da cor (tamanho, gênero, pauta) → P07, complementos.
+- **C9-A-10** (complemento + divergência histórica) — valores propostos para a alçada da compra → Parte 4.6; DD-135; 10.3.2.
+- **C9-A-11** — tolerâncias da conferência pedido × recebimento × nota → Parte 5.13; DD-136.
+- **C9-A-12** (complemento + divergência histórica) — pesos da nota do fornecedor → Parte 2 (nota do fornecedor); DD-137; 10.3.2.
+- **C9-A-13** — origem da SPA 2194 (desenho V5; campos nunca criados) → anexo BITRIX24-AUTOMACOES-E-KANBANS (2194); anexo BITRIX24-LINHA-DO-TEMPO; 10.3.2.
+- **C9-A-14** (DIVERGÊNCIA HISTÓRICA) — endereço e zonas genéricos do desenho V5 → DEC-10; 10.3.2.
+- **C9-A-15** — LGPD do candidato caçado no Match → Parte 6, Match (top lacunas).
+- **C9-A-16** (decisão do dono) — Convenia e migração para o DP V3 → DD-132; dossiê DP V3 §8.
+- **C9-A-17** — feriados do Bitrix no padrão americano → anexo TAREFAS-KANBAN-CALENDARIO (feriados e horas úteis).
+- **C9-A-18** (decisão do dono) — reserva de sala de reunião em nenhum sistema → Parte 6 (People Hub e My Place); DD-138.
+- **C9-A-19** (DIVERGÊNCIA HISTÓRICA) — autonomia total de preço do vendedor em nov/2025 → P12; 10.3.2.
+- **C9-A-20** — nomes e datas das SPAs apagadas em dez/2025 → anexo BITRIX24-LINHA-DO-TEMPO §2.3; anexo BITRIX24-AUTOMACOES-E-KANBANS §10.1.3.
+- **C9-A-21** (CONTRADIÇÃO, corrigida) — o [SRV-065] é de 29/11/2025 → anexo BITRIX24-LINHA-DO-TEMPO §2.3 e §10; Parte 4 (Manutenção).
+- **C9-A-22** (CONTRADIÇÃO, corrigida) — quem cria o item da Expedição é «Pedido Coletado» → dossiê Lalamove; Parte 7 (matriz); P27; anexo BITRIX24-LINHA-DO-TEMPO.
+- **C9-A-23** (DIVERGÊNCIA HISTÓRICA) — plano 12 mandava editar o n8n → 8B.10.6, item 6.
+- **C9-A-24** — gatilhos do banco "BrasilMarcas" que chamam o n8n → Parte 2 (banco BrasilMarcas); 8B.5 (Descobrir NCM).
+- **C9-A-25** — 5 defeitos da fila de Artes no Bitrix → Parte 4.4 (critérios de aceite da fila do Design, RB-064).
+- **C9-A-26** (DIVERGÊNCIA HISTÓRICA) — agentes de IA gravaram no Bitrix de produção em dez/2025 → anexo BITRIX24-LINHA-DO-TEMPO; 10.3.2.
+- **C9-B-01** — como era a planilha de Ordens de Compra (2024–2025) → Parte 4.6 (depois da rotina diária de 2024).
+- **C9-B-02** — volume real de compras por mês e parte de evento → Parte 4.6.
+- **C9-B-03** — status antigos da OC e de-para para o kanban do Supply → Parte 4.6.
+- **C9-B-04** (divergência histórica + complemento) — pedido de pagamento dentro da OC → Parte 5.13; 10.3.2.
+- **C9-B-05** — sobra comprada de verdade (~+5% em 2024, ~+2% em 2025) → Parte 4.6 (quantidade a comprar).
+- **C9-B-06** — prazos medidos (venda → entrega; gravadora) → Parte 3.10.
+- **C9-B-07** — rede real de gravadoras e ranking de técnicas → Parte 4.6; DD-139.
+- **C9-B-08** — prefixo do código do pedido é da carteira → P14.
+- **C9-B-09** — malha da Rodonaves sem Nordeste → regras da Fase 6 (P35); dossiê Loggi (Parte 6).
+- **C9-B-10** — 2 de cada 3 unidades da Rodonaves são franquias → regras da Fase 6 (P38).
+- **C9-B-11** — levantamento de franquias de abr/2026 é proposta de agente → regras da Fase 6.
+- **C9-B-12** — uso real da Lalamove (7.740 corridas) → dossiê Lalamove §7; P26.
+- **C9-B-13** (CONTRADIÇÃO, corrigida) — a Lalamove era pedida direto no portal, não pelo Bitrix → P26; Parte 7 (matriz); dossiê Lalamove (resumo e §7).
+- **C9-B-14** — dados para a DEC-11 e a Q59 → DEC-11; P26; dossiê Lalamove §7.
+- **C9-B-15** — grupo de material do produto (vidro, porcelana) → P22.
+- **C9-B-16** (decisão do dono) — CNPJ no rodapé da proposta → P10; DD-133.
 
 ---
 

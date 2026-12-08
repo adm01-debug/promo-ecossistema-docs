@@ -1,16 +1,16 @@
 {
  "versao_manual": "1.4",
- "gerado_em": "2026-12-08T16:15Z",
+ "gerado_em": "2026-12-08T18:57Z",
  "gerado_por": "_fonte/scripts/gera_indice.py do repositório privado adm01-debug/promo-ecossistema-docs (E16; revisado por F3 em 06/12/2026), lendo as tabelas de 00-CAPA §1.3, 10-DECISOES, anexo-PLANO-REPLICACAO-BITRIX, anexo-FALHAS-E-LACUNAS, anexo-AUTOMACAO-POR-ETAPA §2, B-MATRIZ §3, LEIA-PRIMEIRO §5 e a regra de publicação do publicar-fontes.sh",
  "aviso": "Índice derivado; em divergência vale o capítulo. Sem segredos: projeto_supabase é só o identificador público do projeto.",
  "contagens": {
   "sistemas": 35,
-  "decisoes": 149,
+  "decisoes": 158,
   "cartoes": 228,
   "falhas": 57,
   "eventos": 47,
   "travas": 54,
-  "arquivos": 302
+  "arquivos": 303
  },
  "faixas_de_travas": {
   "T": "T1–T9",
@@ -1610,6 +1610,95 @@
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.13",
    "fonte": "Os 5 e 3 dias não aparecem no modelo nem em regra da Promo. PROCESSO_ONBOARDING_RESUMO_v2.md:36-60 (Acervo-IA, Ti01, QDRANT) × servidor Registro-Integracao-Novo-Empregado-Diagrama.png. C8-1-02, C8-4-03"
+  },
+  {
+   "codigo": "DD-131",
+   "titulo": "Preço promocional do fornecedor: como orçar item que o fornecedor marca como promoção, liquidação ou \"ponta de estoque\" (XBZ, Asia Import), se a API não diz até quando o preço vale?",
+   "status": "pendente",
+   "data": "2025-11-30",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.14",
+   "fonte": "Orçamento feito com preço promocional pode virar compra mais cara. Asia Import: 51 de 393 produtos em promoção em 30/11/2025 (\"Black November\", \"-15% a -51% OFF\"); XBZ: campo PontaDeEstoque. P07. C9-A-03"
+  },
+  {
+   "codigo": "DD-132",
+   "titulo": "Convenia: a Promo ainda tem conta no Convenia com histórico de colaboradores (salário, férias, afastamentos, dependentes)?",
+   "status": "pendente",
+   "data": null,
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.14",
+   "fonte": "A memória do acervo diz que o RH no Bitrix substituiu o Convenia, e em dez/2025 os estudos ainda o citavam como destino do onboarding; o manual não registrava uso. Se a conta existe: NÃO VERIFICADO. Dossiê DP V3 §8. C9-A-16",
+   "data_motivo": "sem data na fonte"
+  },
+  {
+   "codigo": "DD-133",
+   "titulo": "Empresa (CNPJ) no rodapé da proposta: com 3 empresas emissoras (plano-D18), qual empresa a proposta mostra?",
+   "status": "pendente",
+   "data": null,
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.14",
+   "fonte": "O modelo de proposta do n8n (nov/2025) trazia fixos o CNPJ e a razão social da Brasil Marcas; a empresa que fatura só é escolhida no P15 ou no P36, depois de a proposta ir ao cliente. P10. C9-B-16",
+   "data_motivo": "sem data na fonte"
+  },
+  {
+   "codigo": "DD-134",
+   "titulo": "Desconto por tiragem no custo: como lançar o desconto progressivo por quantidade da Só Marcas e da SPOT?",
+   "status": "pendente",
+   "data": null,
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.14",
+   "fonte": "Dúvida do dono de nov/2025 sem resposta. Na Só Marcas o preço da API vale para uma quantidade de referência (25 a 500 peças); orçamento com menos peças tende a custar mais. P07. C9-A-04",
+   "data_motivo": "sem data na fonte"
+  },
+  {
+   "codigo": "DD-135",
+   "titulo": "Alçada da solicitação de compra (valores, aprovadores, escalonamento)",
+   "status": "pendente",
+   "data": null,
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.14",
+   "fonte": "Hoje o Supply tem só a regra provisória de 06/12 (\"TI 02\" aprova qualquer valor em 24 h). A alçada do pagamento é outra (DD-43, Finance). Proposta de um agente de IA, não do dono. Parte 4.6. C9-A-10",
+   "data_motivo": "sem data na fonte"
+  },
+  {
+   "codigo": "DD-136",
+   "titulo": "Tolerâncias da conferência pedido × recebimento × nota antes de pagar",
+   "status": "pendente",
+   "data": null,
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.14",
+   "fonte": "O manual tinha a conferência (DD-10) sem nenhum número de tolerância. Parte 5.13. C9-A-11",
+   "data_motivo": "sem data na fonte"
+  },
+  {
+   "codigo": "DD-137",
+   "titulo": "Pesos da nota única do fornecedor (COB-C5 C5-CT-10)",
+   "status": "pendente",
+   "data": null,
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.14",
+   "fonte": "O manual tinha a nota de 0 a 100 medida em três sistemas (Parte 2), sem pesos. Os pesos 30/25/20/15/10 que já existiam no manual são da transportadora, não do fornecedor. C9-A-12",
+   "data_motivo": "sem data na fonte"
+  },
+  {
+   "codigo": "DD-138",
+   "titulo": "Reserva de sala de reunião: a Promo quer um sistema para reservar salas?",
+   "status": "pendente",
+   "data": null,
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.14",
+   "fonte": "Nenhum sistema reserva sala: o My Place tinha, o DP V3 não tem, e no Bitrix o tipo \"sala\" do módulo de reservas está vazio (local da reunião em texto livre). Parte 6, People Hub e My Place. C9-A-18",
+   "data_motivo": "sem data na fonte"
+  },
+  {
+   "codigo": "DD-139",
+   "titulo": "Gravadora eventual: com 70–90 gravadoras por ano e metade delas com 1 ou 2 serviços, a homologação da DD-43 ganha um caminho rápido para o prestador eventual, ou o Coordenador de Compras concentra o volume nas homologada…",
+   "status": "pendente",
+   "data": null,
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.14",
+   "fonte": "As 9 gravadoras da matriz fizeram só ~44% dos itens de jun/2024 a jun/2025; sem caminho para o eventual, a DD-43 trava parte da gravação externa. Parte 4.6. C9-B-07",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-11",
@@ -7737,6 +7826,11 @@
    "caminho": "versoes/MANUAL-v1.4.md",
    "tipo": "versao",
    "descricao": "Versão anterior do manual MANUAL-v1.4"
+  },
+  {
+   "caminho": "versoes/MANUAL-v1.5.md",
+   "tipo": "versao",
+   "descricao": "Versão anterior do manual MANUAL-v1.5"
   },
   {
    "caminho": "fontes/BRIEF-BITRIX.md",

@@ -118,7 +118,7 @@ Não são publicados (ficam só na pasta de trabalho `~/projetos/_tmp/claude/man
 | **P-nn** | Passo da jornada do pedido | P01–P45 + P32b | Parte 3 (`03-JORNADA-DO-PEDIDO.md`) |
 | **RN-nn** | Regra de negócio do dono (26/11/2026) | RN-01–RN-36 | Acervo `…/claude-planos-00-README.md` §7.3; citadas em todo o manual |
 | **plano-Dnn** | Decisão do planejamento de 25–26/11/2026 | plano-D1–D60 | Mesmo README §7 (linhas 224–292); 10.4 para as sem resposta |
-| **DD-nn** | Decisão registrada no manual | DD-01–DD-130 | Parte 10 (10.1 decididas; 10.2 pendentes; 10.2.11 ações do dono; 10.3 conflitos) |
+| **DD-nn** | Decisão registrada no manual | DD-01–DD-139 | Parte 10 (10.1 decididas; 10.2 pendentes; 10.2.11 ações do dono; 10.3 conflitos) |
 | **DEC-nn** | Decisão que trava cartões do plano | DEC-01–DEC-19 (01–05 aprovadas) | Anexo do plano §4; Parte 10.2.6 |
 | **RB-nnn** | Cartão do plano de replicação (= uma PR) | RB-001–RB-228 | Anexo `PLANO-REPLICACAO-BITRIX.md` §2 |
 | **Regra nº 1–31** | Regra gatilho → tarefa | 1–31 | Anexo `TAREFAS-KANBAN-CALENDARIO.md` §3, coluna "#"; a Parte 5 cita como "regras 1, 24…" |

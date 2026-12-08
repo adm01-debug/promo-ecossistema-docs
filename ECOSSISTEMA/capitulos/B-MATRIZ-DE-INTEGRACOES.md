@@ -683,7 +683,7 @@ nenhum dos dois tem (V4-14). Sem isso, os outros sistemas continuam lendo o banc
    - Fast: tenta escrever a cada mudança de status e falha.
 2. **Antes de desligar, pôr o substituto no lugar:**
    - **Hello:** o Bitrix é a única saída dele. Sem o HE-02 (Hello → Singu/Champions), ele fica isolado (Hello §6).
-   - **Lalamove:** a operação real de corridas roda no SPA 1690 do Bitrix com 8 fluxos n8n fora do repositório
+   - **Lalamove:** a operação real de corridas é feita **direto no portal/app da Lalamove**, pela conta corporativa da Promo (~11 pessoas pedindo); a SPA 1690 do Bitrix, com 8 fluxos n8n fora do repositório, nasceu em 23–26/09/2025 e recebeu no máximo ~11% das 2.471 corridas de 23/09/2025 a 06/03/2026 (correção C9-B-13 (C9, v1.6))
      (Lalamove §6.2, §7).
    - **Leads:** telefonia e e-mail ainda criam cerca de 17 leads por dia útil no Bitrix (Bitrix §1).
 3. **Por último, as que estão sem chamador ou sem chave:** só apagar o código e as tabelas `bitrix_*` vazias. Decisão do dono
@@ -717,7 +717,7 @@ nenhum dos dois tem (V4-14). Sem isso, os outros sistemas continuam lendo o banc
 | Loggi Flow V2 | `bitrix24-integration` (`sync_deals`, webhook de etapa, atividade de alerta) + tela `/bitrix24` | lê e escreve | SPAs 1186 "Gestão Compras" (vira coletas), 1234 "Entregas Log" (vira entregas), 1050 (ocorrências); cria atividade de alerta | [PARCIAL] → descomissionar (decisão 28/11); o webhook exige login, então o Bitrix não consegue chamar | Loggi §6.3 (`bitrix24-integration/index.ts:55,101-118,444-528,753-776`) |
 | Lalamove V2 | `bitrix24-sync` (`crm.deal.update` + `crm.activity.add`), `bitrix24-process-queue`, `bitrix24-oauth-callback`, `rotate-tokens` | escreve (e OAuth) | **deals** (não o SPA 1690 que a operação usa — bug B21) | [PARCIAL]: sem credenciais; fila sem cron | Lalamove §6.2 (`bitrix24-sync/index.ts:288-330`) |
 | Lalamove V2 (n8n no repo, f00–f04) | fluxos F01–F04 | lê e escreve | SPA 1690 (`crm.item.update`, campos `ufCrm276_*`) | [PARCIAL] no repo (nomes de evento inventados) | Lalamove §6.2 |
-| Operação real (n8n fora do repo) | 8 fluxos "Lalamove LOG" | lê e escreve | SPA 1690; robô `DT1690_730:UC_5XQMX0` cria item no SPA 1502 "Expedição \| Entradas" | [CONSTRUÍDO] fora do repo; conteúdo atual NÃO VERIFICADO | Lalamove §6.2, §7, §9 |
+| Operação real (n8n fora do repo) | 8 fluxos "Lalamove LOG" | lê e escreve | SPA 1690; robô «Pedido Coletado» `DT1690_730:UC_ZD81JM` cria item no SPA 1502 "Expedição \| Entradas" (entrega na Promo) ou 1506 Saídas (C9, v1.6) | [CONSTRUÍDO] fora do repo; conteúdo atual NÃO VERIFICADO | Lalamove §6.2, §7, §9 |
 | Promo Finance V2 | `bitrix24-sync`, `bitrix24-webhook` | lê e escreve | SPA de destino NÃO VERIFICADO | [PARCIAL]: tabelas `bitrix_*` vazias (banco em implantação) | Finance §3.3, §6 |
 | Promo Finance V2 | `sincronizar-anomalia-bitrix24`, `log-sped-bitrix24`, `sync-profile-to-bitrix` | escreve | anomalias, registro de SPED, perfil de usuário | [PARCIAL] | Finance §3.3 |
 | Tributus (no Finance) | `enviar-bitrix24-tributario` | escreve | dado tributário — NÃO VERIFICADO o quê | NÃO VERIFICADO | Tributus §5; Finance §3.3 |
