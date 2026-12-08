@@ -209,6 +209,7 @@ Outros recursos do orçamento:
 - **Versões:** `quote_versions`, com `parent_quote_id`, `is_latest_version` e `version`.
 - **Histórico:** `quote_history`, que registra `sync_started`, `sync_success` e `sync_error`.
 - **Kits:** `/montar-kit`, `/meus-kits` e `/kit-builder` (legado); tabelas `custom_kits` e `kit_quote_requests` (registro de idempotência); edges `kit-ai-builder` e `kit-identity-suggest`.
+- **Trava de qualidade do PDF (C7, v1.5; C7-A-08):** a esteira de testes do Gifts tem o `.github/workflows/pdf-quality.yml`, com testes visuais do PDF da proposta. Regra do plano 04 (GI-16): PR que aumenta erro de TypeScript ou de ESLint, ou que quebra esse teste, não entra. Estado registrado no plano (out/2026): TypeScript com 0 erro (PR #619), ESLint congelado em 7 avisos, RLS em 100% das tabelas, 5 travas de CI (fonte: `fontes/C7-A.md`).
 - **Lembrete de follow-up:** a edge `quote-followup-reminders` roda pelo cron `17 9 * * *` e avisa o vendedor quando um orçamento `sent` ou `viewed` passa de 2 dias sem resposta. Tabela `follow_up_reminders`, com cerca de 150 linhas.
 
 **Tabelas e campos-chave:**

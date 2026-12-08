@@ -336,7 +336,7 @@ Pela orientação do dono, o Bitrix e o n8n **seguem rodando até o corte** e n�
 
 | ID | Repo | Tam. | O que desligar · evidência | Pronto quando | Depende | Dono |
 |---|---|---|---|---|---|---|
-| RB-193 | CH | P | `bitrix24-sync` (o manual diz cron `17 * * * *` ligado; o anexo diz que nenhum cron a chama — conferir no banco, NÃO VERIFICADO) e o push de vendas (`CH:supabase/functions/bitrix24-sync/index.ts:909-913`) | Nenhuma chamada ao Bitrix nos logs por 7 dias | Corte Comercial | DDL (rotina) |
+| RB-193 | CH | P | `bitrix24-sync` (o manual dizia cron `17 * * * *` ligado; o anexo dizia que nenhum cron a chama. **Respondido (C7, v1.5; C7-A-02):** o job `bitrix24-sync-hourly` foi desagendado na `main` em 05/12/2026 por `supabase/migrations/20261209013000_bitrix24_sai_do_cron.sql`, e em produção já era recusado; aplicação dessa migration em produção NÃO VERIFICADA) e o push de vendas (`CH:supabase/functions/bitrix24-sync/index.ts:909-913`) | Nenhuma chamada ao Bitrix nos logs por 7 dias | Corte Comercial | DDL (rotina) |
 | RB-194 | GI | P | `sync-quote-bitrix`, botão "Sincronizar tudo" (`GI:src/pages/quotes/quote-view/QuoteActionHandlers.ts:169`), `quote-sync`, `bitrix-sync` | idem | Corte Orçamento | — |
 | RB-195 | ZA | P | `bitrix-api` (`crm.lead.add`): **já em andamento na PR Zapp #3663** (outro agente); este cartão só confere | idem | Zapp #3663 | — |
 | RB-196 | HE | P | `bitrix-api` e a fila `crm_sync_queue` → Bitrix (cron de 5 min) | idem | RB-029, corte Telefonia | DDL (rotina) |

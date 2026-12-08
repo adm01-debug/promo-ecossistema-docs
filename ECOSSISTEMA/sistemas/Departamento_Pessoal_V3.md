@@ -97,7 +97,7 @@ As etiquetas de maturidade seguem o placar do `ESTADO_ATUAL.md` (16/08): **0 tel
 
 | Rota | O que faz | Acesso | Etiqueta |
 |---|---|---|---|
-| `/admissoes` | Kanban de admissão (10 colunas) | PROT | [PARCIAL]: 8 linhas |
+| `/admissoes` | Kanban de admissão (10 colunas). **Fluxo desenhado pelo dono (C7, v1.5; C7-B-02):** BPMN no HEFLO convertido para BPT do Bitrix24 (dez/2025) — RH pede documentos (espera 5 dias), arquiva, registra e inscreve em benefícios; em paralelo, Infraestrutura (layout da mesa, móveis, equipamento), Telecomunicações (telefone, ramal, teste) e Suporte TI (desktop, rede, e-mail, acessos); 3 dias de sincronização ao fim. O `/admissoes` herda esse fluxo (`~/Acervo-IA/projetos-claude/Ti01/QDRANT - MEMÓRIA RAG - JANELA DE CONTEXTO/docs/PROCESSO_ONBOARDING_RESUMO_v2.md:1-55`) | PROT | [PARCIAL]: 8 linhas |
 | `/onboarding` | Trilhas e tarefas de integração | PROT | [PARCIAL] |
 | `/desligamentos` | Fluxo de desligamento (13 status, 10 etapas) | PROT | [PARCIAL]: 2 linhas |
 | `/movimentacoes` | Promoção, transferência, mudança salarial | PROT | [PARCIAL] |

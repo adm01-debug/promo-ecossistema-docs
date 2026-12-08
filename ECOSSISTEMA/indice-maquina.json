@@ -1,16 +1,16 @@
 {
  "versao_manual": "1.4",
- "gerado_em": "2026-12-07T05:19Z",
+ "gerado_em": "2026-12-08T12:28Z",
  "gerado_por": "_fonte/scripts/gera_indice.py do repositório privado adm01-debug/promo-ecossistema-docs (E16; revisado por F3 em 06/12/2026), lendo as tabelas de 00-CAPA §1.3, 10-DECISOES, anexo-PLANO-REPLICACAO-BITRIX, anexo-FALHAS-E-LACUNAS, anexo-AUTOMACAO-POR-ETAPA §2, B-MATRIZ §3, LEIA-PRIMEIRO §5 e a regra de publicação do publicar-fontes.sh",
  "aviso": "Índice derivado; em divergência vale o capítulo. Sem segredos: projeto_supabase é só o identificador público do projeto.",
  "contagens": {
   "sistemas": 35,
-  "decisoes": 144,
+  "decisoes": 146,
   "cartoes": 228,
   "falhas": 57,
   "eventos": 47,
   "travas": 54,
-  "arquivos": 301
+  "arquivos": 302
  },
  "faixas_de_travas": {
   "T": "T1–T9",
@@ -1411,11 +1411,10 @@
    "codigo": "DD-105",
    "titulo": "26 repositórios estão públicos (conferido em 06/12), com chave no histórico e dado de operação; a causa é o orçamento de GitHub Actions esgotado",
    "status": "pendente",
-   "data": null,
+   "data": "2026-11-26",
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.10",
-   "fonte": "Decisão de custo. FA-02, FA-05",
-   "data_motivo": "sem data na fonte"
+   "fonte": "Decisão de custo. FA-02, FA-05. Já houve decisão (plano-D15, 26/11/2026; C7, v1.5, C7-A-06): manter públicos por falta de verba e ampliar o plano do Supabase; esta DD é um pedido para rever a D15. Enquanto vale a D15: nenhuma PR com segredo, URL interna ou CNPJ real; .env.example só com nomes"
   },
   {
    "codigo": "DD-106",
@@ -1565,6 +1564,25 @@
    "secao": "Parte 10.2.11",
    "fonte": "Corpo da #4529 (linhas 14 e 33–34). A #4523, que ela substitui, foi fechada em 06/12/2026 23:23 UTC, com o conteúdo guardado nas tags arquivo/2026-12-06/claude-fix-champions-url-261206-1830 e arquivo/2026-12-06/pr4523-head-final",
    "tipo": "acao_do_dono"
+  },
+  {
+   "codigo": "DD-126",
+   "titulo": "Remetente do e-mail do Champions e outras credenciais que só o dono resolve: (a) qual remetente usar (BULK_EMAIL_FROM; alertas: ALERT_FROM_EMAIL) e verificar o domínio na Resend; (b) canal Slack dos alertas de saúde do b…",
+   "status": "pendente",
+   "data": "2026-12-01",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.12",
+   "fonte": "Sem remetente, a send-transactional-email responde 503 e nenhum e-mail sai: proposta ao cliente, cadência, alertas, churn, relatórios (Promo_Champions_V2.1/supabase/functions/send-transactional-email/index.ts:235-239; send-quote-to-client/index.ts:218). A chave da Resend já existe. Fonte: PENDENCIAS…"
+  },
+  {
+   "codigo": "DD-127",
+   "titulo": "Comissão na devolução e na nota de crédito: devolução total depois da entrega conta como \"cancelamento depois\" (estorno total no mês) ou como redução de valor (sem estorno)? E a nota de crédito por defeito (RN-26) mexe n…",
+   "status": "pendente",
+   "data": null,
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.12",
+   "fonte": "A RN-02/plano-D10 diz que o único estorno é o cancelamento depois de consolidada; o plano CH-69 (25/11) mandava estornar na troca ou devolução pós-venda e o CH-84 (RN-26) leva o defeito a pedido.alterado ou nota de crédito. O manual não respondia (DD-21, P44). ~/Acervo-IA/projetos-claude/Ti01/BITRIX…",
+   "data_motivo": "sem data na fonte"
   },
   {
    "codigo": "DD-11",
@@ -5440,7 +5458,7 @@
    "repo_sigla": "CH",
    "tamanho": "P",
    "onda": 8,
-   "o_que": "bitrix24-sync (o manual diz cron 17 * * * * ligado; o anexo diz que nenhum cron a chama — conferir no banco, NÃO VERIFICADO) e o push de vendas (CH:supabase/functions/bitrix24-sync/index.ts:909-913)",
+   "o_que": "bitrix24-sync (o manual dizia cron 17 * * * * ligado; o anexo dizia que nenhum cron a chama. Respondido (C7, v1.5; C7-A-02): o job bitrix24-sync-hourly foi desagendado na main em 05/12/2026 por supaba…",
    "chama_o_dono": true,
    "flags_dono": [
     "DDL"
@@ -7687,6 +7705,11 @@
    "caminho": "versoes/MANUAL-v1.3.md",
    "tipo": "versao",
    "descricao": "Versão anterior do manual MANUAL-v1.3"
+  },
+  {
+   "caminho": "versoes/MANUAL-v1.4.md",
+   "tipo": "versao",
+   "descricao": "Versão anterior do manual MANUAL-v1.4"
   },
   {
    "caminho": "fontes/BRIEF-BITRIX.md",

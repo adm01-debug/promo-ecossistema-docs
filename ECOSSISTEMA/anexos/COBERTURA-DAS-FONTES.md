@@ -17,12 +17,12 @@ Este anexo diz, fonte por fonte, **o que foi lido para escrever e validar o manu
 |---|---|---|---|---|
 | Manual 1.0 (`MANUAL-ECOSSISTEMA-PROMO-BRINDES.md`) | 4.177 linhas | Inteiro, pela validação V3 | Trechos por parte em V1, V2, V4, V5, V6 | — |
 | Dossiês (`~/projetos/_docs/ECOSSISTEMA/sistemas/` e `anexos/`) | 32 + 3 arquivos | Os 35 foram escritos para o manual; cada um tem a própria lista de fontes (§3) | V1–V6 conferiram trechos | — |
-| Servidor `\\192.168.1.200\Gestão\40 - SISTEMAS` — documentos de planejamento | **2.018 documentos** | 84 copiados e lidos pela V6 + cerca de 466 arquivos copiados para os dossiês | **518 de 2.018 lidos ou citados (26%)**; nomes de todos vistos por listagem | **1.500 não lidos** (§4.3) |
+| Servidor `\\192.168.1.200\Gestão\40 - SISTEMAS` — documentos de planejamento | **2.018 documentos** | 84 copiados e lidos pela V6 + cerca de 466 arquivos copiados para os dossiês | **518 de 2.018 lidos ou citados (26%)**; nomes de todos vistos por listagem | **1.500 não lidos** (§4.3), retrato da v1.1. Na v1.2 as coberturas COB-C1 a C4 leram 1.718 documentos dessas pastas (§9) |
 | Servidor — pastas excluídas de propósito | 35.776 documentos em `90 - Código - Versões Antigas`, mais `_Credenciais`, `04 - Dados`, documentos pessoais de RH e arquivos operacionais | — | Só nomes | Excluídas de propósito (§4.4) |
 | Acervo-IA — decisões do dono (`claude-planos-00-README.md`) | 360 linhas | §4, §7 e §7.3 (linhas 74–114 e 224–338) | Restante por busca | — |
-| Acervo-IA — `sistemas/` | 35 páginas | — | 30 citadas por dossiês | 5 (§5.1) |
-| Acervo-IA — `assuntos/` | 29 pastas + 2 listas | 9 páginas lidas pela V5 | — | 20 pastas + 2 listas (§5.2) |
-| Acervo-IA — `projetos-claude/` | 357 projetos em 6 contas | ~100 projetos lidos (PROJETO.md e docs/) | — | ~255 (§5.3) |
+| Acervo-IA — `sistemas/` | 35 páginas | — | 30 citadas por dossiês | 5 (§5.1), retrato da v1.1. Lidas depois pela COB-C6 e pela C7 (§9) |
+| Acervo-IA — `assuntos/` | 29 pastas + 2 listas | 9 páginas lidas pela V5 | — | 20 pastas + 2 listas (§5.2), retrato da v1.1. Todas percorridas pela COB-C6 (b) (§9) |
+| Acervo-IA — `projetos-claude/` | 357 projetos em 6 contas | ~100 projetos lidos (PROJETO.md e docs/) | — | ~255 (§5.3), retrato da v1.1. Percorridos pela COB-C5 (Ti01), pela COB-C6 (a) (demais contas) e pela C7 (os 29 projetos com nome de sistema e os planos 01, 03 e 04), §9.4 |
 | Acervo-IA — conversas, memórias, NotebookLM, sessões | 8.825 conversas; 817 memórias; 22 cadernos | Cerca de 60–80 conversas, ~25 memórias e 3 cadernos | Busca no índice `acervo.sqlite` | O resto (§5.4–5.7) |
 | Backups crus (`~/Agentes de Inteligência Artificial - BackUps`) | 137 GB | — | 3 notas do NotebookLM, só para confirmar | O resto: é a origem do Acervo, que já foi lido no lugar dele (§5.8) |
 | **(v1.0–1.2, superado pelas linhas v1.3 abaixo)** Bitrix24 ao vivo | 124 SPAs, 27 departamentos, 170 BizProc | Lista das 124 SPAs, dos 27 departamentos e dos 170 BizProc | Etapas de ~40 SPAs; 13 BizProc do Orçamento por dentro | Robôs de etapa do Orçamento: a API não mostra (§6) |
@@ -103,6 +103,8 @@ Inventário completo: `~/projetos/_tmp/claude/manual/ps/srv-inv.txt` (957.065 ar
 
 ### 4.1 O que conta como "documento de planejamento"
 
+> **Versão 1.5:** estes números ficam como retrato da versão 1.1; o estado atual da leitura está no §9 (COB-C1 a COB-C6 e cobertura C7, §9.4).
+
 Documento (`.md`, `.pdf`, `.docx`, `.xlsx`, `.txt`, `.csv`, `.xls`, `.doc`, `.pptx`) nas pastas de planejamento de cada sistema:
 - `01 - Ideias e Requisitos`, `02 - Planos e Análises` e `03 - APIs e Integrações`;
 - o `LEIA-ME` da raiz;
@@ -111,6 +113,8 @@ Documento (`.md`, `.pdf`, `.docx`, `.xlsx`, `.txt`, `.csv`, `.xls`, `.doc`, `.pp
 Por essa regra existem **2.018 documentos de planejamento**. **518 (26%)** foram lidos ou citados no manual, nos dossiês ou nas validações. **1.500 não foram lidos.**
 
 ### 4.2 Por sistema
+
+> **Versão 1.5:** esta tabela fica como retrato da versão 1.1; o estado atual da leitura está no §9 (COB-C1 a COB-C6 e cobertura C7, §9.4).
 
 | Sistema | Documentos de planejamento | Lidos ou citados | Não lidos |
 |---|---|---|---|
@@ -197,6 +201,8 @@ O Acervo é derivado dos backups crus e foi regerado pelo próprio dono (`~/Acer
 | 9 páginas, pela V5: gestao-empresa, vendas-atendimento, financeiro-fiscal, fornecedores, transportadoras, produtos-catalogo, rh-recrutamento, bitrix24, n8n | — | **prospeccao** e **marketing** (lidas na v1.2 pela COB-C6 parte B, §9.1; antes: **lacuna**: falam de captação e campanha, que tocam Lux, Singu e Sales Machine); juridico, email, whatsapp-terceiros (**lacuna** menor); agentes-prompts, computador, estudo-pesquisa, ferramentas-ia, ferramentas-rh, github-ci, google-planilhas, lovable, mcp, outro, pessoal, referencias-terceiros, supabase, teste-vazio, vps-infra (ferramentas, infraestrutura, pessoal ou sem conteúdo de negócio); `sem-classificacao.md` e `sistemas-fora-da-lista.md` (listas de sobra) |
 
 ### 5.3 `projetos-claude/` (357 projetos em 6 contas)
+
+> **Versão 1.5:** esta tabela fica como retrato da versão 1.1; o estado atual da leitura está no §9 (COB-C1 a COB-C6 e cobertura C7, §9.4).
 
 | Conta | Projetos | Lidos ou citados | Quase vazios (menos de 4 KB) | Não lido (motivo) |
 |---|---|---|---|---|
@@ -317,10 +323,12 @@ Com isso ficaram cobertas as lacunas listadas no §4.3 (`Visão\Gestão`, "Gest�
 
 ### 9.2 O que ainda ficou de fora
 
+> **Versão 1.5 (08/12/2026):** a cobertura C7 (§9.4) leu os projetos Ti01 com nome de sistema e os planos 01, 03 e 04. Ficam de fora só o áudio, os vídeos, imagens e zips e a base de conhecimento do Lovable. (C7, v1.5)
+
 - O áudio `Visão\Gestão\Avulsos 2025\Fluxos de Trabalho PromoBrindes.wav` (21,9 MB): não há transcritor disponível.
 - Vídeos, imagens e zips do servidor e do Acervo (só os nomes foram vistos).
-- Cerca de 20 projetos da conta Ti01 com nome de sistema, que não foram abertos: SINGU, HELLO, MATCH, MULTIPLIXE, SENTINELA, LOGGI, ZAPP WEB, ESTOKI, TASK GIFTS, FAST GRAVA, MY PLACE, FINANCE HUB, Bitrix, GITHUB - PROMO BRINDES, Painel Financeiro, QDRANT, API - EVOLUTION API e os MCPs de Sentinela e Match.
-- Os planos 01, 03 e 04 do projeto principal e os itens cortados dos planos de execução E01–E17, citados só pelo código.
+- **Lidos na v1.5** pela cobertura C7 (§9.4; `fontes/C7-B.md`; antes, não abertos): cerca de 20 projetos da conta Ti01 com nome de sistema (29 pastas, 146 arquivos): SINGU, HELLO, MATCH, MULTIPLIXE, SENTINELA, LOGGI, ZAPP WEB, ESTOKI, TASK GIFTS, FAST GRAVA, MY PLACE, FINANCE HUB, Bitrix, GITHUB - PROMO BRINDES, Painel Financeiro, QDRANT, API - EVOLUTION API e os MCPs de Sentinela e Match.
+- **Lidos na v1.5** pela cobertura C7 (§9.4; `fontes/C7-A.md`; antes, citados só pelo código): os planos 01, 03 e 04 do projeto principal, inteiros, conferidos com o código de 07–08/12/2026. Itens cortados dos planos de execução E01–E17: os de Champions, Supply e Gifts (CH-89/90, SU-44..50, GI-34) estão nesses três planos; os demais têm o texto completo nos planos 11, 13, 14 e 24, lidos pela COB-C5 (o 24 por estrutura).
 - A base de conhecimento do Lovable (~1.834 memórias em 13/04/2026): nenhuma cópia foi achada no Acervo (NÃO VERIFICADO). Exportar antes de encerrar a conta (COB-C5 C5-IF-05).
 
 **Cautela:** a cidade da sede que aparece nas memórias de IA (Curitiba, São Paulo, Goiânia) não serve de fonte. O manual usa Rio Verde (GO) e São Paulo (SP) (COB-C5 C5-ME-10).
@@ -341,6 +349,34 @@ Nenhum valor foi copiado. Abaixo só os caminhos. Toda chave, senha ou token que
 - Conta Adm01 (COB-C6 parte A): `ANÁLISE - API - PHANTOMBUSTER/docs/` (9 arquivos), `Auditoria de Bancos/PROJETO.md`, `CLAUDE CODE - AJUSTES LOVABLE/docs/LOVABLE-SUPABASE-ACCESS-PLAYBOOK.md`, `DEPLOY OFICIAL - PROMO GIFTS/PROJETO.md`, `LUX - SCRAPING/PROJETO.md`, `MCP - SUPABASE - LOVABLE CLOUD - PROMO_FINANCE_V2/PROJETO.md`, `MCP - SUPABASE-LOVABLE CLOUD - DEPARTAMENTO_PESSOAL_V3/PROJETO.md`, `MURILO - DEV JUNIOR/PROJETO.md`, `SALESPRO - UNIFICAÇÃO/docs/` (2 prompts), `SUPABASE - FATOR X - V2 - SUPABASE - MCP/PROJETO.md`, `SUPABASE - TASK GIFTS - V2 - SUPABASE - MCP/docs/MCP-ENTREGA-eidsaqymo.md`, `SUPABASE - VISÃO - V2 - MCP/PROJETO.md`, `VPS - PROMO GIFTS/docs/` (2 playbooks), `ZAPP WEB V2 - INSTALAÇÃO/docs/PLANO_CORRECOES_ZAPP_WEB_V2_50_ETAPAS.md`.
 - Memórias Adm01 (COB-C6 parte D): `projects/Auditoria de Bancos/` (index e overview), `projects/LALAMOVE - N8N - BITRIX24/overview.md`, `projects/LUX - SCRAPING/stack-and-endpoints.md`, `projects/MURILO - DEV JUNIOR/ways-of-working.md`, `projects/SUPABASE - VISÃO - V2 - MCP/overview.md`.
 - Conversas (COB-C6 partes B e C): 12 conversas de mar–jul/2026 das contas Ti01 e Adm01 (análises de API, Instagram, Cresol, Lux, Google Places, Freeshop, Lusha, missão em 30 tarefas), a de 09/10/2026 sobre CNAE/CNPJá e a de 13/07/2026 sobre a competição de vendas no n8n. Lista completa em `COB-C6-parteB.md` §4 e `COB-C6-parteC.md`.
+
+### 9.4 Cobertura C7 (v1.5, 08/12/2026)
+
+Última lacuna de leitura do Acervo-IA (C7, v1.5). Dois leitores, só leitura, compararam cada arquivo com o manual 1.4 e com as coberturas anteriores. Relatórios completos: `fontes/C7-A.md` (planos 01, 03 e 04) e `fontes/C7-B.md` (projetos Ti01 com nome de sistema). Cada achado entrou no manual com a marca "(C7, v1.5)".
+
+| Fatia | Total | Lido inteiro | Lido por estrutura ou busca | Duplicata | Excluído (motivo) | Outros |
+|---|---|---|---|---|---|---|
+| **C7-A** — planos 01 (Champions), 03 (Supply) e 04 (Gifts) do projeto principal | 3 arquivos (227 + 166 + 115 linhas) | 3 | 0 | 0 | 0 | 8 achados; itens dos planos conferidos com o código da `main` de 07–08/12/2026 (`fontes/C7-A.md` §4) |
+| **C7-B** — 29 projetos Ti01 com nome de sistema | 146 arquivos | 35 (29 PROJETO.md + 6 documentos de negócio) | ~91 (auditorias, planos de etapas, specs, `.sql`, `.ts`, `.json`) | 20 cópias em 18 conjuntos | 0; 4 PROJETO.md com credencial em texto aberto, valores não copiados | 7 achados; 22 pastas sem nada novo |
+
+**Segredos (não copiados):** `projetos-claude/Ti01/LOGGI FLOW V2 - MIGRATIONS/PROJETO.md`, `API - EVOLUTION API/PROJETO.md`, `MCP - SUPABASE - LOVABLE CLOUD - MATCH_V2/PROJETO.md` e `MCP - SUPABASE - LOVABLE CLOUD - SENTINELA_V2/PROJETO.md` (trocar, como no §9.3; FA-04).
+
+**Achados e onde entraram:**
+- **C7-A-01** — O que sai do Champions, o que fica e como retirar uma tela (CH-40..46) → dossiê Champions §2; catálogo, Champions, divergências.
+- **C7-A-02** (CONTRADIÇÃO, corrigida) — a ponte Champions ↔ Bitrix24 não roda mais de hora em hora (cron retirado em 05/12/2026) → dossiê Champions §2, §3, §6.7, §8; catálogo; Partes 7 e 8; RB-193.
+- **C7-A-03** — nenhum e-mail do Champions sai sem o remetente que o dono precisa escolher → dossiê Champions §6.6; catálogo; DD-126.
+- **C7-A-04** — telas que gravam regras que nenhuma rotina lê (`/automacoes`, limites de contato) → dossiê Champions §3.1 e §8; catálogo.
+- **C7-A-05** — regra de queda da IA (plano-D22) e chamadas diretas ao OpenRouter em Champions, Supply e Gifts → FA-23; Parte 7 (matriz); dossiê Champions §6.8.
+- **C7-A-06** — repositórios públicos já decididos pelo dono em 26/11 (plano-D15) → FA-02; Parte 9.8 item 7; DD-105.
+- **C7-A-07** (DIVERGÊNCIA HISTÓRICA + pergunta) — comissão na devolução e na nota de crédito → DD-21, DD-127, P44, RN-26, 10.3.2.
+- **C7-A-08** — trava de qualidade do PDF da proposta no Gifts (`pdf-quality.yml`) → dossiê Gifts §3.6.
+- **C7-B-01** (DIVERGÊNCIA HISTÓRICA) — "Hello" já foi um sistema de notificações omnichannel → catálogo, Hello V3 e Multiplixe V2; 10.3.2.
+- **C7-B-02** — fluxo de admissão desenhado pelo dono (RH, Infra, Telecom e TI em paralelo) → dossiê DP V3, `/admissoes`.
+- **C7-B-03** — iniciativas de IA ARIA e Customer 360 na geração 1 do Cérebro → dossiê Cérebro §3.
+- **C7-B-04** — lições da migração do Loggi Flow V2 (linhas sumidas, delta-sync) → Parte 2.6; Parte 9.4.
+- **C7-B-05** — condição de troca do Painel Compras, competição de vendas e exclusão de NF sem log → catálogo, painéis da VPS.
+- **C7-B-06** — terceira grafia da razão social → Parte 2.1 (empresas do grupo); DD-17.
+- **C7-B-07** — Finance-Hub v2.0, terceiro código financeiro parado → catálogo, Promo Hub.
 
 ---
 
@@ -389,7 +425,7 @@ Esta seção soma **tudo** o que foi lido para o manual até a v1.3 e diz o que 
 | Conversas com IA | 27 documentos de credenciais | Abertos de propósito não | Aparecem só como "segredo em <caminho>" |
 | Rede e produção | Estado atual de Workers, chaves trocadas, produção da VPS | Fora do escopo de leitura dos analistas | FA com "NÃO VERIFICADO" onde importa |
 | Bancos dos sistemas novos | Contagens e estado dos dados dos herdeiros no plano de replicação | O plano foi escrito só com código | Cada cartão verifica o banco ao ser executado |
-| Servidor e Acervo | O áudio `Fluxos de Trabalho PromoBrindes.wav`, vídeos, imagens, zips; ~20 projetos Ti01 com nome de sistema; planos 01, 03 e 04; base de conhecimento do Lovable | Ver §9.2 | Ver §9.2 |
+| Servidor e Acervo | O áudio `Fluxos de Trabalho PromoBrindes.wav`, vídeos, imagens, zips; ~20 projetos Ti01 com nome de sistema; planos 01, 03 e 04 (estes dois lidos na v1.5, §9.4); base de conhecimento do Lovable | Ver §9.2 | Ver §9.2 |
 
 ### 10.3 Contas de conferência
 

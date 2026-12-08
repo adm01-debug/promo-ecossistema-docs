@@ -102,7 +102,7 @@ Totais (telas de 06/12/2026): **246 etapas com automação em 107 dos 457 funis*
 
 | Sistema | Funções | Trocar por |
 |---|---|---|
-| Promo Champions V2.1 | `bitrix24-oauth`, `bitrix24-sync` (sincronia de hora em hora) | nada — Champions é o dono do pedido |
+| Promo Champions V2.1 | `bitrix24-oauth`, `bitrix24-sync` (sincronia de hora em hora até 05/12/2026; o cron saiu da `main` nessa data, funções e tabelas ficam — C7, v1.5) | nada — Champions é o dono do pedido |
 | Promo Gifts V4 | `bitrix-sync`, `sync-quote-bitrix` | envio do orçamento ao Champions (P10) |
 | SINGU V2 | `bitrix-outbound`, `bitrix24-webhook`, `evolution-bitrix-connector` | carga histórica única; depois desligar |
 | Promo Lux V2 | `oracle-push-bitrix` | envio ao Singu (P01) |
