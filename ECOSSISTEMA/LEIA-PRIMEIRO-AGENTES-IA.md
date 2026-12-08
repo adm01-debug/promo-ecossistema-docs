@@ -83,7 +83,7 @@ Caminhos abaixo = **publicados**. Entre parênteses, o nome na fonte editável q
 | `anexos/TAREFAS-KANBAN-CALENDARIO.md` | DD-88: componente `promo-tarefas`, quem vê o quê, 31 regras gatilho → tarefa (§3, coluna "#", 1 a 31), 6 ondas (absorvidas pelas **ondas 0–8 do plano de replicação**, que é o backlog oficial) |
 | `anexos/AUTOMACAO-POR-ETAPA.md` | Motor de robôs, travas T/D/F/C/K/O, catálogo de 122 robôs em 21 quadros, estimativa de toques manuais |
 | `anexos/GESTAO-DE-ACESSOS.md` | Como o Bitrix decide quem vê o quê, o que o portal tem hoje, desenho `promo-acessos`, riscos e as 5 decisões do anexo §6, registradas na Parte 10 como **DD-95 a DD-99**; a do SDR é a **DD-119** (só na Parte 10) |
-| `anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md` | FA-01 a FA-57 (conversas com IA), o que deu certo, plano em 3 horizontes, **ações que só o dono pode fazer (§6)** |
+| `anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md` | FA-01 a FA-58 (conversas com IA), o que deu certo, plano em 3 horizontes, **ações que só o dono pode fazer (§6)** |
 | `anexos/BITRIX24-AUTOMACOES-E-KANBANS.md` | Inventário completo do Bitrix (SPAs, funis, campos, BizProc, robôs, tarefas, telefonia, webhooks) e mapa de herança (§7) |
 | `anexos/ZAPP-CONTEXTO-CHAMPIONS-SINGU.md` | DD-47: o que o Zapp mostra de cada cliente; decisões Z-D1 a Z-D10 |
 | `anexos/REGRAS-PAGAMENTO-FORNECEDOR.md` (`fontes/REGRAS-PAGAMENTO-FORNECEDOR.md`) | DD-43 por extenso: quem pede, autoriza, paga; PIX; comprovante (seções A, B, C) |
@@ -123,7 +123,7 @@ Não são publicados (ficam só na pasta de trabalho `~/projetos/_tmp/claude/man
 | **RB-nnn** | Cartão do plano de replicação (= uma PR) | RB-001–RB-228 | Anexo `PLANO-REPLICACAO-BITRIX.md` §2 |
 | **Regra nº 1–31** | Regra gatilho → tarefa | 1–31 | Anexo `TAREFAS-KANBAN-CALENDARIO.md` §3, coluna "#"; a Parte 5 cita como "regras 1, 24…" |
 | **R-nn (BX-B1/BX-B2)** | Regra lida no Bitrix (ex.: "R-08 (4618)" = não lacre a caixa) | — | `fontes/BX-B2.md`, `fontes/BX-B1.md`; citadas em `anexos/AUTOMACAO-POR-ETAPA.md` §2. **Não é** a regra gatilho → tarefa |
-| **FA-nn** | Falha ou lacuna da arquitetura | FA-01–FA-57 | Anexo `FALHAS-E-LACUNAS-DA-ARQUITETURA.md` §3 |
+| **FA-nn** | Falha ou lacuna da arquitetura | FA-01–FA-58 | Anexo `FALHAS-E-LACUNAS-DA-ARQUITETURA.md` §3 |
 | **K1-nn … K6-nn** | Achado de uma análise de conversas | K1 a K6 | `validacao/conversas/ANALISE-Kn.md (arquivo de trabalho, não publicado)` |
 | **C1-…, C5-…, C6-…** (ex.: C5-E1-03) | Achado de cobertura | COB-C1 a COB-C6 | `validacao/COB-Cn.md (arquivo de trabalho, não publicado)` (código + "onde entra") |
 | **N1-#, N2-#, N3-#, N3 anexo #** | Posição de um fluxo do n8n na faixa | 1–305 | `validacao/n8n/N8N-Nn.md (arquivo de trabalho, não publicado)` (tabela; N5 §7 dá id → relatório) |

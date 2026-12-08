@@ -206,6 +206,7 @@ A ordem segue a vida do pedido. Os departamentos fora do pedido estão no §3.18
 ### 3.0 Captação — Lead (Comercial / SDR)
 - **Etapas:** ver §2.1. Cinco nomes estão como "Nome": etapas sem nome [D24 §5.1; D13 A15].
 - **Entrada:** telefonia (5 linhas: 10.293 leads de ligação), e-mail (5.385), Canal Aberto e app Whatcrm (linha 34: 1.217 leads) [D13 BX-01, BX-11].
+- **Histórico (out/2023):** em 09/10/2023 foi testado o conector **PowerZap WhatsApp API** (plano de teste, número por QR Code, aba WhatsApp no contato, mensagem na linha do tempo, atividade de WhatsApp em regra de automação de etapa do negócio e campanha por segmento). Não foi adotado: o portal lido em 2026 não tem PowerZap; ficaram o app Whatcrm e o Canal Aberto. Em que portal foi o teste (o da Promo ou um de teste): NÃO VERIFICADO. (fonte: servidor `…\Bitrix24\Projeto Bitrix 2026\44 - Material a Processar\image_2023-10-09_*.png`; C10-1-01) (C10, v1.7)
 - **Automações:** BizProc 590 "Processar Lead" ao criar [D24 §3.3]. Robôs de aviso: na hora, em 24 h e ao chefe após 3 dias parado [D24 §3.1; D13 BX-03].
 - **Quem age:** o responsável do lead; o chefe é avisado.
 - **Saída:** "Convertido" vira contato, empresa ou negócio. Só 759 de 19.872 foram convertidos.
