@@ -323,10 +323,10 @@ Com isso ficaram cobertas as lacunas listadas no §4.3 (`Visão\Gestão`, "Gest�
 
 ### 9.2 O que ainda ficou de fora
 
-> **Versão 1.5 (08/12/2026):** a cobertura C7 (§9.4) leu os projetos Ti01 com nome de sistema e os planos 01, 03 e 04. Ficam de fora só o áudio, os vídeos, imagens e zips e a base de conhecimento do Lovable. (C7, v1.5)
+> **Versão 1.5 (08/12/2026):** a cobertura C7 (§9.4) leu os projetos Ti01 com nome de sistema e os planos 01, 03 e 04. Ficam de fora só o áudio, os vídeos, imagens e zips e a base de conhecimento do Lovable. (C7, v1.5) Os diagramas de processo do servidor foram lidos depois, na cobertura C8 (§9.5). (C8, v1.5)
 
 - ~~O áudio `Visão\Gestão\Avulsos 2025\Fluxos de Trabalho PromoBrindes.wav`~~ **transcrito na v1.5** (C7-C, 08/12/2026, transcrição local com faster-whisper `small`, sem envio a serviço externo): 7,6 min, 162 linhas em `fontes/C7-C-audio-fluxos.md`. É um resumo em forma de conversa gerado por IA (NotebookLM) a partir dos documentos de processo de 2024 (Artes, Compras, Tratamento, Expedição, Logística, Financeiro), já lidos pela COB-C1. Conferido fato a fato com o manual: redesenho de logo, Trello com cor por designer, nacional × importado, laser sem linhas sobrepostas, DTF UV em CMYK, prova em tamanho real, foto da primeira peça, QR nas caixas, Lalamove com checagem do motorista, ônibus e aéreo pelo Melhor Envio, retenção na SEFAZ e NF/etiqueta pelo Bling já estão no manual. Único complemento (C7-C-01): a decisão de mandar parcial ou esperar é da Gestão Administrativa **com o Financeiro** (Parte 3, regra "Pedido incompleto na hora de despachar").
-- Vídeos, imagens e zips do servidor e do Acervo (só os nomes foram vistos).
+- **Diagramas de processo do servidor lidos na v1.5** pela cobertura C8 (§9.5; `fontes/C8-1.md` a `C8-5.md`): 155 imagens abertas uma a uma. Continuam fora 3.823 imagens restantes (telas, fotos, mockups), 890 vídeos e 4.342 zips, vistos só pelo nome. (C8, v1.5)
 - **Lidos na v1.5** pela cobertura C7 (§9.4; `fontes/C7-B.md`; antes, não abertos): cerca de 20 projetos da conta Ti01 com nome de sistema (29 pastas, 146 arquivos): SINGU, HELLO, MATCH, MULTIPLIXE, SENTINELA, LOGGI, ZAPP WEB, ESTOKI, TASK GIFTS, FAST GRAVA, MY PLACE, FINANCE HUB, Bitrix, GITHUB - PROMO BRINDES, Painel Financeiro, QDRANT, API - EVOLUTION API e os MCPs de Sentinela e Match.
 - **Lidos na v1.5** pela cobertura C7 (§9.4; `fontes/C7-A.md`; antes, citados só pelo código): os planos 01, 03 e 04 do projeto principal, inteiros, conferidos com o código de 07–08/12/2026. Itens cortados dos planos de execução E01–E17: os de Champions, Supply e Gifts (CH-89/90, SU-44..50, GI-34) estão nesses três planos; os demais têm o texto completo nos planos 11, 13, 14 e 24, lidos pela COB-C5 (o 24 por estrutura).
 - A base de conhecimento do Lovable (~1.834 memórias em 13/04/2026): nenhuma cópia foi achada no Acervo (NÃO VERIFICADO). Exportar antes de encerrar a conta (COB-C5 C5-IF-05).
@@ -371,12 +371,40 @@ Nenhum valor foi copiado. Abaixo só os caminhos. Toda chave, senha ou token que
 - **C7-A-07** (DIVERGÊNCIA HISTÓRICA + pergunta) — comissão na devolução e na nota de crédito → DD-21, DD-127, P44, RN-26, 10.3.2.
 - **C7-A-08** — trava de qualidade do PDF da proposta no Gifts (`pdf-quality.yml`) → dossiê Gifts §3.6.
 - **C7-B-01** (DIVERGÊNCIA HISTÓRICA) — "Hello" já foi um sistema de notificações omnichannel → catálogo, Hello V3 e Multiplixe V2; 10.3.2.
-- **C7-B-02** — fluxo de admissão desenhado pelo dono (RH, Infra, Telecom e TI em paralelo) → dossiê DP V3, `/admissoes`.
+- **C7-B-02** — fluxo de admissão do modelo genérico HEFLO "Registro e Integração de Novo Empregado", escolhido e convertido pelo dono (RH, Infra, Telecom e TI em paralelo; origem corrigida em C8-1-01, C8, v1.5) → dossiê DP V3, `/admissoes`.
 - **C7-B-03** — iniciativas de IA ARIA e Customer 360 na geração 1 do Cérebro → dossiê Cérebro §3.
 - **C7-B-04** — lições da migração do Loggi Flow V2 (linhas sumidas, delta-sync) → Parte 2.6; Parte 9.4.
 - **C7-B-05** — condição de troca do Painel Compras, competição de vendas e exclusão de NF sem log → catálogo, painéis da VPS.
 - **C7-B-06** — terceira grafia da razão social → Parte 2.1 (empresas do grupo); DD-17.
 - **C7-B-07** — Finance-Hub v2.0, terceiro código financeiro parado → catálogo, Promo Hub.
+
+### 9.5 Cobertura C8 — diagramas de processo do servidor (v1.5, 08/12/2026)
+
+Cinco leitores, só leitura, abriram cada imagem de processo copiada de `\\192.168.1.200\Gestão\40 - SISTEMAS\` e compararam com o manual e com as coberturas COB-C1 a COB-C4. Relatórios: `fontes/C8-1.md` a `fontes/C8-5.md`. Cada achado entrou no manual com a marca "(C8, v1.5)". (C8, v1.5)
+
+**Critério de seleção:** imagem com nome que contém fluxo, processo, bpmn, organograma, mapa, jornada, kanban, funil, diagrama ou arquitetura. Foram 227 achadas; 155 depois de tirar duplicatas, fotos de produto, comprovantes e contratos. Cada número tem o caminho original no índice da leitura (`indice.tsv`, pasta de validação C8).
+
+| Parte | Imagens | Lidas | Ilegíveis | Excluídas (dado pessoal) | Duplicatas | Achados |
+|---|---|---|---|---|---|---|
+| **C8-1** — Bitrix24, DP, Loggi Flow, Champions | 31 (001–031) | 31 | 0 | 7 (012, 013, 023, 024, 025, 030, 031) | 4 | 2 |
+| **C8-2** — Champions, Comercial | 31 (032–062) | 31 | 0 | 0 | não contadas | 0 |
+| **C8-3** — Champions, Design, Finance, Supply | 31 (063–093) | 31 | 0 | 4 (090–093) | 1 | 2 |
+| **C8-4** — Supply, site, Visão | 31 (094–124) | 31 | 0 | 1 (096); 094 e 095 descritas só pelo modelo do formulário | 1 | 3 |
+| **C8-5** — Visão, rotinas e processos 2023 | 31 (125–155) | 31 | 0 | 0 | 11 | 2 |
+| **Total** | **155** | **155** | **0** | **12** | **17** (sem a C8-2) | **9** |
+
+**Exclusões por dado pessoal:** telas de demonstração de software de terceiros com nome, telefone, placa ou endereço (C8-1) e folhas de aprovação de arte com dado de cliente (C8-3 e C8-4). Nenhuma foi descrita. **Resultado geral:** quase tudo é material de terceiros (modelos genéricos do HEFLO, infográficos de blog, demonstrações de software) ou BPMN de 2023 já lido em PDF (COB-C1; dossiê Visão §11).
+
+**Achados e onde entraram:**
+- **C8-1-01** (CONTRADIÇÃO, corrigida) — o fluxo de admissão do `/admissoes` é o modelo genérico do HEFLO "Registro e Integração de Novo Empregado", não desenho do dono → dossiê DP V3, `/admissoes`; §9.4 (C7-B-02).
+- **C8-1-02** — regras do modelo de admissão que a conversão perdeu; prazos de 5 e 3 dias sem fonte → dossiê DP V3; Parte 4 (Departamento Pessoal); DD-130.
+- **C8-3-01** (DIVERGÊNCIA HISTÓRICA) — em 2023 o Comprador pagava o fornecedor → P23; 10.3.2.
+- **C8-3-02** (DIVERGÊNCIA HISTÓRICA) — em 2023 a importadora levava direto à gravação → P32b; DD-62; 10.3.2. P24 e P32b alinhados à DD-62.
+- **C8-4-01** — o que o cliente confere na arte (telefone, endereço, texto, imagem) → P17.
+- **C8-4-02** — cotação de pronta-entrega liso com um cartão por fornecedor; quem escolhe o vencedor → P21; DD-128.
+- **C8-4-03** — mesmo assunto da C8-1-02 (cópia do BPMN em `Visão\Gestão\Departamentos\Material - Diversos\`) → junto da C8-1-02; DD-130.
+- **C8-5-01** — parte boa de um lote com defeito: liberar ou segurar → P29, P31; DD-129.
+- **C8-5-02** — mockup ou foto do catálogo, item a item, no PDF da proposta → P10.
 
 ---
 

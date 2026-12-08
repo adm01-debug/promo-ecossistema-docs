@@ -1,11 +1,11 @@
 {
  "versao_manual": "1.4",
- "gerado_em": "2026-12-08T15:16Z",
+ "gerado_em": "2026-12-08T15:28Z",
  "gerado_por": "_fonte/scripts/gera_indice.py do repositório privado adm01-debug/promo-ecossistema-docs (E16; revisado por F3 em 06/12/2026), lendo as tabelas de 00-CAPA §1.3, 10-DECISOES, anexo-PLANO-REPLICACAO-BITRIX, anexo-FALHAS-E-LACUNAS, anexo-AUTOMACAO-POR-ETAPA §2, B-MATRIZ §3, LEIA-PRIMEIRO §5 e a regra de publicação do publicar-fontes.sh",
  "aviso": "Índice derivado; em divergência vale o capítulo. Sem segredos: projeto_supabase é só o identificador público do projeto.",
  "contagens": {
   "sistemas": 35,
-  "decisoes": 146,
+  "decisoes": 149,
   "cartoes": 228,
   "falhas": 57,
   "eventos": 47,
@@ -1065,7 +1065,7 @@
    "data": null,
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.2",
-   "fonte": "Pula a triagem e a Promo perde o direito de reclamar com o fornecedor (peça já personalizada por terceiro). COB-C3 C3-C12",
+   "fonte": "Pula a triagem e a Promo perde o direito de reclamar com o fornecedor (peça já personalizada por terceiro). COB-C3 C3-C12. *Divergência histórica (C8, v1.5; C8-3-02):* no BPMN de Compras de 2023 essa entrega direta era rota normal, escolhida pelo Comprador",
    "data_motivo": "sem data na fonte"
   },
   {
@@ -1582,6 +1582,36 @@
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.2.12",
    "fonte": "A RN-02/plano-D10 diz que o único estorno é o cancelamento depois de consolidada; o plano CH-69 (25/11) mandava estornar na troca ou devolução pós-venda e o CH-84 (RN-26) leva o defeito a pedido.alterado ou nota de crédito. O manual não respondia (DD-21, P44). ~/Acervo-IA/projetos-claude/Ti01/BITRIX…",
+   "data_motivo": "sem data na fonte"
+  },
+  {
+   "codigo": "DD-128",
+   "titulo": "Quem escolhe o fornecedor vencedor da cotação (P21)? O desenho de pronta-entrega liso do fim de 2025 diz \"o gestor\", comparando preço e prazo. É o Coordenador de Compras?",
+   "status": "pendente",
+   "data": null,
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.13",
+   "fonte": "O manual tinha o ranking e a gravação do critério, mas não dizia quem escolhe. Servidor Promo Supply\\Compras\\Resíduos a Processar 2025\\processo_cotacao_pronta_entrega Diagrama (1).png. C8-4-02",
+   "data_motivo": "sem data na fonte"
+  },
+  {
+   "codigo": "DD-129",
+   "titulo": "Lote com defeito: a triagem libera a parte boa para a gravação com a ocorrência com o fornecedor (OCF) ainda aberta, ou segura o lote até Compras resolver a OCF?",
+   "status": "pendente",
+   "data": null,
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.13",
+   "fonte": "No BPMN do Tratamento de 2023 as aptas esperavam Compras fechar as pendências; hoje a P29 põe em quarentena só o volume reprovado e a P31/RB-101 falam em \"quantidade liberada pela triagem\". Servidor Visão\\Gestão\\Organograma e Processos 2026\\Rotinas e Processos\\Tratamento\\Chegada-material-fornecedor\\…",
+   "data_motivo": "sem data na fonte"
+  },
+  {
+   "codigo": "DD-130",
+   "titulo": "Prazos da admissão (/admissoes, DP V3): a conversão para o Bitrix usa espera de 5 dias pelos documentos e 3 dias de sincronização; o modelo HEFLO de origem só tem 2 dias úteis para o RH validar a mesa (sem resposta, a mo…",
+   "status": "pendente",
+   "data": null,
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.2.13",
+   "fonte": "Os 5 e 3 dias não aparecem no modelo nem em regra da Promo. PROCESSO_ONBOARDING_RESUMO_v2.md:36-60 (Acervo-IA, Ti01, QDRANT) × servidor Registro-Integracao-Novo-Empregado-Diagrama.png. C8-1-02, C8-4-03",
    "data_motivo": "sem data na fonte"
   },
   {
