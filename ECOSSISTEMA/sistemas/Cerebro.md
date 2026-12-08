@@ -25,6 +25,7 @@ VERIFICADO se o vault ainda é alimentado depois de 2026-09-26.
 
 ## 3. Integrações
 - Qdrant Cloud (geração 1) — [PARCIAL/legado]; ingestão de documentação do Bitrix24 e processos BPMN.
+- **Complemento (C7, v1.5; C7-B-03):** o PROJETO.md da geração 1 nomeia duas iniciativas de IA do dono que o manual não tinha por esse nome: **ARIA** (assistente comercial de IA) e **Customer 360** — provavelmente antecessoras dos agentes do Fator X e do copiloto do Champions; confirmar com o dono se continuam ou foram absorvidas. As contagens do Bitrix citadas ali (147 SPAs, 453 pipelines, 6.144+ campos) são de nov–dez/2025; valem as contagens atuais (Parte 8.5). Fonte: `~/Acervo-IA/projetos-claude/Ti01/QDRANT - MEMÓRIA RAG - JANELA DE CONTEXTO/PROJETO.md:13-21`.
 - GitHub (vault) + Cloudflare Worker/Vectorize (geração 2) — [REAL], endpoint MCP público com chave opcional
   (README do `claude-cerebro-mcp`, seção "Auth (v2)").
 - Nenhuma integração com Champions, Gifts, Singu etc.

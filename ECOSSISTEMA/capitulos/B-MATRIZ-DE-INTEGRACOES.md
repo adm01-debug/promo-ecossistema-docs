@@ -435,7 +435,7 @@ Fontes: `fontes/MUDANCAS-E11.md` §5 (Parte 7), `anexos/BITRIX24-AUTOMACOES-E-KA
 | Promo Champions V2.1 | Meta Cloud API, Z-API | Provedores alternativos de WhatsApp | [PARCIAL] — sem credencial | Champions §3.2, §6.5 |
 | Promo Champions V2.1 | Resend | E-mail de proposta, alertas, churn, relatórios, e-mail em massa | [CONSTRUÍDO, SEM TESTE] código | Champions §6.6, `send-transactional-email/index.ts:234-273` |
 | Promo Champions V2.1 | ElevenLabs | Voz (TTS/STT) | [PARCIAL] | Champions §3.2, §6.8 |
-| Promo Champions V2.1 | Lovable AI Gateway / OpenRouter | IA (previsão, perguntas em linguagem natural, coaching) | [CONSTRUÍDO, SEM TESTE] código | Champions §6.8 |
+| Promo Champions V2.1 | Lovable AI Gateway / OpenRouter | IA (previsão, perguntas em linguagem natural, coaching) | [CONSTRUÍDO, SEM TESTE] código; **[DEFEITO] frente à plano-D22 (C7, v1.5; C7-A-05):** chama o OpenRouter direto (`_shared/ai-gateway.ts:1-11`), como o Supply (`_shared/ai_gateway.ts:12`) e várias funções do Gifts; pela D22 a IA passa só pelo `llm-gateway` do Fator X e, com ele fora, o pedido vai para a fila e o sistema segue sem IA (FA-23) | Champions §6.8 |
 | Promo Champions V2.1 | Zendesk / Intercom / Freshdesk | Importar chamados de suporte | [PARCIAL] (146 de teste) | Champions §6.8, `helpdesk-sync/index.ts:184-195` |
 | Promo Champions V2.1 | Slack | Aviso de orçamento convertido em venda | [PARCIAL] — só se `SLACK_WEBHOOK_URL` existir | Champions §6.8, `notify-quote-conversion/index.ts:265-266` |
 | Promo Champions V2.1 | Bitrix24 | Sync de empresas e negócios | [CONSTRUÍDO] (ainda ligado) | Champions §6.7 |
@@ -676,7 +676,7 @@ nenhum dos dois tem (V4-14). Sem isso, os outros sistemas continuam lendo o banc
 
 **Ordem sugerida pelos próprios dossiês:**
 1. **Primeiro, as que escrevem de verdade:**
-   - Champions: `bitrix24-sync`, de hora em hora, nos dois sentidos.
+   - Champions: `bitrix24-sync`, nos dois sentidos; o agendamento horário saiu da `main` em 05/12/2026 e as funções ficam (C7, v1.5; C7-A-02).
    - Gifts: `sync-quote-bitrix` → n8n.
    - Hello: registro de ligação e lead.
    - Fuxico: atividade "e-mail aberto".

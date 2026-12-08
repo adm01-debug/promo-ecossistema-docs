@@ -55,7 +55,9 @@ decisão de volta; (3) item de pedido → Promo Supply (compra). Também recebe 
   locais (`products`, `suppliers`, `supplier_products`, `inventory_levels`, `stock_movements`) — sobrepõem Gifts, Supply e Estoki
   (`src/pages/Estoque.tsx` usa `useInventoryLevels`/`useStockMovements` → `src/hooks/useInventory.ts:31`).
 - WhatsApp enviado **direto pela Evolution API (instância `wpp2` na VPS)**, não pelo Zapp Web V2 (§6).
-- Bitrix24 ainda sincroniza de hora em hora (empresas ↔ clientes, negócios ↔ vendas) apesar da decisão de aposentá-lo (§6).
+- Bitrix24: o agendamento de hora em hora foi **retirado** na `main` em 05/12/2026; funções, rota e tabelas continuam no projeto (§6.7; C7, v1.5).
+
+**O que sai e o que fica (plano 01, CH-40 a CH-46, 26/11/2026) (C7, v1.5; C7-A-01):** saem do Champions o catálogo e o preço de produtos (vão para o Gifts), fornecedores, previsão de demanda e inteligência de compras (Supply; cadastro de fornecedor no Singu, D34), o estoque e os 3 gatilhos que mexem em estoque a cada venda (`tr_manage_stock`, `tr_handle_stock_on_sale`, `tr_update_product_stock` → Estoki), ICP, pontuação e fonte de leads, deduplicação e enriquecimento (Singu/Lux) e a tela do Bitrix24. **Ficam** no Champions, por serem histórico de venda: curva ABC de clientes, ranking de produtos mais vendidos, mapa de clientes, territórios, comissão, metas, ranking e gamificação. **Como retirar:** primeiro a tela sai do menu; os dados ficam só para leitura; apagar só depois de 30 dias sem uso e com OK do dono. **[A CONSTRUIR]** — em 07/12/2026 todas essas telas ainda estão no menu (`src/components/layout/sidebar/sidebarMenuData.ts`) e o gatilho `tr_manage_stock` continua no `supabase/schema.sql` (fonte: `fontes/C7-A.md`).
 
 ---
 
@@ -127,7 +129,7 @@ marco **[PARCIAL]** (nunca usado / sem produtor).
 | `/lead-scoring` (l.347), `/lead-routing` (l.555, Manager), `/sla-tracking` (l.547, Manager) | Score, roteamento, SLA de lead | [REAL] código |
 | `/multichannel` (l.348) | Canais (WhatsApp/SMS) e credenciais por vendedor | [PARCIAL] — `channel_credentials`=0, `outbound_messages`=0 |
 | `/email-tracking` (l.349), `/relatorios-email` (l.656), `/analytics/emails` (l.657, Manager) | Rastreio de e-mail | [REAL] código |
-| `/automacoes` (l.350), `/workflow-builder` (l.389, Manager), `/automacao-inteligente` (l.397, Manager), `/workflows` (l.563, Manager), `/gatilhos-inatividade` (l.947, Manager) | Automações | [PARCIAL] |
+| `/automacoes` (l.350), `/workflow-builder` (l.389, Manager), `/automacao-inteligente` (l.397, Manager), `/workflows` (l.563, Manager), `/gatilhos-inatividade` (l.947, Manager) | Automações | [PARCIAL]; **[DEFEITO] (C7, v1.5):** `/automacoes` grava regras em `workflow_rules` que nenhuma rotina lê (só a tela, `src/hooks/useWorkflowRules.ts:123-208`); ver §8 item 16 |
 | `/conversational-intelligence` (+`/gravacoes`, `/insights`) (l.351-359), `/momentos-criticos` (l.363) | Gravação/transcrição/análise de chamadas | [PARCIAL] — sem gravações |
 | `/coaching-inteligente` (l.405, Manager), `/competencias` (l.797) | Coaching IA, competências | [REAL] código |
 
@@ -208,7 +210,7 @@ Legenda de gatilho: **UI** = chamada pelo front (`supabase.functions.invoke`); *
 | `send-multichannel-message` | int/UI | WhatsApp/SMS por credencial do vendedor: Twilio, Meta Cloud, **Evolution (instância wpp2 na VPS)**, Z-API (`index.ts:143-171,309-377`) |
 | `whatsapp-inbound-webhook` | hook | Respostas e acks da Evolution → `outbound_messages`, `inbound_reply_events`, pausa sequência (`index.ts:20-30,359-506`) |
 | `send-transactional-email` | int | E-mail via Resend (`RESEND_API_KEY`, remetente `BULK_EMAIL_FROM`) (`index.ts:234-273`) |
-| `bitrix24-oauth`, `bitrix24-sync` | UI/cron hora em hora | OAuth e sync bidirecional Bitrix24: `sync-companies-from/to-bitrix`, `sync-deals-from/to-bitrix`, `sync-all` (`bitrix24-sync/index.ts:1102-1114`) |
+| `bitrix24-oauth`, `bitrix24-sync` | UI (cron horário retirado em 05/12/2026, §6.7; C7, v1.5) | OAuth e sync bidirecional Bitrix24: `sync-companies-from/to-bitrix`, `sync-deals-from/to-bitrix`, `sync-all` (`bitrix24-sync/index.ts:1102-1114`) |
 | `helpdesk-sync` | UI/cron diário | Importa tickets do Zendesk/Intercom/Freshdesk → `support_tickets` (`index.ts:184-244`) |
 | `external-db-bridge` | UI | Leitura em um "banco externo" Supabase (`EXTERNAL_SUPABASE_URL`) com allowlist de tabelas (`activities, clients, icp_data, notifications, products, quotes, sales, salespeople, tasks`) (`index.ts:95-165,282`) — qual banco: **NÃO VERIFICADO** |
 | `dispatch-webhook`, `webhook-outbox-drain` | UI/cron | Webhooks genéricos de saída (deal.*, client.created, task.completed, approval.*) via `webhook_outbox` |
@@ -451,10 +453,10 @@ Resend (`send-transactional-email/index.ts:234-273`) para proposta, alertas, chu
 **Aprovação do pedido pelo cliente por e-mail: não existe** — a aprovação é o clique do vendedor em "Aprovar" ou o status
 vindo do Gifts.
 
-### 6.7 Bitrix24 — [REAL, ainda ligado]
-`bitrix24-sync` hora em hora (cron `bitrix24-sync-hourly`, `17 * * * *`, `banco.json`): empresas Bitrix ↔ `clients`/`icp_data`,
-negócios Bitrix ↔ `sales`, nos dois sentidos (`bitrix24-sync/index.ts:333-923,1102-1114`). Tokens OAuth guardados no banco
-(`docs/DECISOES_PENDENTES_DO_DONO.md` §12.1). Contraria a decisão de aposentar o Bitrix.
+**Pendência do dono — remetente do e-mail (C7, v1.5; C7-A-03; DD-126):** todo e-mail do Champions (proposta ao cliente, cadência, alertas, churn, relatórios) passa pela `send-transactional-email`, que exige o remetente configurado (`BULK_EMAIL_FROM`; alertas: `ALERT_FROM_EMAIL`). Sem ele a função responde 503 `email_provider_not_configured` e nada sai (`send-transactional-email/index.ts:235-239`; a proposta usa a mesma função, `send-quote-to-client/index.ts:218`). A chave da Resend já existe; falta o dono escolher o remetente e verificar o domínio na Resend (`PENDENCIAS.md` do repositório, 01/12/2026). Também pendentes, pela mesma fonte: canal Slack dos alertas de saúde do banco e chave de IA do briefing executivo e do helpdesk. Estado dos segredos em produção: NÃO VERIFICADO.
+
+### 6.7 Bitrix24 — [DESLIGADO no agendamento; funções e tabelas mantidas] (C7, v1.5; C7-A-02)
+Na `main` desde 05/12/2026 (`supabase/migrations/20261209013000_bitrix24_sai_do_cron.sql`, commit `c3120913e3`), o job `bitrix24-sync-hourly` foi desagendado e a função saiu da lista de rotinas permitidas; em produção o job já era recusado (`internal_edge_job_not_allowed`). Segundo o `PENDENCIAS.md` do repositório (01/12), faltavam as credenciais do Bitrix e o CRM não recebia venda nova desde 06/10. As funções `bitrix24-sync`/`bitrix24-oauth` (empresas Bitrix ↔ `clients`/`icp_data`, negócios ↔ `sales`, `bitrix24-sync/index.ts:333-923,1102-1114`), a tela `/bitrix24` (rota em `AppRoutes.tsx:956`, fora do menu), os tokens OAuth no banco e as tabelas continuam no projeto até a remoção ser decidida pelo dono (plano CH-40). Aplicação da migration em produção: NÃO VERIFICADO.
 
 ### 6.8 Demais sistemas do ecossistema
 | Sistema | Situação | Evidência |
@@ -467,7 +469,7 @@ negócios Bitrix ↔ `sales`, nos dois sentidos (`bitrix24-sync/index.ts:333-923
 | Helpdesk (Zendesk/Intercom/Freshdesk) | [PARCIAL] — `support_tickets` 146 linhas (teste) | `helpdesk-sync/index.ts:184-195` |
 | Banco externo genérico | [PARCIAL] `external-db-bridge` (somente leitura, allowlist) — destino NÃO VERIFICADO | `external-db-bridge/index.ts:282-283` |
 | Twilio / ElevenLabs | [PARCIAL] código pronto, sem gravações | §3.2 |
-| IA (Lovable AI Gateway / OpenRouter) | [REAL] código | `forecast-narrative`, `nlq-query` (comentários l.1); `docs/DEPLOYMENT.md:80` |
+| IA (Lovable AI Gateway / OpenRouter) | [REAL] código; **[DEFEITO] frente à plano-D22 (C7, v1.5; C7-A-05):** chama o OpenRouter direto (`_shared/ai-gateway.ts:1-11`), não o `llm-gateway` do Fator X; pela D22, com o Fator X fora o pedido vai para a fila (`ai_jobs`) e o sistema segue sem IA | `forecast-narrative`, `nlq-query` (comentários l.1); `docs/DEPLOYMENT.md:80` |
 | Slack | [PARCIAL] aviso de conversão se `SLACK_WEBHOOK_URL` existir | `notify-quote-conversion/index.ts:265-266` |
 | n8n | só aparece como tipo de conexão no painel | `AdminConexoesPage.tsx:104` |
 
@@ -515,7 +517,7 @@ negócios Bitrix ↔ `sales`, nos dois sentidos (`bitrix24-sync/index.ts:333-923
    momento do INSERT — `20260718000005_…sql:52-57` + ordem da RPC `20261001200000_…sql:90-160`); depende do botão.
 8. **WhatsApp fora do Zapp Web V2**: o dono decidiu Zapp Web V2; o código fala direto com a Evolution `wpp2`. Nenhuma credencial
    de canal cadastrada.
-9. **Bitrix24 ainda sincroniza** de hora em hora em dois sentidos — precisa ser desligado na aposentadoria.
+9. **Bitrix24:** o agendamento horário saiu da `main` em 05/12/2026; funções, rota e tabelas ficam até o dono decidir a remoção (§6.7; C7, v1.5).
 10. **SINGU / Promo Lux**: nenhuma integração (cadastro de cliente continua local + Bitrix).
 11. **Sobreposições** a resolver: CPQ/produtos/fornecedores/estoque locais vs Gifts/Supply/Estoki.
 12. **Sistema sem uso real**: 100% dos dados são de teste; o dono precisa marcar a data de estreia para a purga
@@ -525,6 +527,7 @@ negócios Bitrix ↔ `sales`, nos dois sentidos (`bitrix24-sync/index.ts:333-923
 14. Crons de Customer Success (renovação, expansão, QBR, CSAT/CES) só foram agendados em 12/2026
     (`20261208460000_crons_customer_success.sql:1-10`).
 15. Documentos `docs/estado/*` e `ESTADO_ATUAL.md` são declarados **obsoletos** (medidos no banco errado) — não usar.
+16. **Configurações sem efeito (C7, v1.5; C7-A-04, conferido em 07/12/2026):** a tela `/automacoes` grava regras em `workflow_rules` que nenhuma rotina lê (só a própria tela, `src/hooks/useWorkflowRules.ts:123-208`), e os limites de contato por vendedor (ligações e mensagens por dia, intervalo mínimo; `src/components/cadences/ContactRulesDialog.tsx`, `src/components/sales/cadence/ContactFrequencyRules.tsx`) ficam gravados sem que a cadência os respeite (`max_calls_per_day` em `supabase/functions` = 0). O gestor configura e nada acontece. Pelo plano (CH-50/CH-52), essas telas saem do menu com aviso "em migração" até o porte do Sales Machine (plano-D21) trazer os limites por número do vendedor. **[DEFEITO]**. Melhorou: o `workflow-executor` de `/workflows` hoje grava de verdade (`supabase/functions/workflow-executor/index.ts:146-160`).
 
 ---
 

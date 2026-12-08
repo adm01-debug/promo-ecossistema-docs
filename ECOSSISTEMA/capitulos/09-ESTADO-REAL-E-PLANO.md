@@ -113,7 +113,7 @@ C5-E3-19):** (1) cópia de segurança diária conferida e uma restauração de t
 só é desligado quando o novo foi conferido em uso real, com o dono avisado antes e o jeito de voltar atrás escrito em 3 linhas;
 (3) cada tela nova ganha um roteiro de 1 página para o responsável do setor; (4) os usuários assinam o termo de ciência (RN-36);
 (5) 7 dias de acompanhamento diário de erros, falhas de envio, prazos estourados e consumo de IA; (6) indicadores do sistema
-ligados; (7) relatório ao dono com o que está em uso e o que ficou pendente.
+ligados; (7) relatório ao dono com o que está em uso e o que ficou pendente. **Cartão que copia ou migra banco** só fica pronto com a contagem por tabela conferida antes, logo depois e de novo depois de um tempo, e sem delta-sync por `max(created_at)` do destino (lição do Loggi Flow V2, Parte 2.6; C7, v1.5, C7-B-04).
 
 **Linha de base para medir a Fase 0 (Bitrix, 09/03/2026; C6-A-11):** 93,6% dos 12.061 leads estavam sem dono e 6,3% viraram
 negócio; 1,2% das 51.846 empresas estava ativa. Medidas a acompanhar no Singu/Champions: % de leads distribuídos em até 1 dia
@@ -432,7 +432,7 @@ Horizonte = seção 5 do anexo (5.1 hoje/esta semana · 5.2 próximas 2–4 sema
 | 4 | FA-09 | crítica | Nenhum caminho de pagamento tem alçada, chave validada e trava de duplicidade | 5.2 (o anexo põe em 2–4 semanas, apesar de crítica) | Aceitar ou não o risco dos fluxos n8n que pagam por webhook aberto até o corte | Em PR: Finance #772, Supply #865 (aguardam o dono) |
 | 5 | FA-26 | crítica | Compras, gravação externa, frete e financeiro reais estão nos painéis da VPS, num banco sem backup e sem trilha | 5.1 e 5.2 | Autorizar cópia externa do banco da VPS e cópia só-leitura do código dos painéis | Aberto |
 | 6 | FA-03 | alta | Endereços que leem ou apagam qualquer banco, pedem coleta, geram PIX e entregam senhas de telefone (MCP do Bitrix "full" com as senhas SIP) | 5.1 | Segredos dos Workers MCP; desligar o Bitrix "full"; trocar as senhas SIP | Aberto (9.6) |
-| 7 | FA-02 | alta | 26 repositórios públicos com chaves no histórico e dados de folha, finanças e clientes | 5.1 | Decidir custo de Actions/runner; tornar privados; pedir purga; arquivar o Zapp V3 | Aberto |
+| 7 | FA-02 | alta | 26 repositórios públicos com chaves no histórico e dados de folha, finanças e clientes | 5.1 | Decidir custo de Actions/runner; tornar privados; pedir purga; arquivar o Zapp V3. Já há decisão de 26/11 (plano-D15: continuar público, por verba); tornar privado = **rever a D15** (C7, v1.5; C7-A-06) | Aberto |
 | 8 | FA-27 | alta | 85–89 webhooks sem autenticação disparam NF, PIX e baixa; segredos no Drive de um freelancer | 5.2 | Credenciais de freelancers e do backup; aceitar o risco até o corte | Aberto |
 | 9 | FA-04 | alta | Receita para extrair chave de serviço espalhada; a função `migrate-helper` voltou no Fast | 5.1 | Os bancos que tiveram `migrate-helper` entram na rotação | Aberto |
 | 10 | FA-06 | alta | Ex-colaborador com acesso ao Finance; CPF, salário e banco copiados com chave de administrador | 5.1 | Rotação; aprovar a DDL das PRs de acesso | Aberto |
