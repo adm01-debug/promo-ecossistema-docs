@@ -1,6 +1,6 @@
 {
  "versao_manual": "1.4",
- "gerado_em": "2026-12-08T12:28Z",
+ "gerado_em": "2026-12-08T15:16Z",
  "gerado_por": "_fonte/scripts/gera_indice.py do repositório privado adm01-debug/promo-ecossistema-docs (E16; revisado por F3 em 06/12/2026), lendo as tabelas de 00-CAPA §1.3, 10-DECISOES, anexo-PLANO-REPLICACAO-BITRIX, anexo-FALHAS-E-LACUNAS, anexo-AUTOMACAO-POR-ETAPA §2, B-MATRIZ §3, LEIA-PRIMEIRO §5 e a regra de publicação do publicar-fontes.sh",
  "aviso": "Índice derivado; em divergência vale o capítulo. Sem segredos: projeto_supabase é só o identificador público do projeto.",
  "contagens": {

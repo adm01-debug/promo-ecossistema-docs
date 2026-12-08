@@ -325,7 +325,7 @@ Com isso ficaram cobertas as lacunas listadas no §4.3 (`Visão\Gestão`, "Gest�
 
 > **Versão 1.5 (08/12/2026):** a cobertura C7 (§9.4) leu os projetos Ti01 com nome de sistema e os planos 01, 03 e 04. Ficam de fora só o áudio, os vídeos, imagens e zips e a base de conhecimento do Lovable. (C7, v1.5)
 
-- O áudio `Visão\Gestão\Avulsos 2025\Fluxos de Trabalho PromoBrindes.wav` (21,9 MB): não há transcritor disponível.
+- ~~O áudio `Visão\Gestão\Avulsos 2025\Fluxos de Trabalho PromoBrindes.wav`~~ **transcrito na v1.5** (C7-C, 08/12/2026, transcrição local com faster-whisper `small`, sem envio a serviço externo): 7,6 min, 162 linhas em `fontes/C7-C-audio-fluxos.md`. É um resumo em forma de conversa gerado por IA (NotebookLM) a partir dos documentos de processo de 2024 (Artes, Compras, Tratamento, Expedição, Logística, Financeiro), já lidos pela COB-C1. Conferido fato a fato com o manual: redesenho de logo, Trello com cor por designer, nacional × importado, laser sem linhas sobrepostas, DTF UV em CMYK, prova em tamanho real, foto da primeira peça, QR nas caixas, Lalamove com checagem do motorista, ônibus e aéreo pelo Melhor Envio, retenção na SEFAZ e NF/etiqueta pelo Bling já estão no manual. Único complemento (C7-C-01): a decisão de mandar parcial ou esperar é da Gestão Administrativa **com o Financeiro** (Parte 3, regra "Pedido incompleto na hora de despachar").
 - Vídeos, imagens e zips do servidor e do Acervo (só os nomes foram vistos).
 - **Lidos na v1.5** pela cobertura C7 (§9.4; `fontes/C7-B.md`; antes, não abertos): cerca de 20 projetos da conta Ti01 com nome de sistema (29 pastas, 146 arquivos): SINGU, HELLO, MATCH, MULTIPLIXE, SENTINELA, LOGGI, ZAPP WEB, ESTOKI, TASK GIFTS, FAST GRAVA, MY PLACE, FINANCE HUB, Bitrix, GITHUB - PROMO BRINDES, Painel Financeiro, QDRANT, API - EVOLUTION API e os MCPs de Sentinela e Match.
 - **Lidos na v1.5** pela cobertura C7 (§9.4; `fontes/C7-A.md`; antes, citados só pelo código): os planos 01, 03 e 04 do projeto principal, inteiros, conferidos com o código de 07–08/12/2026. Itens cortados dos planos de execução E01–E17: os de Champions, Supply e Gifts (CH-89/90, SU-44..50, GI-34) estão nesses três planos; os demais têm o texto completo nos planos 11, 13, 14 e 24, lidos pela COB-C5 (o 24 por estrutura).
@@ -425,7 +425,7 @@ Esta seção soma **tudo** o que foi lido para o manual até a v1.3 e diz o que 
 | Conversas com IA | 27 documentos de credenciais | Abertos de propósito não | Aparecem só como "segredo em <caminho>" |
 | Rede e produção | Estado atual de Workers, chaves trocadas, produção da VPS | Fora do escopo de leitura dos analistas | FA com "NÃO VERIFICADO" onde importa |
 | Bancos dos sistemas novos | Contagens e estado dos dados dos herdeiros no plano de replicação | O plano foi escrito só com código | Cada cartão verifica o banco ao ser executado |
-| Servidor e Acervo | O áudio `Fluxos de Trabalho PromoBrindes.wav`, vídeos, imagens, zips; ~20 projetos Ti01 com nome de sistema; planos 01, 03 e 04 (estes dois lidos na v1.5, §9.4); base de conhecimento do Lovable | Ver §9.2 | Ver §9.2 |
+| Servidor e Acervo | O áudio `Fluxos de Trabalho PromoBrindes.wav` (transcrito na v1.5, C7-C), vídeos, imagens, zips; ~20 projetos Ti01 com nome de sistema; planos 01, 03 e 04 (estes dois lidos na v1.5, §9.4); base de conhecimento do Lovable | Ver §9.2 | Ver §9.2 |
 
 ### 10.3 Contas de conferência
 
