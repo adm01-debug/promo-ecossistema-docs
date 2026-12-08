@@ -1,16 +1,16 @@
 {
  "versao_manual": "1.4",
- "gerado_em": "2026-12-08T19:13Z",
+ "gerado_em": "2026-12-08T21:46Z",
  "gerado_por": "_fonte/scripts/gera_indice.py do repositório privado adm01-debug/promo-ecossistema-docs (E16; revisado por F3 em 06/12/2026), lendo as tabelas de 00-CAPA §1.3, 10-DECISOES, anexo-PLANO-REPLICACAO-BITRIX, anexo-FALHAS-E-LACUNAS, anexo-AUTOMACAO-POR-ETAPA §2, B-MATRIZ §3, LEIA-PRIMEIRO §5 e a regra de publicação do publicar-fontes.sh",
  "aviso": "Índice derivado; em divergência vale o capítulo. Sem segredos: projeto_supabase é só o identificador público do projeto.",
  "contagens": {
   "sistemas": 35,
-  "decisoes": 158,
+  "decisoes": 167,
   "cartoes": 228,
   "falhas": 58,
   "eventos": 47,
   "travas": 54,
-  "arquivos": 304
+  "arquivos": 305
  },
  "faixas_de_travas": {
   "T": "T1–T9",
@@ -831,6 +831,87 @@
    "data_regra": "data mais recente citada na linha",
    "secao": "Parte 10.1",
    "fonte": "Decisão técnica do coordenador da v1.3, 06/12/2026; DD-03, DD-43; anexos/PLANO-REPLICACAO-BITRIX.md RB-015/016/228"
+  },
+  {
+   "codigo": "DD-131",
+   "titulo": "Preço promocional do fornecedor (XBZ PontaDeEstoque, promoções da Asia Import): entra no orçamento com o aviso \"preço promocional do fornecedor\"; a proposta que tem item promocional vale 7 dias corridos; o Compras confir…",
+   "status": "decidida",
+   "data": "2026-12-08",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.1",
+   "fonte": "Delegação do dono, 08/12/2026 (\"decida e execute por mim! eu autorizo!\"): recomendação da 10.2.14 adotada"
+  },
+  {
+   "codigo": "DD-132",
+   "titulo": "Convenia: não se migra nada até alguém confirmar que a conta existe. O DP confirma; se houver histórico, migra para o DP V3 pela API pública do Convenia (até 50 requisições/min, 1.000 registros por página) e a folha vem …",
+   "status": "decidida",
+   "data": "2026-12-08",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.1",
+   "fonte": "Delegação do dono, 08/12/2026 (\"decida e execute por mim! eu autorizo!\"): recomendação da 10.2.14 adotada"
+  },
+  {
+   "codigo": "DD-133",
+   "titulo": "Empresa (CNPJ) no rodapé da proposta: a proposta mostra a empresa que vai faturar, escolhida já no orçamento; enquanto não escolhida, sai sem CNPJ (a escolha final continua no P15). O CNPJ fixo da Brasil Marcas do modelo…",
+   "status": "decidida",
+   "data": "2026-12-08",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.1",
+   "fonte": "Delegação do dono, 08/12/2026 (\"decida e execute por mim! eu autorizo!\"): recomendação da 10.2.14 adotada"
+  },
+  {
+   "codigo": "DD-134",
+   "titulo": "Desconto por tiragem no custo: o Gifts guarda o preço por faixa de quantidade (SPOT: Price1–5; Só Marcas: quantidade de referência de cada produto) e usa a faixa da quantidade do orçamento; fora da faixa conhecida, o ite…",
+   "status": "decidida",
+   "data": "2026-12-08",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.1",
+   "fonte": "Delegação do dono, 08/12/2026 (\"decida e execute por mim! eu autorizo!\"): recomendação da 10.2.14 adotada"
+  },
+  {
+   "codigo": "DD-135",
+   "titulo": "Alçada da solicitação de compra: até R$ 2.500 aprova sozinha; R$ 2.500–10.000 Coordenador de Compras (sobe ao diretor após 4 h sem resposta); R$ 10.000–50.000 coordenador + diretor (sobe ao sócio após 12 h); acima de R$ …",
+   "status": "decidida",
+   "data": "2026-12-08",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.1",
+   "fonte": "Delegação do dono, 08/12/2026 (\"decida e execute por mim! eu autorizo!\"): recomendação da 10.2.14 adotada"
+  },
+  {
+   "codigo": "DD-136",
+   "titulo": "Tolerâncias da conferência pedido × recebimento × nota antes de pagar: quantidade ±3% (cláusula na ordem de compra), valor unitário ±R$ 0,50, total ±R$ 50, atraso até 2 dias só registrado; fora disso vai para revisão; fa…",
+   "status": "decidida",
+   "data": "2026-12-08",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.1",
+   "fonte": "Delegação do dono, 08/12/2026 (\"decida e execute por mim! eu autorizo!\"): recomendação da 10.2.14 adotada"
+  },
+  {
+   "codigo": "DD-137",
+   "titulo": "Nota única do fornecedor (0–100): pontualidade 30%, qualidade na triagem 25%, preço 20%, rapidez de resposta 15%, flexibilidade 10%; abaixo de 50 bloqueia novas compras; faixas = as 5 do Singu (Excelente a Crítico)",
+   "status": "decidida",
+   "data": "2026-12-08",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.1",
+   "fonte": "Delegação do dono, 08/12/2026 (\"decida e execute por mim! eu autorizo!\"): recomendação da 10.2.14 adotada"
+  },
+  {
+   "codigo": "DD-138",
+   "titulo": "Reserva de sala de reunião: não se constrói agora. O local da reunião segue em texto livre no evento da agenda. Se a operação pedir, vira função nova do DP V3 (herdeiro dos serviços internos do My Place); custo zero até …",
+   "status": "decidida",
+   "data": "2026-12-08",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.1",
+   "fonte": "Delegação do dono, 08/12/2026 (\"decida e execute por mim! eu autorizo!\"): recomendação da 10.2.14 adotada"
+  },
+  {
+   "codigo": "DD-139",
+   "titulo": "Gravadora eventual: o Coordenador de Compras concentra o volume nas gravadoras homologadas; o prestador eventual usa a homologação provisória já prevista (RN-22: até R$ 5.000, 1 compra, aval do diretor, 15 dias para homo…",
+   "status": "decidida",
+   "data": "2026-12-08",
+   "data_regra": "data mais recente citada na linha",
+   "secao": "Parte 10.1",
+   "fonte": "Delegação do dono, 08/12/2026 (\"decida e execute por mim! eu autorizo!\"): recomendação da 10.2.14 adotada"
   },
   {
    "codigo": "DD-08",
@@ -6241,7 +6322,7 @@
    "grupo": "D",
    "grupo_nome": "Integrações e eventos",
    "titulo": "O Lalamove V2 libera troca de motorista e taxa de urgência fora da janela que a Lalamove aceita.",
-   "quem": "AGENTE"
+   "quem": "AGENTE (código feito); DONO (Vercel)"
   },
   {
    "id": "FA-26",
@@ -7845,6 +7926,11 @@
    "caminho": "versoes/MANUAL-v1.6.md",
    "tipo": "versao",
    "descricao": "Versão anterior do manual MANUAL-v1.6"
+  },
+  {
+   "caminho": "versoes/MANUAL-v1.7.md",
+   "tipo": "versao",
+   "descricao": "Versão anterior do manual MANUAL-v1.7"
   },
   {
    "caminho": "fontes/BRIEF-BITRIX.md",
