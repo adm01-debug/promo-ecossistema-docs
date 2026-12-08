@@ -61,6 +61,7 @@ Outras:
 | ago–nov/2025 | Desenho das SPAs por departamento: Artes, Compras, Financeiro, Logística, Estoque/Triagem, Gravação, Manuseio, RH/DP, TI, Inteligência de Dados | [LEV147], [SRV-064/065] |
 | 29/11/2025 | Export: 146 SPAs, 453 pipelines, 3.246 etapas. Só 52 SPAs tinham algum item; 8 negócios, 9.473 leads, 51.125 empresas | [SRV-064], relatório do subagente do servidor |
 | 02/12/2025 | `crm.type.list`: **147 SPAs em 18 seções**, 442 pipelines, 100% com automação e BizProc habilitados | [LEV147] |
+| 06–07/12/2025 | Agentes de IA testam a API do Bitrix **gravando no portal real** com o webhook da diretoria e um aplicativo OAuth local: 11 campos de teste no Negócio, negócios/lead/contato/empresa/produto/orçamentos de teste, um funil de teste na SPA de Artes (1114), ~12 modelos BizProc "[CLAUDE]", 5 robôs de aplicativo, 3 atividades e 2 gatilhos de teste; alteram 8 cartões de Artes (prioridade "Média") e encerram uma aprovação de recebimento. Em nov–dez/2026 esses itens já não aparecem. É uma das origens do "lixo de teste" do portal e o motivo da regra atual: agente lê produção, não grava (C9-A-26) (C9, v1.6) | zip de backup dos agentes (C9) |
 | 02–09/03/2026 | Documentação mestre e varredura: aparece o **Compras 2.0** (SPAs 2212, 2216, 2226); 27 departamentos com chefes | [SRV-077], [SRV-079] |
 | 10/05/2026 | Última movimentação de processo em SPA | [D13 cabeçalho] |
 | 04–05/11/2026 | 151 dos 170 BizProc são salvos de novo pelo aplicativo do Claude, com o sufixo "(Claude)". Medição empírica de Orçamento × Artes | [D24 §3.3], [AUD-ORC] |
@@ -188,8 +189,10 @@ Fonte: [SRV-064/065] e `~/projetos/_tmp/claude/manual/ps/bitrix-txt/pipelines_et
 | 1490 Armazenamento, 1938 Box Entrada (Estoque) | Porta-pallet PP01 seções 1–10 | Virou a 2186 Armazenagem |
 | 1966 Histórico Fretes, 2078 Cotação Transportadoras, 1380 Compras - Expedição, 1600 Compras - Artes, 1620 Manutenção - Artes, 1666 Material Publicitário (Catálogos, Fly), 1942 Histórico Pedidos (Asia Import), 1346 Metas, 1358 KPI, 1546 Gestão Gravação, 1898 Avaliação Testes, 2022 Agente IA Comercial SDR, 2084 Teste | Todas [NÃO CONFIG.] | Apagadas |
 
-Seções que existiam em mar/2026 e mudaram até nov/2026 [SRV-065]:
-- **62 MANUSEIO** tinha 9 SPAs; em nov/2026 sobram 3.
+**Nomes e datas das SPAs apagadas antes de 2026 (C9-A-20):** entre 01/12/2025 (146 SPAs) e 02/12/2025 (147 SPAs), 8 SPAs foram apagadas: 1346 Metas, 1358 KPI, 1522 Seladora - Shrink, 1526 Seladora - Manual, 1600 Compras - Artes, 1620 Manutenção - Artes, 1666 Material - Publicitário e 1678 Box - Manuseio (depois veio a 2264 «Box | Manuseio»). No mesmo dia nasceram 9 SPAs sem nome e sem seção (2116–2122 e 2142–2150), que também não chegaram a nov/2026. Ainda existiam em 02/12/2025 e sumiram até nov/2026: 1374 Compras - Manuseio, 1392 Manutenção - Predial, 1396 Manutenção - Máquinas - Equipamentos, 1400 Compras - Manutenção, 1920 REQ - Materiais - Manutenção (seção 64 inteira), 1420 Compras - Financeiro - CR, 1542 Gestão - Manuseio, 1916 REQ - Materiais - Expedição, 1950 Relatórios - Financeiro - CR e 1962 Ficha - Técnica - Manuseio. A 1518 se chamava "Estúdios - Manuseio". O Manuseio chegou a ter uma SPA por tipo de seladora (Shrink e Manual), como a Gravação tem uma por técnica. Todas tinham só campos de sistema, sem campo próprio. Fontes: planilhas "CAMPOS_DOCUMENTO_BP_DESIGNER" (01/12/2025) e "LEVANTAMENTO_SPAs" (02/12/2025) do Drive "Automações - Bitrix24". (C9, v1.6)
+
+Seções que existiam em 29/11/2025 e mudaram até nov/2026 [SRV-065] (data corrigida: a planilha [SRV-065] foi gerada em 29/11/2025, não em mar/2026; C9, v1.6):
+- **62 MANUSEIO** tinha 9 SPAs; em 02/12/2025 já eram 6 (Seladora - Shrink, Seladora - Manual e Box - Manuseio apagadas entre 01 e 02/12/2025); em nov/2026 sobram 3.
 - **64 MANUTENÇÃO** (4 SPAs) sumiu.
 - **76 AGENTES IA** (2022) sumiu.
 - **78 TESTE** (2084) sumiu.
@@ -424,7 +427,7 @@ Em mar/2026, a gestora de Compras era Vanessa e a coordenação, Thaina [SRV-079
 | **1230 Acompanhamentos \| Log** · 194 | Material Recebido/Coletado → Trânsito → Em Trânsito \| Normal → Risco de Atraso → Atrasado → Material \| Entregue → Entrega \| Finalizada → Pendências | Robôs 1110, 1018, 2454 | 1488/1490/1492 → n8n "Acompanhar-Entrega-Rodonaves" a cada 2 h (**só Rodonaves**). 4436: comprovante ao vendedor (**URL de teste**). 1500: "Entrega Finalizada" cria o cartão em Entregas 1234 (L13–L14). As faixas de atraso não se movem por prazo |
 | **1234 Entregas \| Log** · 212 Seleção \| Entrega | Chegou \| Filial Destino → Reanálise de Prazos → Entrega \| Transportadora / Motorista Terceirizado / Lalamove | Robô 1500 | Muda de funil |
 | 1234 · 214, 216, 218 | 214 Transportadora: Entrega → Em Rota → Risco → Atrasada → Entregue → Pendências. 216 Motorista (15 etapas, com autorização de retirada e pagamento). 218 Validação de Motorista (documentos → videochamada → restrições jurídicas e financeiras → aprovado/reprovado) | — | **Copy SPA** 216 ↔ 218 (robôs 1034/1036/1030) [D24 §3.1] |
-| **1690 Lalamove** (ID interno 276) · 730 ✅ Automático | 18 etapas: Solicitações → Agrupar Pedidos → Pedido Lalamove → Cotação → Fazer Pedido → Encontrando Motorista → Acrescentar Taxa Urgência → Motorista a Caminho Coleta → Trocar Motorista → Cancelar Pedido → Pendências (fora de rota/parado/risco) → Pedido Coletado → Motorista a Caminho Entrega → Pedido Entregue → Solicitações Pagamento → Pedidos Declinados → (repetidas) | Robô 2454 (compras), robô 1110 (cliente) | 11 robôs + 9 fluxos n8n: cotação válida por 5 min, pedido, urgência, troca, cancelamento, webhook de status e comprovante. A coleta no depósito cria entrada e saída na Expedição. Gatilho registrado em memória: `DT1690_730:UC_5XQMX0 → DT1502_474:UC_91T2ZK` [MEM-SPAS]. BizProc 4492/4494/4496 (L15) |
+| **1690 Lalamove** (ID interno 276) · 730 ✅ Automático | 18 etapas: Solicitações → Agrupar Pedidos → Pedido Lalamove → Cotação → Fazer Pedido → Encontrando Motorista → Acrescentar Taxa Urgência → Motorista a Caminho Coleta → Trocar Motorista → Cancelar Pedido → Pendências (fora de rota/parado/risco) → Pedido Coletado → Motorista a Caminho Entrega → Pedido Entregue → Solicitações Pagamento → Pedidos Declinados → (repetidas) | Robô 2454 (compras), robô 1110 (cliente) | 11 robôs + 9 fluxos n8n: cotação válida por 5 min, pedido, urgência, troca, cancelamento, webhook de status e comprovante. A coleta no depósito cria entrada e saída na Expedição. Gatilho registrado em memória: `DT1690_730:UC_5XQMX0 → DT1502_474:UC_91T2ZK` [MEM-SPAS] — a etapa `UC_5XQMX0` não existe no funil 730; o robô real é «Pedido Coletado» `UC_ZD81JM` (C9, v1.6). BizProc 4492/4494/4496 (L15) |
 | 1690 · 876 ⚡ Agendamentos, 1406 ▶ Manual, 878 ⏱ Histórico | Agendamento (11 etapas), Manual (8), Histórico (4) | — | 5 robôs no Agendamento. "Validação \| Dados" chama **URL inexistente**. Processo travado desde 11/03/2026 (`DYNAMIC_1690_382`) [D13 BX-10] |
 | 1226 Pagamentos \| Log · 192 | Solicitações → Pagamentos Realizados → Comprovante Enviado → Validado Beneficiário → Pendências | — | **Nenhuma automação nem ligação ao CP**: frete pago fora da alçada [RL Furos] |
 | 1810 Validação \| Transporte · 836 e 1368 | Validação de transportadora (Receita → Escavador → Financeira → Street View → Google → Reclame Aqui → Motoboy) e de motorista (… placa do veículo) | — | [DESENHO], nunca exigida |
@@ -611,7 +614,7 @@ ACOMPANHAMENTO 2226 ✅Solicitação|Transporte ──robô 2454──┬─► 
 COTAÇÕES 1218 Transporte Selecionado ──robô 1110──┬─ fornecedor → COLETAS|LOG 1222
                                                    └─ cliente → ACOMPANHAMENTO 1230 + NF 1470/1474 + LALAMOVE 1690
 COLETAS 1222 Material Recebido ──robô 1018──► ACOMPANHAMENTO 1230 + EXPEDIÇÃO|ENTRADAS 1502
-LALAMOVE 1690 (f.730) coleta no depósito ──► EXPEDIÇÃO|ENTRADAS 1502 (DT1690_730:UC_5XQMX0 → DT1502_474:UC_91T2ZK) e Saídas
+LALAMOVE 1690 (f.730) coleta no depósito ──► EXPEDIÇÃO|ENTRADAS 1502 («Pedido Coletado» DT1690_730:UC_ZD81JM → DT1502_474:UC_91T2ZK; C9, v1.6) e Saídas
 EXPEDIÇÃO|ENTRADAS 1502 ✅Material Entregue Estoque/Triagem ──(manual? NÃO VERIFICADO)──► RECEBIMENTO|ESTOQUE 2178
 RECEBIMENTO 2178 f.1568 Triagem → ✅Peças Aprovadas ──(NÃO VERIFICADO)──► GRAVAÇÃO (Planejamento da técnica) → Studio → MANUSEIO 1518 (time) 
 RECEBIMENTO 2178 f.1570 Sem conserto ──Copy SPA──► f.1566 Trocas
@@ -744,7 +747,7 @@ Ou que tem destino só no papel. Itens com destino "nenhum", "descartar" ou sem 
 | Tecnologia e Processos | 8 SPAs [NÃO CONFIG.] | [D24] |
 | Confecção, Modelagem, Gestão por Processos, Agentes de IA, cobrança Fintech | Só "departamentos futuros" | [SRV-004] |
 | SAC / Pós-venda | Só o funil 0 do negócio, sem robô | [D24] |
-| Manutenção (de máquinas) | Seção 64 com 4 SPAs em mar/2026; apagada até nov/2026 | [SRV-065] |
+| Manutenção (de máquinas) | Seção 64 com 4 SPAs em nov–dez/2025; apagada até nov/2026 (C9, v1.6) | [SRV-065] |
 
 **O que só o MCP do Bitrix24 (autenticado) ou a tela logada poderiam confirmar:**
 1. **Robôs de etapa do Orçamento** — as fontes se contradizem (§9.1).
@@ -766,7 +769,7 @@ Ou que tem destino só no papel. Itens com destino "nenhum", "descartar" ou sem 
 
    **NÃO VERIFICADO** qual vale. Provável falha de leitura da página do orçamento no D24: o robô 522 aparece citado também em [RA A1].
 2. **Expedição "194" × "1502".** 194 é o ID interno do tipo; 1502 é o entityTypeId, e é **recebimento**. As skills `bitrix24-spa-expedicao` e `rodonaves-mcp-deep` estão erradas [SRV-065 L88]. Mesmo padrão: Lalamove entityTypeId 1690 = ID interno 276 (`UF_CRM_276_*`) [MEM-SPAS].
-3. **Quantidade de SPAs:** 146/147 (nov–dez/2025, 18 seções) → 50 citadas na varredura de mar/2026 → 124 (nov/2026, 19 seções). SPAs foram apagadas e criadas (Compras 2.0, Recebimento 2178, Armazenagem 2186, Inventário 2194 e Box Manuseio 2264 são de 2026).
+3. **Quantidade de SPAs:** 146/147 (nov–dez/2025, 18 seções) → 50 citadas na varredura de mar/2026 → 124 (nov/2026, 19 seções). SPAs foram apagadas e criadas (Compras 2.0, Recebimento 2178, Armazenagem 2186, Inventário 2194 e Box Manuseio 2264 são de 2026). O funil da 2194 segue o do desenho "Sistema de Estoque e Triagem V5.0" de 02/12/2025, cujos campos nunca foram criados (C9-A-13) (C9, v1.6).
 4. **Funil 30:** 12 etapas em nov/2025 [NARR] → 5 em mar/2026 [SRV] e em nov/2026 [D24]. Resumos intermediários falam em 7.
 5. **Funil 42:** 17 etapas com IDs em nov/2025 [NARR], 20 no export de mar/2026 [SRV] e 16 em nov/2026 [D24].
 6. **Webhooks n8n do Bitrix:** 21 webhooks de saída [D13 cabeçalho]; 7 robôs de webhook no designer [D24 §3.1]; 20 chamadas n8n em BizProc [D13 §G]. São contagens de coisas diferentes, não erro.

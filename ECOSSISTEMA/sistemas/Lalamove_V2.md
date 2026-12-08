@@ -8,8 +8,9 @@
 > 1. O sistema está pronto em código: cotação, pedido, cancelamento, troca de motorista, taxa de urgência, rastreio,
 >    comprovante de entrega e alertas. Mas **nunca rodou de verdade em produção**: 50 pedidos de teste (seed),
 >    nenhum pedido real e o último pedido é de 27/08/2026.
-> 2. A operação real de corridas Lalamove ainda roda no **Bitrix24 (SPA 1690 "Lalamove")** + **fluxos n8n de março/2026**,
->    fora deste repo.
+> 2. A operação real de corridas Lalamove acontece **direto no portal/app da Lalamove**, pela conta corporativa (~11 pessoas
+>    pedindo). A SPA 1690 do Bitrix + fluxos n8n (fora deste repo) só nasceu em 23–26/09/2025 e recebeu no máximo ~11%
+>    das 2.471 corridas de 23/09/2025 a 06/03/2026 (C9-B-13) (C9, v1.6).
 > 3. Pelo plano aprovado (D2), quem **decide e cota** o frete é o **Loggi Flow V2**. O Lalamove V2 só **executa a
 >    corrida**. Essa ligação ainda não existe, e o Loggi Flow tem edges Lalamove próprias, o que duplica o papel.
 > 4. Não existe regra escrita "quando usar Lalamove × Loggi". A pergunta Q59 (só Grande SP? teto de R$ 150 sem
@@ -495,10 +496,7 @@ O mapeamento cargo → papel não está documentado (**NÃO VERIFICADO**).
 5. *Encontrando motorista → Motorista a caminho da coleta*: no V2, webhook + avaliação de risco. O gestor aprova
    na fila se for a 1ª corrida do motorista ou se o risco for alto. Exceções: "Acrescentar Taxa Urgência",
    "Trocar Motorista", "Cancelar Pedido".
-6. *Robô do Bitrix*: ao entrar em "Motorista a caminho" (etapa `DT1690_730:UC_5XQMX0`), cria o item no
-   **SPA 1502 Expedição | Entradas**, funil 474 "Recebimento", etapa "Material Trânsito | Expedição", copiando
-   11 campos: motorista, placa, celular, foto, fotos da coleta, local, mapa, volumes, veículo, previsão.
-   Fonte: planilha `02 - Planos e Análises\Automação - Lalamove - Expedição.xlsx` e conversa `2025-11-29_narracao-oficial`.
+6. *Robô do Bitrix (conferido em 06/12/2026)*: quem cria o item na **SPA 1502 "Expedição | Entradas"** (funil 474, etapa "⚡ Material Trânsito | Diário") é o robô da etapa **«Pedido Coletado»** (`DT1690_730:UC_ZD81JM`, modelo 1324), e só quando a entrega é na Promo; quando a coleta é na Promo, ele cria o item em "Expedição | Saídas" (1506). A etapa «Motorista a Caminho | Coleta» (`UC_JLLPP9`, modelo 1322) só preenche o item de Saídas com os dados do motorista (nome, celular, placa, foto, veículo). O código `UC_5XQMX0` citado antes não existe no funil: a cópia dos 11 campos em "Motorista a caminho" foi o **desenho de nov/2025** (três versões em n8n e um modelo BizProc recusado pelo Bitrix), nenhuma entre os 305 fluxos do n8n. **Para o herdeiro (Loggi → Estoki, LA-07/ES-01):** abrir **um** recebimento esperado por corrida, com o id do pedido Lalamove como chave contra duplicidade, e mandar à Expedição os dados do motorista quando ele sai para a coleta. (C9, v1.6)
 7. *Pedido coletado → a caminho da entrega → entregue*: POP/POD com fotos.
 8. *Saída*: a **Expedição (Recebimento)** confere e recebe ("Remessa Recebida | Conferência" → triagem/estoque).
    No plano, o Estoki recebe a coleta concluída via Loggi (LA-07, ES-01).
@@ -524,6 +522,9 @@ e o lembrete M11.
 - A conversa de 15/12/2025 registra o uso da Lalamove "para coletas em São Paulo" (produção em SP, administrativo em Goiás).
 - No V2, **qualquer operator** cria a corrida, e o sistema **não registra solicitante, departamento nem centro de
   custo**.
+- **Histórico da conta (C9-B-13):** 11 pessoas diferentes pediram corridas direto no portal (3 antes de set/2025, 9 depois). Esse histórico, com quem pediu cada corrida, pode ser importado pela UAPI (`order_list_new`), o que cobre a lacuna "o V2 não registra solicitante". Para o corte, o Lalamove V2 importa o histórico da conta e passa a ser o único caminho para pedir corrida; senão o pedido direto no portal continua fora de sistema (FA-12). (C9, v1.6)
+
+**Uso real (histórico da conta corporativa, 10/09/2024 a 06/03/2026; C9-B-12):** 7.740 corridas, ~400 por mês (picos de 632 em abr/2025 e 612 em out/2025; ~300 em jun–ago/2025). 86% concluídas, 13,6% canceladas. As concluídas custaram R$ 536 mil (média R$ 80, mediana R$ 71, máxima R$ 437), quase todas pagas pela carteira corporativa pré-paga. Veículos mais usados: carro hatch (33%), utilitário/pick-up (19%) e moto (27%, LalaPro + LalaGo). Horário: dias úteis, 8h–18h. 99% das corridas têm uma coleta e uma entrega. Só metade toca o endereço da Promo em SP (24% saem dele, 24% chegam a ele); a outra metade vai de um terceiro a outro (fornecedor, gravadora, cliente). Isso dimensiona o Lalamove V2 e o Loggi: ~20 corridas por dia útil e ~R$ 30 mil de consumo por mês na carteira, para o Finance controlar (FA-12). (C9, v1.6)
 
 **Quando usar Lalamove × Loggi Flow: não há regra explícita de distância, prazo ou volume.** O que existe:
 - **D2**: o Loggi decide e cota. Nenhum critério foi escrito.
@@ -533,6 +534,7 @@ e o lembrete M11.
 - Loggi Flow: a assistente de IA "considera a Lalamove para entregas urbanas" (`ai-logistics-assistant/index.ts:259`)
   e a cotação Lalamove é ligada por flag (`lalamove_enabled`).
 - Limite físico implícito: peso e dimensões por veículo (20 kg moto … 2.500 kg caminhão 3,5t) e cidade atendida (§3.3).
+- **Dados para a DEC-11 e a Q59 (histórico da conta, set/2024–mar/2026; C9-B-14):** 3.580 motoristas fizeram as 6.675 corridas concluídas; nenhum chegou a 100 corridas com a Promo e só um passou de 70. Por isso o "mínimo de corridas do motorista" tem de ser **o total do motorista na Lalamove** (perfil da plataforma), não as corridas feitas para a Promo; contado na Promo, quase toda corrida iria para aprovação. A regra atual do V2 (primeira corrida do motorista com a Promo vai para aprovação) geraria ~200 aprovações por mês. Teto de R$ 150: atinge 7% das corridas (~26 por mês). Região: 94% das corridas são na Grande SP; ~6% são corridas locais no interior de SP ou em outras capitais (nenhuma interestadual); "só Grande SP" bloquearia essas ~24 por mês, que precisariam de outra regra (liberar por cidade atendida ou pedir aprovação). Decisão: continua com o dono (DD-13). (C9, v1.6)
 
 ---
 
@@ -588,7 +590,7 @@ e o lembrete M11.
 | Funil **878 "Histórico"** (Concluídos, Cancelados…) | Arquivo | Status terminais + relatórios |
 | Funil 512 "Auditoria Lalamove" (não configurado) | — | `audit_log` |
 | Processos de negócio 4492 Trocar Motorista, 4494 Cancelar Pedido, 4496 Taxa de Urgência, 4510 Nome do Card, 4580 Adicionar Produtos | Ações manuais | `change-driver`, `cancel`, `priority-fee` |
-| Robô `DT1690_730:UC_5XQMX0` → **SPA 1502 Expedição \| Entradas**, funil 474 "Recebimento" (11 campos) | Avisa o Recebimento | Plano: evento via Loggi → Estoki (LA-07, ES-01) |
+| Robô «Pedido Coletado» `DT1690_730:UC_ZD81JM` → **SPA 1502 Expedição \| Entradas** (entrega na Promo) ou 1506 Saídas (coleta na Promo); «Motorista a Caminho \| Coleta» `UC_JLLPP9` preenche o motorista em Saídas (C9, v1.6) | Avisa o Recebimento | Plano: evento via Loggi → Estoki (LA-07, ES-01) |
 | Funil 212 "Seleção Entrega" (etapa "Entrega Lalamove"), funil 478 "Box Saída Exp" (etapa "Material Coletado Transportadora Lalamove"), funil 202 "Programar Coletas" (etapa "Coleta Lalamove") | Pontos de escolha do modal | Loggi Flow (decisão) + Lalamove V2 (execução) |
 
 Fontes: `claude-planos-24-Auditoria_Bitrix_SPA_a_SPA.md:336,872,895,1379,1419,1445-1452`;
