@@ -56,6 +56,9 @@
 | EX-15 | Repositórios | Alguns clones gravam o autor dos commits como "Copilot App" (config local do git) | Ajustar a config dos clones |
 | EX-16 | GitHub Actions | Fila de CI parada nos repositórios privados (Gifts: >100 na fila, 1 rodando) | Dono confere faturamento de Actions |
 | EX-17 | Main de 3 sistemas | 12 workflows vermelhos na main (DP 5, Loggi 1, Zapp 6), issues `[falha-main]` | Investigar antes da próxima onda |
+| EX-18 | Finance #772 | Mesclada em 07/12 12:58 UTC (antes da #777, fora da ordem da §2), mas a migration `20261213100000_trava_pix_fornecedor_alcada` **não foi aplicada**: em 08/12 `to_regclass` de `papeis_alcada_pagamento` e `fornecedor_chaves_pix` e `to_regprocedure` de `private.aprovador_na_alcada` deram nulo; última migration no ledger `20261208100000` | Dono aprova a aplicação: #777 primeiro, depois a da #772 |
+| EX-19 | Gifts (main e #4529/#4537) | Gate 1 e Gate 2.5 falham por drift do banco de produção, não pelo código das PRs: `check-policies-baseline --require-live` acusa 5 policies de SELECT alteradas (`attribute_definitions`, `attribute_groups`, `material_variations`, `supplier_attribute_definitions`, `supplier_materials`) e o contrato do orçamento acusa corpo divergente de `create_quote_transactional` e `update_quote_transactional`. Main vermelha no mesmo workflow desde 07/12 00:34 UTC | Dono decide: oficializar as policies (PR do baseline) ou migration que devolve o banco ao repositório |
+| EX-20 | Champions #1083 | Mesclada em 08/12 09:29 UTC; aplicação da migration `20261213090000_cadencia_follow_up_em_horas_uteis` **não verificada** (conector V2.1 responde 401) | Trocar o token do conector e conferir |
 
 ## 5. Decisões do dono abertas nesta execução
 
@@ -76,3 +79,5 @@ Fonte viva: `validacao/FILA-CARTOES-NOVOS.md (arquivo de trabalho, não publicad
 ## 7. Conectores sem acesso em 07/12 (impedem conferir produção)
 
 Champions V2.1 (401), Fast (404), Estoki (401), Lalamove (404), Singu (falha ao conectar para um dos agentes). Reconectar pelo `/mcp`.
+
+Conferido de novo em 08/12/2026: Champions V2.1 continua 401 ("Invalid access token"); Fast e Lalamove continuam fora (404). A fila de GitHub Actions voltou a andar (Gifts: 1 execução na fila).
