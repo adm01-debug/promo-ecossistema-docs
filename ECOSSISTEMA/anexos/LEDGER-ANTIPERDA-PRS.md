@@ -2688,3 +2688,214 @@ foi 15:57 → ~16:20, com degradação desde 15:02. Isso sustenta a causa descri
 anterior, mas **não a prova sozinha**: no mesmo dia o Fast está com erro de pooler desde 10:33
 sem CI nenhuma despejando banco, o que indica que a plataforma também contribui. As duas
 correções de CI seguem valendo — elas são o que estava no nosso alcance.
+
+## Promo_Gifts_V4 — o crédito do gerador de mockup: cinco tabelas, quatro gatilhos e um reset que nunca rodaram
+
+### O que foi medido, antes de escrever uma linha
+
+A busca de órfãs do ecossistema apontou o bloco `mockup_*` do Gifts. Antes de tratar, medi as
+duas pontas — o repositório e o banco de produção `doufsxqlfjyuvxuezpln` — em 09/12/2026.
+
+No repositório, uma única pergunta: quais arquivos de `src/` citam cada tabela?
+
+| tabela | arquivos de `src/` que a citam |
+|---|---|
+| `mockup_credits` | 1 — `src/integrations/supabase/types.ts` |
+| `mockup_credit_transactions` | 1 — `src/integrations/supabase/types.ts` |
+| `mockup_generation_jobs` | 1 — `src/integrations/supabase/types.ts` |
+| `mockup_templates` | 1 — `src/integrations/supabase/types.ts` |
+| `mockup_approval_links` | 1 — `src/integrations/supabase/types.ts` |
+
+Ou seja: nenhuma tela, nenhum hook, nenhuma edge function. O único arquivo que as menciona é o
+`types.ts` **gerado** — que cita toda tabela do banco por construção, viva ou não. (`mockup_drafts`
+e `mockup_prompt_configs`, do mesmo bloco, têm tela; não são órfãs e não entram aqui.)
+
+No banco, as contagens e os gatilhos:
+
+| objeto | medição |
+|---|---|
+| `mockup_generation_jobs` | **0 linhas**, 4 gatilhos (`trg_mgj_calculate_cost`, `trg_mgj_charge_credits`, `trg_mgj_increment_template_usage`, `trg_mgj_updated_at`) |
+| `generated_mockups` | **1 linha**, com `job_id` NULL |
+| `mockup_credits` | 4 contas |
+| `mockup_credit_transactions` | 4 lançamentos |
+| `mockup_templates` | 0 linhas |
+| `mockup_approval_links` | 0 linhas |
+
+Com job em zero e o único mockup gerado sem `job_id`, **nenhum dos 4 gatilhos jamais rodou**. O
+app grava direto em `generated_mockups` (`src/hooks/mockup/mockupGenerationService.ts`), e o custo
+de IA do mockup não era medido em lugar nenhum.
+
+Três defeitos a mais, lidos no `pg_proc`, não supostos:
+
+1. `charge_mockup_credits_for_job()` verificava **só** `balance`. `daily_limit` e `monthly_limit`
+   existiam nas colunas e em nenhum `IF` — decorativos.
+2. `reset_mockup_credit_limits()` existia **sem cron e sem chamador** (conferido no inventário de
+   `cron.job`, 149 jobs, e por busca em `src/` e `supabase/functions/`). Sem ele,
+   `current_day_spent` e `current_month_spent` nunca voltariam a zero: o primeiro limite que
+   passasse a valer travaria a conta para sempre.
+3. `mockup_credit_transactions` não tem política de INSERT para `authenticated` — só
+   `mct_select_own_or_coord` de leitura. Qualquer escrita tem de nascer em função
+   SECURITY DEFINER; não havia nenhuma de administração.
+
+### O desenho: ligar a medição sem ligar a cobrança
+
+A tentação óbvia era fazer o app criar o job. Não dá: `src/hooks/mockup/` e
+`src/components/mockup/` estão sob oito PRs abertas (#4700, #4662, #4493, #4638, #4635, #4788,
+#4642, #4566) e a regra 3 do `AGENTS.md` do Gifts proíbe escrever onde há PR aberta. O produtor
+foi então para o banco, onde não colide com ninguém.
+
+`fn_generated_mockups_ensure_job()` + `trg_gm_ensure_job` (BEFORE INSERT em `generated_mockups`):
+quando `job_id` vem NULL, cria 1 job para aquele mockup e preenche `NEW.job_id`. O
+`trg_mgj_calculate_cost`, que já existia, calcula `estimated_cost` (R$ 0,60 no modelo `pro`,
+R$ 0,10 no `standard`, × cores × áreas × multiplicador da técnica) e o
+`trg_mgj_increment_template_usage` passa a poder somar `usage_count`.
+
+**Por que isso não cobra ninguém, e a prova:** o job nasce em `pending`; o
+`trg_gm_update_job_progress`, que já existia em `generated_mockups`, roda AFTER INSERT e faz
+
+```sql
+status = CASE WHEN (completed_mockups + 1) >= total_mockups THEN 'completed' ELSE 'processing' END
+```
+
+Com `total_mockups = 1`, `0 + 1 >= 1` → o job vai direto de `pending` para `completed`, **sem
+passar por `processing`** — e `charge_mockup_credits_for_job()` só age `IF NEW.status =
+'processing' AND (OLD.status IS NULL OR OLD.status != 'processing')`. A cobrança continua
+desligada até o dono decidir o preço; o que liga é a **medição**. Se eu tivesse deixado o job
+nascer em `processing`, cada mockup gerado por usuário com saldo 0 levantaria exceção num gatilho
+AFTER INSERT — e isso aborta a gravação do mockup. Por isso o gatilho novo também é **fail-open**:
+qualquer erro vira `WARNING` e o mockup é gravado sem job. Medição nunca pode derrubar o produto.
+
+Dois detalhes que só apareceram ao comparar as colunas das duas tabelas: `generated_mockups.client_id`
+é **text** e `mockup_generation_jobs.client_id` é **uuid** (por isso o gatilho não copia o campo), e
+`mockup_generation_jobs.logo_url` é NOT NULL enquanto o de `generated_mockups` é anulável (daí o
+`COALESCE(NEW.logo_url, '')`).
+
+### O resto da migration `20261209171000`
+
+- `fn_mockup_credits_ensure_account(uuid)`: cria a conta sob demanda (saldo 0, R$ 25/dia,
+  R$ 300/mês) com `ON CONFLICT (user_id) DO NOTHING` — a unicidade existe
+  (`mockup_credits_user_id_key`, conferida no `pg_constraint`).
+- `charge_mockup_credits_for_job()` reescrita como **superconjunto** da versão em produção
+  (comparei com o `pg_get_functiondef` vivo, linha por linha): nada foi removido; entraram a
+  chamada do `ensure_account` e os dois `IF` de limite.
+- Quatro RPCs de administração — `fn_admin_mockup_credits_painel(integer)`,
+  `_ajustar(uuid, numeric, text)`, `_definir_limites(uuid, numeric, numeric)` e `_resetar()` —
+  todas SECURITY DEFINER com `auth.uid() IS NULL → 42501` e
+  `NOT public.is_admin_or_above(auth.uid()) → 42501`, `search_path` fixo, `REVOKE` de `public` e de
+  `anon`, `GRANT` só para `authenticated` e `service_role`. O painel junta `mockup_credits` com
+  `auth.users` e com a agregação de jobs — junção que front nenhum conseguiria fazer, porque
+  `auth.users` não tem grant para `authenticated`.
+- `cron.schedule('mockup-credits-reset-diario', '44 3 * * *', …)` para o
+  `reset_mockup_credit_limits()`. O minuto não foi escolhido no escuro: 03:44 é minuto livre no
+  inventário de 149 jobs de produção (03:07 já é do `expire-product-novelties`, 03:30 tem quatro
+  jobs, 03:15 tem três).
+
+### Front: regra pura, hook, painel
+
+- `src/lib/mockup/creditos.ts` — tudo o que pode ser testado sem navegador: `numeric` do Postgres
+  chega como **string** no PostgREST (somar sem converter concatenaria), limite `null` e limite `0`
+  significam a mesma coisa (sem teto, porque a cobrança só compara `limite > 0`), validação de
+  ajuste (nunca deixar saldo negativo — a RPC responde 22023 e a tela recusa antes), validação de
+  limites, detecção de reset atrasado e tradução de 42501 / 22023 / **PGRST202** (o código que o
+  PostgREST devolve quando a migration ainda não foi aplicada no ambiente).
+- `src/hooks/admin/useMockupCreditos.ts` — cinco leituras (contas pela RPC; jobs, extrato,
+  templates e links de aprovação por `from()` tipado, porque as quatro estão no `types.ts`) e três
+  mutações.
+- `src/components/admin/mockup-creditos/MockupCreditosPanel.tsx` + `MockupCreditosDialogs.tsx` —
+  seis KPIs (contas, gasto no mês, jobs, contas no limite do dia, contas sem teto, resets
+  atrasados), a tabela de contas com ajuste e limites, e quatro abas que dão porta de entrada às
+  outras quatro tabelas. Montado em `/admin/prompts-ia`, rota que já está sob `<DevRoute>` — o
+  gate de papel da tela é o do banco.
+
+### Provas
+
+22 testes novos: 15 em `src/lib/mockup/__tests__/creditos.test.ts` (conversão de `numeric`-string,
+limite nulo preservado, percentuais, reset atrasado, resumo, validações, tradução de erro) e 7 em
+`src/components/admin/mockup-creditos/__tests__/MockupCreditosPanel.test.tsx` (lista e os três
+alertas, botão de reset, recusa do ajuste que deixaria saldo negativo **sem** chamar a RPC, ajuste
+válido com o payload certo, recusa de limite diário acima do mensal, e a mensagem de PGRST202
+apontando a migration). Guardas do repositório rodadas nesta branch e verdes: `typecheck`, eslint,
+`check-security-definer-hardening` ("1 migration validada com hardening completo"),
+`check-migration-filename-contract`, `check-migration-path-references`, `check-file-size-baseline`,
+`check-console-baseline`, `check-indexed-access-ratchet`, `check-soft-delete-policy` e
+`check-migrations-sync-log-gate` (depois do conserto do capítulo seguinte).
+
+### O que fica para o dono, e por quê
+
+A regra do Gifts é explícita: "**Toda DDL** (inclusive `cron.job`) nasce como migration em
+`supabase/migrations/` na PR e vai a produção **só** pelo workflow `db-apply-migration.yml`. Sem
+exceção, nem a pedido do dono ou em emergência." E o `db-apply-migration.yml` faz `checkout` de
+**`main`** (comentário `E35: checkout sempre de main, nunca de branch de PR`), o que fixa a ordem:
+
+1. mesclar a branch `claude/feat-mockup-credito-porta-de-entrada-261209-1730`;
+2. disparar `db-apply-migration.yml` com `version=20261209171000`;
+3. **depois do apply**, disparar `schema-snapshot-export.yml` com `force_rotate: true`.
+
+O passo 3 não é zelo: o `scripts/check-cron-drift.mjs` compara `cron.job` vivo com o último
+`supabase/baseline/<B>_cron_jobs.json`, e esse arquivo é **gerado** do banco pelo
+`schema-snapshot-export.yml` — não se escreve à mão (precedente: PR #4482, que registrou crons já
+aplicados). Enquanto o baseline não girar, o gate acusa `+ ADICIONADO sem migration:
+mockup-credits-reset-diario`; e o próprio `drift-gate` do workflow de snapshot se recusa a girar o
+baseline com o drift aberto, o que torna o `force_rotate` obrigatório. Para que esse passo ficasse
+sem ambiguidade, conferi que **hoje** o baseline e o banco estão iguais byte a byte: 149 jobs dos
+dois lados, md5 `97343329736c18f02f2c34011098d6c8` de
+`string_agg(jobname||'|'||schedule||'|'||active ORDER BY jobname)`. Logo o único drift depois do
+apply será o job novo. (Da primeira vez a comparação deu diferente — eu havia ordenado o lado
+local pela string inteira e o banco pelo `jobname`, e pares como `sm-site-scrape` /
+`sm-site-scrape-auth` invertem de ordem entre os dois critérios. O erro era meu, não do baseline.)
+
+## Promo_Gifts_V4 — o conserto do recibo trocou um bloqueio por outro, e 66 dos 114 workflows estão desligados
+
+### O bloqueio novo, de uma linha
+
+A descoberta EX-100(a) pedia uma linha: escrever o recibo da `20261205140000` em
+`supabase/MIGRATIONS_SYNC_LOG.md`, que deixava 149 PRs vermelhas no `migration-receipts`. A PR
+**#4763** (mesclada hoje, `9d9245727`) escreveu — e escreveu **duas vezes**: a version ficou entre
+crases na tabela "Recibos — E15" (linha 3287) e também na linha da tabela por tópico (3293), que
+passou de `pendente` para `aplicada`.
+
+O `scripts/check-migrations-sync-log-gate.mjs` (E75) trata version duplicada como erro
+incondicional:
+
+```js
+for (const [v, count] of versionCounts) if (count > 1) duplicates.push({ version: v, count });
+...
+ok: missing.length === 0 && duplicates.length === 0,
+```
+
+E esse script roda no `static-checks.yml` — workflow **ativo** — em toda PR cujo diff toque
+`supabase/migrations/**`, `supabase/MIGRATIONS_SYNC_LOG.md` ou o próprio script. Medido na `main`
+de hoje: o gate falha com `versões duplicadas no log: 20261205140000(×2)` **mesmo numa PR
+impecável**. **113** das PRs abertas do Gifts tocam esse arquivo.
+
+Consertado na branch `claude/fix-recibo-duplicado-e75-261209-1745`, **uma linha**, sem perder
+informação: a linha da tabela por tópico cita a version **sem crases** (o regex do gate,
+`` /`(\d{8,19}(?:_[A-Za-z0-9]+)*)`/g ``, só casa token entre crases) e a razão está escrita na
+própria célula. Recibo canônico, nome do arquivo, sha256 e texto de status seguem idênticos. Com a
+correção, o gate volta a passar: "1071 versões registradas no log".
+
+### O achado maior: metade da CI está desligada
+
+Ao conferir onde cada guarda roda, medi o estado dos workflows pela API do GitHub:
+
+| estado | quantos |
+|---|---|
+| `active` | 48 |
+| `disabled_manually` | **66** |
+
+Entre os desligados: `ci.yml` (a CI principal — sem **nenhuma** execução na `main` desde
+**14/11/2026**), `ci-security-drift.yml`, `contract-tests.yml`, `dependency-review.yml`,
+`branch-protection-sentinel.yml`, `bundle-size-report.yml`, `daily-flows-simulation.yml` e a
+maior parte das e2e. O caminho que entrega continua ativo — `deploy-gates`, `db-apply-migration`,
+`db-schema-drift-check`, `deploy-edge-functions`, `schema-snapshot-export`, `static-checks` —, então
+nada vai a produção sem guarda; mas a rede de segurança de código está desligada.
+
+Isso também explica um resultado que me confundiu no meio do trabalho: o
+`scripts/check-no-db-push.mjs` **reprova na própria `main`**, acusando 14 arquivos de documentação
+(`analise-prs/dossies/PR-3205.md`, `docs/qa/01-INVENTARIO.md`, `docs/agentes/...`) que citam o
+comando proibido em prosa e não estão na ALLOWLIST. Ele só roda no `ci.yml` — que está desligado.
+A dívida está lá, invisível.
+
+Não religuei nada: workflow e CI são do dono (AGENTS.md §8), e religar 66 de uma vez inundaria a
+fila de Actions e acenderia dívida antiga (o `check-no-db-push` é prova de que acenderia). O
+caminho defensável é religar por grupo, começando pelo `ci.yml`, e tratar o que aparecer.
