@@ -2200,3 +2200,45 @@ devolveria zero; `montarQueryConfig` omite o que está em branco, e há teste pa
   anon/authenticated (SEGU-034)."* Minha primeira leitura foi propor um DROP; medindo, isso
   derrubaria a decisão de outro agente e quebraria a reconstrução, que precisa da tabela.
   Fica como está.
+
+### A porta de service_role para `run_custom_report`
+
+Das 14 funções sem chamador no Singu, 12 ganharam chamador nesta fatia e nas duas anteriores.
+Conferido por `grep` no repositório depois do commit, por nome de função:
+
+| função | chamadas no código |
+| --- | --- |
+| `calculate_client_health_score` | 2 |
+| `generate_rapport_suggestions` | 3 |
+| `generate_pre_contact_briefing` | 3 |
+| `get_adapted_script` | 2 |
+| `suggest_triggers_for_contact` | 2 |
+| `create_smart_reminder` | 2 |
+| `generate_daily_digest` | 2 |
+| `get_notification_summary` | 2 |
+| `get_available_reports` | 2 |
+| `save_custom_report` | 3 |
+| `get_entity_history` | 2 |
+| `compare_entity_versions` | 2 |
+| `run_custom_report` | 0 → edge `relatorios-agendados` |
+| `log_entity_change` | 0 (decisão do dono) |
+
+`run_custom_report` não podia ganhar botão: ela não tem `EXECUTE` para `authenticated` e o
+corpo começa levantando `insufficient_privilege` quando `auth.uid()` não é nulo. Com a chave de
+`service_role` o JWT não tem `sub`, `auth.uid()` é `NULL` e a guarda passa — a função foi
+escrita para ser chamada por processo, não por tela. A porta que faltava é uma edge, e ela
+existe agora: `supabase/functions/relatorios-agendados/index.ts`, autenticada por
+`CRON_SECRET` como `check-notifications`, portanto `verify_jwt = false` no `config.toml` e o
+nome também em `NO_JWT_FUNCTIONS` de `scripts/migration/functions/deploy-all.sh` (as duas
+listas voltam a bater: 45 funções; `check:jwt-parity` ok).
+
+A seleção da rodada: nunca rodados primeiro (`last_run_at IS NULL`), depois os mais atrasados,
+com 20 h de folga para um cron diário não repetir o mesmo relatório na mesma janela, e teto de
+50 por rodada. Quem grava `run_count` e `last_run_at` é a própria RPC, e é esse número que o
+cartão de relatórios mostra.
+
+O que a edge não faz, de propósito: guardar o conteúdo do relatório. Não existe tabela para
+isso e criar uma é decisão de arquitetura (AGENTS.md §8); até lá o payload sai na resposta.
+Teste Deno não entrou porque a lista de arquivos de `deno test` vive no `ci.yml`, e workflow é
+decisão do dono — um teste fora da lista não roda e daria falsa sensação de cobertura.
+Publicar a edge e agendar o cron seguem do dono.
