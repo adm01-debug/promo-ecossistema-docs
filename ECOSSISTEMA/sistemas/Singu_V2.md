@@ -49,7 +49,7 @@ Além do cadastro, o app acumula um CRM completo herdado do Lovable: pipeline de
 
 **O SINGU é a fonte da verdade?**
 - **Empresa e contato: sim, de fato e por declaração.** O banco `pgxfvjmuubtbowutlide` guarda o único cadastro com 57 mil empresas. Gifts, Zapp, Finance e Fator X leem dele (§6). O Fator X declara que "não é dono de cadastro" e que cliente, fornecedor e transportadora vêm do Singu_V2 (`~/projetos/Fator_X_V2/docs/agentes/regras-dominio.md:20-60`).
-- **Ressalva 1: falta um contrato único.** Não há API única nem eventos. Cada consumidor tem sua ponte, com credencial e regra de escopo próprias (§6.3).
+- **Ressalva 1: falta um contrato único.** Não há API única, e o barramento de eventos existe mas ainda não publica nada (SI-02, 09/12/2026). Cada consumidor tem sua ponte, com credencial e regra de escopo próprias (§6.3).
 - **Ressalva 2: o Champions não usa o cadastro.** O dono do pedido tem tabela `clients` própria e não lê nem escreve no SINGU (§6.3).
 - **Ressalva 3: Zapp e Promo Lux têm cadastros paralelos.** O Zapp mantém contatos no próprio banco, e o Promo Lux tem `companies` próprio.
 - **Ressalva 4: a carteira real fica numa tabela que as telas de empresa não usam para permissão.** Ela está em `customers.vendedor_id`, enquanto a permissão de `companies` filtra por `user_id`, vazio em 94% das empresas (§5).
@@ -356,7 +356,7 @@ Fonte: `FIELD_MAPPING.md` (15/04), migrations e `banco.json`.
 | Bitrix24 | Uma empresa ou um contato por chamada | `bitrix-outbound` (MKT-045), botão manual | **[PARCIAL]** sem sincronização automática de lead, deal ou atividade |
 | n8n (Lux) | Pedido de enriquecimento | `lux-trigger` | **[PARCIAL]** |
 | Cliente (e-mail, SMS, WhatsApp, push) | Campanhas, pesquisas, notificações | Resend, Twilio, Evolution e Web Push | **[PARCIAL]** sem disparo real (MKT-002/003/042) |
-| Consumidores de dado (Gifts, Zapp, Finance, Fator X) | Cadastro de empresas e contatos | Cada consumidor lê direto no banco pela própria ponte (§6.3). O Singu **não publica** API, eventos nem outbox | **[PARCIAL]** |
+| Consumidores de dado (Gifts, Zapp, Finance, Fator X) | Cadastro de empresas e contatos | Cada consumidor lê direto no banco pela própria ponte (§6.3). **Corrigido em 09/12/2026 (v1.6):** o Singu **tem** a outbox do kit `promo-tarefas` desde a `20261207015200_promo_eventos` (tabelas `outbox`, `outbox_entregas`, `evento_destinos`, `evento_inbox` + as 4 funções, conferidas em produção) e, pela branch `claude/feat-barramento-singu-261209-1120`, o código de entrega e a tela `/admin/barramento`. Ainda **não publica nada**: 0 rotas e 0 eventos até o dono aplicar o painel, publicar as 2 edges, cadastrar os segredos, agendar o cron e cadastrar a primeira rota. API de leitura segue inexistente | **[PARCIAL]** |
 | Clientes de IA (MCP) | Ferramentas sobre o CRM | `mcp-server` | **[PARCIAL]**: nenhuma ferramenta retorna sucesso (F39) |
 
 ### 6.3 De onde os outros sistemas leem cliente, empresa e contato
@@ -500,7 +500,7 @@ O modelo-alvo usa `company_roles` (cliente, prospect, fornecedor_revenda, fornec
 ### 8.3 Integrações que faltam (plano Bitrix→sistemas próprios, 26/11)
 
 - **SI-01:** API assinada de consulta e criação de empresa/contato por id e CNPJ, com dedupe síncrono, para o Champions e o bot L1. **[PLANEJADO]**
-- **SI-02:** eventos `empresa.criada/atualizada`, `contato.*`, `responsavel.alterado` (outbox). **[PLANEJADO]**
+- **SI-02:** eventos `empresa.criada/atualizada`, `contato.*`, `responsavel.alterado` (outbox). **[PARCIAL — 09/12/2026]** A infraestrutura está pronta: fila, código de entrega assinado, recebedor e painel de operação (ANDAMENTO EX-94). Já existe **um** produtor vivo em produção, e não é nenhum destes 4 tipos: o trigger `pix_accounts_historico_e_eventos` (habilitado, lido em `pg_trigger` em 09/12) chama `fn_chave_pix_publicar_evento` → `eventos_publicar` e publica os `fornecedor.chave_pix.*` do evento 44 (`20261207015300_chave_pix_fornecedor.sql`). Ele nunca disparou porque `pix_accounts` tem **0 linhas** — e, se disparasse hoje, o evento ficaria na `outbox` sem entrega, porque `evento_destinos` tem **0 rotas**. Falta, então: (a) o dono aplicar o painel, publicar as 2 edges, cadastrar os segredos, agendar o cron e cadastrar a rota; (b) o produtor dos **4 tipos de cadastro** acima, que ainda não existe.
 - **SI-03:** ICP, lead scoring, fonte de leads, dedupe e `enrich-lead` saem do Champions e passam a viver só no Singu. **[PLANEJADO]**
 - **SI-06:** validação de e-mail (Reacher na VPS) antes de o Champions inscrever em cadência. **[PLANEJADO]**
 - **SI-08:** perfil do comprador (o SPA 1954 do Bitrix) entregue ao Champions. **[PLANEJADO]**
