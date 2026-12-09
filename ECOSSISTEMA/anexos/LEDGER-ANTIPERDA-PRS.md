@@ -3938,3 +3938,103 @@ trivial falha igual. Então **nenhuma afirmação minha sobre a produção do Gi
 vivo**: vem do dump de 08/12 e da branch `contexto` de hoje, ambas geradas do banco real, ambas
 datadas. É boa evidência, e não é a mesma coisa que um `select`. Quem reconectar o MCP fecha a
 diferença com uma consulta.
+
+## Departamento_Pessoal_V3 — o ledger que mentia por desenho, e o filtro padrão que três agentes quiseram e nenhum terminou
+
+As oito órfãs do DP eram um número herdado. Medi uma por uma e elas não formam um grupo: formam
+três.
+
+### Por que "consta no ledger" não prova nada aqui
+
+A `20261014170000_ledger_repair.sql` diz no próprio cabeçalho o que fez: marcou **591 versões como
+aplicadas sem executá-las** — o equivalente a `supabase migration repair --status applied`. Isso
+muda o valor de prova de tudo que vem depois. Seis das oito órfãs nascem de migrations que
+**estão** no `supabase_migrations.schema_migrations` e que, mesmo assim, nunca rodaram: a
+`20240101000000_crud_improvements` está na linha 30 do reparo, o trio de 2026-07 nas linhas 440 a
+442.
+
+Para distinguir "nunca rodou" de "rodou e alguém removeu por fora" — que é exatamente o padrão que
+o Gifts tem, documentado na seção anterior — usei linhagem gêmea: para cada objeto que a migration
+criaria, procurei outra migration, genuinamente aplicada, que cria o mesmo objeto. Em 6 de 6 a
+gêmea existe. Então o banco nunca ficou sem nada; a migration é que é redundante.
+
+**Conclusão, dita de frente: o padrão do Gifts não se repete no DP.** Não escrevi migration espelho
+de remoção aqui, e o motivo é esse. Repetir a conclusão do repositório anterior sem medir teria
+sido confortável, rápido e errado.
+
+Outras duas nascem de migrations que nunca entraram no ledger de forma alguma: não existem no banco
+e nunca existiram. Não há o que espelhar.
+
+### A que sobrou, e a tabela que me desmentiu
+
+Sobrou uma intenção viva em três lugares que nunca se encontraram: filtro salvo com um padrão por
+tela. Havia **três** `CREATE TABLE saved_filters` no repositório, e eu supus que a produção tinha a
+versão boa — a `20241231000000`, que traz FK, `NOT NULL`, `UNIQUE (user_id, entity_type, name)`,
+quatro índices e a função de exclusividade.
+
+O banco disse outra coisa. A tabela viva tem **uma constraint (só a chave primária), um índice,
+zero gatilhos, zero funções citando-a, `filters` e `is_default` aceitando NULL, nenhuma FK para
+`auth.users` e zero linhas**. É a terceira versão, a mais fraca, a que entrou por uma migration
+genérica de 2026-03 — e as duas fortes são justamente as que o reparo marcou sem rodar. A terceira
+ainda carrega o comentário `-- 4. Tabela saved_filters (usada em useSavedFilters.ts)`, apontando
+para um hook que já havia sido apagado do repositório.
+
+Essa é a parte que vale registrar como método: **eu estava errado até medir**, e o cabeçalho da
+migration que entreguei diz isso, com os números.
+
+### Recuperar, não reescrever
+
+O hook `useSavedFilters.ts` existiu com **166 linhas**, foi reduzido a um stub de 31 linhas em
+localStorage e depois apagado; o `SavedFiltersDropdown.tsx` existiu com **223 linhas** e foi apagado
+em outro commit. Tirei os dois dos commits anteriores à remoção e os modernizei para as convenções
+de hoje, em vez de escrever de novo.
+
+E reaproveitei os nomes que o agente de 31/12 já havia escolhido: `ensure_single_default_filter` e
+`trigger_single_default_filter`. Minha primeira versão inventava `fn_saved_filters_unico_padrao` —
+ler a migration dele antes de escrever a minha é o que evitou um terceiro nome para a mesma regra.
+
+### Onde a regra foi morar, e por quê
+
+A exclusividade do padrão é do banco, não do React: gatilho `BEFORE INSERT OR UPDATE OF is_default,
+entity_type … WHEN (NEW.is_default IS TRUE)` mais índice **único parcial** `WHERE is_default IS
+TRUE`. O gatilho resolve o caminho normal; o índice garante a regra mesmo para quem escrever na
+tabela sem passar por ele.
+
+A função é **`SECURITY INVOKER` de propósito**: o `UPDATE` que derruba o padrão anterior passa pela
+policy `Users manage own filters`, então ela nunca alcança o filtro de outro usuário. `DEFINER`
+daria esse poder de graça, sem necessidade.
+
+No serviço, `definirPadrao` manda **um** `update` só. Limpar os irmãos no cliente seriam duas
+instruções, e uma falha no meio deixaria a tela sem padrão nenhum — pior do que o estado de que se
+partiu.
+
+### O sidecar que precisava reprovar
+
+Num banco reconstruído pela cadeia, o `.verify.sql` **reprovou antes** da migration — "FALHOU:
+ensure_single_default_filter sem search_path fixado" — e devolveu `ok` depois. É isso que mostra que
+o sidecar mede algo. Um sidecar que passa nos dois estados não é prova; é carimbo.
+
+Três cenários rodados em PostgreSQL 16 local: o reconstruído pela cadeia; o parecido com produção,
+onde reaplicar é no-op; e o adversarial, com um gatilho pendurado na função duplicada que a
+migration queria remover — ali ela **preservou função e gatilho** e avisou, em vez de arrastar
+regra junto. Onze verificações de comportamento depois, dois usuários têm cada um o seu padrão na
+mesma tela e nenhum consegue derrubar o do outro.
+
+### O que não entrou, e o motivo
+
+`create_entity_version`/`entity_versions` ficaram de fora: o DP tem `audit_log_unified` com **33.549
+linhas e 121 gatilhos** fazendo esse trabalho. Ressuscitar a versão antiga seria criar uma segunda
+verdade de auditoria — e o manual já carrega o custo de ter duas de qualquer coisa.
+
+Não toquei em `src/integrations/supabase/types.ts`: **nove PRs abertas** mexem nesse arquivo, e a
+regra 3 do Fluxo Git manda parar no conflito. A regra foi para o gatilho, que é onde ela pertence,
+e a tela usa o cliente tipado comum. Zero conflito.
+
+O `ui/SavedFilters.tsx`, 49 linhas duplicadas, ficou sem porta de propósito. Dar entrada a ele
+criaria dois componentes para a mesma coisa, que é como nasce a próxima órfã.
+
+### O que não foi verificado
+
+Nada disso está em produção. No DP, DDL entra só por `Actions → canonical-migrations.yml` a partir
+da `main`, e a regra 8 manda deixar para o dono. A branch está no remoto, a suíte inteira passou
+(930 arquivos, 9.986 testes), e o que falta é um merge e um `apply` — não mais código.
