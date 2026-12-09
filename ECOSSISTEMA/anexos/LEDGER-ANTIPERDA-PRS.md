@@ -3104,3 +3104,193 @@ Singu começou a estourar o timeout de 60s em consultas triviais (`select tablen
 pg_tables`), o mesmo sintoma do banco saturado que já está registrado. Fica como próximo passo,
 medido e não suposto: a divergência está provada pelos números; a varredura tabela por tabela
 depende do banco responder.
+
+---
+
+## Singu_V2 — o censo das 195 arquivadas, e as dez views que liam a cópia vazia
+
+O capítulo anterior ficou com uma pergunta aberta: **as 195 tabelas de `_dormant` guardam trabalho
+de agente parado, ou são casca?** Não dava para responder por intuição, e o critério do dono é
+explícito — só se exclui o que se tem certeza de que foi incorporado ou ficou realmente obsoleto.
+Então fui medir. O banco continuou instável, mas havia um caminho barato que eu não tinha tentado.
+
+### A medição que fecha o caso: páginas em disco
+
+Contar linha por linha nas 195 era exatamente o que o banco não aguentava: `query_to_xml` sobre 36
+tabelas, sobre 15, `exists(...)`, `pg_stat_user_tables`, `pg_stat_get_live_tuples` — tudo em
+timeout de 60s. Um lote de 5 passava (todas em 0), mas 39 lotes iam derrubar a sessão.
+
+A saída foi deixar de perguntar "quantas linhas tem hoje" e perguntar **"já teve alguma, algum
+dia?"**. Isso não está em `pg_stat`, que zera no restart: está em `pg_class.relpages`, o número de
+páginas de 8 kB que a tabela ocupa. Uma tabela que nunca recebeu um `INSERT` tem `relpages = 0`
+para sempre. Uma tabela que recebeu e depois foi esvaziada **mantém** as páginas, com tupla morta
+dentro, até o `VACUUM FULL` que ninguém rodou.
+
+Uma consulta, 195 linhas, sem join, sem função de estatística:
+
+```sql
+select count(*) as tabelas,
+       count(*) filter (where c.relpages > 0) as com_pagina,
+       string_agg(c.relname || '=' || c.relpages, ', ') filter (where c.relpages > 0) as quais
+from pg_class c join pg_namespace n on n.oid = c.relnamespace
+where n.nspname = '_dormant' and c.relkind = 'r';
+```
+
+```
+tabelas: 195
+com_pagina: 2
+quais: alertas_inativacao=2, disc_compatibility=1
+```
+
+**193 das 195 nunca tiveram uma linha na vida.** Não é "estão vazias agora": é que nenhum `INSERT`
+jamais tocou nelas, nem em preview, nem em teste, nem por um instante. São casca. E as duas que
+têm página medem 0 linhas hoje — então as páginas são tupla morta: **essas duas já tiveram dado e
+foram esvaziadas.** São as únicas duas das 195 que merecem uma fatia própria.
+
+### O resto do censo
+
+Com o número fechado, as outras três perguntas ficaram baratas:
+
+| Pergunta | Medição | Resultado |
+|---|---|---|
+| Quantas têm gêmea viva? | cruzamento dos nomes de `_dormant` (195) com `public` (452) | **65 gêmeas**, 130 exclusivas do arquivo |
+| As 130 exclusivas são citadas em código? | grep nas 130 em `src/` e `supabase/functions/` | **zero** referências reais (os 5 acertos eram nome de campo) |
+| Quantas são lidas por view de `public`? | `pg_depend` das views de `public` | **4**: `deals`, `notifications`, `inactivity_alerts`, `alertas_inativacao` |
+
+E a lista de exceção da `20260407000000`, aquela de 42 nomes que ela manda **não** restaurar: os
+42 estão **todos em `public`** na produção. A migration foi escrita contra um `_dormant` que não é
+o da produção — provavelmente um preview. Isso sustenta a hipótese do `migration repair` do
+capítulo anterior, sem precisar de mais nada.
+
+**Classificação final das 195:**
+
+- **65** cascas gêmeas de tabela viva — 0 linha, 0 referência, 0 página. Arquivo correto. O que
+  havia ali de trabalho era o *desenho*, e o desenho está na cadeia de migrations.
+- **128** exclusivas sem referência nenhuma — 0 linha, 0 página. Arquivo correto.
+- **2** que já tiveram dado: `alertas_inativacao` (alimenta 4 views, nenhuma com chamador) e
+  `disc_compatibility` (não alimenta nada). Candidatas a fatia própria, no molde das 8 tabelas do
+  SalesPro e da `20261127000000`.
+- **1** intencional: `inactivity_alerts`, posta em `_dormant` de propósito pela `20261013033428`,
+  com política `dashboard_alert_owner_select`.
+
+**Nenhum trabalho de agente foi perdido nas 195.** O que existe é desenho sem dado — e agora está
+registrado nome por nome, não suposto.
+
+### O que a varredura encontrou de quebra: a view lia a cópia vazia
+
+Aquela linha do censo — "4 tabelas de `_dormant` são lidas por view de `public`" — parecia
+contabilidade. Não era. Olhei quais views, e eram **onze**. Entre elas a `vw_deals_full`.
+
+```sql
+select (select count(*) from _dormant.deals) as arquivada,   -- 0
+       (select count(*) from public.deals)   as viva;        -- 3
+```
+
+A view lia a de 0. **Sempre devolvia vazio.** E ela não é view de relatório esquecida: é o que o
+`useDealsFullView` consulta para montar o `DealsLeadsPipelineCard`, o cartão de negócios da aba
+comercial do contato. O usuário abria um contato que tem negócio e lia "nenhum negócio". Mesma
+coisa na `vw_forecast_mensal` e na `vw_pipeline_stats`.
+
+A causa é a mesma família de erro do capítulo anterior: a
+`20261207262000_recupera_views_somente_producao` foi gerada **a partir da produção** e copiou o
+corpo das views como estava — qualificação `_dormant.` incluída. A migration fez o que prometia;
+o que ela congelou foi um defeito.
+
+### O segundo achado: o arquivo estava com a porta destrancada
+
+Enquanto media as dependências, vi uma coisa pior que o vazio:
+
+```sql
+select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
+where n.nspname = '_dormant' and c.relkind = 'r' and not c.relrowsecurity;  -- 107
+```
+
+**107 das 195 com RLS desligado**, e com `SELECT` concedido a `anon` e `authenticated`. Isso só é
+inofensivo enquanto ninguém construir uma ponte — e as views de `public` são `security_invoker`,
+que é exatamente isso: a view aplica o privilégio de **quem chama** sobre a tabela-base. Hoje o
+estrago medido é zero (as 11 views só dão `SELECT` a `authenticated`, e todas as tabelas estão
+vazias). Mas era um buraco aberto esperando a primeira linha.
+
+### A entrega
+
+Branch `claude/fix-views-negocio-dormente-261209-1831`, commit `f22ee5a9`, migration
+`20261209183100_views_do_negocio_leem_a_tabela_viva.sql`:
+
+1. **`fn_etapa_slug`** — normaliza nome de etapa (acento, caixa, pontuação) para casar
+   `deals.pipeline_stage`, que é texto livre, com `pipeline_stages.nome`.
+2. **`fn_negocio_em_jogo`** — `status in ('aberto','negociando','proposta')`. É o espelho em SQL do
+   `STATUS_EM_JOGO` do `useTeamDashboard`, de propósito: a view e a tela precisam contar o funil
+   com a **mesma régua**, e a régua agora tem um lugar só em cada lado.
+3. **As três views recriadas sobre `public.deals`**, preservando os 45 nomes de coluna da
+   `vw_deals_full` para não quebrar nada que leia a view. Cada `NULL` tem comentário dizendo por
+   que é nulo (`codigo` é nulo porque o gatilho gerador está preso na cópia arquivada), e o que dá
+   para derivar foi derivado (`valor_ponderado` = valor × probabilidade ÷ 100,
+   `dias_no_pipeline` = `closed_at` ou hoje menos `created_at`). A etapa vem de
+   `LEFT JOIN LATERAL … ORDER BY ordem LIMIT 1` — não de igualdade simples — porque dois pipelines
+   podem repetir o nome da etapa e a view começaria a multiplicar linha.
+4. **O fechamento do arquivo**: liga RLS e cria `deny-all` em toda tabela de `_dormant` sem RLS,
+   **sem mexer em GRANT**. Essa escolha foi medida, não estética: revogar o GRANT faria a
+   `vw_notification_dashboard` — lida pelo `useAutomacoes`, que está vivo — estourar
+   `permission denied` em vez de devolver vazio. `service_role` tem `BYPASSRLS`, então o
+   `deny-all` fecha `anon` e `authenticated` sem tocar em nenhum caminho de serviço. O laço
+   condiciona em `relrowsecurity = false`, o que de graça preserva a `inactivity_alerts`
+   intencional e sua política.
+5. **Dois blocos de autoverificação** que fazem a migration falhar se, ao final, sobrar tabela de
+   `_dormant` sem RLS ou sem política. A migration não confia no próprio laço.
+
+Mais `tests/rls/views_negocio_tabela_viva.sql`, 282 linhas, 7 blocos no formato do repositório.
+
+### O teste que me pegou duas vezes
+
+Primeira: escrevi a asserção do forecast como `valor_total >= 20000` depois de virar o negócio para
+`ganho`. Passou a ideia errada e **falhou** — havia um negócio aberto pré-existente na fixture
+satisfazendo o limite por acaso. Em produção seria igual. Troquei por **medição de variação**: mede
+a soma antes, vira o status, mede depois, e exige que a queda seja de exatamente 20000 (e 8000,00
+no ponderado). Isso é verdade com qualquer dado pré-existente.
+
+Segunda: o cenário ponta a ponta escolhia uma etapa do `pipeline_stages` em vez de cravar um nome
+de seed, justamente para não depender de dado semeado — e foi assim que percebi que o join por
+nome podia duplicar linha. A asserção "uma linha de view por negócio" nasceu daí.
+
+Validado num cluster PG16 local, de banco recriado do zero: defeito reproduzido antes (5 negócios
+vivos, as três views em 0), 14 provas verdes depois, migration reaplicada sem diferença, mais
+typecheck, eslint, `sql-raiz`, `check-orphan-modules` ("120 órfãos, nenhum novo") e 1508 testes de
+hook.
+
+### O que eu deliberadamente não fiz
+
+Não repontei as views de notificação. `public.notifications` tem **10 colunas**; a gêmea arquivada
+tem **28**. As duas estão vazias, e **nenhuma** função ou edge escreve em qualquer das duas.
+Repontar seria inventar a semântica de 18 colunas e chamar isso de conserto. Fica registrado como
+leitor sem escritor, que é o que é.
+
+### A emenda: eu errei o vocabulário, e a medição me pegou
+
+O capítulo do painel do time corrigiu as colunas inexistentes, mas derivou os predicados do enum
+`deal_status` (`aberto|ganho|perdido|cancelado|suspenso`). Errado. Medi a constraint que de fato
+governa a tabela viva:
+
+```
+deals_status_check: aberto | negociando | proposta | ganho | perdido | arquivado
+```
+
+`status` em `public.deals` é **text com CHECK**, não o enum. Meu erro deixava `suspenso` como
+predicado morto e — pior — jogava `negociando` e `proposta`, dois estados em que o negócio está em
+jogo de verdade, **fora** da soma do pipeline. O painel voltaria a subestimar o funil, só menos do
+que antes.
+
+Os dois vocabulários coexistem porque são **duas gerações do modelo de negócio**: o enum pertence a
+`_dormant.deals`, com 34 colunas, arquivada e vazia; o CHECK pertence a `public.deals`, com 16
+colunas, viva. Corrigido no `ec5e68a6`: três predicados exportados sobre constantes nomeadas, e 7
+testes que provam que as classes **particionam** o CHECK inteiro sem sobreposição, e que
+`suspenso`, `cancelado` e `won` não entram em nenhuma. O teste que vale não é o que confirma o
+predicado: é o que enumera o vocabulário e exige cobertura total.
+
+### A conta que sobra para o dono
+
+A geração rica do modelo de negócio tem **dados de referência vivos e populados** — 1 pipeline, 8
+etapas, 17 origens de lead, 8 motivos de perda — e **nenhuma linha de código os lê**. Os gatilhos
+`tr_deal_codigo`, `tr_deal_history` e `tr_deal_valor` estão presos na cópia arquivada e vazia.
+Consequência, hoje, em produção: **negócio criado pela tela viva não ganha código, não gera
+histórico e não tem valor calculado.** Isso não é bug de view, é uma decisão de produto entre duas
+gerações do mesmo modelo, e está onde tem de estar: na mesa do dono, com a medição do lado.
