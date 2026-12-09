@@ -2485,3 +2485,21 @@ execuções empilham → mais sessões em produção.
    `http=000`), e o token injetado para `api.supabase.com` está **inválido**
    (`401 Invalid access token` em `/v1/projects` e `/v1/organizations`) — logo não há como ver o
    painel do projeto nem reiniciar nada a partir daqui.
+
+### Adendo das 16:05 UTC — o dump morreu e o banco não voltou
+
+O job `restore` que estava aberto desde 15:02:40 foi **cancelado pelo próprio
+`timeout-minutes: 60`** às **16:03:01**. Medido 90 segundos e 2 minutos depois, o banco **não
+voltou**: `select 1` continua devolvendo `PGRST002`. Às 16:04:50 ainda havia **6 execuções em
+voo** (3 `RLS exposure guard` e 3 `CI`), todas paradas — a mais antiga das 14:19, sem avançar
+desde 15:58. Elas seguem tentando autenticar e ler produção em laço.
+
+Tentei cancelar essas 6 execuções para liberar as conexões (ação reversível: basta re-rodar, e
+elas iam falhar de todo jeito contra um banco que não responde). **A tentativa foi barrada pela
+camada de permissão desta sessão**, e não insisti. Então a ação continua com o dono, e é a
+primeira da lista acima.
+
+Fica registrado também o que **não** é possível fazer daqui, para ninguém repetir o diagnóstico:
+não há como abrir o painel do projeto (host do projeto inalcançável pela política de rede do
+contêiner) nem usar a Management API (token injetado inválido). Quem tem o painel do Supabase na
+mão consegue, em dois cliques, ver conexões ativas e reiniciar o projeto; eu não.
