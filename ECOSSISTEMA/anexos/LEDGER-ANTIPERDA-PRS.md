@@ -3294,3 +3294,170 @@ etapas, 17 origens de lead, 8 motivos de perda — e **nenhuma linha de código 
 Consequência, hoje, em produção: **negócio criado pela tela viva não ganha código, não gera
 histórico e não tem valor calculado.** Isso não é bug de view, é uma decisão de produto entre duas
 gerações do mesmo modelo, e está onde tem de estar: na mesa do dono, com a medição do lado.
+
+---
+
+## Singu_V2 — a CI derrubava o banco, e o conserto do outro agente prolongava o incidente
+
+Um capítulo anterior registrou "a CI satura o banco" por sintoma: consultas triviais
+estourando o timeout de 60 s, `PGRST002`, o MCP mudo. Era observação, não causa. Hoje a causa
+está medida de ponta a ponta, em **300 execuções cobrindo 12,7 h** de 09/12.
+
+### A cadeia, elo por elo
+
+**Elo 1 — o grupo de concorrência não agrupa o que importa.** O `ci.yml` tem:
+
+```yaml
+concurrency:
+  group: ci-${{ github.ref }}
+```
+
+O comentário acima dessa linha explicava, corretamente, que ela foi posta porque "o gate RLS e
+os testes E2E batem no MESMO banco de produção e no MESMO usuário E2E". Mas o grupo é **por
+`github.ref`**: ele impede uma PR de disputar **consigo mesma**. Com 45 refs de PR ativas são
+45 grupos — e **45 execuções simultâneas** autorizadas a bater no mesmo banco.
+
+**Elo 2 — cada execução abre 65 transações que esperam.** `tests/rls/run.sh` roda um arquivo por
+transação revertida, e são 65 arquivos. Dentro de cada transação:
+
+```sql
+SET LOCAL lock_timeout = '180s';
+SELECT pg_advisory_xact_lock(hashtext('singu-rls-gate'));
+```
+
+O advisory lock serializa **globalmente**. Então 64 de cada 65 transações de cada execução ficam
+**esperando até 180 segundos — cada uma segurando uma conexão do pooler.**
+
+**Elo 3 — o pool tem 60 conexões.** O número não foi suposto: estava escrito no comentário do
+wrapper que o outro agente acabara de criar (`max_connections=60`). 45 execuções × transações
+esperando contra 60 conexões não é um problema de margem, é aritmética.
+
+**Elo 4 — o pool esgota e o app cai com ele.**
+
+```
+psql: error: connection to server at "***" port 5432 failed:
+FATAL: (ECHECKOUTTIMEOUT) unable to check out connection from the pool after 15000ms
+```
+
+Sem conexão livre, o PostgREST devolve `PGRST002`. O app do usuário e o meu MCP caem juntos,
+pela mesma porta.
+
+**Elo 5 — o retry fecha o laço.** O retry do gate disparava justamente em
+`deadlock detected|lock timeout`, com espera **fixa de 5 s**. Ou seja: o mecanismo que existe
+para sobreviver à contenção **devolvia carga a um pool já esgotado**. O gate deixou de ser vítima
+e passou a ser causa.
+
+### O custo de uma rodada
+
+Cada arquivo de teste reaplica, antes do fixture, **todas as migrations ausentes do ledger
+remoto** — 41 na medição de 07/12. Logo:
+
+```
+65 arquivos x 41 migrations = 2.665 aplicacoes de DDL por execucao de CI
+61 execucoes em 12,7 h      = ~162.000 aplicacoes contra producao
+                            = ~3,5 por segundo, sustentados
+```
+
+DDL em transação toma lock forte. Três e meio por segundo, sem parar, sobre o banco que atende
+o usuário.
+
+### A prova ao vivo
+
+Às **19:13 UTC**, enquanto escrevia o conserto:
+
+| Execução | Estado | Há quanto tempo |
+|---|---|---|
+| CI na `main` | **na fila** | **86 min** |
+| CI em `claude/festive-cannon-m9mks7` | rodando | 42 min |
+| CI em `claude/infra-retry-guards-ci-261209-1517` | rodando | 44 min |
+
+Rodada verde do mesmo CI: mediana **28,7 min**, máxima **44,2 min**. As duas em voo já passavam
+da máxima verde — estavam grindando no banco morto. E a `main` **86 minutos na fila** significa
+uma coisa só: **nenhum deploy sai desde 17:47**.
+
+O detalhe que fecha o argumento: uma das duas rodadas presas era a da branch do **próprio
+conserto do outro agente**. O retry dele — 5 tentativas de 15 s por passo — estava
+**prolongando o incidente que tentava contornar**.
+
+### O trabalho do outro agente: mantido, não refeito
+
+A regra é dura e é a certa: havia PR aberta nos mesmos dois arquivos, então pare e olhe. A PR
+**#628** (`claude/infra-retry-guards-ci-261209-1517`), aberta às 18:24 de hoje, ataca este mesmo
+incidente com um wrapper `psql-com-retry.sh` que retenta **só** falha de infraestrutura
+(`ECHECKOUTTIMEOUT`, `PGRST002`, conexão fechada, SSL SYSCALL) e **nunca** mascara erro de SQL
+ou resultado de guarda — um teste com `psql` falso prova os quatro casos.
+
+Isso é trabalho bom e está **inteiro**. Minha branch sai do **HEAD dela**, não da `main`: o
+conserto da causa compõe com o conserto do sintoma em vez de competir com ele. Quem mergear uma
+leva a outra.
+
+Mas o #628 faz a CI **tolerar** a falha. Não toca em nenhum dos cinco elos. E havia um detalhe
+que só aparece olhando o repositório inteiro: o teste que ele escreveu,
+`scripts/migration/verify/psql-com-retry_test.sh`, **não estava ligado em workflow nenhum**.
+Existia e nunca rodava. Um teste que não roda não é uma garantia — é um arquivo.
+
+### O conserto
+
+Branch `claude/fix-ci-satura-pool-producao-261209-1910`, commits `ef3367eb` e `1caf0aad`:
+
+1. **Os três gates que consultam produção saem do caminho de PR** (`invalid-indexes`, matriz de
+   RLS, cobertura de RLS) e rodam em **todo push na `main`, antes do deploy**. A carga de
+   produção cai de **61 para 16** execuções no mesmo período — e essas 16 já são serializadas
+   pelo grupo da `main`. Nenhuma divergência chega a produção sem passar pelo gate; o que se
+   perde é a detecção **durante** a PR, e essa é a fase 2.
+2. **`timeout-minutes: 90` no `build-and-test`**, que herdava o limite de **6 h** do GitHub.
+   Dimensionado com as 56 execuções medidas, não por palpite: ~2× a verde mais lenta (44,2 min),
+   e ainda corta o job pendurado (as vermelhas chegavam a 71,5 min).
+3. **O teste do #628 passa a rodar**, junto com o novo, num passo que não precisa de banco.
+4. **No `run.sh`**: espera pelo advisory lock de 180 s → **30 s** (a disputa de 45 vias que
+   justificava os 180 s saiu na raiz, então o lock está livre de imediato); espera entre
+   tentativas **crescente** 5 s/15 s em vez de 5 s fixo; e **parada antecipada** quando o banco
+   está fora, em vez de gastar 3 tentativas em cada um dos 64 arquivos restantes.
+5. **`concurrency` + `timeout` nos 4 workflows que não tinham nenhum dos dois.** O pior era o
+   `rls-exposure-guard`: ele **faz login em produção** e varre as tabelas pelo PostgREST, com o
+   mesmo usuário de teste, **26 execuções em 12,7 h, sem grupo e sem limite de tempo**. Também
+   `monitoring-lint`, `restore-drill` (que roda `pg_dump` em produção — grupo único no
+   repositório inteiro, e nunca cancela no meio, porque dump interrompido deixa instância
+   efêmera para trás) e `fix-jwt-proxies-externas` (escreve na API de administração do projeto).
+
+### O teste que me pegou
+
+Escrevi `tests/rls/run-parada-antecipada_test.sh` com `psql`, `node` e `sleep` falsos no PATH,
+rodando o `run.sh` **de verdade** numa árvore temporária — 14 verificações em 3 cenários:
+
+- **banco fora** → para no primeiro arquivo: **3 execuções de psql, não 12**; sai 1; diz
+  `::error::Banco indisponivel` e quantos arquivos ficaram sem rodar; e **não** fala de falha de RLS.
+- **falha de RLS** → não retenta e não para antes: 4 execuções (uma por arquivo), **zero**
+  esperas, reporta as falhas, e **não** chama de indisponibilidade.
+- **infra que recupera** → 5 execuções, `Resumo: 4 OK`, sem parada antecipada.
+
+Na primeira rodada ele reprovou numa coisa que eu não tinha visto: as esperas saíram **5, 15 e
+25**. Havia um `sleep` depois da **última** tentativa — um sono que não precede nada. Estava
+assim no código original também (três esperas de 5 s para três tentativas), e lá custava 5 s;
+com a espera crescente custaria 25 s por arquivo, atrasando justamente o relato do erro.
+Corrigido. E uma segunda coisa, que eu mesmo tinha introduzido: contar os arquivos restantes com
+`ls | grep -c` sob `set -euo pipefail` mata o script quando não há acerto — exatamente no
+caminho de erro que ele tenta reportar. Trocado por glob.
+
+### O que eu não fiz, e por quê
+
+Os **E2E e o Lighthouse continuam batendo em produção nas PRs**. São carga real — o próprio
+comentário do `ci.yml` já apontava o "mesmo usuário E2E" —, mas de ordem de grandeza menor que
+2.665 aplicações de DDL, e tirar o E2E da PR é decisão de produto, não conserto de incidente.
+Fica registrado, não escondido.
+
+E o `actionlint` **não rodou neste ambiente**: o download do binário foi bloqueado, e eu não
+contornei. Validei com `yaml.safe_load` nos 14 workflows mais uma checagem das chaves de job e
+dos grupos de concorrência — o que não substitui o actionlint para expressões. Digo o que medi
+e o que não medi.
+
+### A fase 2, que é decisão do dono
+
+A PR perdeu o gate de RLS. O jeito certo de devolvê-lo não é voltar a apontar para produção: é
+dar ao gate um **banco efêmero próprio**. O repositório já tem a máquina —
+`scripts/migration/dr/replay-from-empty.sh`, que o `restore-drill` usa para aplicar a cadeia
+inteira num PostgreSQL vazio. O que falta é cachear a base construída pelo hash de
+`supabase/migrations/`, para não replayar 1.262 migrations em cada PR. Aí a PR volta a ser
+barrada por regressão de RLS, em paralelo, sem uma única conexão de produção — e o gate contra
+produção fica onde pertence: no push da `main` e no agendado, medindo divergência entre o que o
+repositório constrói e o que a produção é.
