@@ -2034,3 +2034,162 @@ só tem registros pendentes.
 (`total_interactions` x `interactions_count`, `new_contacts`, `follow_ups_*`), então os dois
 cartões dizem na tela qual janela cada um usa. Dois números para janelas diferentes não são
 contradição — mas só se estiver escrito qual é qual.
+
+## Singu_V2 — a tabela de auditoria duplicada: as duas funções liam a vazia, ao lado da viva
+
+Esta é a segunda fatia das órfãs do Singu, na branch
+`claude/feat-orfas-fatia2-261209-1600`. Ela cobre seis objetos que existiam no banco sem uma
+linha de código: `user_disc_profile`, `rapport_score_history`, `user_contacts_link`,
+`notification_settings`, `trigger_templates` e `custom_reports`, mais as funções
+`get_entity_history` e `compare_entity_versions`. O achado que dá nome ao capítulo é o último.
+
+### O achado: `entity_change_logs` é cópia vazia de `audit_log`
+
+`get_entity_history(text, uuid, integer)` e `compare_entity_versions(text, uuid, uuid, uuid)`
+têm `EXECUTE` para `authenticated` desde sempre e nenhum chamador em todo o repositório
+(`grep -rn "get_entity_history" src` = 0 fora dos tipos gerados). A leitura óbvia seria
+"funções planejadas e nunca ligadas". Medindo, é pior e mais interessante: elas funcionam, e
+leem a tabela errada.
+
+| | `entity_change_logs` | `audit_log` |
+|---|---|---|
+| Linhas | 0 | linhas de hoje, 09/12 13:34 |
+| Colunas | id, entity_type, entity_id, action, old_data, new_data, changed_fields, user_id, created_at | **as mesmas nove**, mais table_name, record_id, ip_address, user_agent |
+| `GRANT` a `authenticated` | só `SELECT` | `SELECT`, `INSERT` |
+| Quem lê | `entity_change_logs_select`: admin | dono (`user_id = auth.uid()`) **ou** admin |
+| Quem escreve | ninguém (ver abaixo) | gatilhos do sistema e `service_role` |
+| Quem usa | nada | a tela `/admin/audit-trail` |
+
+"Ninguém escreve" não é suposição. A única função que insere em `entity_change_logs` é
+`log_entity_change`, que é `SECURITY INVOKER`; a tabela não tem `GRANT` de `INSERT` para
+`authenticated`; logo toda chamada do cliente morre em 42501. E `entity_type`/`entity_id` em
+`audit_log` **estão preenchidos** — conferido em cinco linhas recentes, com
+`entity_type = 'contacts'` e `entity_id = record_id` —, que é exatamente o par pelo qual as
+duas funções filtram.
+
+Então a correção não é criar um segundo escritor: isso partiria o histórico de auditoria em
+duas tabelas. É apontar as funções para o log que já existe. Está em
+`supabase/migrations/20261209180000_historico_de_entidade_le_o_log_vivo.sql`, **não aplicada**:
+assinatura, tipo de retorno, `STABLE`, `search_path` e `SECURITY INVOKER` ficam byte a byte
+como `pg_get_functiondef` devolve hoje, e nenhum `GRANT` novo é concedido — quem usa continua
+vendo só o que a RLS de `audit_log` permite (o vendedor, o que ele mesmo mudou; o admin,
+tudo).
+
+A mesma migration termina o que `compare_entity_versions` tinha pela metade: a função se
+chama "compare" e devolvia os dois lados sem comparação nenhuma — `v_diff` era declarada e
+nunca usada. Agora devolve `differences`, só as chaves cujo valor mudou, cada uma com de/para,
+pela **união** das chaves dos dois lados (uma chave presente em um só lado também é
+diferença). A expressão foi validada em produção, read-only, antes de entrar no arquivo: entre
+duas versões reais de um contato ela apontou 11 campos diferentes, entre eles `phone`,
+`full_name` e `extra_data`.
+
+Para a tela não nascer morta enquanto a migration espera decisão, `useHistoricoDaEntidade`
+chama a função primeiro e, se ela voltar vazia, lê `audit_log` direto com o mesmo mapeamento
+de colunas — e o cartão **diz na tela** que foi por aí. A RLS é a mesma nos dois caminhos
+(as funções são `SECURITY INVOKER`), então o desvio não mostra nada que a função esconderia.
+São ~15 linhas, marcadas para sair em um commit quando a migration for aplicada.
+
+`entity_change_logs` fica onde está: apagar tabela é decisão do dono. Depois de
+20261209180000 ela não tem nenhuma linha, nenhum escritor possível e nenhum leitor.
+
+### O defeito vivo que apareceu no caminho: notificação de evento social que nunca gravou
+
+Medindo `notifications` para desenhar as chaves de `notification_settings`, apareceu isto em
+`supabase/functions/social-events-detector/index.ts`:
+
+```ts
+allNotifications.push({ ..., type: 'social_event', metadata: { event_type, contact_id, platform } });
+// ...
+await Promise.all([ ..., supabaseAdmin.from('notifications').insert(allNotifications) ]);
+```
+
+Duas coisas, as duas comprovadas no schema: `notifications` tem 11 colunas e **não tem
+`metadata`**; e `notifications_type_check` aceita apenas
+`info|warning|success|error|action_required` — `'social_event'` não está na lista. Como o
+insert ia dentro de um `Promise.all` que nunca olha o `error` do postgrest-js (que não rejeita
+a promessa), a função devolvia sucesso e **nenhuma notificação de evento social jamais foi
+gravada**. O conserto é mínimo: `type: 'info'`, o contato em `entity_type`/`entity_id` (que é
+onde o schema guarda isso), sem `metadata`, e o erro do insert passa a aparecer no log. A
+publicação da edge segue na lista do dono.
+
+### `notification_settings`: 29 colunas que não repetem o que já existia
+
+A tabela tem 0 linhas e **nenhuma função do banco a menciona**
+(`pg_proc.prosrc ILIKE '%notification_settings%'` = 0). A tentação era tratá-la como cópia de
+`notification_preferences`, que é viva e decide o que o sino do app mostra. Não é: o que ela
+acrescenta não existe em lugar nenhum do sistema.
+
+- **10 chaves por tipo de evento** (`notify_*`). O filtro vivo é por *urgência*, e
+  `notifications.type` é severidade, não evento (o CHECK acima prova). A taxonomia de evento
+  existe em `alerts_type_check`, com 33 valores — outra tabela.
+- **Resumo diário e semanal com hora e dia da semana.**
+- **Dias úteis, fuso e silêncio com minuto**; a tela viva usa hora cheia.
+
+Então as duas convivem com papéis escritos na tela: `notification_preferences` governa o sino
+dentro do app, `notification_settings` governa o aviso do navegador e os resumos. Nenhum
+controle aparece duas vezes.
+
+E as chaves passaram a valer de verdade: `useNotifications` roda três verificações de hora em
+hora quando a página de notificações está aberta — follow-up do dia, aniversário e alerta de
+stakeholder. As três agora consultam a chave do evento, o canal push e a janela. Das 10
+chaves, **3 têm produtor hoje e 7 não**; a tela marca cada uma dessas sete com "sem produtor
+ainda" em vez de oferecer dez interruptores idênticos. Pelo mesmo critério, WhatsApp é o único
+dos cinco canais sem remetente de saída no sistema (`whatsapp-import` é entrada), e isso
+também está escrito no cartão.
+
+Duas regras do código que o banco não garante:
+
+1. **Não existe UNIQUE em `user_id`** (as constraints são a PK em `id` e a FK para
+   `profiles`). `upsert({ onConflict: 'user_id' })` seria insert cego: uma linha nova a cada
+   salvamento. O hook lê, e então insere ou atualiza pelo `id`.
+2. `work_days` tem default `ARRAY[1,2,3,4,5]`, que dá segunda a sexta tanto em DOW quanto em
+   ISODOW — o default não desempata, e como nenhuma função do banco lê a coluna, é o
+   repositório que fixa: ISODOW, 1 = segunda … 7 = domingo. E **lista vazia significa nenhum
+   dia**, não "sem restrição"; a tela deixa desmarcar todos e avisa que assim não sai aviso.
+   Tratar vazio como "sempre" seria desmentir a própria tela.
+
+### `trigger_templates`: o laço que estava pela metade
+
+`suggest_triggers_for_contact`, consertada em 20261209160000, devolve em
+`suggested_template_id` o modelo **ativo de maior `success_rate`** do gatilho sugerido
+(linhas 156-160 daquele arquivo). Com a tabela vazia, essa coluna vinha sempre nula: a
+sugestão apontava o gatilho e não tinha texto para oferecer. Agora há CRUD, e o cartão da
+sugestão mostra o modelo escolhido.
+
+A RLS medida define o desenho, não a preferência: `SELECT` é `USING true` (catálogo
+compartilhado), `INSERT` exige `created_by = auth.uid()` — por isso o insert manda `created_by`
+explicitamente, sem o que seria 42501 — e `UPDATE`/`DELETE` são do autor ou de admin. Ou seja:
+cada vendedor cria os seus e todos aproveitam.
+
+`success_rate` e `usage_count` são preenchidos à mão, e o formulário diz por quê:
+`trigger_usage_log` tem 15 colunas e **nenhuma aponta para um modelo**, então nenhum uso
+registrado pode ser atribuído a um modelo. Mostrar ali um número que parecesse calculado seria
+inventar medição.
+
+### `custom_reports`: a execução é de service_role por desenho, não por esquecimento
+
+`get_available_reports` e `save_custom_report` têm `EXECUTE` para `authenticated` e são
+`SECURITY INVOKER` — funcionam hoje, e são a porta que a tela usa. `run_custom_report` **não
+tem grant** e começa com `IF auth.uid() IS NOT NULL THEN RAISE insufficient_privilege`. Por
+isso o cartão **não tem botão de executar**: ele define, lista e mostra `run_count` e
+`last_run_at`, e diz que a rodada é do processo de serviço. Um botão ali daria erro sempre.
+
+O formulário oferece exatamente dois filtros porque o corpo da função lê exatamente duas
+chaves de `query_config`: `status` e `segment` (esta por `ILIKE` em
+`companies.ramo_atividade`). Chave ausente significa "sem filtro" — o corpo testa
+`v_config->>'status' IS NULL` —, então gravar `{"status": ""}` filtraria por status vazio e
+devolveria zero; `montarQueryConfig` omite o que está em branco, e há teste para isso. O
+`status` vem do enum real de `companies` (ativo: 57.248; inativo: 377; suspenso: 0).
+
+### O que ficou medido e não feito
+
+- **20261209170000** (compartilhamento de contato) e **20261209180000** (histórico lê o log
+  vivo) aguardam decisão do dono: as duas mexem em produção.
+- `audit_log` tem `INSERT` para `authenticated` com `WITH CHECK auth.uid() = user_id`. O
+  cliente não pode se passar por outro, mas pode inserir uma linha de auditoria com o próprio
+  id. Não mexi: quem pode escrever auditoria é decisão de segurança.
+- `log_entity_change` continua sem porta: é `SECURITY INVOKER` sobre uma tabela sem `GRANT` de
+  `INSERT`. Dar `INSERT` ao cliente deixaria qualquer um forjar auditoria; torná-la
+  `SECURITY DEFINER` é a alternativa, e as duas são decisão do dono.
+- `_stg_pac_nums` (id uuid, numero text; 0 linhas; RLS ligada sem policy e sem grant) é
+  andaime de importação. Não recebe UI: a proposta é um DROP, para o dono.
