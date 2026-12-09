@@ -1,6 +1,6 @@
 # ANEXO — ANDAMENTO DA EXECUÇÃO DO PLANO (06–09/12/2026)
 
-> Versão 1.5 do manual. Retrato conferido com `gh pr view` em **07/12/2026, 05:15 UTC**; as linhas EX-27 a EX-32 e a revisão da EX-24 são de **09/12/2026, 01:40 UTC**; as linhas EX-33 a EX-39 são de **09/12/2026, 03:10 UTC** as linhas EX-40 a EX-42 de **09/12/2026, 04:20 UTC** as linhas EX-43 a EX-65 de **09/12/2026, 04:35, 05:10, 05:25 e 05:50 UTC** as linhas EX-66 a EX-70 de **09/12/2026, 06:30 UTC** as linhas EX-71 a EX-74 de **09/12/2026, 07:00 UTC** a linha EX-75 de **09/12/2026, 07:10 UTC** e as linhas EX-76 a EX-80 de **09/12/2026, 07:40 UTC**. Estado de PR muda rápido: antes de agir, confira de novo. as linhas EX-81 a EX-86 de **09/12/2026, 08:00 a 09:50 UTC**; as linhas EX-87 a EX-91 de **09/12/2026, 09:50 a 10:35 UTC**; as linhas EX-92 a EX-95 de **09/12/2026, 10:35 a 12:00 UTC**; a linha EX-96 e a correção da EX-95 de **09/12/2026, 15:30 UTC**; as linhas EX-97 e EX-98 de **09/12/2026, 16:00 UTC**; as linhas EX-99 e EX-100 de **09/12/2026, 16:30 UTC**
+> Versão 1.5 do manual. Retrato conferido com `gh pr view` em **07/12/2026, 05:15 UTC**; as linhas EX-27 a EX-32 e a revisão da EX-24 são de **09/12/2026, 01:40 UTC**; as linhas EX-33 a EX-39 são de **09/12/2026, 03:10 UTC** as linhas EX-40 a EX-42 de **09/12/2026, 04:20 UTC** as linhas EX-43 a EX-65 de **09/12/2026, 04:35, 05:10, 05:25 e 05:50 UTC** as linhas EX-66 a EX-70 de **09/12/2026, 06:30 UTC** as linhas EX-71 a EX-74 de **09/12/2026, 07:00 UTC** a linha EX-75 de **09/12/2026, 07:10 UTC** e as linhas EX-76 a EX-80 de **09/12/2026, 07:40 UTC**. Estado de PR muda rápido: antes de agir, confira de novo. as linhas EX-81 a EX-86 de **09/12/2026, 08:00 a 09:50 UTC**; as linhas EX-87 a EX-91 de **09/12/2026, 09:50 a 10:35 UTC**; as linhas EX-92 a EX-95 de **09/12/2026, 10:35 a 12:00 UTC**; a linha EX-96 e a correção da EX-95 de **09/12/2026, 15:30 UTC**; as linhas EX-97 e EX-98 de **09/12/2026, 16:00 UTC**; as linhas EX-99 e EX-100 de **09/12/2026, 16:30 UTC**; as linhas EX-101 e EX-102 de **09/12/2026, 17:30 UTC**; as linhas EX-103 a EX-105 de **09/12/2026, 18:10 UTC**; as linhas EX-104a, EX-106 e EX-107 de **09/12/2026, 19:00 UTC**; a linha EX-108 e a **§2.1** de **09/12/2026, 19:20 UTC**
 > Regra de leitura: "mesclada" não prova que a migration foi aplicada em produção; só onde está escrito "aplicada" há prova lida no banco.
 > Tabela por cartão: [anexos/PLANO-REPLICACAO-BITRIX.md §0.1](PLANO-REPLICACAO-BITRIX.md). Regras de execução: `fontes/BRIEF-EXECUCAO.md`.
 
@@ -25,6 +25,84 @@
 | 6 | Fast #578 → Design #261 | Se a #261 entrar antes, O.S. com técnica nova dá erro no Fast |
 | 7 | Fast #577 | Ficha técnica estruturada ligada à O.S. |
 | 8 | Champions #1083, Estoki #703, Loggi #708 (aplicar a migration) | Independentes entre si |
+
+## 2.1. Roteiro do que só o dono pode fazer, em ordem (retrato de 09/12, 19:20 UTC)
+
+A §2 acima é o lote de 07/12 e continua válida. Esta seção é o que **se acumulou em 09/12** nas
+linhas EX-96 a EX-108. A ordem não é preferência: cada passo depende do anterior.
+
+> **Regra que vale para tudo abaixo:** eu não mesclo PR nem aplico DDL em produção — AGENTS.md §8
+> reserva isso ao dono. Todo o código está escrito, testado e publicado em branch; o que falta é
+> apertar o botão. Estado de PR muda rápido: confira antes de agir.
+
+### Passo 0 — URGENTE: destravar o banco do Singu (sem isto, nada do resto funciona)
+
+Enquanto a CI do Singu continuar como está, cada push de PR volta a esgotar o pool de 60 conexões
+e nenhuma migration consegue ser aplicada (EX-108, com a cadeia causal medida).
+
+| # | Ação | Onde |
+|---|---|---|
+| 0.1 | **Cancelar as execuções de CI em voo** do Singu, para o pool drenar agora | Actions do `Singu_V2` |
+| 0.2 | **Mesclar `claude/fix-ci-satura-pool-producao-261209-1910`** — ela já contém a PR #628 do outro agente, então uma mesclagem leva as duas | `Singu_V2` |
+| 0.3 | Conferir por que a execução de CI da `main` ficou **86 min na fila**. Se for capacidade de runner, nenhum deploy sai, e isso é independente do banco | Actions / faturamento |
+| 0.4 | Só depois disto, confirmar que o banco responde (`select now()`) antes de seguir | MCP / SQL editor |
+
+### Passo 1 — Singu: as correções que não dependem de DDL
+
+| # | Ação | Observação |
+|---|---|---|
+| 1.1 | Mesclar `claude/fix-painel-time-deals-261209-1810` (commit `ec5e68a6`) | Painel do time mostrava 0 negócio e R$ 0 de pipeline para todo vendedor. Sem migration. EX-104 e EX-104a |
+
+### Passo 2 — Singu: DDL em produção, nesta ordem
+
+| # | Ação | Depois dela, obrigatoriamente |
+|---|---|---|
+| 2.1 | Mesclar `claude/fix-views-negocio-dormente-261209-1831` (`f22ee5a9`) e **aplicar a `20261209183100`** | **Regerar `src/integrations/supabase/types.ts`**: o tipo de coluna das três views muda, e `vw_deals_full.status` sai de enum para `text`. EX-106 |
+| 2.2 | Mesclar `claude/feat-desempenho-vendedor-261209-1746` e **aplicar a `20261209174600`** | `node scripts/rls-matrix/check-rls-baseline.mjs --update` **e** regerar o `types.ts` |
+| 2.3 | Barramento do Singu: aplicar `20261209120000`, `20261209160000`, `20261209170000`, `20261209180000` e `20261209190000` | Publicar as edges `eventos-despachante`, `eventos-inbox` e `relatorios-agendados`; cadastrar `PROMO_EVENTOS_CRON_SECRET` e `PROMO_EVENTOS_WEBHOOK_SECRETS`; agendar os crons. EX-96 |
+| 2.4 | **Atenção antes de mesclar** a branch `claude/feat-produtor-cadastro-261209-1900`: o nome do arquivo de migration é **datado no futuro** (`20261209190000` às 19:00 de hoje). Confira se é o que se quer antes de aplicar | Minha branch, apontado por mim |
+
+### Passo 3 — Supply → Finance: a primeira rota do barramento
+
+| # | Ação |
+|---|---|
+| 3.1 | No **Supply**: cadastrar `FINANCE_INBOX_URL` e `PROMO_EVENTOS_WEBHOOK_SECRET_FINANCE` |
+| 3.2 | No **Finance**: cadastrar `PROMO_EVENTOS_WEBHOOK_SECRETS` com o mesmo valor |
+| 3.3 | Cadastrar a rota `pagamento.solicitado` Supply→Finance (FI-10). Até existir rota, as duas filas guardam e não entregam |
+| 3.4 | Corrigir os **dois defeitos das guardas do Supply** apontados na execução |
+
+### Passo 4 — Gifts
+
+| # | Ação | Observação |
+|---|---|---|
+| 4.1 | Mesclar `claude/fix-recibo-duplicado-e75-261209-1745` | Destrava o bloqueio que a `20261205140000` tinha trocado por outro. EX-102 |
+| 4.2 | Depois dela: aplicar a `20261209171000` — **mesclar → `db-apply-migration.yml` com `version=20261209171000` → `schema-snapshot-export.yml` com `force_rotate: true`** | A ordem dos três é obrigatória |
+| 4.3 | Resolver o conflito de união em **2 arquivos** da PR #4700 | |
+| 4.4 | Decidir o que fazer com os **66 workflows desligados à mão** (de 114) | EX-102 |
+
+### Passo 5 — Fast
+
+| # | Ação | Observação |
+|---|---|---|
+| 5.1 | Investigar o **pooler do Fast** (`EAUTHQUERY`): o Deploy não deploya desde **10:33 UTC** | EX-100 |
+| 5.2 | Atualizar a branch das **46 PRs vermelhas** por `deno.lock` velho — ou mesclar a #608 e a #629, que já consertam a origem | Não é minha: atualizar a branch de PR de outro é push na branch dele. EX-100 |
+
+### Passo 6 — Limpeza das PRs, com prova já feita
+
+| # | Ação | Observação |
+|---|---|---|
+| 6.1 | **Fechar as 21 PRs provadas** incorporadas ou obsoletas | O censo byte a byte está na EX-99 e no ledger; nada se perde |
+| 6.2 | **Mesclar as 161 PRs verdes** | EX-99 |
+| 6.3 | Atualizar a branch de Fast #608, Fast #629 e DP #1232 | |
+
+### Passo 7 — Decisões de produto que ficaram na mesa
+
+| # | Decisão | Minha recomendação |
+|---|---|---|
+| 7.1 | **As duas gerações do modelo de negócio do Singu.** Hoje `tr_deal_codigo`, `tr_deal_history` e `tr_deal_valor` estão na cópia arquivada e vazia: negócio criado pela tela viva **não ganha código, não gera histórico e não tem valor calculado**. Os dados de referência da geração rica estão vivos e populados (1 pipeline, 8 etapas, 17 origens, 8 motivos de perda) e nenhuma linha de código os lê | Decidir por uma das duas e migrar os gatilhos para a tabela escolhida. EX-106 |
+| 7.2 | **O sentido da divergência das 195 tabelas em `_dormant`** | Reescrever a `20260407000000` para refletir a produção, e resgatar tabela por tabela com medição. 193 das 195 nunca tiveram uma linha; só `alertas_inativacao` e `disc_compatibility` já tiveram dado. EX-105 e EX-107 |
+| 7.3 | **Fase 2 do gate de RLS do Singu**: dar a ele um banco efêmero próprio, para a PR voltar a ser barrada por regressão sem tocar em produção | O repositório já tem a máquina (`scripts/migration/dr/replay-from-empty.sh`); falta cachear a base pelo hash de `supabase/migrations/` para não replayar 1.262 migrations por PR. EX-108 |
+| 7.4 | Liberar o **push do Supply** (commit `51474787` preso no disco pelo hook `pre-push`) | Registrar `scripts/check-promo-tarefas.mjs` no perfil da máquina (DX-04) |
 
 ## 3. Segredos novos (só os nomes; o valor é do dono)
 
