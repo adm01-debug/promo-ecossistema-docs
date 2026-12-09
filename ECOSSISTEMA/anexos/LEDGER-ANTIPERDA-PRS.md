@@ -918,3 +918,745 @@ As duas aplicam DDL em produção, então as duas ficam **abertas aguardando o d
 pela regra 7.8 — e o `apply` do lote é de uma vez só (`validate` → `apply` →
 `verify`), porque a `20261129140000` não é idempotente de propósito.
 
+
+## Varredura byte a byte de TODA branch remota — 1430 refs, 14 repositórios
+
+> Gerada em 2026-12-09 por medição, não por leitura de título. Cobre as **1430 branches**
+> remotas dos 14 repositórios; as 431 PRs abertas estão nos capítulos por sistema acima.
+> Nenhuma branch pode ser apagada sem aparecer na seção 2 deste capítulo.
+
+### Método — hierarquia de provas
+
+Para cada branch, com `M` = merge-base, `B` = `origin/main`, `R` = a branch:
+
+| Prova | Como é obtida | O que garante |
+| --- | --- | --- |
+| `arvore-identica` | sha de árvore de `R` igual ao de `B` | byte a byte igual à main |
+| `ancestral` | `git merge-base --is-ancestor R B` | todo commit já está na main |
+| `diff-vazio` | `git diff B...R` sem arquivo | commits fora da main, conteúdo igual |
+| `contido-na-main` | todo arquivo de `M..R` já é idêntico em `B` | squash-merge: o conteúdo entrou |
+| `trabalho-exclusivo` | arquivo que `R` mudou, `B` nunca tocou, e ainda difere | **trabalho vivo e único** |
+| `ambiguo-revisar` | `R` e `B` mudaram o mesmo arquivo | precisa leitura; não dá para concluir |
+
+O destino (`mergeada` / `aberta` / `fechada sem merge` / `nunca teve PR`) vem do mapa
+autoritativo de **16 088 PRs** lido da API do GitHub, página por página — não do nome da branch.
+
+### Resumo por repositório
+
+| Repositório | branches | mergeada | aberta | fechada s/ merge | nunca teve PR |
+| --- | --- | --- | --- | --- | --- |
+| departamento_pessoal_v3 | 118 | 1 | 58 | 52 | 7 |
+| estoki_v2 | 14 | 7 | 1 | 4 | 2 |
+| fast_gravacoes_v2 | 154 | 2 | 67 | 29 | 56 |
+| lalamove_v2 | 360 | 3 | 4 | 2 | 351 |
+| loggi_flow_v2 | 162 | 134 | 0 | 17 | 11 |
+| promo-ecossistema-docs | 3 | 2 | 1 | 0 | 0 |
+| promo-tarefas | 2 | 1 | 0 | 0 | 1 |
+| promo_champions_v2.1 | 180 | 63 | 38 | 50 | 29 |
+| promo_design_v2 | 2 | 1 | 0 | 0 | 1 |
+| promo_finance_v2 | 7 | 0 | 0 | 0 | 7 |
+| promo_gifts_v4 | 264 | 6 | 212 | 41 | 5 |
+| promo_supply_v2 | 30 | 14 | 11 | 2 | 3 |
+| singu_v2 | 57 | 16 | 10 | 25 | 6 |
+| zapp_web_v2 | 77 | 2 | 8 | 63 | 4 |
+| **total** | **1430** | **252** | **410** | **285** | **483** |
+
+### 1. Perda parcial silenciosa — PR mergeada, branch ainda com arquivo exclusivo
+
+O merge da PR não levou tudo: a branch recebeu commit depois do merge, ou o squash pegou só
+parte. **Apagar qualquer uma destas perde código que nunca chegou à main.**
+
+| Repositório | branch | PR | arq. exclusivos | primeiros arquivos |
+| --- | --- | --- | --- | --- |
+| departamento_pessoal_v3 | `chore/workflows-report` | #1259,#951,#874 | 1 | `docs/auditoria/estado/WORKFLOWS_STATUS.md` |
+| fast_gravacoes_v2 | `claude/feat-orfaos-tpm-executions-congela-aprovacao-261209-0420` | #619 | 5 | `src/features/maintenance/components/ExecutionDetailsModal.tsx,src/features/maintenance/components/TPMFrozenExe` |
+| fast_gravacoes_v2 | `copilot/chore-bumps-minor-261205-0100` | #494 | 3 | `src/components/technical-assistant/TechnicalArtifacts.tsx,src/features/analytics/components/oee/HyperInsights.` |
+| loggi_flow_v2 | `automation/types-sync` | #890,#887,#728 | 2 | `supabase/schema-catalog.json,supabase/schema-manifest.json` |
+| promo_champions_v2.1 | `copilot/feat-conquista-territorio-261208-1430` | #962 | 1 | `supabase/migrations/20261208540000_conquista_e_conversao_usam_deal_status.sql` |
+| promo_champions_v2.1 | `release-please--branches--main--components--promo-champions-v2` | #1077,#985,#793 | 4 | `.release-please-manifest.json,CHANGELOG.md,package-lock.json,package.json` |
+| promo_gifts_v4 | `bot/schema-snapshot` | #4748,#4654,#4648 | 9 | `docs/db/BACKUP_CHECKSUMS_2026-12-08.txt,docs/db/BACKUP_CHECKSUMS_2026-12-09.txt,docs/db/BACKUP_SCHEMA_ONLY_202` |
+| promo_gifts_v4 | `claude/feat-dicionario-material-kit-261205-1023` | #4462 | 6 | `.security/rls-no-policy-allowlist.json,supabase/MIGRATIONS_SYNC_LOG.md,supabase/migrations/20261205140000_dici` |
+| promo_gifts_v4 | `release-please--branches--main--components--gifts-store` | #4424,#4241,#4187 | 4 | `.release-please-manifest.json,CHANGELOG.md,package-lock.json,package.json` |
+| promo_supply_v2 | `automation/types-sync` | #986,#964,#860 | 1 | `src/integrations/supabase/types.ts` |
+| singu_v2 | `chore/absorve-pendencias-588` | #591 | 13 | `src/hooks/useInboundActivityHeatmap.ts,src/lib/reports/reportEngine.ts,supabase/migrations/20261207240000_recu` |
+| singu_v2 | `claude/festive-cannon-m9mks7` | #620,#618 | 4 | `src/hooks/useInboundActivityHeatmap.ts,src/lib/reports/reportEngine.ts,supabase/functions/ai-assistant/index.t` |
+
+Total: **12 branches**.
+
+### 2. Seguras para apagar — prova dupla
+
+PR mergeada **e** prova de árvore, ancestralidade ou diff vazio. Só estas.
+
+| Repositório | branch | PR | prova |
+| --- | --- | --- | --- |
+| lalamove_v2 | `claude/integra-resgate-lalamove-261209-0210` | #882 | ja-na-main (arvore_identica) |
+| loggi_flow_v2 | `claude/feat-modal-celular-261207-1400` | #718 | ja-na-main (diff_vazio) |
+| loggi_flow_v2 | `claude/integra-resgate-loggi-261209-0230` | #889 | ja-na-main (arvore_identica) |
+| promo-ecossistema-docs | `claude/docs-manual-finance-aplicado-261208-1904` | #13 | ja-na-main (arvore_identica) |
+| promo-tarefas | `claude/feat-validacao-zod-eventos-261209` | #5 | ja-na-main (arvore_identica) |
+| promo_champions_v2.1 | `copilot/chore-snapshot-pos-deploy-261205-1050` | #982 | ja-na-main (ancestral) |
+| promo_design_v2 | `copilot/feat-tecnicas-catalogo-vision360-261208-1922` | #269 | ja-na-main (arvore_identica) |
+| promo_gifts_v4 | `e15-receipt-20261201105600-46644399973` | #4380 | ja-na-main (diff_vazio) |
+| promo_supply_v2 | `claude/integra-resgate-supply-261209-0120` | #987 | ja-na-main (arvore_identica) |
+| zapp_web_v2 | `automation/types-sync` | #3769,#3729,#3626 | ja-na-main (arvore_identica) |
+
+Total: **10 de 1430 branches**. Todas as outras exigem leitura antes de qualquer exclusão.
+
+### 3. Risco — nunca entraram na main e ainda diferem
+
+| Repositório | trabalho exclusivo | ambíguo (revisar) |
+| --- | --- | --- |
+| departamento_pessoal_v3 | 38 | 17 |
+| estoki_v2 | 1 | 4 |
+| fast_gravacoes_v2 | 21 | 10 |
+| lalamove_v2 | 11 | 318 |
+| loggi_flow_v2 | 0 | 22 |
+| promo_champions_v2.1 | 30 | 29 |
+| promo_finance_v2 | 4 | 1 |
+| promo_gifts_v4 | 4 | 29 |
+| promo_supply_v2 | 2 | 1 |
+| singu_v2 | 4 | 18 |
+| zapp_web_v2 | 16 | 48 |
+| **total** | **131** | **497** |
+
+#### 3.1 Trabalho exclusivo — lista completa
+
+| Repositório | branch | destino | PR | arq. | primeiros arquivos |
+| --- | --- | --- | --- | --- | --- |
+| departamento_pessoal_v3 | `agente/chore-deps-actions-rebase-261205-2030` | fechada sem merge | #989 | 4 | `.github/workflows/ossf-scorecard.yml,.github/workflows/security.yml,.github/workflows/workflow-lint.` |
+| departamento_pessoal_v3 | `agente/fix-lote-42-migrations-261206-0100` | fechada sem merge | #1006 | 20 | `.github/workflows/canonical-migrations.yml,supabase/migrations/20261203160000_admissao_documento_pat` |
+| departamento_pessoal_v3 | `agente/fix-migration-list-fantasma-261205-2225` | fechada sem merge | #1003 | 1 | `.github/workflows/canonical-migrations.yml` |
+| departamento_pessoal_v3 | `claude/chore-onda6-232-261207` | fechada sem merge | #1084 | 2 | `supabase/migrations/20261207100000_indices_fks_sem_indice.sql,supabase/migrations/20261207100000_ind` |
+| departamento_pessoal_v3 | `claude/chore-onda6-233-261207` | fechada sem merge | #1085 | 6 | `supabase/migrations/20261207101000_drop_indices_duplicados_ponto_folha.sql,supabase/migrations/20261` |
+| departamento_pessoal_v3 | `claude/chore-onda6-234-261207` | fechada sem merge | #1086 | 4 | `supabase/migrations/20261207104000_fix_purge_old_records_row_count.sql,supabase/migrations/202612071` |
+| departamento_pessoal_v3 | `claude/chore-qa-292-codeowners-261207` | fechada sem merge | #1153 | 1 | `.github/CODEOWNERS` |
+| departamento_pessoal_v3 | `claude/chore-qa-292-codeowners-gitleaks-261207` | fechada sem merge | #1162 | 1 | `.github/CODEOWNERS` |
+| departamento_pessoal_v3 | `claude/feat-banco-horas-adicional-261209` | fechada sem merge | #1210 | 8 | `src/integrations/supabase/types.ts,src/services/__tests__/bancoHorasService.test.ts,src/services/ban` |
+| departamento_pessoal_v3 | `claude/feat-colaborador-eventos-261206-2008` | fechada sem merge | #1051 | 25 | `.promo-tarefas.lock,scripts/.types-drift-baseline.json,scripts/audit-security-config.mjs,scripts/che` |
+| departamento_pessoal_v3 | `claude/feat-db-lote42-rebase-261208` | fechada sem merge | #1193 | 21 | `.github/workflows/canonical-migrations.yml,scripts/audit-edge-audit-log-contract.mjs,supabase/migrat` |
+| departamento_pessoal_v3 | `claude/feat-espelhos-assinados-261206-0430` | fechada sem merge | #1011 | 6 | `src/components/ponto/EspelhosAssinadosPanel.tsx,src/components/ponto/__tests__/EspelhosAssinadosPane` |
+| departamento_pessoal_v3 | `claude/feat-etapa125-teto-banco-horas-261210-0010` | fechada sem merge | #1225 | 3 | `supabase/functions/processar-ponto/index.ts,supabase/functions/processar-ponto/quotaBanco.test.ts,su` |
+| departamento_pessoal_v3 | `claude/feat-integracao-trabalho-muri-261124-1501` | nunca teve PR | — | 16 | `src/assets/banks/001.png,src/assets/banks/033.png,src/assets/banks/041.png,src/assets/banks/077.svg` |
+| departamento_pessoal_v3 | `claude/feat-push-vapid-key-261208` | fechada sem merge | #1203 | 5 | `docs/ANALISE_FUNCIONALIDADES_PENDENTES.md,src/services/__tests__/pushNotificationService.test.ts,src` |
+| departamento_pessoal_v3 | `claude/feat-qa-056-058-pii-servidor-261207` | fechada sem merge | #1172 | 18 | `.github/CODEOWNERS,.github/workflows/canonical-migrations.yml,.github/workflows/canonical-probes.yml` |
+| departamento_pessoal_v3 | `claude/feat-resgata-ui-muri-261124-1246` | nunca teve PR | — | 18 | `src/assets/banks/001.png,src/assets/banks/033.png,src/assets/banks/041.png,src/assets/banks/077.svg` |
+| departamento_pessoal_v3 | `claude/feat-trilha-acesso-pii-261206-0420` | fechada sem merge | #1010 | 6 | `src/components/lgpd/TrilhaAcessoPiiTab.tsx,src/components/lgpd/__tests__/TrilhaAcessoPiiTab.test.tsx` |
+| departamento_pessoal_v3 | `claude/feat-trilha-pii-main-ligada-261208` | fechada sem merge | #1188 | 19 | `.github/workflows/canonical-migrations.yml,scripts/.types-drift-baseline.json,scripts/training-image` |
+| departamento_pessoal_v3 | `claude/fix-ci-main-261208-2114` | fechada sem merge | #1219 | 1 | `src/pages/__tests__/BeneficiosPage.test.tsx` |
+| departamento_pessoal_v3 | `claude/fix-etapa243-ingest-rep-paginacao-261209-1130` | nunca teve PR | — | 1 | `supabase/functions/ingest-ponto-rep/index.ts` |
+| departamento_pessoal_v3 | `claude/fix-etapa265-tipos-auditlog-261209-2330` | fechada sem merge | #1229 | 5 | `docs/agentes/banco.md,scripts/.types-drift-baseline.json,src/integrations/supabase/types.ts,src/sche` |
+| departamento_pessoal_v3 | `claude/fix-gitleaks-allowlist-lock-261208-1957` | fechada sem merge | #1208 | 2 | `.gitleaks.toml,.gitleaksignore` |
+| departamento_pessoal_v3 | `claude/fix-holerite-folha-persistida-261209` | fechada sem merge | #1205 | 3 | `supabase/functions/gerar-holerite/index.ts,supabase/functions/gerar-holerite/montar.test.ts,supabase` |
+| departamento_pessoal_v3 | `claude/fix-lote-42-migrations-pronta-261206-1610` | fechada sem merge | #1038 | 21 | `.github/workflows/canonical-migrations.yml,scripts/audit-edge-audit-log-contract.mjs,supabase/migrat` |
+| departamento_pessoal_v3 | `claude/fix-lote-migrations-completo-261209-0130` | fechada sem merge | #1226 | 23 | `.github/workflows/canonical-migrations.yml,scripts/audit-edge-audit-log-contract.mjs,supabase/migrat` |
+| departamento_pessoal_v3 | `claude/fix-lote42-policy-logs-261208-1947` | fechada sem merge | #1207 | 22 | `.github/workflows/canonical-migrations.yml,scripts/audit-edge-audit-log-contract.mjs,supabase/migrat` |
+| departamento_pessoal_v3 | `claude/fix-migrations-colisao-versao-261207` | fechada sem merge | #1041 | 9 | `.github/workflows/canonical-migrations.yml,scripts/audit-edge-audit-log-contract.mjs,scripts/trainin` |
+| departamento_pessoal_v3 | `claude/fix-migrations-lote-drift-schema-261208` | fechada sem merge | #1199 | 3 | `.github/workflows/canonical-migrations.yml,supabase/migrations/20261209120000_reparo_documentos_afas` |
+| departamento_pessoal_v3 | `claude/fix-onda6-238-261207` | fechada sem merge | #1090 | 5 | `supabase/functions/distribuir-holerites/distribuicao.test.ts,supabase/functions/distribuir-holerites` |
+| departamento_pessoal_v3 | `claude/fix-qa-143-holerite-261212-2200` | fechada sem merge | #1262 | 2 | `docs/qa/05-PROGRESSO.md,supabase/functions/gerar-holerite/index.ts` |
+| departamento_pessoal_v3 | `claude/fix-qa-243-ingest-ponto-rep-paginacao-261208` | fechada sem merge | #1176 | 1 | `supabase/functions/ingest-ponto-rep/index.ts` |
+| departamento_pessoal_v3 | `claude/fix-qa-265-types-auditlog-261207` | fechada sem merge | #1070 | 5 | `docs/agentes/banco.md,scripts/.types-drift-baseline.json,src/integrations/supabase/types.ts,src/sche` |
+| departamento_pessoal_v3 | `claude/fix-rls-role-public-261206` | fechada sem merge | #1039 | 2 | `supabase/migrations/20261206240000_rls_roles_public_para_authenticated.sql,supabase/migrations/20261` |
+| departamento_pessoal_v3 | `claude/fix-trilha-acesso-pii-rebase-261207` | fechada sem merge | #1040 | 17 | `.github/workflows/canonical-migrations.yml,scripts/.types-drift-baseline.json,scripts/training-image` |
+| departamento_pessoal_v3 | `claude/infra-qa-232-indices-fks-261207` | fechada sem merge | #1048 | 3 | `.github/workflows/canonical-migrations.yml,supabase/migrations/20261205100000_indices_fks_sem_indice` |
+| departamento_pessoal_v3 | `claude/infra-qa-233-indices-duplicados-261207` | fechada sem merge | #1049 | 5 | `.github/workflows/canonical-migrations.yml,supabase/migrations/20261205100000_indices_fks_sem_indice` |
+| departamento_pessoal_v3 | `claude/recupera-funcoes-orfas-dp-261209` | nunca teve PR | — | 224 | `.github/workflows/canonical-migrations.yml,.github/workflows/ossf-scorecard.yml,.github/workflows/se` |
+| estoki_v2 | `contexto` | nunca teve PR | — | 378 | `docs/contexto/00-INDEX.md,docs/contexto/README.md,docs/contexto/codigo/INDEX.md,docs/contexto/codigo` |
+| fast_gravacoes_v2 | `claude/feat-apoio-busca-e-acoes-261202-1434` | nunca teve PR | — | 15 | `src/components/kanban/DraggableJobCard.tsx,src/components/layout/MainLayout.globalSearch.test.tsx,sr` |
+| fast_gravacoes_v2 | `claude/feat-resgata-500-rebase-261209-0054` | fechada sem merge | #607 | 938 | `.any-baseline.json,index.html,public/docs/HOOKS_API.md,public/manifest.json` |
+| fast_gravacoes_v2 | `claude/fix-anuncio-leitor-de-tela-261202-1925` | fechada sem merge | #448 | 4 | `src/pages/DailyCalendar.tsx,src/pages/MonthlyCalendar.tsx,src/pages/WeeklyCalendar.tsx,src/test/cale` |
+| fast_gravacoes_v2 | `claude/fix-crm-importa-todas-as-paginas-261202-1503` | nunca teve PR | — | 2 | `src/test/bitrix24Pagination.test.ts,supabase/functions/bitrix24-sync/pagination.ts` |
+| fast_gravacoes_v2 | `claude/fix-telas-so-por-url-261202-1724` | nunca teve PR | — | 1 | `src/components/layout/sidebar/sidebarNavConfig.test.ts` |
+| fast_gravacoes_v2 | `claude/fix-varre-botoes-sem-acao-261202-1723` | nunca teve PR | — | 2 | `src/features/analytics/components/oee/HyperInsights.tsx,src/test/deadButtons.test.ts` |
+| fast_gravacoes_v2 | `copilot/e2e-titulo-unico-261204` | nunca teve PR | — | 4 | `src/pages/DailyCalendar.tsx,src/pages/MonthlyCalendar.tsx,src/pages/WeeklyCalendar.tsx,src/test/cale` |
+| fast_gravacoes_v2 | `copilot/etapas-4-261204` | fechada sem merge | #489 | 105 | `.github/workflows/ci.yml,src/components/auth/AuthErrorBoundary.tsx,src/components/dashboard/AlertSch` |
+| fast_gravacoes_v2 | `copilot/etapas-4-mais-493-261205` | fechada sem merge | #497 | 305 | `.github/workflows/ci.yml,.github/workflows/contexto.yml,.github/workflows/deploy.yml,public/manifest` |
+| fast_gravacoes_v2 | `copilot/etapas-4-rb-261204` | nunca teve PR | — | 72 | `src/components/auth/AuthErrorBoundary.tsx,src/components/dashboard/AlertScheduleModal.tsx,src/compon` |
+| fast_gravacoes_v2 | `copilot/feat-busca-global-261204-2110` | fechada sem merge | #491 | 22 | `src/components/dashboard/QuickActions.tsx,src/components/kanban/DraggableJobCard.tsx,src/components/` |
+| fast_gravacoes_v2 | `copilot/fix-489-bundle-261205` | fechada sem merge | #498 | 104 | `.github/workflows/ci.yml,src/components/auth/AuthErrorBoundary.tsx,src/components/dashboard/AlertSch` |
+| fast_gravacoes_v2 | `copilot/fix-botoes-com-acao-261204-2140` | nunca teve PR | — | 5 | `src/components/technical-assistant/TechnicalArtifacts.tsx,src/components/technical-assistant/extrair` |
+| fast_gravacoes_v2 | `copilot/fix-external-ref-imutavel-261204-0530` | fechada sem merge | #451 | 1 | `supabase/migrations/20261204010000_jobs_external_ref_imutavel.sql` |
+| fast_gravacoes_v2 | `copilot/fix-recupera-22-branches-261204-2120` | fechada sem merge | #493 | 124 | `.github/workflows/ci.yml,.github/workflows/deploy.yml,src/App.tsx,src/components/auth/AuthErrorBound` |
+| fast_gravacoes_v2 | `copilot/fix-recupera-branches-261203-1300` | fechada sem merge | #450 | 84 | `src/App.tsx,src/components/auth/AuthErrorBoundary.tsx,src/components/dashboard/QuickActions.tsx,src/` |
+| fast_gravacoes_v2 | `copilot/recupera-apoio-261204` | fechada sem merge | #466 | 21 | `src/components/dashboard/QuickActions.tsx,src/components/kanban/DraggableJobCard.tsx,src/components/` |
+| fast_gravacoes_v2 | `copilot/recupera-bitrix-261204` | fechada sem merge | #457 | 2 | `src/test/bitrix24Pagination.test.ts,supabase/functions/bitrix24-sync/pagination.ts` |
+| fast_gravacoes_v2 | `copilot/recupera-botoes-261204` | fechada sem merge | #460 | 3 | `src/components/technical-assistant/TechnicalArtifacts.tsx,src/features/analytics/components/oee/Hype` |
+| fast_gravacoes_v2 | `copilot/recupera-gemeo-261204` | fechada sem merge | #468 | 4 | `src/components/technical-assistant/TechnicalArtifacts.tsx,src/components/technical-assistant/extrair` |
+| fast_gravacoes_v2 | `copilot/resolve-apoio-261204` | fechada sem merge | #479 | 22 | `src/components/dashboard/QuickActions.tsx,src/components/kanban/DraggableJobCard.tsx,src/components/` |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-header-render-261207-2051` | nunca teve PR | — | 3 | `src/components/layout/header/HeaderNotifications.tsx,src/components/layout/header/HeaderSearch.tsx,s` |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-preferencias-no-servidor-261208-0210` | nunca teve PR | — | 5 | `src/hooks/useTheme.ts,src/hooks/useUserPreferences.ts,src/lib/userPreferences.test.ts,src/lib/userPr` |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-runtime-error-logs-rpc-261206-2130` | nunca teve PR | — | 4 | `src/hooks/__tests__/useLoginLockout.test.ts,src/hooks/useLoginLockout.ts,supabase/migrations/2026121` |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-dynamic-color-classes-261204-1100` | nunca teve PR | — | 1 | `.impeccable/hook.cache.json` |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-etapas-187-190-185-0512` | nunca teve PR | — | 2 | `docs/agentes/banco.md,docs/agentes/mapa-repo.md` |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-mfa-auditoria-261206-1130` | nunca teve PR | — | 1 | `supabase/migrations/20261207120000_mfa_auditoria_corrigida.sql` |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-pedido-nao-gravado-261203-1420` | nunca teve PR | — | 1 | `supabase/functions/lalamove-api/vehicleType.test.ts` |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-mfa-auditoria-261206-1130` | nunca teve PR | — | 1 | `supabase/migrations/20261207120000_mfa_auditoria_corrigida.sql` |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-pedido-nao-gravado-261203-1420` | nunca teve PR | — | 1 | `supabase/functions/lalamove-api/vehicleType.test.ts` |
+| lalamove_v2 | `claude/fix-titulo-cabecalho-rotas-261208-2110` | fechada sem merge | #881 | 16 | `src/components/auth/ProtectedRoute.test.tsx,src/components/auth/ProtectedRoute.tsx,src/components/la` |
+| lalamove_v2 | `claude/integra-migrations-colisao-261209-2100` | nunca teve PR | — | 10 | `docs/pendencias/P-17-migrations-pendentes-846-847-849-854.md,docs/pendencias/README.md,supabase/migr` |
+| promo_champions_v2.1 | `chk970` | nunca teve PR | — | 2 | `supabase/migrations/20261208320000_quote_to_sale_audit_failure_visivel.sql,supabase/migrations/20261` |
+| promo_champions_v2.1 | `claude/feat-sales-outbox-finance-261207-1200` | nunca teve PR | — | 1 | `supabase/migrations/20261207120000_sales_outbox_para_finance.sql` |
+| promo_champions_v2.1 | `claude/fix-soft-delete-auditoria-261206-1015` | fechada sem merge | #1034 | 1 | `supabase/migrations/20261211120000_soft_delete_usa_audit_canonico.sql` |
+| promo_champions_v2.1 | `copilot/chore-bitrix-fora-do-cron-261207-2100` | fechada sem merge | #951 | 4 | `supabase/migrations/20261203120000_mfa_sms_entrega_real.sql,supabase/migrations/20261206120000_profi` |
+| promo_champions_v2.1 | `copilot/chore-coaching-actions-jwt-261206-1000` | fechada sem merge | #993 | 1 | `supabase/migrations/20261128140000_semear_internal_secrets_p0_r1.sql` |
+| promo_champions_v2.1 | `copilot/feat-agenda-crons-orfaos-261205-1400` | fechada sem merge | #940 | 1 | `supabase/migrations/20261203140000_agenda_crons_orfaos.sql` |
+| promo_champions_v2.1 | `copilot/feat-ai-callai-retry-circuit-261207-1800` | fechada sem merge | #948 | 1 | `supabase/migrations/20261203120000_mfa_sms_entrega_real.sql` |
+| promo_champions_v2.1 | `copilot/feat-carga-prs-claude-261206-0700` | nunca teve PR | — | 3 | `supabase/migrations/20261128140000_semear_internal_secrets_p0_r1.sql,supabase/migrations/20261209050` |
+| promo_champions_v2.1 | `copilot/feat-carga-prs-claude-261206-0700b` | nunca teve PR | — | 3 | `supabase/migrations/20261128140000_semear_internal_secrets_p0_r1.sql,supabase/migrations/20261209050` |
+| promo_champions_v2.1 | `copilot/feat-carga-prs-claude-261206-0710` | nunca teve PR | — | 3 | `supabase/migrations/20261128140000_semear_internal_secrets_p0_r1.sql,supabase/migrations/20261209050` |
+| promo_champions_v2.1 | `copilot/feat-carga-prs-claude-261206-0720` | nunca teve PR | — | 3 | `supabase/migrations/20261128140000_semear_internal_secrets_p0_r1.sql,supabase/migrations/20261209050` |
+| promo_champions_v2.1 | `copilot/feat-cron-qbr-renewal-relatorios-261205-1900` | fechada sem merge | #944 | 1 | `supabase/migrations/20261202180000_agenda_crons_renovacao_relatorios.sql` |
+| promo_champions_v2.1 | `copilot/feat-crons-customer-success-261204-0400` | fechada sem merge | #927 | 1 | `supabase/migrations/20261204030000_crons_customer_success.sql` |
+| promo_champions_v2.1 | `copilot/feat-crons-functions-sem-agendamento-261204-0600` | fechada sem merge | #946 | 1 | `supabase/migrations/20261203130000_agenda_crons_functions_automatizadas.sql` |
+| promo_champions_v2.1 | `copilot/feat-diff-policies-etapa26-261207-2330` | fechada sem merge | #954 | 4 | `supabase/migrations/20261203120000_mfa_sms_entrega_real.sql,supabase/migrations/20261206120000_profi` |
+| promo_champions_v2.1 | `copilot/feat-gate-service-role-261207-2345` | fechada sem merge | #955 | 4 | `supabase/migrations/20261203120000_mfa_sms_entrega_real.sql,supabase/migrations/20261206120000_profi` |
+| promo_champions_v2.1 | `copilot/feat-padroes-winloss-reais-05012-2100` | fechada sem merge | #991 | 1 | `supabase/migrations/20261209050000_padroes_winloss_reais.sql` |
+| promo_champions_v2.1 | `copilot/feat-transferencia-massa-261205-1955` | fechada sem merge | #989 | 1 | `supabase/migrations/20261209120000_bulk_transition_sale_status.sql` |
+| promo_champions_v2.1 | `copilot/fix-906-auth-uid-261203-1930` | fechada sem merge | #915 | 1 | `supabase/migrations/20261202210000_conquista_e_conversao_usam_deal_status.sql` |
+| promo_champions_v2.1 | `copilot/fix-auditoria-edge-failures-261206-1200` | fechada sem merge | #947 | 2 | `supabase/migrations/20261204090000_quote_to_sale_audit_failure_visivel.sql,supabase/migrations/20261` |
+| promo_champions_v2.1 | `copilot/fix-auto-enroll-log-261207-2030` | fechada sem merge | #950 | 3 | `supabase/migrations/20261203120000_mfa_sms_entrega_real.sql,supabase/migrations/20261206120000_profi` |
+| promo_champions_v2.1 | `copilot/fix-ci-failure-alert-loop-261207-2300` | fechada sem merge | #953 | 4 | `supabase/migrations/20261203120000_mfa_sms_entrega_real.sql,supabase/migrations/20261206120000_profi` |
+| promo_champions_v2.1 | `copilot/fix-conquista-deal-status-261206-1100` | fechada sem merge | #994 | 1 | `supabase/migrations/20261202210000_conquista_e_conversao_usam_deal_status.sql` |
+| promo_champions_v2.1 | `copilot/fix-csrf-doc-261207-2200` | fechada sem merge | #952 | 4 | `supabase/migrations/20261203120000_mfa_sms_entrega_real.sql,supabase/migrations/20261206120000_profi` |
+| promo_champions_v2.1 | `copilot/fix-followup-closer-softdelete-261206-1700-tmp` | nunca teve PR | — | 1 | `supabase/migrations/20261211120000_soft_delete_usa_audit_canonico.sql` |
+| promo_champions_v2.1 | `copilot/fix-mfa-sms-entrega-real-261204-0330` | fechada sem merge | #945 | 1 | `supabase/migrations/20261203120000_mfa_sms_entrega_real.sql` |
+| promo_champions_v2.1 | `copilot/fix-profiling-sales-261207-2000` | fechada sem merge | #949 | 2 | `supabase/migrations/20261203120000_mfa_sms_entrega_real.sql,supabase/migrations/20261206120000_profi` |
+| promo_champions_v2.1 | `copilot/fix-retencao-cron-alerts-261204-0200` | fechada sem merge | #923 | 1 | `supabase/migrations/20261204021000_retencao_cron_failure_alerts.sql` |
+| promo_champions_v2.1 | `copilot/fix-territorio-contagem-261203-2100` | fechada sem merge | #916 | 2 | `supabase/migrations/20261202210000_conquista_e_conversao_usam_deal_status.sql,supabase/migrations/20` |
+| promo_champions_v2.1 | `copilot/fix-wal-health-261203-2200` | fechada sem merge | #919 | 1 | `supabase/migrations/20261203230000_wal_health_leitura_interna.sql` |
+| promo_finance_v2 | `pr864` | nunca teve PR | — | 18 | `src/components/contabilidade/LivroRazaoTab.tsx,src/components/contabilidade/__tests__/LivroRazaoTab.` |
+| promo_finance_v2 | `pr864b` | nunca teve PR | — | 18 | `src/components/contabilidade/LivroRazaoTab.tsx,src/components/contabilidade/__tests__/LivroRazaoTab.` |
+| promo_finance_v2 | `pr865` | nunca teve PR | — | 13 | `src/components/aprovacoes/AuditoriaResetSenha.tsx,src/components/aprovacoes/PasswordResetApprovals.t` |
+| promo_finance_v2 | `pr865b` | nunca teve PR | — | 13 | `src/components/aprovacoes/AuditoriaResetSenha.tsx,src/components/aprovacoes/PasswordResetApprovals.t` |
+| promo_gifts_v4 | `claude/feat-dimensoes-qualidade-261207-1740` | nunca teve PR | — | 7 | `src/components/admin/DimensionQualityPanel.tsx,src/components/admin/__tests__/DimensionQualityPanel.` |
+| promo_gifts_v4 | `claude/fix-kit-maker-alvos-toque-validade-2612070640` | fechada sem merge | #4572 | 2 | `src/components/kit-builder/SelectedItemsBadges.tsx,src/lib/quotes/expiration.ts` |
+| promo_gifts_v4 | `claude/perf-spot-prices-slo-261207-0315` | fechada sem merge | #4557 | 2 | `supabase/migrations/20261207031500_perf_spot_prices_indice_e_set_based.sql,supabase/rollbacks/202612` |
+| promo_gifts_v4 | `e15-receipt-20261205190000-48283559222` | fechada sem merge | #4719 | 1 | `supabase/MIGRATIONS_SYNC_LOG.md` |
+| promo_supply_v2 | `claude/conserta-lockfiles-gate-agents-261209-0950` | nunca teve PR | — | 9 | `bun.lock,package-lock.json,package.json,scripts/ci/README.md` |
+| promo_supply_v2 | `claude/fix-cron-duplicado-e-stale-orfao-07120300` | fechada sem merge | #919 | 1 | `supabase/migrations/20261206280000_remove_cron_expiracao_duplicado.sql` |
+| singu_v2 | `claude/chore-merge-pendencias-261205-1000` | fechada sem merge | #508 | 2 | `supabase/migrations/20261206220000_personas_qa_sem_papel.sql,supabase/migrations/20261206220000_terr` |
+| singu_v2 | `claude/conserta-gate-rls-261209-1030` | nunca teve PR | — | 48 | `scripts/bitrix/bitrix_leitura.py,scripts/bitrix/bitrix_spas_ficha.py,scripts/bitrix/cadastro_bitrix_` |
+| singu_v2 | `claude/feat-barramento-singu-261209-1120` | nunca teve PR | — | 21 | `.promo-tarefas.lock,scripts/migration/functions/deploy-all.sh,src/components/admin/AdminSidebar.tsx,` |
+| singu_v2 | `dependabot/npm_and_yarn/minimatch-11.0.10` | fechada sem merge | #509 | 1 | `package-lock.json` |
+| zapp_web_v2 | `claude/feat-resgate-migrations-3632-261206-1815` | fechada sem merge | #3709 | 4 | `supabase/migrations/20261129210100_par078_cron_rebalance_como_service_role.sql,supabase/migrations/2` |
+| zapp_web_v2 | `claude/feat-resgate-onda3-3632-261206-1435` | fechada sem merge | #3712 | 3 | `docs/pendencias/envio-de-arquivo-no-lugar-da-url-x095.md,supabase/migrations/20261129210100_par078_c` |
+| zapp_web_v2 | `claude/feat-slamon-cron-resgate-261206-1345` | fechada sem merge | #3680 | 2 | `docs/audits/funcionalidades-pendentes-2026-11-28/01-talkx.md,supabase/migrations/20261206110000_slam` |
+| zapp_web_v2 | `claude/feat-slamon-cron-servidor-261204-1130` | fechada sem merge | #3599 | 1 | `supabase/migrations/20261204120000_sla_mon_cron_servidor.sql` |
+| zapp_web_v2 | `claude/feat-slamon-monitor-no-servidor-261203-2100` | fechada sem merge | #3557 | 1 | `supabase/migrations/20261203190000_sla_mon_monitor_de_sla_no_servidor.sql` |
+| zapp_web_v2 | `claude/feat-slamon-monitor-no-servidor-261204-0100` | fechada sem merge | #3562 | 2 | `docs/audits/funcionalidades-pendentes-2026-11-28/01-talkx.md,supabase/migrations/20261203190000_sla_` |
+| zapp_web_v2 | `claude/feat-slamon-monitor-servidor-261206-0530` | fechada sem merge | #3653 | 2 | `docs/audits/funcionalidades-pendentes-2026-11-28/01-talkx.md,supabase/migrations/20261203190000_sla_` |
+| zapp_web_v2 | `claude/feat-x038-sync-atributos-crm-261204-0830` | fechada sem merge | #3595 | 2 | `docs/audits/funcionalidades-pendentes-2026-11-28/01-talkx.md,supabase/migrations/20261130170000_x038` |
+| zapp_web_v2 | `claude/feat-x038-sync-atributos-crm-261206-0815` | fechada sem merge | #3660 | 2 | `docs/audits/funcionalidades-pendentes-2026-11-28/01-talkx.md,supabase/migrations/20261130170000_x038` |
+| zapp_web_v2 | `claude/fix-migration-dash051-duplicada-261206-1330` | fechada sem merge | #3686 | 1 | `supabase/migrations/20261206060000_dash051_sla_rate_elegibilidade.sql` |
+| zapp_web_v2 | `claude/fix-migration-dash051-renomear-261205-1920` | fechada sem merge | #3643 | 1 | `supabase/migrations/20261204190000_dash051_sla_rate_elegibilidade.sql` |
+| zapp_web_v2 | `claude/fix-migration-dash051-renomear-261206-0130` | fechada sem merge | #3645 | 1 | `supabase/migrations/20261204190000_dash051_sla_rate_elegibilidade.sql` |
+| zapp_web_v2 | `claude/fix-portaria-3632-rebase-261206-1130` | fechada sem merge | #3678 | 1 | `supabase/migrations/20261206170000_dash013_card_fila_preservado_na_dash051.sql` |
+| zapp_web_v2 | `claude/fix-talkx-conversao-source-261128-2333` | fechada sem merge | #3618 | 1 | `docs/talkx/CONVERSOES.md` |
+| zapp_web_v2 | `claude/fix-x041-x075-rpc-ausentes-261205-1200` | fechada sem merge | #3632 | 4 | `supabase/migrations/20261129210100_par078_cron_rebalance_como_service_role.sql,supabase/migrations/2` |
+| zapp_web_v2 | `claude/n022-recharts-3731-261209` | nunca teve PR | — | 1 | `src/components/reports/__tests__/ReportCharts.descricao-textual.test.tsx` |
+
+#### 3.2 Ambíguo — lista completa
+
+`R` e `B` mudaram o mesmo arquivo: pode ser supersessão (a main avançou por cima) ou trabalho
+vivo. Exige leitura do diff antes de decidir; nenhuma destas é fechável por medição.
+
+| Repositório | branch | destino | PR | arq. ambíguos | arq. já idênticos |
+| --- | --- | --- | --- | --- | --- |
+| departamento_pessoal_v3 | `claude/chore-qa-234-retencao-diagnostico-261207` | fechada sem merge | #1046 | 7 | — |
+| departamento_pessoal_v3 | `claude/fix-ci-deno-lock-frozen-261208` | fechada sem merge | #1187 | 1 | — |
+| departamento_pessoal_v3 | `claude/fix-db-url-normaliza-senha-261130-1110` | fechada sem merge | #932 | 2 | — |
+| departamento_pessoal_v3 | `claude/fix-etapa218-sessao-expirada-261208-2230` | fechada sem merge | #1228 | 1 | — |
+| departamento_pessoal_v3 | `claude/fix-gate-rls-tenant-open-claim-metadata-261208` | fechada sem merge | #1184 | 2 | — |
+| departamento_pessoal_v3 | `claude/fix-lint-ratchet-any-servicos-261208` | fechada sem merge | #1183 | 1 | — |
+| departamento_pessoal_v3 | `claude/fix-onda5-afastamento-abort-261207` | fechada sem merge | #1073 | 2 | — |
+| departamento_pessoal_v3 | `claude/fix-onda5-realtime-por-tabela-261207` | fechada sem merge | #1074 | 3 | — |
+| departamento_pessoal_v3 | `claude/fix-onda6-227-storage-orfao-261207` | fechada sem merge | #1079 | 5 | — |
+| departamento_pessoal_v3 | `claude/fix-onda6-241-261207` | fechada sem merge | #1093 | 1 | — |
+| departamento_pessoal_v3 | `claude/fix-onda6-245-261207` | fechada sem merge | #1096 | 2 | — |
+| departamento_pessoal_v3 | `claude/fix-onda7-251-261207` | fechada sem merge | #1104 | 23 | — |
+| departamento_pessoal_v3 | `claude/fix-onda7-253-261207` | fechada sem merge | #1106 | 100 | — |
+| departamento_pessoal_v3 | `claude/fix-onda7-259-261207` | fechada sem merge | #1114 | 53 | — |
+| departamento_pessoal_v3 | `claude/fix-qa-238-239-paginacao-lote-261207` | fechada sem merge | #1044 | 7 | — |
+| departamento_pessoal_v3 | `claude/fix-qa-253-rotulos-253-261207` | fechada sem merge | #1064 | 6 | — |
+| departamento_pessoal_v3 | `claude/fix-qa-254b-esocial-rotulos-261207` | fechada sem merge | #1066 | 1 | — |
+| estoki_v2 | `claude/feat-triagem-quantidades-261206-2345` | fechada sem merge | #703 | 7 | — |
+| estoki_v2 | `copilot/feat-botoes-inertes-261207-1130` | fechada sem merge | #751 | 26 | — |
+| estoki_v2 | `copilot/feat-todo-fixme-mfa-sw-261207-0800` | fechada sem merge | #755 | 6 | — |
+| estoki_v2 | `dependabot/npm_and_yarn/recharts-3.11.2` | fechada sem merge | #475 | 2 | — |
+| fast_gravacoes_v2 | `claude/feat-estoque-cadastra-e-edita-item-261202-1750` | fechada sem merge | #441 | 7 | — |
+| fast_gravacoes_v2 | `claude/feat-hooks-orfaos-admin-e-spc-261202-1436` | nunca teve PR | — | 3 | — |
+| fast_gravacoes_v2 | `claude/fix-cross-spawn-audit-261201-0728` | fechada sem merge | #425 | 2 | — |
+| fast_gravacoes_v2 | `claude/fix-paginacao-cron-e-export-kpi-261130-1420` | fechada sem merge | #398 | 3 | — |
+| fast_gravacoes_v2 | `claude/fix-remover-painel-ia-inventado-261201-0900` | fechada sem merge | #404 | 5 | — |
+| fast_gravacoes_v2 | `claude/fix-telemetria-sem-kpi-fixo-261202-1722` | nunca teve PR | — | 1 | — |
+| fast_gravacoes_v2 | `claude/fix-teto-webhook-crm-261202-1502` | nunca teve PR | — | 1 | — |
+| fast_gravacoes_v2 | `claude/fix-upload-guarda-caminho-261127-0055` | fechada sem merge | #344 | 8 | — |
+| fast_gravacoes_v2 | `copilot/chore-minorpatch-261204-1500` | nunca teve PR | — | 3 | — |
+| fast_gravacoes_v2 | `copilot/fix-restaura-main-regredida-261205-2200` | fechada sem merge | #504 | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/chk` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-a11y-atalhos-133-261208-2210` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-a11y-autofocus-261208-2115` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-a11y-contraste-aa-261208-2310` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-a11y-dialog-titles-261208-1900` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-a11y-fab-menu-261208-1830` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-a11y-fonte-12px-261208-2000` | nunca teve PR | — | 28 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-a11y-icon-button-261208-2240` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-a11y-landmarks-261208-1820` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-a11y-map-keyboard-261208-1915` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-chore-a11y-zoom-alt-audit-261207-1512` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-chore-budget-teto-runner-261209-1630` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-chore-logger-sem-console-261207-1450` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-chore-progresso-consolida-261204-2230` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-chore-quebra-arquivos-gigantes-261208-0640` | nunca teve PR | — | 8 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-chore-quebra-livemap-261207-0930` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-chore-quebra-new-order-dialog-261208-1130` | nunca teve PR | — | 12 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-chore-quebra-order-detail-modal-261207-0858` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-diag-cache-ci-261207-2100` | nunca teve PR | — | 17 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-docs-etapa16-entregue-261210-1900` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-docs-regra-pastas-locais-261130-1000` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-a11y-aria-live-261207-1505` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-a11y-escopo-th-261207-1451` | nunca teve PR | — | 13 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-alto-contraste-261208-2350` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-autoavaliacao-motorista-261205-2131` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-axe-e2e-134-261208-1945` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-contrato-formularios-261209-1000` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-contrato-json-response-261208-2200` | nunca teve PR | — | 150 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-contratos-fixtures-261210-1730` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-e2e-fluxos-negocio-261207-1630` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-e2e-mobile-papeis-261207-1530` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-eslint-jsx-a11y-261207-2120` | nunca teve PR | — | 12 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-espelho-cadastros-singu-261206-1815` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-formfield-261207-1520` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-mascaras-138-261207-1903` | nunca teve PR | — | 9 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-perf-img-ids-261208-1530` | nunca teve PR | — | 7 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-realtime-debounce-261209-2300` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-resgate-branches-261207-1500` | nunca teve PR | — | 17 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-selects-106-261208-1930` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-static-map-cache-261209-0120` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-status-map-pedidos-261206-0145` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-sw-estrategia-261209-0210` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-tipos-telemetria-261209-1700` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-tipos-unicos-261207-1435` | nunca teve PR | — | 9 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-feat-unifica-duplicadas-261209-1010` | nunca teve PR | — | 10 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-a11y-confirm-motion-261207-2100` | nunca teve PR | — | 6 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-a11y-nomes-botoes-261207-2210` | nunca teve PR | — | 34 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-achievements-provider-261210-0900` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-alerta-pedido-nao-gravado-261208-2045` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-cors-tres-edges-261207-1312` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-cross-spawn-critico-261201-0751` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-docs-workflow-e2e-261207-1345` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-error-stats-count-exato-261208-2030` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-inicial-js-lazy-map-261207-1900` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-janela-troca-motorista-bonus-261208-1616` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-labels-htmlfor-635-261210-1910` | nunca teve PR | — | 8 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-mutations-invalidate-261209-1400` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-pod-e-alerta-encerrado-261209-2000` | nunca teve PR | — | 7 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-rota-404-suspense-261130-1517` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-singu-deletedat-261206-2030` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-singu-fk-contatos-261207-2200` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-singu-lotes-paralelo-261207-2230` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-fix-teste-cors-preflight-261201-0918` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-infra-csp-report-only-261208-1630` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-perf-debounce-busca-261208-1600` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-perf-dialogs-lazy-261209-1500` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-perf-header-dividido-261209-0910` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-perf-i18n-lazy-261208-1800` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-perf-mapa-fallback-polling-261210-0030` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-perf-memo-health-261208-1700` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-perf-suspense-painel-261208-1930` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/claude-perf-virtualiza-listas-261210-1600` | nunca teve PR | — | 6 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-207-remove-hook-morto-261205-1200` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-208-gitignore-coverage-261205-1230` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-checklist-etapas-046-048-261204-0000` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-docs-required-checks-261204-2300` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-driver-detail-hooks-260206-0230` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-e2e-quarantine-wiring-261204-1230` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-lint-ratchet-261205-0900` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-lintstagedrc-morta-261205-2130` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-marca-etapa-011-260206-2030` | nunca teve PR | — | 17 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-marca-etapa-014-260206-1900` | nunca teve PR | — | 17 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-marcar-etapa-184-261206-0815` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-p10-rotacao-260206-0140` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-privado-003-261205-2200` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-progresso-209-300-261205-2300` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-progresso-etapas-085-087-261204-0400` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-progresso-onda5-261204-1330` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-progresso-onde-4-261204-1130` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-remover-edges-ddl-261203-2100` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-chore-test-deps-260206-0100` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-docs-data-dictionary-260206-0400` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-docs-etapas-063-065-100-101-261205-0330` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-docs-linha-base-verificavel-261205-2130` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-docs-mapa-repo-scripts-261204-1000` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-docs-marca-232-271-277-261205-2115` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-docs-marca-lote-098-261205-2200` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-docs-marcar-etapas-261205-1100` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-docs-runbook-mensageria-261205-0700` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-feat-accessibility-settings-261204-0910` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-feat-approvals-confirm-261205-0100` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-feat-geo-fallback-selector-261204-0930` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-feat-hmac-lalamove-api-260206-0900` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-feat-http-cron-health-261204-1145` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-feat-mapa-fallback-polling-84-261211-1300` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-feat-mfa-rotas-privilegio-261203-2200` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-feat-migrations-gate-261205-0230` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-feat-migrations-pendentes-261204-2230` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-feat-rotate-tokens-cron-261205-0300` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-feat-ui-209-300-261205-2000` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-feat-ui-211-213-261205-2030` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-014-rebase-261203-2300` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-034-credenciais-lalamove-261203-2145` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-198-cors-origem-261205-0645` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-199-queue-token-concorrencia-261205-0700` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-200-cache-troca-usuario-261205-0730` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-205-telemetria-quota-261205-1100` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-206-geo-admin-contrato-261205-1130` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-a11y-describedby-132-261211-1600` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-alert-config-conflict-261205-0400` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-aprovacao-motorista-transacional-261206-0100` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-avaliacao-failure-rate-percentual-261204-0340` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-baseline-github-261205-0135` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-bitrix-erro-corpo-200-261206-0600` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-bitrix-etapa-status-novo-129-261205-1500` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-cadeia-migrations-zero-261205-2100` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-cancel-204-261203-2000` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-channel-fetch-timeout-261204-1500` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-comprovante-popup-261206-0200` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-contadores-reset-senha-261206-0300` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-cron-duplicado-260206-1330` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-dedup-progresso-261205-0145` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-defer-recipients-260206-0300` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-deno-dotenv-envpath-261205-0145` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-docs-cron-refresh-261204-0945` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-e020-dados-261203-1530` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-e2e-geo-skip-260206-0120` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-edge-timeouts-261204-2100` | nunca teve PR | — | 7 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-email-banner-real-state-261204-0920` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-erro-interno-lalamove-260206-1530` | nunca teve PR | — | 10 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-etapa-148-261204-0745` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-fallback-bitrix24-260206-1600` | nunca teve PR | — | 12 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-fk-autoria-set-null-260206-1400` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-google3d-fallback-261204-2330` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-health-score-perf-260206-1030` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-integration-test-auth-261204-1530` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-invalidacao-motorista-261205-1130` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-job-queue-policies-permissivas-261203-2350` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-lalamove-fetch-deadline-261204-1400` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-limiar-vs-desvio-125-261205-0912` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-limpar-raiz-dados-negocio-261203-1325` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-lockout-ip-server-side-261206-0700` | nunca teve PR | — | 7 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-login-redirect-from-260206-0500` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-map-tiles-fallback-261204-1040` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-mapbox-token-spinner-261204-1650` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-migrations-cadeia-261205-0150` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-minimap-provider-261205-0000` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-new-device-alert-resend-261204-0600` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-nota-motorista-ausente-261205-1330` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-notfound-suspense-261205-0600` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-ontime-single-source-261204-0700` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-optout-dispatch-261204-1645` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-paginate-incidents-261204-1730` | nunca teve PR | — | 6 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-paginate-logs-261204-1800` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-papel-jwt-261203-1700` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-permissoes-chave-uuid-261204-1610` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-pod-parada-identificada-261206-0500` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-priority-fee-recusa-261204-0140` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-quota-count-limit-261204-1210` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-ratchet-patch-261205-2200` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-realtime-baseline-260206-0800` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-renomear-dispositivo-dialogo-261206-0230` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-reset-password-gate-261205-0540` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-risk-rule-half-score-261204-0640` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-risk-rules-campos-mudos-261204-1725` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-risk-zones-hardcoded-261204-0815` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-rls-user-roles-261203-1900` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-security-empty-on-error-261205-0430` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-simulacao-mensagem-ambiente-260206-1500` | nunca teve PR | — | 10 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-status-map-260206-0010` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-telefone-alert-configs-261203-2320` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-uapi-requireadmin-260206-2000` | nunca teve PR | — | 17 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-unificar-wallet-261205-1200` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-urg-260206-1700` | nunca teve PR | — | 14 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-urgencia-fila-260206-1700` | nunca teve PR | — | 14 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-webhook-escrita-anonima-261206-1100` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-fix-webhook-fecha-ciclo-261204-0030` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-infra-ci-timeouts-concurrency-261205-0815` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-infra-cobertura-vitest-261205-0830` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-infra-count-paineis-261205-0800` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-infra-e2e-redacao-261205-0530` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-infra-guards-seguranca-261205-0215` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-infra-inventario-ci-260206-0200` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-infra-pin-actions-sha-261205-0000` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-infra-seguranca-pos-privado-261205-2230` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-infra-sla-rpc-261205-0600` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-perf-motion-fora-entry-261210-2000` | nunca teve PR | — | 11 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-alert-config-card-169-261210-2130` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-alerts-advanced-169-261211-1015` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-dashboard-redesigned-169-261210-2315` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-drivers-page-169-261210-2050` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-format-shared-261204-1010` | nunca teve PR | — | 9 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-incidents-page-169-261210-2215` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-map-markers-169-261210-2330` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-notification-history-169-261210-2300` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-order-actions-167-261210-2015` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-orders-table-169-261211-0930` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-quebra-paginas-169-261210-2030` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-roles-page-169-261211-0900` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-use-map-markers2-169-261211-1500` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-refactor-use-mapbox-169-261211-1115` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-test-login-lockout-261204-2200` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-test-webhook-replay-261206-1140` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/copilot-ui-stats-pedidos-261205-1030` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/fix720marcas` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/fixmain` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/fixmerge722` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/fixmerge728` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/p600` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/rb-714` | nunca teve PR | — | 18 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/tmp693` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/tmp707b` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo-local/2026-12-09/upd-2706680` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/claude-chore-progresso-consolida-261204-2230` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/claude-feat-autoavaliacao-motorista-261205-2131` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo/2026-12-06/claude-feat-resgate-branches-261207-1500` | nunca teve PR | — | 6 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-207-remove-hook-morto-261205-1200` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-208-gitignore-coverage-261205-1230` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-docs-required-checks-261204-2300` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-driver-detail-hooks-260206-0230` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-etapa-030-despublica-260206-2210` | nunca teve PR | — | 18 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-lint-ratchet-261205-0900` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-lintstagedrc-morta-261205-2130` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-marca-etapa-011-260206-2030` | nunca teve PR | — | 17 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-marca-etapa-014-260206-1900` | nunca teve PR | — | 17 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-mark-progress-261205-1500` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-p10-rotacao-260206-0140` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-progresso-etapas-085-087-261204-0400` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-progresso-onda5-261204-1330` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-progresso-onde-4-261204-1130` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-remove-fake-coverage-gate-261204-1250` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-chore-test-deps-260206-0100` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-docs-data-dictionary-260206-0400` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-docs-etapas-063-065-100-101-261205-0330` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-docs-linha-base-verificavel-261205-2130` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-docs-marca-232-271-277-261205-2115` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-docs-marca-lote-098-261205-2200` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-feat-hmac-lalamove-api-260206-0900` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-feat-mfa-rotas-privilegio-261203-2200` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-feat-migrations-gate-261205-0230` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-feat-migrations-pendentes-261204-2230` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-feat-rotate-tokens-cron-261205-0300` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-feat-ui-209-300-261205-2000` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-feat-ui-211-213-261205-2030` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-feat-ui-265-266-261205-2100` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-014-rebase-261203-2300` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-034-credenciais-lalamove-261203-2145` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-205-telemetria-quota-261205-1100` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-206-geo-admin-contrato-261205-1130` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-alert-config-conflict-261205-0400` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-avaliacao-failure-rate-percentual-261204-0340` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-baseline-github-261205-0135` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-bitrix-erro-corpo-200-261206-0600` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-bitrix-etapa-status-novo-129-261205-1500` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-cadeia-migrations-zero-261205-2100` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-channel-fetch-timeout-261204-1500` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-cidr-whitelist-260206-0030` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-comprovante-popup-261206-0200` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-contadores-reset-senha-261206-0300` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-coordenada-cep-261205-0420` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-cron-duplicado-260206-1330` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-dedup-progresso-261205-0145` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-defer-recipients-260206-0300` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-deno-dotenv-envpath-261205-0145` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-e2e-geo-skip-260206-0120` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-edge-timeouts-261204-2100` | nunca teve PR | — | 7 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-erro-interno-lalamove-260206-1530` | nunca teve PR | — | 13 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-eta-tolerancia-261205-0500` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-fallback-bitrix24-260206-1600` | nunca teve PR | — | 15 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-fk-autoria-set-null-260206-1400` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-google3d-fallback-261204-2330` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-health-score-perf-260206-1030` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-integration-test-auth-261204-1530` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-invalidacao-motorista-261205-1130` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-lockout-ip-server-side-261206-0700` | nunca teve PR | — | 7 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-login-redirect-from-260206-0500` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-map-refetch-261204-1900` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-mapbox-token-spinner-261204-1650` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-migrations-cadeia-261205-0150` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-new-device-alert-resend-261204-0600` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-nota-motorista-ausente-261205-1330` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-notfound-suspense-261205-0600` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-ontime-single-source-261204-0700` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-paginate-drivers-261204-1700` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-paginate-incidents-261204-1730` | nunca teve PR | — | 6 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-paginate-logs-261204-1800` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-permissoes-chave-uuid-261204-1610` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-pod-parada-identificada-261206-0500` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-priority-fee-recusa-261204-0140` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-realtime-baseline-260206-0800` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-reset-password-gate-261205-0540` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-risk-rule-half-score-261204-0640` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-risk-rules-campos-mudos-261204-1725` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-rls-user-roles-261203-1900` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-security-empty-on-error-261205-0430` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-status-map-260206-0010` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-urg-260206-1700` | nunca teve PR | — | 14 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-fix-urgencia-fila-260206-1700` | nunca teve PR | — | 17 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-infra-e2e-redacao-261205-0530` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-infra-guards-seguranca-261205-0215` | nunca teve PR | — | 5 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-infra-inventario-ci-260206-0200` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-infra-pin-actions-sha-261205-0000` | nunca teve PR | — | 4 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-perf-export-periodo-completo-261205-0510` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-test-cancel-204-260206-2140` | nunca teve PR | — | 18 | — |
+| lalamove_v2 | `arquivo/2026-12-06/copilot-test-login-lockout-261204-2200` | nunca teve PR | — | 2 | — |
+| lalamove_v2 | `arquivo/2026-12-06/fix720marcas` | nunca teve PR | — | 1 | — |
+| lalamove_v2 | `arquivo/2026-12-06/fixmain` | nunca teve PR | — | 3 | — |
+| lalamove_v2 | `claude/feat-contract-schema-261209-0930` | fechada sem merge | #844 | 2 | — |
+| loggi_flow_v2 | `arquivo/20261206/fix-cron-auth-legado` | nunca teve PR | — | 1 | — |
+| loggi_flow_v2 | `claude/chore-cobertura-testes-261207-0750` | fechada sem merge | #766 | 10 | — |
+| loggi_flow_v2 | `claude/feat-auditoria-comprovante-tela-261207-0230` | nunca teve PR | — | 5 | — |
+| loggi_flow_v2 | `claude/feat-comprovante-renovar-link-261207-0230` | nunca teve PR | — | 3 | — |
+| loggi_flow_v2 | `claude/feat-entrega-recebedor-baixa-manual-261207-0300` | fechada sem merge | #732 | 2 | — |
+| loggi_flow_v2 | `claude/feat-geoblocking-regras-avancadas-crud-261207-0300` | fechada sem merge | #731 | 5 | — |
+| loggi_flow_v2 | `claude/feat-lgpd-apagar-dados-usuario-261206-0341` | fechada sem merge | #649 | 1 | — |
+| loggi_flow_v2 | `claude/feat-ocorrencia-exclusao-admin-261207-0300` | fechada sem merge | #730 | 1 | — |
+| loggi_flow_v2 | `claude/feat-preferencias-no-banco-251206-1530` | fechada sem merge | #832 | 2 | — |
+| loggi_flow_v2 | `claude/feat-recompensas-entrega-premio-261207-0230` | fechada sem merge | #724 | 5 | — |
+| loggi_flow_v2 | `claude/feat-relatorios-agendados-ultima-execucao-261207-0300` | fechada sem merge | #729 | 1 | — |
+| loggi_flow_v2 | `claude/fix-alertas-custo-visibilidade-por-papel-261207-0315` | fechada sem merge | #736 | 4 | — |
+| loggi_flow_v2 | `claude/fix-baixa-em-massa-recebedor-261207-0310` | fechada sem merge | #734 | 1 | — |
+| loggi_flow_v2 | `claude/fix-bitrix-config-e-field-mapping-261207-0230` | fechada sem merge | #723 | 3 | — |
+| loggi_flow_v2 | `claude/fix-bitrix-nao-apagar-webhook-261207-0805` | nunca teve PR | — | 11 | — |
+| loggi_flow_v2 | `claude/fix-busca-global-escape-timeout-261207-0805` | nunca teve PR | — | 12 | — |
+| loggi_flow_v2 | `claude/fix-cron-predict-delays-auth-251206-0430` | fechada sem merge | #644 | 1 | — |
+| loggi_flow_v2 | `claude/fix-finaliza-outros-agentes-261210-2100` | fechada sem merge | #867 | 17 | — |
+| loggi_flow_v2 | `claude/fix-form-notificacoes-mfa-validacao-261207-0805` | nunca teve PR | — | 16 | — |
+| loggi_flow_v2 | `claude/fix-mapa-csv-anomalia-missao-261207-0805` | nunca teve PR | — | 11 | — |
+| loggi_flow_v2 | `claude/fix-reversa-observacao-transportadora-guard-261207-0805` | nunca teve PR | — | 11 | — |
+| loggi_flow_v2 | `claude/fix-rotas-alerta-onboarding-sla-261207-0805` | nunca teve PR | — | 12 | — |
+| promo_champions_v2.1 | `claude/feat-cobertura-pipeline-261206-1540` | fechada sem merge | #998 | 1 | — |
+| promo_champions_v2.1 | `claude/feat-editar-meu-perfil-261206-0630` | fechada sem merge | #1017 | 1 | — |
+| promo_champions_v2.1 | `claude/feat-lixeira-restaurar-261206-0530` | fechada sem merge | #1008 | 2 | — |
+| promo_champions_v2.1 | `claude/feat-placar-conversas-261206-0428` | fechada sem merge | #1005 | 2 | — |
+| promo_champions_v2.1 | `claude/feat-playbooks-expansao-261206-0505` | fechada sem merge | #1010 | 1 | — |
+| promo_champions_v2.1 | `claude/feat-vinculo-vendedor-externo-261206-0432` | fechada sem merge | #1006 | 1 | — |
+| promo_champions_v2.1 | `claude/fix-closer-falha-nao-vira-zero-261206-1550` | fechada sem merge | #1062 | 1 | — |
+| promo_champions_v2.1 | `claude/fix-codeql-versao-unica-261201-0920` | fechada sem merge | #799 | 2 | — |
+| promo_champions_v2.1 | `claude/fix-followup-falha-nao-vira-tudo-em-dia-261206-1425` | fechada sem merge | #1057 | 1 | — |
+| promo_champions_v2.1 | `claude/fix-licoes-coach-perda-261206-0405` | fechada sem merge | #1002 | 2 | — |
+| promo_champions_v2.1 | `copilot/chore-ci-full-backend-261208-0920` | nunca teve PR | — | 4 | — |
+| promo_champions_v2.1 | `copilot/chore-gamificacao-docs-261204-0520` | fechada sem merge | #930 | 1 | — |
+| promo_champions_v2.1 | `copilot/chore-supabase-types-drift-261204-0005` | fechada sem merge | #934 | 1 | — |
+| promo_champions_v2.1 | `copilot/feat-pendencias-resgate-261206-1300` | fechada sem merge | #996 | 10 | — |
+| promo_champions_v2.1 | `copilot/feat-projecao-manual-261205-1930` | fechada sem merge | #988 | 1 | — |
+| promo_champions_v2.1 | `copilot/fix-botoes-orfaos-board-261205-2015` | fechada sem merge | #990 | 2 | — |
+| promo_champions_v2.1 | `copilot/fix-lint-complexity-hub-261206-2345` | fechada sem merge | #999 | 3 | — |
+| promo_champions_v2.1 | `copilot/fix-quote-pdf-link-261208-2000-2` | nunca teve PR | — | 1 | — |
+| promo_champions_v2.1 | `copilot/fix-resgate-whitespace-cs360-261207-1300` | fechada sem merge | #1001 | 10 | — |
+| promo_champions_v2.1 | `copilot/wt-1078` | nunca teve PR | — | 7 | — |
+| promo_champions_v2.1 | `copilot/wt-905-261203-1620` | nunca teve PR | — | 2 | — |
+| promo_champions_v2.1 | `copilot/wt-venda-finance` | nunca teve PR | — | 1 | — |
+| promo_champions_v2.1 | `pr982` | nunca teve PR | — | 2 | — |
+| promo_champions_v2.1 | `pr982-fix` | nunca teve PR | — | 2 | — |
+| promo_champions_v2.1 | `pr982check` | nunca teve PR | — | 2 | — |
+| promo_champions_v2.1 | `pr984` | nunca teve PR | — | 2 | — |
+| promo_champions_v2.1 | `tmp-2916` | nunca teve PR | — | 1 | — |
+| promo_champions_v2.1 | `tmp/copilot/feat-agenda-crons-orfaos-261208-2200` | nunca teve PR | — | 3 | — |
+| promo_champions_v2.1 | `tmp/copilot/feat-webhook-outbox-261208-2100` | nunca teve PR | — | 6 | — |
+| promo_finance_v2 | `pr855` | nunca teve PR | — | 2 | — |
+| promo_gifts_v4 | `Github_Copilotfix-eslint-peer` | fechada sem merge | #4408 | 1 | — |
+| promo_gifts_v4 | `claude/chore-gestao-produtos-261203-1343` | fechada sem merge | #4418 | 1 | — |
+| promo_gifts_v4 | `claude/chore-recibo-20261130011644-2612081345` | fechada sem merge | #4633 | 1 | — |
+| promo_gifts_v4 | `claude/chore-regulariza-migrations-pendentes-261202-0540` | fechada sem merge | #4391 | 1 | — |
+| promo_gifts_v4 | `claude/db-drop-tabelas-backup-261202-1345` | fechada sem merge | #4401 | 1 | — |
+| promo_gifts_v4 | `claude/feat-alerta-cron-falho-261202-0600` | fechada sem merge | #4392 | 1 | — |
+| promo_gifts_v4 | `claude/feat-guarda-search-path-secdef-261202-1500` | fechada sem merge | #4405 | 2 | — |
+| promo_gifts_v4 | `claude/feat-picker-lista-favoritos-261210-0120` | fechada sem merge | #4708 | 3 | — |
+| promo_gifts_v4 | `claude/feat-quote-items-audit-trigger-261203-1330` | fechada sem merge | #4411 | 1 | — |
+| promo_gifts_v4 | `claude/fix-anon-kit-maker-fns-261203-1330` | fechada sem merge | #4412 | 1 | — |
+| promo_gifts_v4 | `claude/fix-cart-delete-secdef-261203-1330` | fechada sem merge | #4413 | 1 | — |
+| promo_gifts_v4 | `claude/fix-champions-url-261206-1830` | fechada sem merge | #4523 | 2 | — |
+| promo_gifts_v4 | `claude/fix-deps-eslint-e-fila-prs-261203-1400` | fechada sem merge | #4419 | 1 | — |
+| promo_gifts_v4 | `claude/fix-fk-auth-users-on-delete-261202-1540` | fechada sem merge | #4407 | 1 | — |
+| promo_gifts_v4 | `claude/fix-geo-blocking-config-261203-1330` | fechada sem merge | #4414 | 2 | — |
+| promo_gifts_v4 | `claude/fix-kit-quote-discount-sign-261202-0410` | fechada sem merge | #4387 | 1 | — |
+| promo_gifts_v4 | `claude/fix-mcp-key-revoke-trigger-261203-1330` | fechada sem merge | #4415 | 1 | — |
+| promo_gifts_v4 | `claude/fix-quote-price-server-261202-0320` | fechada sem merge | #4384 | 2 | — |
+| promo_gifts_v4 | `claude/fix-quote-price-update-path-261202-1330` | fechada sem merge | #4398 | 2 | — |
+| promo_gifts_v4 | `claude/fix-realtime-publication-261203-1330` | fechada sem merge | #4416 | 1 | — |
+| promo_gifts_v4 | `claude/fix-revoga-sessao-ao-desativar-261202-1440` | fechada sem merge | #4404 | 3 | — |
+| promo_gifts_v4 | `claude/fix-revoke-anon-submit-quote-response-261203-1330` | fechada sem merge | #4417 | 1 | — |
+| promo_gifts_v4 | `claude/fix-rls-select-leak-261130-0130` | fechada sem merge | #4252 | 3 | — |
+| promo_gifts_v4 | `claude/fix-rls-select-selfref-261202-0300` | fechada sem merge | #4383 | 1 | — |
+| promo_gifts_v4 | `claude/fix-storage-recibos-entrega-261202-1425` | fechada sem merge | #4403 | 3 | — |
+| promo_gifts_v4 | `claude/infra-guard-actions-policy-261202-0350` | fechada sem merge | #4385 | 3 | — |
+| promo_gifts_v4 | `e15-receipt-20261204233000-47451140739` | fechada sem merge | #4450 | 1 | — |
+| promo_gifts_v4 | `e15-receipt-20261205013000-47466704273` | fechada sem merge | #4453 | 1 | — |
+| promo_gifts_v4 | `e15-receipt-20261205023000-47471220315` | fechada sem merge | #4455 | 1 | — |
+| promo_supply_v2 | `claude/infra-edge-varre-orfas-071206-0630` | fechada sem merge | #935 | 1 | — |
+| singu_v2 | `claude/chore-absorve-branches-orfas-261207-1330` | fechada sem merge | #579 | 1 | — |
+| singu_v2 | `claude/chore-dependabot-minor-patch-261207-1630` | fechada sem merge | #585 | 1 | — |
+| singu_v2 | `claude/chore-resgata-branches-dr-lgpd-261207-2350` | fechada sem merge | #586 | 5 | — |
+| singu_v2 | `claude/docs-regra-bitrix-desatualizado-261208-1843` | fechada sem merge | #607 | 1 | — |
+| singu_v2 | `claude/feat-auth-interna-e-dlq-261206-2115` | fechada sem merge | #552 | 1 | — |
+| singu_v2 | `claude/feat-carteira-pesquisa-ic-selos-261206-1857` | fechada sem merge | #562 | 9 | — |
+| singu_v2 | `claude/feat-chave-pix-fornecedor-261206-2010` | fechada sem merge | #569 | 6 | — |
+| singu_v2 | `claude/feat-resgata-catalogo-rpc-e-gates-261208-0130` | fechada sem merge | #589 | 9 | — |
+| singu_v2 | `claude/feat-retencao-lgpd-261202-1347` | fechada sem merge | #440 | 2 | — |
+| singu_v2 | `claude/fix-alertas-saude-dedupe-261206-2040` | fechada sem merge | #570 | 1 | — |
+| singu_v2 | `claude/fix-ci-merge-ref-261207-1530` | fechada sem merge | #580 | 2 | — |
+| singu_v2 | `claude/fix-contatos-reprovada-ic-261206-1907` | fechada sem merge | #559 | 4 | — |
+| singu_v2 | `claude/fix-gestor-ve-tudo-261206-1907` | fechada sem merge | #558 | 1 | — |
+| singu_v2 | `claude/fix-replay-zzrtpol-261206-2340` | nunca teve PR | — | 4 | — |
+| singu_v2 | `claude/fix-zapp-historico-261206-2200` | fechada sem merge | #567 | 1 | — |
+| singu_v2 | `ef10-8` | fechada sem merge | #502 | 8 | — |
+| singu_v2 | `f497` | fechada sem merge | #503 | 4 | — |
+| singu_v2 | `f503` | fechada sem merge | #505 | 6 | — |
+| zapp_web_v2 | `claude/automation-types-sync-261205-1500` | nunca teve PR | — | 6 | — |
+| zapp_web_v2 | `claude/chore-desliga-bitrix-261128-2333` | fechada sem merge | #3600 | 2 | — |
+| zapp_web_v2 | `claude/chore-desliga-bitrix-onda0-261206-0930` | fechada sem merge | #3663 | 3 | — |
+| zapp_web_v2 | `claude/chore-types-sync-banco-real-261206-0615` | fechada sem merge | #3655 | 6 | — |
+| zapp_web_v2 | `claude/feat-contatos-jornada-ct003-ct082-261201-0833` | fechada sem merge | #3602,#3516 | 3 | — |
+| zapp_web_v2 | `claude/feat-dash031-sla-rpc-resgate-261206-1100` | fechada sem merge | #3672 | 2 | — |
+| zapp_web_v2 | `claude/feat-dash084-claim-por-envio-261203-2110` | fechada sem merge | #3603,#3558 | 4 | — |
+| zapp_web_v2 | `claude/feat-dash085-status-envio-relatorio-261206-0700` | fechada sem merge | #3656 | 6 | — |
+| zapp_web_v2 | `claude/feat-dash085-status-relatorio-261203-2308` | fechada sem merge | #3573 | 5 | — |
+| zapp_web_v2 | `claude/feat-dash086-janela-relatorio-261206-0900` | fechada sem merge | #3662 | 5 | — |
+| zapp_web_v2 | `claude/feat-dash086-relatorio-dashboard-261203-2318` | fechada sem merge | #3574 | 4 | — |
+| zapp_web_v2 | `claude/feat-e37-departamento-conexao-261206-1020` | fechada sem merge | #3667 | 7 | — |
+| zapp_web_v2 | `claude/feat-evo3-retorno-tarefa-261206-0800` | fechada sem merge | #3659 | 11 | — |
+| zapp_web_v2 | `claude/feat-evo3-retorno-vira-tarefa-261204-1240` | fechada sem merge | #3589 | 11 | — |
+| zapp_web_v2 | `claude/feat-memoria-citacoes-origem-261201-0608` | fechada sem merge | #3604,#3504 | 11 | — |
+| zapp_web_v2 | `claude/feat-recupera-parcial-261206-0400` | fechada sem merge | #3650 | 5 | — |
+| zapp_web_v2 | `claude/feat-reports-agendados-ligados-261206-0845` | fechada sem merge | #3661 | 3 | — |
+| zapp_web_v2 | `claude/feat-resgate-modulos-3632-261206-1830` | fechada sem merge | #3711 | 3 | — |
+| zapp_web_v2 | `claude/feat-saude-envio-261206-1455` | fechada sem merge | #3706 | 1 | — |
+| zapp_web_v2 | `claude/feat-supressao-ledger-261206-0950` | fechada sem merge | #3695 | 2 | — |
+| zapp_web_v2 | `claude/feat-talkx-crm-resumo-261201-0724` | fechada sem merge | #3605,#3511 | 13 | — |
+| zapp_web_v2 | `claude/feat-x077-261206-0230` | fechada sem merge | #3648 | 2 | — |
+| zapp_web_v2 | `claude/feat-x090-menu-acoes-aprovacao-261206-0300` | fechada sem merge | #3649 | 7 | — |
+| zapp_web_v2 | `claude/feat-x095-dropzone-editor-261206-0730` | fechada sem merge | #3657 | 3 | — |
+| zapp_web_v2 | `claude/feat-x126-filtros-audiencia-261206-0200` | fechada sem merge | #3647 | 4 | — |
+| zapp_web_v2 | `claude/feat-x146-forecast-ritmo-261206-0145` | fechada sem merge | #3646 | 1 | — |
+| zapp_web_v2 | `claude/fix-auto-close-conversations-pk01-261202-1420` | fechada sem merge | #3607,#3546 | 2 | — |
+| zapp_web_v2 | `claude/fix-conexao-banner-chips-261201-0901` | fechada sem merge | #3608,#3518 | 5 | — |
+| zapp_web_v2 | `claude/fix-copilot-orcamento-circuito-resgate-261206-1430` | fechada sem merge | #3682 | 3 | — |
+| zapp_web_v2 | `claude/fix-copilot-orcamento-e-circuito-261202-1340` | fechada sem merge | #3609,#3544 | 3 | — |
+| zapp_web_v2 | `claude/fix-copilot-orcamento-e-circuito-rebot-261204-0340` | fechada sem merge | #3567 | 4 | — |
+| zapp_web_v2 | `claude/fix-dash020-alertas-sem-telefone-261202-1500` | fechada sem merge | #3610,#3547 | 3 | — |
+| zapp_web_v2 | `claude/fix-dash025-myactive-estados-261203-2230` | fechada sem merge | #3611,#3559 | 1 | — |
+| zapp_web_v2 | `claude/fix-dash035-heatmap-dia-hora-261206-1040` | fechada sem merge | #3670 | 2 | — |
+| zapp_web_v2 | `claude/fix-dashboard-periodos-rotulos-261201-0458` | fechada sem merge | #3612,#3498 | 17 | — |
+| zapp_web_v2 | `claude/fix-e43-go-acoes-antes-do-clique-261206-1030` | fechada sem merge | #3668 | 4 | — |
+| zapp_web_v2 | `claude/fix-f76-teto-conexao-trava-envio-261206-0945` | fechada sem merge | #3666 | 18 | — |
+| zapp_web_v2 | `claude/fix-go02-aba-config-evolution-go-261206-0945` | fechada sem merge | #3665 | 6 | — |
+| zapp_web_v2 | `claude/fix-ia-anexos-transcricao-261201-0531` | fechada sem merge | #3613,#3501 | 17 | — |
+| zapp_web_v2 | `claude/fix-ia-orcamento-circuito-261206-0430` | fechada sem merge | #3651 | 3 | — |
+| zapp_web_v2 | `claude/fix-ia073-aviso-reescrita-cancelada-261206-0945` | fechada sem merge | #3664 | 3 | — |
+| zapp_web_v2 | `claude/fix-lgpd-gatilho-mensagens-261206-1805` | fechada sem merge | #3716 | 1 | — |
+| zapp_web_v2 | `claude/fix-multiplix-locator-02120925` | fechada sem merge | #3614 | 1 | — |
+| zapp_web_v2 | `claude/fix-pk01-auto-close-conversations-261130-0133` | fechada sem merge | #3616,#3458 | 2 | — |
+| zapp_web_v2 | `claude/fix-talkx-source-invalido-400-261202-1400` | fechada sem merge | #3619,#3545 | 2 | — |
+| zapp_web_v2 | `claude/fix-talkx-source-invalido-400-rebot-261204-0350` | fechada sem merge | #3568 | 3 | — |
+| zapp_web_v2 | `claude/fix-transcricao-credencial-recusada-rebot-261204-0330` | fechada sem merge | #3566 | 2 | — |
+| zapp_web_v2 | `claude/fix-x148-encerramento-campanha-261206-0000` | fechada sem merge | #3644 | 6 | — |
+
