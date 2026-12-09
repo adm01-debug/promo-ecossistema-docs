@@ -3806,3 +3806,135 @@ comentários; **não traz contagem de linhas**, e **nenhum MCP desta sessão apo
 Fast**. Dizer "estão vazias" seria suposição minha disfarçada de medição — e a regra vale contra
 mim: arquivar tabela com dado é perda. Antes de qualquer arquivamento, alguém roda uma consulta de
 contagem. É uma linha de SQL, e é o que separa decisão de aposta.
+
+## Promo_Gifts_V4 — a triagem que começou em 55, passou por 336 e terminou em 10, e as nove que a produção apagou sem avisar a cadeia
+
+O censo da EX-109 dizia "Gifts 55 órfãs, das quais ~50 provavelmente falso-positivo". Fui conferir
+e o número estava errado nas duas direções: pela regra correta são **336 candidatas**, e órfã de
+verdade são **10**. Entre um número e o outro há um método, e ele é o conteúdo deste capítulo.
+
+### Primeiro, o meu próprio defeito
+
+Montei um classificador para dizer, por função, se alguém a chama: política, view, corpo de outra
+função, cron, default de coluna, gatilho. Rodei, e ele acusou **123** sem referência alguma. Fui ler
+o código do classificador antes de publicar o número — e a última cláusula dizia, literalmente,
+`elif 'execute function' in linha: pass`. Ou seja: **toda função chamada por gatilho caía num ramo
+que não contava nada**. Corrigido, o mesmo conjunto deu **70**.
+
+Se eu tivesse publicado o primeiro número, teria inflado o problema em 75% e levado o dono a
+procurar trabalho perdido onde havia trabalho ligado. O registro fica porque a lição não é "revise":
+é que um classificador que decide por contexto precisa de um ramo final que **conte o resto**, nunca
+um `pass`.
+
+### A aritmética, que é a resposta à pergunta
+
+Das 336 candidatas: **213** são citadas em política, view, corpo de outra função, cron ou default —
+não são órfãs. **53** são disparadas por gatilho declarado na própria cadeia. Das 70 restantes, **62
+têm retorno `trigger`**, e aqui o repositório me deu a prova que o MCP não pôde dar: o dump do
+schema vivo mostra que **60 delas estão ligadas a gatilho vivo em produção**. É exatamente a classe
+que a EX-109 chamou de "provável falso-positivo" — agora medida, não suposta.
+
+Sobram **10**: oito RPC/auxiliares sem chamador em lugar nenhum e duas funções de gatilho sem
+gatilho.
+
+### O trabalho dos outros agentes, que eu não refiz
+
+Antes de escrever uma linha fui ver o que já existia, e existia muito:
+
+- `20260513000000_reconcile_orphan_functions_from_prod.sql`, **28.612 linhas**, cujo cabeçalho diz
+  que **~80% das funções de `public` em produção nasceram fora de migration** (Lovable/painel) e que
+  um replay limpo quebrava porque as migrations de endurecimento referenciavam funções inexistentes.
+  Ela recria **636** verbatim, com `check_function_bodies = false`, como um `pg_dump` faria.
+- `20260512999000_reconcile_orphan_enum_types.sql`, o mesmo para tipos enum.
+- `20260620190500_faxina_tier3b_archive_dead_functions_bulk.sql`, que **arquivou 466 assinaturas**
+  com `ALTER FUNCTION … SET SCHEMA archive` — reversível por desenho, com evidência por função (0
+  dependência estrutural, 0 referência em corpo, 0 cron, 0 policy, 0 referência no repo) e script de
+  rollback nomeado.
+
+Esse é trabalho de engenharia de primeira linha, e o meu papel era continuar, não repetir. Um
+adendo honesto, porque medi: o schema `archive` **não existe mais** no banco. A reversibilidade que
+a faxina prometia não está mais lá. O corpo das 466 continua no git, então **nada se perdeu** — o
+que se perdeu foi o atalho.
+
+### A medição grande que eu decidi não vender como alarme
+
+Comparei gatilho por gatilho. Produção tem **423 gatilhos** em 356 nomes; a cadeia deixa criados
+**314** pares. No nível que importa — (tabela, função), porque nome diferente para a mesma regra não
+muda comportamento — um replay completo **não dispara 240 regras**: 122 são carimbo de `updated_at`
+e **118 são regra de negócio**: auditoria de `orders`, `quotes`, `profiles`, `suppliers` e
+`seller_carts`; guardas de dono (`enforce_seller_id_owner`); imutabilidade de cotação; validação de
+desconto; cobrança de crédito de mockup; cálculo de subtotal de item.
+
+Esse número tem cara de manchete. Não é. O caminho oficial de reconstrução deste repositório parte
+de `supabase/baseline/<B>_baseline_schema.sql`, que é dump de produção e **tem os 423** — e o
+`README` do snapshot declara, por escrito, que o replay do histórico completo não reconstrói o
+banco. Então o afetado é só quem roda `supabase db reset` ou abre branch de preview. Registrei o
+número porque ele mede o tamanho do desvio, e recomendei o espelho de gatilhos como fatia futura;
+não o apresentei como perda, porque não é.
+
+### As nove que a produção apagou, e as três hipóteses que tive de refutar
+
+Nove funções que a cadeia cria **não existem no banco**. Antes de chamar isso de "removidas à mão"
+— acusação que, errada, desmoraliza quem trabalhou — refutei uma por uma as alternativas:
+
+1. **Foram arquivadas pela faxina?** Não: nenhuma das nove está nas 466 assinaturas, e o schema
+   `archive` não existe mais.
+2. **A cadeia as dropa de alguma forma que eu não vi?** Não: nenhum `DROP FUNCTION`, nenhum
+   `SET SCHEMA`, nem estático nem dentro de `EXECUTE format(...)`, em nenhuma das **3.199**
+   migrations. Procurei também na forma com schema entre aspas, que minha primeira regex deixava
+   passar.
+3. **O arquivo foi editado depois de aplicado?** Não: conferi o sha256 de cada um contra
+   `supabase/baseline/20261122200000_migration_hashes.json` — e, de passagem, do repositório inteiro:
+   **0 divergências em 3.002 arquivos com hash registrado**.
+
+A ausência está em **duas fontes independentes do banco vivo**: o dump de 08/12 às 18:10 UTC e a
+branch `contexto`, regerada às 19:55 UTC do mesmo dia em que escrevo. E validei o método com
+controles nas duas pontas — funções que eu sabia vivas aparecem; uma que eu sabia fora não aparece.
+
+A melhor testemunha, no fim, foi a produção falando de si mesma. Um `COMMENT` em
+`fn_expire_novelties_with_stats` diz: *"NOTA: fn_expire_product_novelties foi removida em 2026-06-12
+por usar products.created_at em vez de expires_at — causaria expiração incorreta de 6016 produtos
+válidos"*. A remoção foi deliberada, correta e documentada — **no banco**, nunca na cadeia. E a
+cadeia continua recriando a função defeituosa em todo replay.
+
+### Por que os dois guardas do repositório não veem isso
+
+Não é descuido, é construção. O `ddl-out-of-band-detector` procura objeto **em produção sem
+migration** — o sentido inverso do meu achado; seu relatório diz "nenhuma divergência detectada até
+o momento". E o `db-schema-drift-check` **parte do baseline de produção**: o que a cadeia cria antes
+do baseline e produção não tem simplesmente não aparece no diff. Um guarda olha para o outro lado, o
+outro começa a contar depois do problema.
+
+### O que entreguei, e por que aqui "não descartar" significa remover
+
+Migration `20261209210000`, espelho das nove remoções, no mesmo molde das duas que o repositório já
+tem — só no sentido contrário, cadeia → produção. Em produção é **no-op por desenho**. Ela resolve
+assinatura pelo catálogo, **recusa-se a dropar função que tenha dependente** (`pg_depend`) e emite
+aviso em vez de arrastar regra junto, e não usa `CASCADE`: é melhor divergir do que apagar uma regra
+de negócio em silêncio. Mais o rollback lógico que o Gate 1.3 exige, que lista **em qual migration o
+corpo de cada uma das nove continua recuperável** — e proíbe, com o motivo e o número, recriar a de
+novidades. Mais seis casos de teste que falham se uma migration futura recriar qualquer uma, se o
+rollback deixar de apontar a origem, ou se a proibição sair do arquivo.
+
+Provei em PostgreSQL 16 local, nos quatro estados que importam: num banco que tem as nove, saem
+**9 de 9**; reaplicar é no-op; uma função com gatilho é **preservada, com o gatilho intacto**,
+enquanto a livre ao lado é removida; e num banco que não as tem — o estado da produção — a migration
+não falha.
+
+O ponto de método está na última linha do título. O hook desta sessão manda não descartar órfã:
+criar UI, código, regra. Medindo, **nenhuma das dez pedia UI** — cada uma tem sucessora viva, e eu
+as nomeei no cabeçalho da migration: `get_color_filters` → `fn_get_color_swatches_batch`, que é a
+que o app chama; `create_quote_version` → `increment_quote_version`; `reset_credit_limits` →
+`reset_mockup_credit_limits`; `populate_media_from_products` → `fn_resync_product_media`; a de Ásia →
+a família `fn_asia_*`; a de uso de API → `ai_usage_events`/`logs`/`quotas`; e a de áreas de impressão
+escrevia numa tabela que não existe mais. Construir tela para a função de novidades não seria
+cumprir a regra: seria expirar 6.016 produtos de um cliente. Cumprir a regra, aqui, é tirá-la da
+cadeia e deixar escrito por quê.
+
+### O que não foi verificado
+
+O MCP do Gifts devolve **403** desde o começo desta fatia — do servidor, não do proxy; uma consulta
+trivial falha igual. Então **nenhuma afirmação minha sobre a produção do Gifts vem de consulta ao
+vivo**: vem do dump de 08/12 e da branch `contexto` de hoje, ambas geradas do banco real, ambas
+datadas. É boa evidência, e não é a mesma coisa que um `select`. Quem reconectar o MCP fecha a
+diferença com uma consulta.
