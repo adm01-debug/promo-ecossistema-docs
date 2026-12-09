@@ -3461,3 +3461,109 @@ inteira num PostgreSQL vazio. O que falta é cachear a base construída pelo has
 barrada por regressão de RLS, em paralelo, sem uma única conexão de produção — e o gate contra
 produção fica onde pertence: no push da `main` e no agendado, medindo divergência entre o que o
 repositório constrói e o que a produção é.
+
+## Lalamove_V2 — a função que dizia "cron diário" e nunca foi agendada, e o dia em que eu quase apaguei o trabalho que vinha salvar
+
+Este capítulo tem duas metades. A primeira é um conserto pequeno e de consequência real. A
+segunda é um erro meu, e é a parte que vale registrar, porque a regra que rege este trabalho —
+não perder o trabalho de nenhum outro agente — foi quase quebrada por mim, não pelo
+repositório.
+
+### A lacuna
+
+A etapa 100 do Lalamove nasceu de um problema concreto, descrito no cabeçalho da própria
+migration: `src/utils/webVitals.ts` media LCP, INP, CLS, FCP e TTFB, e o painel `/performance`
+mostrava **apenas a sessão do próprio usuário**. O operador não tinha como ver a performance
+real dos clientes. A PR #887, mesclada às 14:13 de 09/12, fechou isso inteiro: a tabela
+`public.web_vitals` com RLS de leitura para `manager`/`admin` e sem política de escrita (o corpo
+que o navegador manda não pode ser fonte de verdade — se `authenticated` pudesse inserir,
+qualquer conta inventaria métrica e mascararia uma regressão), a RPC `web_vitals_resumo` com
+p50/p75, a edge `web-vitals` sem JWT mas protegida por contrato, limite de 4 KB e limite por IP,
+o `analyticsEndpoint` ligado no `main.tsx`, os tipos, o hook, o componente no painel e o passo
+de teste em Deno na CI.
+
+E, no fim do mesmo arquivo, a função de retenção:
+
+```
+-- Retencao: o volume de beacon e alto e o painel so olha janelas curtas. Mantem
+-- 90 dias e descarta o resto (cron diario).
+CREATE OR REPLACE FUNCTION public.limpar_web_vitals_antigas()
+```
+
+O comentário diz "cron diario". O `GRANT EXECUTE` para `service_role` está lá. **O agendamento
+não existia em lugar nenhum** — nem nesta migration, nem em outra, nem em workflow, nem em
+`docs/CRON_JOBS.md`. Procurei pelas três formas e nas três a resposta foi vazia.
+
+A consequência não é estética. A janela de 90 dias que a regra promete simplesmente não existia:
+a tabela recebe um beacon de **cada navegador em produção**, a cada carregamento de página. O
+crescimento acompanha o tráfego do cliente, não o número de operadores — é a diferença entre uma
+tabela de auditoria e uma tabela de telemetria de massa. Uma função de limpeza que ninguém chama
+é um comentário, não uma regra.
+
+O conserto é a migration `20261219093100_cron_web_vitals_retencao.sql`: agenda
+`web-vitals-retencao` às 04:30, no formato de guarda que o repositório já usa no
+`geo_foundation` — se o `pg_cron` não existe, o bloco emite `WARNING` e segue, em vez de abortar
+a cadeia num banco reconstruído; e desagenda antes de agendar, então reaplicar nunca duplica. O
+horário saiu da leitura do `docs/CRON_JOBS.md`: 03:00, 03:45 (duas), 03:50, 04:00 e domingo 04:15
+já estavam ocupados pelas rotinas de limpeza vizinhas. 04:30 não disputa a janela com nenhuma.
+
+Não afirmei que funciona: subi um PostgreSQL 16 local, apliquei as duas migrations em banco
+limpo com o andaime mínimo que o Supabase dá de fábrica (`auth.uid()`, `has_role`, os papéis), e
+medi os quatro comportamentos que importam. Sem `pg_cron`: no-op com `WARNING`, cadeia intacta.
+Com `pg_cron` (forjei a extensão no catálogo e rodei **o arquivo intacto**, sem adaptar uma
+linha): job gravado como `30 4 * * *` executando `SELECT public.limpar_web_vitals_antigas()`.
+Reaplicada três vezes: exatamente um job com esse nome. E a regra em si, executando o comando
+agendado: quatro linhas com 200 dias, 91 dias, 89 dias e 23 horas, e 1 dia viraram duas — as duas
+acima de 90 dias saíram, e a de 89h23 **ficou**, que é o limite sendo respeitado e não apenas o
+delete funcionando.
+
+### O erro
+
+Eu cheguei neste repositório convencido de que a edge `web-vitals` nunca havia sido escrita.
+Registrei isso com segurança: "33 edges, nenhuma com esse nome", e junto que o `main.tsx` não
+passava endpoint e que o painel não lia a RPC. Escrevi então, de boa-fé, uma edge nova: um
+`validar.ts` com contrato próprio e um `index.ts` com `Deno.serve`.
+
+Nada daquilo era verdade. A edge existia desde as 14:13, com teste, com contrato e com um
+`payload.ts` que já tinha as mesmas três funções que eu estava reimplementando com outro nome. E
+o `index.ts` que o outro agente escreveu é **melhor que o meu**: usa a infraestrutura de contrato
+do repositório em vez de validar à mão, e responde 202 mesmo quando o insert falha — uma decisão
+que eu não havia tomado e que está certa, porque telemetria que falha não deve virar erro na cara
+do usuário.
+
+O que me pegou foi o `git status`: ` M supabase/functions/web-vitals/index.ts`. A letra que diz
+que o arquivo não era meu para criar — era de alguém, e eu o havia sobrescrito. Restaurei com
+`git checkout --`, apaguei meu arquivo redundante e conferi com `git diff` contra `origin/main`
+até a saída vir vazia. Nada se perdeu. Mas o risco foi criado por mim.
+
+A causa não foi falta de cuidado na hora de escrever; foi **a ordem das operações**. Eu havia
+feito a varredura, concluído ausência, e usado a conclusão mais tarde sem reconferir contra a
+`main` daquele momento — e a `main` tinha andado: o `reflog` mostra um `fetch` às 19:27 trazendo
+dois commits novos. Uma listagem é uma fotografia, e fotografia de repositório vivo envelhece em
+minutos. A regra que tiro disto, e que vale para todo este trabalho: **antes de escrever um
+arquivo, `git log` do caminho.** Não depois. Um comando, e ele responde a única pergunta que
+importa — alguém já fez isto? Se a resposta for sim, meu trabalho deixa de ser escrever e passa a
+ser ler o que existe e terminar o que falta. Foi exatamente o que sobrou aqui: de uma etapa que
+eu julgava inteira por fazer, o que faltava era uma linha de agendamento. Encontrá-la exigiu
+desistir da minha própria versão da história.
+
+O mesmo defeito, numa forma mais branda, já havia aparecido no meu enquadramento das doze
+"órfãs" deste repositório: `cache_status` é lida pelo `useCacheViews.ts` e `job_queue` pelo
+`useJobQueue.ts`. Uma geração posterior já está ligada. Onze das doze não são trabalho esperando
+UI — são uma geração de 26/12/2025 **superada**, e o que elas pedem é decisão de arquivamento, não
+código novo. Confundir obra superada com obra inacabada leva a construir o que já existe, que é a
+outra forma de perder trabalho: não apagando o do outro, mas duplicando-o.
+
+### O que fica em aberto
+
+Nada aqui foi verificado contra o projeto de produção do Lalamove: **nenhum MCP desta sessão
+aponta para `iecgydonctmabiijadsf`**, e o `AGENTS.md` deste repositório é explícito sobre isso.
+Toda afirmação sobre a produção dele é NÃO VERIFICADA, e a conferência que fecha o caso é uma
+linha que só o dono pode rodar depois de aplicar:
+`select jobname, schedule from cron.job where jobname = 'web-vitals-retencao';`.
+
+E registro de novo um risco que já apareceu neste ledger: este repositório tem nove migrations
+com data no futuro, de 12/12 a 18/12/2026, e a `20261219093000` da própria etapa 100 é uma delas.
+A minha herda a data por força da dependência — um nome menor rodaria antes de a função existir.
+Preferi documentar isso no cabeçalho do arquivo a disfarçar com uma data bonita: quem for
+auditar a cadeia precisa saber que a ordem ali obedece à dependência, não ao calendário.
