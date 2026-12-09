@@ -1660,3 +1660,149 @@ vivo. Exige leitura do diff antes de decidir; nenhuma destas é fechável por me
 | zapp_web_v2 | `claude/fix-transcricao-credencial-recusada-rebot-261204-0330` | fechada sem merge | #3566 | 2 | — |
 | zapp_web_v2 | `claude/fix-x148-encerramento-campanha-261206-0000` | fechada sem merge | #3644 | 6 | — |
 
+
+## Promo_Finance_V2 — o `types.ts` desatualizado escondia três quebras vivas
+
+Achado desta varredura, e o mais sério até aqui: o `src/integrations/supabase/types.ts`
+da main do Finance estava **1237 linhas atrás do banco de produção**. Como ele é a
+única fonte de verdade do `tsc`, o typecheck passava verde sobre três caminhos que o
+banco já rejeitava. Não é regressão de um agente só: são dois agentes diferentes,
+cada um mexendo num lado, sem que o tipo gerado acompanhasse.
+
+Regenerar os tipos (pelo próprio `schema-drift.yml` do repositório, run 48300441852)
+expôs as três de uma vez.
+
+| # | Quebra | Erro do banco | Desde | Causa |
+| --- | --- | --- | --- | --- |
+| 1 | A tela de NF-OCR não abre | PostgREST 42703 | 08/12/2026 | `useListaNotasFiscaisOCR` nomeava no `select` as 16 colunas que a migration A7 dropou |
+| 2 | Correção de NF nunca grava | nenhum (UPDATE vazio) | 08/12/2026 | o payload do formulário tinha 13 campos e nenhum era coluna existente |
+| 3 | Lançamento contábil e importação em lote falham | 23502 | 05/12/2026 | os dois `insert` em `partidas_contabeis` omitem `empresa_id`, que virou NOT NULL |
+
+### 1 e 2 — a migration que dropou colunas "sem leitor"
+
+`supabase/migrations/20261209160000_a7_colunas_inexistentes.sql`, mergeada pela PR
+#843 (commit `23c5f51f4`, 08/12), dropou 16 colunas de `notas_fiscais_ocr` com este
+comentário:
+
+> Colunas do esquema antigo (20260418143540) sem nenhum leitor em producao:
+> dados_extraidos fica, as demais saem.
+
+Liam, medido por `grep` no repositório: `nfOcr.utils.ts` (19 referências),
+`NotaFiscalOCRDetalhe.tsx` (6) e, por tabela, o payload inteiro do formulário de
+correção. As colunas dropadas foram `chave_acesso`, `numero`, `serie`,
+`cnpj_emitente`, `nome_emitente`, `emitente_cnpj`, `emitente_nome`,
+`cnpj_destinatario`, `nome_destinatario`, `data_emissao`, `valor_total`,
+`valor_icms`, `valor_pis`, `valor_cofins`, `valor_ipi`, `itens` e `xml_raw`.
+
+Parte do código já tinha fallback para `dados_extraidos` (`nf.numero ?? dx.numero_nf`),
+o que fez a quebra parecer cosmética. Não era: o `select` nomeava as colunas, então o
+PostgREST recusava a consulta inteira com 42703 antes de qualquer fallback rodar.
+
+A tabela tributária `notas_fiscais` é outra, e não foi tocada — os quatro hooks de
+conciliação, crédito, operação e auditoria tributária leem dela e seguem íntegros.
+Essa era a hipótese mais alarmante e foi **refutada por medição**.
+
+Perda de dado: a migration dropou as colunas **sem migrar o conteúdo** para
+`dados_extraidos`. As 3 linhas de `notas_fiscais_ocr` em produção são fixtures de
+29/07/2026 (UUIDs `1111…`, `2222…`, `3333…`), sem arquivo, sem `arquivo_nome` e com
+`dados_extraidos` igual a `{}` — a perda é nominal, mas o padrão não é: uma próxima
+limpeza de colunas com dado real dentro repetiria isso em silêncio.
+
+### 3 — a trava de integridade que ninguém acompanhou no código
+
+`20261205061000_travas_integridade_caixa_contabil.sql` fez
+`partidas_contabeis.empresa_id` NOT NULL. Medido em produção: sem `column_default` e
+sem trigger que a preencha (os três triggers da tabela normalizam `tipo`, sincronizam
+`conta_id`/`conta_contabil_id` e validam partidas dobradas). Os dois caminhos de
+gravação do `useLancamentosContabeis` nunca enviavam a coluna.
+
+Confere com os dados: 51 lançamentos, 102 partidas, nenhum lançamento sem partida —
+e o último gravado é de **12/11/2026**, três semanas antes da trava. Depois dela, a
+partida voltava 23502 e o rollback compensatório removia o cabeçalho, de modo que a
+falha não deixava rastro no razão.
+
+### Por que o drift nunca foi corrigido sozinho
+
+O repositório tem automação semanal (`schema-drift.yml`) que regenera os tipos e abre
+PR. Ela rodou e **não conseguiu abrir a PR**: `##[warning] Não foi possível criar PR
+automaticamente`, e a issue de fallback também falhou (`##[error] Não foi possível
+abrir a issue de drift`). Causa: o GitHub Actions do repositório está sem permissão
+para criar pull requests. Resultado: duas branches de drift paradas —
+`chore/db-types-drift-20261207` e `chore/db-types-drift-20261209`.
+
+A de 07/12 **não deve ser mergeada**: foi criada de uma main antiga e o diff contra a
+main atual reverte dezenas de arquivos (workflows, docs, ADRs, locks). A de 09/12 é
+limpa: só `types.ts` e uma linha em `functions-deploy.yml`. Absorvida por inteiro —
+o `types.ts` da branch de correção é **idêntico byte a byte** ao dela.
+
+### O que foi entregue
+
+| Branch | Conteúdo | Estado |
+| --- | --- | --- |
+| `claude/fix-drift-types-nf-ocr-261209-1245` | `types.ts` regenerado + as 3 quebras + 27 testes | empurrada, `f1f677caa` |
+| `claude/feat-chave-pix-fornecedor-261209-1300` | UI das 2 RPCs PIX órfãs (13 testes) — empilhada na de cima, não compila sem ela | empurrada, `c4c95f4b1` |
+| `claude/fix-lista-deploy-edge-functions-261209-1310` | dropdown de deploy + gate novo | empurrada, `b25bdc875` |
+
+O conteúdo da NF passa a viver todo em `dados_extraidos` (jsonb), que é o que a Edge
+Function `processar-nf-ocr` grava e o único lugar onde ele ainda existe. As grafias
+antigas seguem aceitas na leitura, para não perder o que ficou gravado, e são apagadas
+quando o usuário corrige o campo — mantidas, o alias legado voltaria a vencer a
+correção na leitura seguinte.
+
+Guardas acrescentadas, para a mesma classe de erro não voltar calada:
+
+- reprova se o `select` da listagem voltar a nomear qualquer uma das 17 colunas dropadas;
+- exige `empresa_id` em cada partida, nos dois caminhos de gravação;
+- `scripts/security/test-functions-deploy-opcoes.mjs` exige que toda Edge Function com
+  `index.ts` esteja no dropdown de deploy, sem repetição e em ordem alfabética.
+
+Suíte do Finance depois das correções: **620 arquivos, 6085 testes, 0 falhas**;
+`lint:strict` com 0 erros.
+
+### Lição para o resto do ecossistema
+
+Um arquivo de tipos gerado e desatualizado é pior do que nenhum: ele faz o CI afirmar
+que o código conversa com o banco quando não conversa mais. Nos repositórios cujo
+`types.ts` (ou equivalente) é gerado, o drift precisa ser **erro de CI**, não uma PR
+semanal que pode nem ser aberta.
+
+### Lista de deploy de Edge Function 12 funções atrás
+
+Achado lateral da absorção da branch de drift. O `workflow_dispatch` de
+"Deploy controlado de Edge Function" tem uma lista fixa de funções aprovadas, editada
+à mão, e ficou em 110 enquanto o repositório e o `supabase/config.toml` estavam em 122.
+Faltavam `credito-analise`, `credito-solicitacao`, `enviar-sms-cobranca`,
+`eventos-inbox`, `guardar-xml-nfe-autorizada`, `mfa-sessoes`, `observabilidade-banco`,
+`receber-venda-aprovada`, `reprocessar-creditos-ibscbs`, `sincronizar-espelho-fontes`,
+`webauthn-autenticacao` e `webauthn-registro` — todas com `index.ts` e bloco próprio no
+`config.toml`, entradas no repositório entre 23/11 e 09/12. Não bloqueia o deploy
+(existem as entradas `deploy_all` e `batch`), mas quem fosse implantar pelo seletor não
+as encontrava. Nada foi removido da lista: ela é um allowlist, e uma função pode ter
+saído do repositório e seguir implantada.
+
+## Singu_V2 — as 29 tabelas que nenhum código menciona não guardam dado real
+
+Fecha a medição que a queda do MCP do Singu havia deixado em aberto.
+
+Método: as 452 tabelas de `public` cruzadas, por token, com todo identificador que
+aparece em `src/**/*.ts{,x}` e `supabase/functions/**/*.ts`. O cruzamento é
+deliberadamente permissivo — o nome citado só num comentário já conta como menção —
+logo as 29 que sobram não são tocadas por nenhum caminho do app.
+
+Contagem exata de linhas, medida em produção:
+
+| Linhas | Tabelas |
+| --- | --- |
+| 31 | `data_retention_policies` |
+| 2 | `contact_eq_scores`, `emotional_trend_snapshots`, `smart_reminders` |
+| 1 | `closing_moment_analysis`, `pre_contact_briefings`, `rate_limit_windows` |
+| 0 | `_stg_pac_nums`, `ai_gateway_budget`, `carteira_alertas`, `carteira_pesquisas_existencia`, `carteira_protecoes`, `contact_communication_style`, `contact_trigger_preferences`, `contact_values`, `custom_reports`, `digest_history`, `disc_assessments`, `entity_change_logs`, `notification_settings`, `pix_accounts`, `pix_accounts_historico`, `rapport_score_history`, `satisfaction_scores`, `trigger_templates`, `trigger_usage_log`, `user_contacts_link`, `user_disc_profile`, `validacoes_ic` |
+
+Total: 40 linhas em 29 tabelas, das quais 31 são a configuração de retenção. **22 das
+29 estão vazias.** Nenhuma guarda dado de usuário, então construir a porta de entrada
+de cada uma é trabalho de recuperar funcionalidade planejada — não de resgatar dado.
+
+Isso também refuta, por medição, a leitura de que essas tabelas seriam uma
+implementação paralela *em uso*: o app implementa as mesmas capacidades em tabelas
+irmãs (`contact_cadence`, `csat_surveys`, `win_loss_records`, `notification_preferences`,
+`trigger_types`) e estas aqui nunca receberam uma linha.
