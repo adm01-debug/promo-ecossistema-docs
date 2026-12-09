@@ -2503,3 +2503,188 @@ Fica registrado também o que **não** é possível fazer daqui, para ninguém r
 não há como abrir o painel do projeto (host do projeto inalcançável pela política de rede do
 contêiner) nem usar a Management API (token injetado inválido). Quem tem o painel do Supabase na
 mão consegue, em dois cliques, ver conexões ativas e reiniciar o projeto; eu não.
+
+## Censo byte a byte das 492 PRs abertas do ecossistema — o trabalho dos agentes não está perdido, está parado
+
+Medi **todas** as PRs abertas dos 14 repositórios, arquivo por arquivo, por sha256 contra a
+`main` de cada um. O método é o mesmo que fechou o caso do Singu e responde direto à regra do
+dono ("só excluir o que tem certeza de que já está na main"): para cada PR, cada arquivo é
+**idêntico** à main, **divergente**, ou **não existe** nela. Daí saem três classes: `ABSORVIDA`
+(todo arquivo idêntico — nada se perde fechando), `PARCIAL` (alguns idênticos) e `UNICA`
+(nenhum idêntico — carrega trabalho).
+
+| repositório | PRs abertas | ABSORVIDA | PARCIAL | UNICA |
+|---|---|---|---|---|
+| Promo_Gifts_V4 | 253 | **9** | 10 | 234 |
+| Fast_Gravacoes_V2 | 78 | 0 | 5 | 73 |
+| Departamento_Pessoal_V3 | 71 | 0 | 3 | 68 |
+| Promo_Champions_V2.1 | 32 | 0 | 4 | 28 |
+| Zapp_Web_V2 | 19 | 0 | 0 | 19 |
+| Promo_Supply_V2 | 12 | 0 | 4 | 8 |
+| Singu_V2 | 12 | 0 | 1 | 11 |
+| Promo_Finance_V2 | 6 | 0 | 0 | 6 |
+| Loggi_Flow_V2 | 6 | 0 | 0 | 6 |
+| Lalamove_V2 | 2 | 0 | 0 | 2 |
+| promo-ecossistema-docs | 1 | 0 | 0 | 1 |
+| Estoki_V2, promo-tarefas, Promo_Design_V2 | 0 | — | — | — |
+| **total** | **492** | **9** | **31** | **446** |
+
+### 21 PRs podem ser fechadas com prova, e nenhuma outra
+
+**Promo_Gifts_V4 — 15.** Nove são `ABSORVIDA`: #4743, #4710, #4709, #4707, #4706, #4705, #4704,
+#4694, #4693 — todo arquivo byte a byte igual à `main`. E o rastro explica porquê: oito delas
+entraram pelo commit `dcb8cc182 feat: trem de 15 PRs verdes (destrava a fila em BEHIND) (#4714)`
+e a #4743 pelo `71c161a7f … (#4462)`. Outro agente montou trens de integração, mesclou o trem e
+as PRs originais ficaram abertas.
+
+Outras seis são `PARCIAL` só na aparência: #4711, #4703, #4702, #4701, #4697 e #4695 divergem
+**apenas** em `src/tests/orphan-mounts.test.ts`, o arquivo compartilhado onde cada PR acrescenta
+o seu bloco de teste. Conferi linha por linha: das linhas que cada uma adicionou, a `main` já
+tem **todas** (#4701, #4697, #4695, #4711) ou todas menos a linha do `describe(` que a main
+reorganizou (#4703 e #4702 — os `it(` estão lá). Mesmo trem `#4714`.
+
+**Promo_Supply_V2 — 4.** #972, #916, #873 e #872 divergem **só** em `AGENTS.md`, e só numa
+linha: o contador de migrations ("são 459/460/462 migrations"), que a main já tem mais alto.
+Todo o resto — migration, rollback, componente e teste — é byte a byte idêntico:
+
+```
+PR 873: IDENTICO src/components/compras/NovaSolicitacaoModal.tsx
+        IDENTICO src/components/compras/__tests__/orcamentoTravaNoUpdate.test.ts
+        IDENTICO supabase/migrations/20261207040000_trava_orcamento_no_update.sql
+        IDENTICO supabase/rollbacks/20261207040000_revert_trava_orcamento_no_update.sql
+        DIVERGE  AGENTS.md
+```
+
+**Singu_V2 — 2.** A #603 (coberta pela #624) e a #594 (duplicata exata da #626), provadas no
+capítulo anterior.
+
+Em todo o resto — 471 PRs — **nenhum** arquivo coincide com a main ou a coincidência é parcial
+com conteúdo próprio. Conferi as 12 `PARCIAL` de Fast, DP e Champions linha por linha: todas
+têm conteúdo que a main não tem (de 3 a 15.850 linhas ausentes). **Nenhuma delas pode ser
+fechada.**
+
+### 161 PRs estão verdes e esperando só o merge
+
+CI rodou e **nada** reprova em: Gifts 76, DP 34, Fast 27, Zapp 13, Supply 7, Champions 4 — 161
+PRs. Não é a CI que está travando o ecossistema; é a fila de merge, que é do dono (a regra 7 de
+cada AGENTS.md deixa um agente mesclar a PR **dele**, e essas são de outros agentes).
+
+### Os 10 trens de integração: onde está o trabalho dos agentes
+
+Outros agentes já fizeram o trabalho duro de juntar PRs que colidiam. Os trens estão abertos:
+
+| repo | PR | o que carrega | estado | o que trava |
+|---|---|---|---|---|
+| Gifts | #4700 | **27 PRs**, 102 commits, 110 arquivos, **20 checks verdes** | `dirty` | conflito em 2 arquivos acumuladores (abaixo) + Gate 1 e Gate Final |
+| Fast | #608 | **49 PRs de agentes**, 203 arquivos, 16 verdes, **0 reprova** | `behind` | só atualizar a branch |
+| Fast | #629 | funde #608 sobre #594, 1.097 arquivos, 14 verdes, **0 reprova** | `behind` | só atualizar a branch |
+| Fast | #635 | funde #610 sobre #594+#608+#605, 321 commits | `unstable` | 0 reprova, mas só 1 check verde: a CI não rodou |
+| Fast | #610 | achados G/N da #510, 386 arquivos | `dirty` | conflito + Quality Gate + RLS Regression |
+| DP | #1232 | **13 PRs de agentes**, 116 arquivos, 24 verdes, **0 reprova** | `behind` | só atualizar a branch |
+| DP | #1292 | lote de migrations sem PR, 129 arquivos, 18 verdes | `blocked` | Lint |
+| DP | #1301 | eSocial + teto do Art. 474 | `blocked` | 0 reprova, 3 verdes: faltam checks obrigatórios |
+| Champions | #1163 | **16 PRs de agentes**, 47 arquivos, 23 verdes | `dirty` | conflito + 6 checks |
+| Champions | #1167 | gate + e2e + guard rails de edge | `unstable` | SQL Suites + Types Drift |
+
+Só esses dez carregam **≈105 PRs de agentes**. Três deles — Fast #608 (49 PRs), Fast #629 e DP
+#1232 (13 PRs) — estão com **zero** check reprovando e apenas `behind`: um clique em "Update
+branch" cada.
+
+### O conflito do trem de 27 PRs do Gifts são dois arquivos, e a resolução é união
+
+`git merge-tree` entre a `main` e a #4700 dá exatamente dois conflitos, os dois em arquivos
+acumuladores:
+
+- `.security/rls-no-policy-allowlist.json` — a main acrescentou a entrada
+  `public._bkp_kit_material_20261205b`; a PR acrescentou `public._bkp_desativacao_sem_pessoa_20261209`
+  e `public._bkp_locked_fields_20261209`. **Resolução: manter as três.**
+- `supabase/MIGRATIONS_SYNC_LOG.md` — a main acrescentou 2 linhas numa seção; a PR acrescentou a
+  seção `## 2026-12-08 — coordenacao passa a ver mockups e Magic Up da equipe (L140)` com ~8
+  linhas. **Resolução: manter as duas.**
+
+Nenhum conflito de lógica. Não toquei: a regra 1 do AGENTS.md do Gifts diz que branch alheia é
+somente leitura, e a regra 2 manda parar e avisar quando há PR aberta nos mesmos arquivos.
+
+### Uma linha que faz 149 PRs do Gifts ficarem vermelhas
+
+O `Gate 1 - Lint + TypeScript` reprova em **149 das 254** PRs abertas do Gifts. Amostrei cinco
+(#4778, #4776, #4773, #4772, #4765): **a causa é a mesma nas cinco**, e é uma só linha de log:
+
+```
+❌ migration-receipts: 1 versão(ões) aplicada(s) há >24h sem recibo em MIGRATIONS_SYNC_LOG.md:
+   - 20261205140000
+Corrija: registrar o recibo via scripts/append-migration-receipt.mjs ou pelo workflow db-apply-migration.yml
+```
+
+Conferi as duas pontas. No banco de produção do Gifts (`doufsxqlfjyuvxuezpln`),
+`supabase_migrations.schema_migrations` **tem** a versão `20261205140000`
+(`dicionario_material_pecas_kit`). No repositório, `supabase/MIGRATIONS_SYNC_LOG.md:3291` da
+`main` ainda diz `pendente — aplicar via db-apply-migration`. A migration foi aplicada e o
+recibo nunca foi escrito — e a guarda, com razão, reprova tudo que passa por ela.
+
+É um `.md`: PR que só toca `.md` é docs-only no Gifts (E14), então os gates de código nem rodam.
+Uma linha destrava 149 PRs. Não fiz porque a #4700 está aberta nesse mesmo arquivo (regra 2).
+O comando é `node scripts/append-migration-receipt.mjs --version=20261205140000 --sha256=40791c1f2d0fb6633eb723363a1effa83390d465f041f307de1fd22e8082bc4e --metodo=E15 --executor=... --data-utc=... --pos-check=... --status=aplicada`.
+
+### 46 PRs do Fast vermelhas por um `deno.lock` que a main já consertou
+
+`Edge Functions (Deno)` + `Quality Gate ✅` reprovam juntos em **46 das 79** PRs do Fast. A
+mensagem é sempre a mesma:
+
+```
+error: The lockfile is out of date. Run `deno install --frozen=false`...
+changes: 7693 | +        "cross-spawn": "^7.1.2",
+```
+
+Só que a `main` **já tem** isso resolvido: `deno.lock:7734` da main traz
+`"cross-spawn": "^7.1.2"` e o `cross-spawn@7.1.2` em `deno.lock:3373`, pelo commit
+`362f3a0b chore(deps): regenerar deno.lock para o frozen check voltar a passar (#574)` de 06/12,
+depois tocado por `#586` (08/12) e `#617` (09/12). As 46 PRs são anteriores. **O conserto é
+atualizar a branch de cada uma** — exatamente o que a regra 9 do AGENTS.md do Fast manda ("PR
+`BEHIND` → atualize"). Não fiz nas branches alheias porque a regra 2 do mesmo arquivo as declara
+somente leitura, e porque cada atualização dispara uma CI que conversa com o banco de produção
+(o incidente do Singu, no capítulo anterior, foi exatamente isso).
+
+### As 5 PRs do Dependabot do Supply travam por dois defeitos de guarda
+
+#965 a #969 (todas do `dependabot[bot]`) reprovam em `Quality Gate` e em
+`Suites e documentacao gerada`. São dois defeitos, não cinco:
+
+1. A guarda do Quality Gate decide se a PR "toca banco/DDL" com
+   `git diff --name-only FETCH_HEAD` — **duas pontas**, não três. Numa PR atrasada em relação à
+   `main`, esse diff traz tudo o que a main mudou desde então, inclusive `supabase/`. Resultado:
+   `::error::PR do Dependabot toca banco/DDL, mas SUPABASE_DB_URL nao esta disponivel neste run`.
+   Nenhuma das cinco toca banco: as cinco mudam só `bun.lock` e `package.json`. O conserto é usar
+   `git diff --name-only FETCH_HEAD...HEAD` (ou `merge-base`).
+2. O Dependabot atualiza `bun.lock` + `package.json` e **não** o `package-lock.json`, e o teste
+   `scripts/ci/check-lockfiles-sync.unit.mjs:101` cobra que o lock do npm satisfaça o
+   `package.json` — na #969, `eslint: lock=9.39.5 nao satisfaz ^10.16.0`. O conserto é ensinar o
+   Dependabot a atualizar os dois locks, ou rodar `npm install --package-lock-only` nessas PRs.
+
+Os dois são CI/workflow: a regra 8 do AGENTS.md do Supply reserva isso ao dono.
+
+### Fast: o Deploy da `main` não deploya desde 10:33 UTC de hoje
+
+Separado das PRs, e pior: no Fast, o job `Validate Supabase Target (dry-run)` do workflow
+`Deploy` reprova em **seis execuções seguidas** da `main` (10:33, 11:20, 12:05, 12:59, 14:08,
+15:43 — verde às 07:00), sempre com
+
+```
+failed to connect to postgres: host=aws-0-ca-central-1.pooler.supabase.com
+server error (FATAL: (EAUTHQUERY) auth_query secret check timed out (SQLSTATE XX000))
+```
+
+Como esse job falha, os jobs `Apply DB Migrations` e `Deploy Edge Functions` ficam **skipped**:
+desde as 10:33 nenhuma migration e nenhuma edge function do Fast chega a produção. É erro de
+pooler/autenticação no projeto do Fast, do mesmo tipo do que derrubou o Singu hoje, e eu não
+tenho MCP no projeto do Fast para medir de dentro.
+
+### Fecho do incidente do Singu: voltou às 16:22:45 UTC
+
+O banco do Singu respondeu de novo às **16:22:45** (`select now()` + contagens de `outbox` e
+`evento_destinos`, ambas 0, como esperado), **19 minutos depois** de o dump de 57 minutos ser
+morto pelo próprio `timeout-minutes: 60` às 16:03:01. A indisponibilidade medida de PostgREST
+foi 15:57 → ~16:20, com degradação desde 15:02. Isso sustenta a causa descrita no capítulo
+anterior, mas **não a prova sozinha**: no mesmo dia o Fast está com erro de pooler desde 10:33
+sem CI nenhuma despejando banco, o que indica que a plataforma também contribui. As duas
+correções de CI seguem valendo — elas são o que estava no nosso alcance.
