@@ -2191,5 +2191,12 @@ devolveria zero; `montarQueryConfig` omite o que está em branco, e há teste pa
 - `log_entity_change` continua sem porta: é `SECURITY INVOKER` sobre uma tabela sem `GRANT` de
   `INSERT`. Dar `INSERT` ao cliente deixaria qualquer um forjar auditoria; torná-la
   `SECURITY DEFINER` é a alternativa, e as duas são decisão do dono.
-- `_stg_pac_nums` (id uuid, numero text; 0 linhas; RLS ligada sem policy e sem grant) é
-  andaime de importação. Não recebe UI: a proposta é um DROP, para o dono.
+- `_stg_pac_nums` **não** é órfã para resolver: outro agente já decidiu sobre ela. A tabela é
+  andaime de carga (id uuid, numero text; 0 linhas em produção), e o repositório a cria e
+  popula no caminho de reconstrução (`20260110000002_baseline_compat_idempotente.sql` e os
+  dois `stg_pac_ins_*`). Em 06 e 07/12 duas migrations (`20261206031500` e `20261207100000`)
+  ligaram RLS sem policy, revogaram tudo de `anon` e `authenticated` e comentaram a tabela:
+  *"Staging de carga de numeros PAC. RLS ligada sem policy (nega tudo) e sem grant para
+  anon/authenticated (SEGU-034)."* Minha primeira leitura foi propor um DROP; medindo, isso
+  derrubaria a decisão de outro agente e quebraria a reconstrução, que precisa da tabela.
+  Fica como está.
