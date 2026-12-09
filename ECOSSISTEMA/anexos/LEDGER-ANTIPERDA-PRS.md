@@ -1780,29 +1780,80 @@ Faltavam `credito-analise`, `credito-solicitacao`, `enviar-sms-cobranca`,
 as encontrava. Nada foi removido da lista: ela é um allowlist, e uma função pode ter
 saído do repositório e seguir implantada.
 
-## Singu_V2 — as 29 tabelas que nenhum código menciona não guardam dado real
+## Singu_V2 — correção: o cruzamento por nome de tabela mediu a coisa errada
 
-Fecha a medição que a queda do MCP do Singu havia deixado em aberto.
+Registro anterior desta varredura afirmava que 29 tabelas do Singu "não aparecem em
+nenhum `.ts`/`.tsx`" e tratava isso como ausência de porta de entrada. A primeira
+metade é literalmente verdadeira; **a conclusão era falsa** e fica retratada aqui.
 
-Método: as 452 tabelas de `public` cruzadas, por token, com todo identificador que
-aparece em `src/**/*.ts{,x}` e `supabase/functions/**/*.ts`. O cruzamento é
-deliberadamente permissivo — o nome citado só num comentário já conta como menção —
-logo as 29 que sobram não são tocadas por nenhum caminho do app.
+O front do Singu quase não nomeia tabela: fala por RPC e por view. Procurar o nome da
+tabela no código mede se o front faz `from('tabela')`, não se a funcionalidade existe.
+Ao seguir a cadeia — tabela → função/view → nome chamado no código → job no `cron.job` —
+o resultado inverte.
 
-Contagem exata de linhas, medida em produção:
+### O que de fato existe (e eu havia dado por órfão)
 
-| Linhas | Tabelas |
-| --- | --- |
-| 31 | `data_retention_policies` |
-| 2 | `contact_eq_scores`, `emotional_trend_snapshots`, `smart_reminders` |
-| 1 | `closing_moment_analysis`, `pre_contact_briefings`, `rate_limit_windows` |
-| 0 | `_stg_pac_nums`, `ai_gateway_budget`, `carteira_alertas`, `carteira_pesquisas_existencia`, `carteira_protecoes`, `contact_communication_style`, `contact_trigger_preferences`, `contact_values`, `custom_reports`, `digest_history`, `disc_assessments`, `entity_change_logs`, `notification_settings`, `pix_accounts`, `pix_accounts_historico`, `rapport_score_history`, `satisfaction_scores`, `trigger_templates`, `trigger_usage_log`, `user_contacts_link`, `user_disc_profile`, `validacoes_ic` |
+| Subsistema | Tabelas | Porta de entrada medida |
+| --- | --- | --- |
+| Carteira / proteção | `carteira_protecoes` | `src/hooks/useMinhaCarteira.ts` + `src/lib/carteiraRpc.ts` chamam `carteira_proteger`, `carteira_desproteger`, `carteira_minhas_vagas`, `carteira_protecoes_listar`; páginas `Carteira.tsx` e `AdminCarteira.tsx` |
+| Fila de validação IC | `validacoes_ic` | `src/hooks/useFilaIc.ts` chama `ic_fila_listar`, `ic_aprovar`, `ic_reprovar` |
+| Chave PIX de fornecedor | `pix_accounts`, `pix_accounts_historico` | `src/hooks/useChavesPix.ts` chama as 5 RPCs; `src/components/company-detail/pix/SupplierPixKeysCard.tsx` e `SupplierPixDialogs.tsx` |
+| Alertas de carteira | `carteira_alertas` | escrita diária pelo cron `singu-carteira-alertas`; é o livro de deduplicação (constraint `carteira_alertas_unico`) que evita renotificar e dispara a devolução ao gestor. A tela lê `carteira_alertas_listar`, que recalcula ao vivo |
+| Pesquisa de existência | `carteira_pesquisas_existencia` | `carteira_pesquisar_existencia`, chamada em `useMinhaCarteira.ts` e com teste em `src/components/carteira/__tests__/PesquisaExistenciaCard.test.tsx` |
+| Retenção de dados | `data_retention_policies` | cron `apply-data-retention-daily` → `apply_retention_policies(false)` |
+| Rate limit | `rate_limit_windows` | `rate_limit_hit` usada pelo limiter das Edge Functions; GC pelo cron `rate-limit-windows-gc` |
+| Orçamento de IA | `ai_gateway_budget` | `check_ai_gateway_budget`, chamada em `supabase/functions/_shared/aiGatewayBudget.ts` |
 
-Total: 40 linhas em 29 tabelas, das quais 31 são a configuração de retenção. **22 das
-29 estão vazias.** Nenhuma guarda dado de usuário, então construir a porta de entrada
-de cada uma é trabalho de recuperar funcionalidade planejada — não de resgatar dado.
+Os três jobs diários da carteira estão **agendados e ativos** em `cron.job`:
+`singu-carteira-protecoes` (07:20) → `carteira_expirar_protecoes()`,
+`singu-carteira-validacao-ic` (07:30) → `carteira_enviar_validacao_ic()`,
+`singu-carteira-alertas` (07:40) → `carteira_gerar_alertas()`. As tabelas estão vazias
+porque **a condição de negócio ainda não ocorreu** — nenhum cliente elegível a vaga,
+nenhuma empresa nova passando de 6 meses sem compra — e não por falta de porta. Vale
+dizer ao dono: a carteira e a fila IC foram entregues e **ainda não tiveram um único
+uso em produção**.
 
-Isso também refuta, por medição, a leitura de que essas tabelas seriam uma
-implementação paralela *em uso*: o app implementa as mesmas capacidades em tabelas
-irmãs (`contact_cadence`, `csat_surveys`, `win_loss_records`, `notification_preferences`,
-`trigger_types`) e estas aqui nunca receberam uma linha.
+Também não eram órfãs `fn_carteira_situacao` (usada por `carteira_alertas_listar`,
+`carteira_gerar_alertas`, `carteira_minha_listar` e `carteira_selos`) nem
+`fn_rodizio_cliente_retido` (usada por `rodizio_closer_executar` e
+`rodizio_sugerir_distribuicao`).
+
+### O que a cadeia revelou de verdade: leitor sem escritor
+
+Das 29, doze são lidas pela UI através de uma view que o código consulta —
+`closing_moment_analysis`, `contact_communication_style`, `contact_eq_scores`,
+`contact_values`, `digest_history`, `disc_assessments`, `emotional_trend_snapshots`,
+`notification_settings`, `rapport_score_history`, `satisfaction_scores`,
+`smart_reminders`, `user_contacts_link` e `user_disc_profile`. Estão vazias porque
+**nada as escreve**: a função que as preencheria não tem um único chamador, nem no
+código, nem em outra função, nem no cron.
+
+| Função sem chamador | O que deixa de acontecer | Tabela que fica vazia | Quem já está pronto para ler |
+| --- | --- | --- | --- |
+| `generate_daily_digest` | o resumo diário nunca é gerado | `digest_history` | `vw_notification_dashboard` em `useAutomacoes.ts` |
+| `create_smart_reminder` | não há como criar lembrete | `smart_reminders` | `vw_todays_reminders` em `useTodaysReminders.ts` |
+| `generate_rapport_suggestions` | sugestões de rapport nunca são calculadas | `rapport_score_history`, `contact_communication_style` | `vw_rapport_points` em `useRapportPoints.ts` |
+| `calculate_client_health_score` | health score do cliente nunca é calculado | `satisfaction_scores` | `vw_satisfaction_trend` em `useSatisfactionTrend.ts` |
+| `generate_pre_contact_briefing` | briefing pré-contato nunca é montado | `pre_contact_briefings` | — (nem view nem tela) |
+| `suggest_triggers_for_contact` | sugestão de gatilhos nunca roda | `trigger_templates`, `trigger_usage_log`, `contact_trigger_preferences` | — |
+| `get_available_reports`, `save_custom_report`, `run_custom_report` | o construtor de relatórios personalizados inteiro | `custom_reports` | — |
+| `log_entity_change`, `get_entity_history`, `compare_entity_versions` | histórico e diff de versões de entidade | `entity_change_logs` | — |
+| `get_notification_summary` | resumo de notificações | — | — |
+| `get_adapted_script` | script adaptado ao perfil DISC | — | — |
+
+Única tabela sem nenhuma ponta em nenhuma direção: `_stg_pac_nums`, artefato de
+staging de uma importação (prefixo `_stg_`).
+
+Contagem exata de linhas das 29, medida em produção: 40 linhas no total, das quais 31
+são a configuração de retenção; **22 das 29 estão vazias**. Nenhuma guarda dado de
+usuário, então dar porta de entrada a essas funções é recuperar funcionalidade
+planejada — não resgatar dado.
+
+### Lição de método
+
+O cruzamento "nome da tabela aparece no código?" produz falso positivo em qualquer
+front que fale por RPC ou por view, que é o caso do Singu e tende a ser o caso de todo
+repositório do ecossistema com `SECURITY DEFINER`. A pergunta certa é a cadeia
+completa: tabela → função, view, trigger, default, constraint, índice e `cron.job` →
+nome chamado no código da aplicação ou de outra função. Onde a cadeia quebra, o que
+falta não é a tela: é **o escritor**.
