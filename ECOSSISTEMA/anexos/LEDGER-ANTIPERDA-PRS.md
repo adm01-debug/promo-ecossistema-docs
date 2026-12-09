@@ -2323,3 +2323,165 @@ propósito.
 - Decidir se o payload do contato deve levar CPF e data de nascimento. Hoje não leva.
 - Decidir se os consumidores que hoje leem o banco do Singu direto (Gifts e Zapp) passam a
   ouvir o evento. O produtor não muda nada para eles enquanto a rota não existir.
+
+## Singu_V2 — o censo das 12 PRs abertas, e o banco de produção que parou de responder no meio dele
+
+Fui medir as 12 PRs abertas do Singu arquivo por arquivo, para saber quais podem ser fechadas
+com a certeza que a regra exige ("byte a byte antes de excluir"). O censo deu resposta clara, e
+no caminho esbarrei numa coisa maior do que as PRs: **o banco de produção do Singu parou de
+responder**, e é ele que está derrubando a CI de quase todas elas, inclusive a da `main`.
+
+### Primeiro a correção de um registro meu
+
+Eu havia concluído, comparando a PR 603 com a PR 624, que a 603 carregava **4 arquivos de
+código exclusivos e em risco** (`src/hooks/useInboundActivityHeatmap.ts`,
+`src/lib/reports/reportEngine.ts`, `supabase/functions/ai-assistant/index.ts`,
+`supabase/functions/mcp-server/index.ts`). **Está errado.** O diff de três pontos contra a base
+de fusão me enganou: a `main` já tem os quatro, pelo commit único
+`01f4b2c8 fix: corrige leituras de colunas inexistentes em produção (relatórios, heatmap, edges) (#620)`.
+A comparação por sha256 fecha a questão:
+
+| arquivo | sha256 na `main` | sha256 na PR 603 | |
+|---|---|---|---|
+| `src/hooks/useInboundActivityHeatmap.ts` | `3474125399974045` | `3474125399974045` | idêntico |
+| `src/lib/reports/reportEngine.ts` | `6bbcd8817c21f543` | `6bbcd8817c21f543` | idêntico |
+| `supabase/functions/ai-assistant/index.ts` | `14f000101a389f77` | `14f000101a389f77` | idêntico |
+| `supabase/functions/mcp-server/index.ts` | `978af9572d1cfae9` | `978af9572d1cfae9` | idêntico |
+
+Nenhum trabalho estava em risco. O que a PR 603 tem de código já está em produção.
+
+### A PR 603 é integralmente coberta pela 624 — e isto é mensurável
+
+A 603 muda **28** arquivos; a 624 muda **24**. O conjunto da 624 está contido no da 603, e a
+diferença são exatamente os 4 arquivos de código acima, já na `main`. Dos 24 arquivos comuns,
+**23 são byte a byte idênticos** entre as duas PRs. O 24º é o mesmo arquivo nas duas versões:
+
+- na 603, `supabase/migrations/20261207430000_seed_catalogos_referencia.sql` abre o
+  `BEGIN;` **na linha 48**, depois de um bloco `DO $seed$ … $seed$;`;
+- na 624, o `BEGIN;` está **na linha 30**, antes do bloco.
+
+A diferença não é estética. O `tests/rls/prepare-sql.mjs:140-143` exige, para `kind=migration`,
+que o controle transacional de abertura seja **o primeiro comando do arquivo**
+(`opening !== parts[0]` reprova). Rodei o validador do próprio repositório nas duas versões:
+
+```
+PR603: FALHA -> controle transacional inesperado: apenas um BEGIN/COMMIT externo pareado é permitido
+PR624: PASSA (saida 11836 linhas)
+```
+
+E é exatamente esse o texto que reprova a PR 603 na CI (job 147943462475, 09/12 00:58:12):
+`20261207430000_seed_catalogos_referencia.sql: controle transacional inesperado`.
+
+Conclusão: **a 603 não tem nada que a 624 não tenha, em forma melhor.** Pode ser fechada sem
+perda — e é a única das 12 nessa situação.
+
+### Nenhuma outra das 12 está absorvida na `main`
+
+Comparei cada arquivo de cada PR com a `main`:
+
+| PR | arquivos | idênticos à `main` | divergentes | não existem na `main` |
+|---|---|---|---|---|
+| 594 | 2 | 0 | 0 | 2 |
+| 597 | 2 | 0 | 2 | 0 |
+| 600 | 7 | 0 | 1 | 6 |
+| 603 | 28 | **4** | 1 | 23 |
+| 608 | 7 | 0 | 2 | 5 |
+| 612 | 1 | 0 | 0 | 1 |
+| 617 | 1 | 0 | 0 | 1 |
+| 621 | 6 | 0 | 2 | 4 |
+| 623 | 8 | 0 | 5 | 3 |
+| 624 | 24 | 0 | 1 | 23 |
+| 625 | 15 | 0 | 6 | 9 |
+| 626 | 2 | 0 | 0 | 2 |
+
+Só a 603 tem arquivo já idêntico à `main`. **Nenhuma das 12 pode ser fechada como
+"já incorporada"**, com uma segunda exceção: a **594** e a **626** são a mesma coisa. Os dois
+arquivos da 594 (`20261207160000_rls_remove_leitura_aberta_tabelas_de_negocio.sql` e
+`tests/rls/leitura_aberta_tabelas_de_negocio.sql`) têm sha256 `cfe7fac8cc75af59` e
+`eab6efc50396996c` — **os mesmos** da 626, que é a versão rebaseada na `main` de hoje. A 594
+está 22 commits atrás; a 626 está em dia. A 594 é duplicata exata e pode ser fechada **em favor
+da 626**, não como obsoleta.
+
+### O que falta em cada uma, com a causa lida no log
+
+| PR | assunto | atraso | o que trava |
+|---|---|---|---|
+| 594 | RLS: fecha leitura aberta em 16 tabelas | 22 | **fechar como duplicata da 626** (sha256 idêntico nos 2 arquivos) |
+| 597 | dependabot (grupo minor-and-patch) | 20 | CI toda verde; só está atrás da `main` — atualizar a branch |
+| 600 | importador Bitrix do cadastro que falta | 5 | 8 checks verdes, mas `mergeable_state=dirty`: **conflito com a `main`** |
+| 603 | paridade de schema com produção | 18 | o gate reprova o seed; **coberta pela 624** — fechar |
+| 608 | nota única do fornecedor DD-137 \[DDL] | 0 | `psql: FATAL: (ECHECKOUTTIMEOUT) unable to check out connection from the pool after 15000ms` — **banco de produção**, não a PR |
+| 612 | unifica `execute_readonly_query` | 13 | 1 e2e (Deal Rooms, firefox) + `rls-baseline` com **7 × http 500** em 4 tabelas — banco |
+| 617 | dropa índice duplicado de `health_snapshots` | 12 | 7 checks verdes; só está atrás da `main` |
+| 621 | busca semântica INVOKER | 1 | 5 verdes e **1 check pendente há mais de 100 min** (a CI não termina; ver abaixo) |
+| 623 | IA nos contatos do WhaTicket | 3 | commitlint: `subject must not be sentence-case`; e `automation doctor --static` reprova |
+| 624 | catálogos com um único par BEGIN/COMMIT | 0 | só o job `restore`, que morreu com **SQLSTATE 57014** lendo produção — infra |
+| 625 | cria no Singu as empresas citadas nas conversas | 3 | `automation doctor --static` + **8 e2e** em 3 navegadores (o login não passa; ver abaixo) |
+| 626 | a 594 rebaseada | 0 | 4 verdes, `Supabase Preview` cancelado, 2 pendentes — **é esta que deve seguir** |
+
+Nada aqui autoriza mesclar: o AGENTS.md §8 do Singu manda deixar aberta e chamar o dono quando
+há DDL em produção, CI/workflows ou conflito com PR alheia, e a regra 2 diz que branch de outro
+agente é somente leitura. As ações acima são dele.
+
+### O que apareceu no meio: produção fora do ar
+
+Enquanto media, as consultas ao banco do Singu pararam de voltar. O retrato, com hora:
+
+| hora (UTC) | onde | o que diz |
+|---|---|---|
+| 15:02:40 | PR 624, job `restore` | começa a abrir `REPEATABLE READ READ ONLY` + `pg_export_snapshot()` em **produção** e a rodar `pg_dump` do banco inteiro |
+| 15:05:30 | `main`, run 48323107781 | e2e: o login para em `http://localhost:8080/auth` e `toHaveURL` estoura 45 s — **CI da `main` vermelha** |
+| 15:36:24 | PR 624 (run das 15:04) | `Falha na etapa snapshot e contagens` — **SQLSTATE 57014** (consulta cancelada por timeout) |
+| 15:49:31 | PR 608 | `psql: FATAL: (ECHECKOUTTIMEOUT) unable to check out connection from the pool after 15000ms in Session mode` |
+| 15:57 | esta sessão, via MCP | `select 1` devolve **`PGRST002 — Could not query the database for the schema cache`** |
+| 15:59:46 | GitHub Actions | o `restore` das 15:02 **ainda está aberto**, 57 min depois, com a transação de snapshot viva |
+
+A prova de que é o banco do Singu e não o caminho: no mesmo minuto (15:57:53), o banco do
+**Finance** respondeu `select 1, now()` instantaneamente pelo mesmo tipo de conector. O
+`PGRST002` é o PostgREST dizendo que **ele** não consegue falar com o Postgres — ou seja, quem
+usa o Singu em produção agora recebe erro em qualquer leitura.
+
+### A causa estrutural, medida
+
+O `create-drill-backup.mjs` (linhas 66-92) faz, **contra produção**: abre transação
+`REPEATABLE READ READ ONLY`, exporta snapshot, roda `SELECT COUNT(*)` em 7 tabelas críticas
+(`contacts, deals, interactions, companies, whatsapp_messages, user_roles, profiles` — as
+maiores do banco) e então despeja o banco inteiro com `pg_dump --snapshot=…` **mantendo a
+transação aberta** até o fim. O job tem `timeout-minutes: 60`, então pode segurar snapshot em
+produção por uma hora.
+
+E não há trava de concorrência. Conferido nos workflows que tocam produção:
+
+```
+ci.yml                        concurrency=1
+contexto.yml                  concurrency=1
+inventario-estado-semanal.yml concurrency=1
+smoke-edges-pendentes.yml     concurrency=1
+restore-drill.yml             concurrency=0
+rls-exposure-guard.yml        concurrency=0
+```
+
+Os **dois únicos sem `concurrency`** são justamente os que empilharam: às 15:59 havia **6
+execuções em andamento**, sendo 3 `RLS exposure guard`, 2 `Teste de restauração lógica` (duas
+cópias de produção sendo despejadas ao mesmo tempo) e 2 `CI` com e2e contra produção. Daí o
+laço: produção saturada → o login do e2e estoura 45 s por teste → a CI passa de 100 min → mais
+execuções empilham → mais sessões em produção.
+
+### O que fica com o dono (CI e infraestrutura são dele, AGENTS.md §8)
+
+1. **Agora:** o Singu em produção está devolvendo erro de leitura. Cancelar as execuções em voo
+   do `Teste de restauração lógica` e do `RLS exposure guard` libera as conexões; não mexi nelas
+   porque são CI de PR de outro agente e a regra reserva workflow ao dono.
+2. `concurrency: { group: …, cancel-in-progress: true }` em `restore-drill.yml` e
+   `rls-exposure-guard.yml`. É a correção de uma linha que impede duas cópias simultâneas.
+3. Tirar o `pg_dump` de produção do gatilho de pull request: replica de leitura, ou cópia já
+   restaurada, ou agendamento fora do horário — e `statement_timeout` /
+   `idle_in_transaction_session_timeout` na sessão do drill, para que ela nunca segure snapshot
+   por uma hora.
+4. Apontar o e2e para um ambiente semeado, não para produção. Hoje o `login()` do
+   `e2e/interacoes-prefs-back-button.spec.ts:29` autentica em produção a cada teste.
+5. Duas notas de acesso desta sessão, para não repetir diagnóstico: o host
+   `pgxfvjmuubtbowutlide.supabase.co` **não é alcançável** daqui (política de rede do contêiner,
+   `http=000`), e o token injetado para `api.supabase.com` está **inválido**
+   (`401 Invalid access token` em `/v1/projects` e `/v1/organizations`) — logo não há como ver o
+   painel do projeto nem reiniciar nada a partir daqui.
