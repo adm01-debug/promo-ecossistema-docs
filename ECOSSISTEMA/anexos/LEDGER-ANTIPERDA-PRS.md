@@ -3676,3 +3676,133 @@ O mesmo critério valeu para o teto de 1000 linhas: `useDashboardMetrics` ainda 
 sobre as listas de contas a pagar e a receber. Parecia o defeito clássico. Medi: 20 linhas em cada
 tabela, uma empresa. Hoje o número está certo. Registrei como risco latente, com a linha exata
 onde ele mora, e não o vendi como bug — inflar um achado é tão ruim quanto perder um.
+
+## Fast_Gravacoes_V2 — o relatório que subtraía um terço, o agendamento que nunca enviou, e o subsistema que nasceu sem porta
+
+Entrei no Fast para dar porta de entrada às sete funções órfãs recentes. Saí com duas branches, um
+defeito de produção quantificado, um subsistema inteiro ligado, e a lição mais útil do dia: **a
+primeira medição não é no código, é nas refs**.
+
+### Antes de escrever, procurar quem já escreveu
+
+A regra desta sessão é não perder trabalho de agente nenhum. O jeito de cumpri-la não é só não
+apagar: é **não reescrever por cima**. Então, antes de uma linha, agrupei as **324 refs** do
+repositório por hash de blob do arquivo que eu pretendia tocar. O resultado desmontou meu plano:
+
+- **outro agente já havia escrito a etapa 134** (a RPC somando no banco), nos commits `328ae66` e
+  `3dbf99a`, presentes em mais de seis refs nunca mescladas;
+- **outro já havia escrito o cron do relatório** (`8b7b173`);
+- **outro ainda havia posto o teto de 25 destinatários** (`54e3d7c`).
+
+Se eu tivesse começado pelo editor, teria produzido uma quarta versão, mais pobre, competindo com
+três. Diffei a mais rica (`cbbfc3a8`, 503 linhas) contra a `main` inteira e **adotei-a como base**.
+O que eu entreguei é o trabalho deles **mais** três correções medidas **mais** os testes que nenhum
+dos três escreveu. Isso é o que "continuar o trabalho do outro" significa na prática, e é mais
+barato que reimplementar.
+
+### O defeito, em número
+
+A `send-email-report` listava as O.S. do período pelo PostgREST e **somava em memória**. O
+PostgREST do projeto tem `max_rows = 1000`. Com 1.500 O.S. no período, o e-mail que chega ao
+coordenador diz **1.000 O.S. e 90.000 peças** quando a verdade é **1.500 e 135.000** — **um terço a
+menos, apresentado como total do período**, sem nenhum aviso de truncamento. É a mesma classe de
+defeito que já apareceu no Finance e na Singu nesta sessão, e é a mais perigosa de todas: o número
+errado não parece errado.
+
+A correção certa já existia no banco: `jobs_production_report`, criada pela `20261204101000`,
+`security definer`, `set search_path = ''`, somando por técnica. Estava lá desde 04/12 e **nenhum
+chamador a usava**. Função órfã, neste caso, não era enfeite: era o conserto já pago e nunca
+instalado.
+
+### O conserto do outro agente tinha um defeito próprio, e ele era pior
+
+A versão rica deles resolvia a soma e agendava o envio. Mas a consulta que escolhia os
+destinatários lia `profiles.email`, `profiles.role` e `profiles.is_active` — **três colunas que a
+tabela não tem**. Conferi no DDL original da `20251212212803` (que cria `profiles` sem nenhuma das
+três), no `types.ts`, e procurando um `ALTER TABLE` que as adicionasse: não existe. E o erro da
+consulta era **descartado**.
+
+O efeito composto é o achado que ninguém havia reportado: **os três relatórios agendados — diário,
+semanal e mensal — nunca enviaram nada**. Na `main`, 400. Na correção não mesclada, 409. Um cron
+que roda, falha calado e ninguém percebe porque o produto do cron é justamente o e-mail que não
+chega.
+
+Troquei por `user_roles` cruzado com `auth.admin.listUsers` **paginado**. A paginação não é
+capricho: o default é 50 por página, e usar a chamada sem paginar é o mesmo defeito do `max_rows`
+com outra roupa. O padrão paginado já existia na casa, em `send-tpm-email` e
+`send-loss-risk-alert`; eu o segui em vez de inventar.
+
+Duas correções menores, do mesmo tipo "o que a CI vai cobrar": a base deles reintroduzia
+`supabase-js@2.120.0` contra o `deno.lock` 2.119.0, que o `deno check --frozen` recusa; e o rodapé
+"e mais N jobs" era calculado sobre o corte de 10 linhas, não sobre o total do banco.
+
+### Os testes que faltavam, e o que eles exigiram do desenho
+
+Para testar, extraí `relatorio.ts`: núcleo puro, sem React, sem rede, sem API do Deno — assim o
+teste não precisa subir servidor. São **15 testes**, e os que importam são os que fixam o defeito no
+lugar: o total da RPC **contra** o corte de 1.000, bigint chegando como texto, campo ausente virando
+0, relatório nulo, a aritmética do rodapé e a seleção de destinatários por papel (incluindo que
+`operator` **não** recebe relatório).
+
+Um detalhe do ambiente que vale registrar porque muda o que eu posso afirmar: **`deno` não está
+instalado aqui**, então o `deno test --frozen` da CI **não rodou**. Rodei os 15 testes de verdade
+sob Node 22, com `--experimental-strip-types`, um hook de resolução de módulo e um `Deno.test`
+postiço: 15/15. É execução real do mesmo arquivo contra o mesmo núcleo, e **não** é a execução da
+CI. As duas frases são diferentes e eu não vou juntá-las.
+
+A guarda de `any` do repositório merece nota porque ela inverte a intuição: `check-any-baseline.mjs`
+com `CI=true` exige **igualdade**, não teto. Remover dois `any` **reprova** a CI se o baseline não
+for atualizado no mesmo commit. Descobri rodando, não lendo: por isso `functions` caiu de 73 para 71
+no commit.
+
+### O subsistema que nasceu sem porta
+
+A `20261207170000_g18_manutencao_autonoma.sql` criou duas tabelas e uma função de listagem — com
+RLS, políticas por papel, tudo acabado — e **nada no aplicativo as citava**. Zero referência em
+`src/`, zero em `supabase/functions/`. Não é uma função solta: é um subsistema desenhado e nunca
+exposto, exatamente o caso que a regra desta sessão manda terminar.
+
+Aqui eu quase publiquei uma conclusão falsa. Oito tabelas de dezembro faltavam no `types.ts`, e a
+leitura óbvia era "as migrations não foram aplicadas em produção". O `git log` do próprio arquivo
+desfez isso: a última regeração é de **29/11** — o arquivo está **velho**, e arquivo velho não prova
+migration pendente. Provei o contrário pela branch **`contexto`**, que é **gerada do banco vivo** e
+foi regerada no mesmo dia às 17:10 UTC: as oito tabelas e a função **estão em produção**. Depois
+validei, coluna por coluna contra essa branch, cada entrada que escrevi à mão no `types.ts`. Num
+repositório sem MCP, essa branch é a única prova de produção que existe — e ela é boa.
+
+Do lado do produto, a decisão que tomei e assumo: a rota `/manutencao-autonoma` aceita o papel
+**`operator`**, que a `/tpm` exclui de propósito. A rotina autônoma é do operador; seria absurdo
+construir a tela e trancá-la para quem a usa. O painel de gestão dentro dela continua restrito a
+coordenação, gerência e admin. A regra de negócio ficou isolada e testada, e o ponto fino é um: **o
+status de um item de medida sai da faixa `min`/`max`, não do clique do operador** — o operador
+informa o valor, o sistema decide se está fora.
+
+E a lacuna que eu medi e não vou esconder: a g18 **não semeia nenhum modelo de checklist** e **não
+existe tela de cadastro de modelo**. Com a tabela de modelos vazia, a tela abre, lista as máquinas e
+não oferece checklist nenhum. Isso é desenho da migration, não defeito do meu código, e é a próxima
+fatia — mas quem mesclar precisa saber antes de abrir a tela e achar que está quebrada.
+
+### As seis que ficaram, e por que não construí por cima delas
+
+Fechando a varredura, medi todas as tabelas que a cadeia de dezembro criou contra o que o aplicativo
+cita. Além das duas da manutenção autônoma, **outras seis estão vivas em produção com zero linha de
+código**: `webhook_endpoints` e `webhook_deliveries` (INT01 — destinos de webhook do cliente, com
+assinatura HMAC-SHA256 e seis políticas de RLS, e nenhuma tela que cadastre um destino),
+`sync_agendamentos` (INT02), `cadastros_espelho` e `cadastros_espelho_fontes` (G20) e
+`maintenance_sensor_readings` (G21).
+
+É trabalho de agente pela metade: a parte de banco foi escrita, revisada e aplicada; a parte de
+aplicação nunca existiu. Não é dado perdido — o desenho está na cadeia de migrations e agora também
+aqui. Mas duas delas, as do espelho de cadastros, são a ponta do **mesmo barramento de eventos**
+cujas decisões de dono estão abertas desde a EX-96. Construir tela por cima antes de o dono decidir
+o desenho do barramento é construir o que depois se joga fora. Então registrei, recomendei (obra
+para o INT01, que já tem RLS e HMAC; decisão conjunta para o G20) e **não** gastei a sessão
+produzindo o que teria de ser desfeito.
+
+### O que não foi verificado, dito de frente
+
+Se essas seis tabelas **têm linhas**, eu não sei. A branch `contexto` traz estrutura, políticas e
+comentários; **não traz contagem de linhas**, e **nenhum MCP desta sessão aponta para o projeto do
+Fast**. Dizer "estão vazias" seria suposição minha disfarçada de medição — e a regra vale contra
+mim: arquivar tabela com dado é perda. Antes de qualquer arquivamento, alguém roda uma consulta de
+contagem. É uma linha de SQL, e é o que separa decisão de aposta.
