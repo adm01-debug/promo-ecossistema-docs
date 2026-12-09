@@ -2899,3 +2899,208 @@ A dívida está lá, invisível.
 Não religuei nada: workflow e CI são do dono (AGENTS.md §8), e religar 66 de uma vez inundaria a
 fila de Actions e acenderia dívida antiga (o `check-no-db-push` é prova de que acenderia). O
 caminho defensável é religar por grupo, começando pelo `ci.yml`, e tratar o que aparecer.
+
+## Singu_V2 — as oito tabelas que nasceram mortas: criadas, derrubadas, recriadas e arquivadas no mesmo dia
+
+A linha do censo dizia "8 tabelas órfãs de gamificação e analítica de negócio sem código". Fui
+confirmar contra o catálogo vivo, como manda a regra de não acreditar em censo de texto, e a
+primeira consulta já desmontou a premissa:
+
+```sql
+select c.relname, (select count(*) from pg_attribute a where a.attrelid=c.oid and a.attnum>0) cols
+  from pg_class c join pg_namespace n on n.oid=c.relnamespace
+ where n.nspname='public' and c.relname in ('activity_goals','salesperson_xp','xp_history',
+   'salesperson_preferences','category_metrics','deal_chat_history','deal_outcomes','deal_stage_history');
+-- 0 linhas
+```
+
+Elas não estavam em `public`. Estavam em **`_dormant`**, as oito, com 0 linhas, e sete delas com
+uma policy `dormant_deny_all_<tabela>` cujo `USING` é literalmente `false`. A oitava,
+`salesperson_preferences`, estava sem RLS nenhuma.
+
+### A história, lida nas migrations e não deduzida
+
+| quando | migration | o que fez |
+|---|---|---|
+| 21/03 12:28–13:00 | `20260321122851`..`123327` (onda "SalesPro", 8 migrations) | criou as tabelas |
+| 21/03 12:51–12:52 | `cleanup_drop_salespro_shell_tables_batch1/2/3` | derrubou 107 delas, com o comentário `Drop 107 empty shell tables created incorrectly / Will be recreated via full sequential migrations` |
+| 21/03 12:56–13:00 | `salespro_mig_001`..`mig_008` | recriou completas |
+| 21/03 19:29 | `20260321192912_create_dormant_schema_move_empty_tables` | levou **223 tabelas vazias** para `_dormant` |
+
+A última é um bloco `DO` dinâmico: varre `pg_class` por `reltuples <= 0` e move tudo que não
+esteja numa lista de 131 exceções escrita à mão. Nenhuma das oito estava na lista. O comentário
+da própria migration diz `Reversível: ALTER TABLE _dormant.xxx SET SCHEMA public;` — o autor sabia
+que podia estar cortando fundo.
+
+### Provar que o abandono era total, não aparente
+
+Órfã por censo de texto não é órfã. Fiz as quatro perguntas que importam:
+
+1. **View apontando por OID?** `pg_depend` + `pg_rewrite` sobre as oito: 0 linhas. (Esse é o
+   caso que pegou o resgate da `20261127000000`: 20 views continuavam apontando para tabelas
+   movidas e passaram a devolver vazio sem dar erro, porque a referência é por OID.)
+2. **Função citando por nome?** `prosrc ilike` com os oito nomes, em `public` e `_dormant`:
+   0 linhas. (Esse é o outro caso da `20261127000000`: 8 funções morriam com `42P01`.)
+3. **Código?** `grep -rl` dos oito nomes em `src/` e `supabase/functions/`: **0 arquivos**, todos
+   os oito. Nem o `types.ts` gerado as tem — porque ele é gerado da produção, onde elas estão
+   em `_dormant`.
+4. **Dado?** `count(*)` nas oito: zero em todas.
+
+Nunca houve produtor, nunca houve consumidor, nunca houve tela. O subsistema nasceu morto.
+
+### O desenho, porém, estava inteiro — e é isso que não se joga fora
+
+O que me fez terminar em vez de arquivar foi descobrir que as peças encaixavam em coisa viva:
+
+- `activity_goals` tem cinco colunas: `calls_goal`, `emails_goal`, `meetings_goal`,
+  `linkedin_goal`, `whatsapp_goal`. O enum `activity_type` de `public.sales_activities` tem
+  `call, email, meeting, linkedin, whatsapp, other`. São **os mesmos cinco canais, na mesma
+  ordem**. O par meta × realizado estava desenhado e faltava quem somasse.
+- `category_metrics` é (dia, categoria, percentual) com `unique (date, category)`, e
+  `public.sales.category` tem CHECK `subscription|service|project|other`. A conta é derivável.
+- `deal_stage_history`, `deal_outcomes` e `deal_chat_history` têm FK para `public.sales` e
+  `public.salespeople` — e as duas **estão em `public` e vivas**: 12 vendedores, 5 atividades,
+  2 conquistas, com `SalesTasksPanel`, `ClientesAvulsosPanel` e `useSalesTasks` em produção.
+  `sales` está em 0 porque a tela de cadastro de venda não existe (e `authenticated` só tem
+  SELECT nela), não porque o módulo seja morto.
+- `salesperson_xp`/`xp_history` não têm equivalente vivo: `user_badges` tem 0 linhas e nenhum
+  consumidor, `achievements` tem 2 linhas e nenhum consumidor. Não havia duplicação a evitar.
+
+### O que foi entregue
+
+Branch `claude/feat-desempenho-vendedor-261209-1746`. Migration `20261209174600`, 1.059 linhas.
+
+O retorno é idempotente **nas duas pontas**, e isso não é zelo gratuito: em produção as oito
+estão em `_dormant`, mas num banco reconstruído a partir da cadeia a `20260407000000` já as
+devolveu a `public`. A mesma migration precisa funcionar nos dois mundos:
+
+```sql
+if to_regclass('public.'||quote_ident(t)) is null
+   and to_regclass('_dormant.'||quote_ident(t)) is not null then
+  execute format('alter table _dormant.%I set schema public', t);
+end if;
+```
+
+Depois: a negação sai, entra RLS de dono pela ponte `salespeople.auth_user_id = auth.uid()` —
+o mesmo critério da `legacy_sales_owner` que já existia, não um critério novo —, `authenticated`
+fica **só com SELECT** e toda escrita passa por SECURITY DEFINER.
+
+Os produtores que faltavam, quatro gatilhos:
+
+| gatilho | em | o que grava |
+|---|---|---|
+| `trg_sales_historico_estagio` | `sales` (insert/update of status) | fecha a linha aberta da trilha (`exited_at`) e abre a nova |
+| `trg_sales_desfecho_e_xp` | `sales` (insert/update of status) | `completed`→won, `cancelled`→lost com motivo; XP de 1 ponto por R$ 100, piso 10, teto 500 |
+| `trg_sales_activities_xp` | `sales_activities` (insert) | reunião 15, ligação 5, linkedin/whatsapp 3, e-mail 2 |
+| `trg_achievements_xp` | `achievements` (insert) | 25 XP |
+
+Todos fail-open: erro vira `WARNING` e nunca impede cadastrar ou mover uma venda. O motor
+`fn_xp_conceder` é idempotente por (vendedor, origem, id de origem) com índice único parcial e
+`exception when unique_violation then return` — gatilho que dispara duas vezes ou backfill
+reexecutado não dobra ponto.
+
+A curva de nível ficou explícita para o dono poder discutir o número: alcançar o nível L exige
+`50*L*(L-1)` XP acumulados — nível 2 em 100, 3 em 300, 4 em 600; cada nível custa 100 a mais que o
+anterior. A mesma conta está em `src/lib/vendas/xp.ts`, para a barra de progresso não ir ao banco,
+e os testes travam as duas pontas nos mesmos pontos.
+
+Front: `useDesempenhoVendas`, `DesempenhoVendedorPanel` (XP, nível, meta × realizado por canal,
+som de celebração, extrato) e `NegocioHistoricoPanel` (trilha de estágio com dias por estágio,
+desfechos, perguntas e respostas, participação por categoria com botão de recalcular), montados em
+**duas abas novas** de `/tarefas-vendas` — página que já existia e já tinha rota, então não há
+tela órfã nova.
+
+### O cluster local achou um defeito meu antes do dono
+
+Não podia aplicar a migration (DDL em produção é do dono, AGENTS.md §8), e afirmar "deve
+funcionar" não é verificação. Subi um PG16 local com fixture das formas medidas em produção —
+`salespeople`, `sales`, `sales_activities`, `achievements`, as oito em `_dormant` com as
+deny-all, `auth.uid()` lendo um GUC — e escrevi 13 provas de comportamento.
+
+A quarta falhou:
+
+```
+WARNING:  desfecho da venda ccc... nao gravado: there is no unique or
+          exclusion constraint matching the ON CONFLICT specification
+ERROR:  T4 FALHOU: XP da venda = 0
+```
+
+Eu tinha criado `deal_outcomes_sale_unica` como índice único **parcial**
+(`where sale_id is not null`), e `on conflict (sale_id)` não aceita índice parcial como árbitro.
+Pior: o gatilho é fail-open, então em produção isso teria virado um `WARNING` silencioso — a
+venda fecharia, o desfecho não seria gravado e o XP não seria creditado, sem ninguém notar.
+Índice total resolveu (unique trata NULL como distinto, então nada se perde).
+
+Com o conserto, as 13 passam:
+
+| prova | o que fixa |
+|---|---|
+| T1 | as 8 em `public`, com RLS, sem a policy de negação, ≥2 policies cada |
+| T2 | backfill: reunião 15 + conquista 25 = 40 XP, nível 1, faltam 60; contas padrão criadas |
+| T3 | ligação +5 XP; reconceder a mesma origem **não** dobra |
+| T4 | 4 estágios, 1 aberto; desfecho won; R$ 12.345 → 123 XP |
+| T5 | curva 0→1, 99→1, 100→2, 299→2, 300→3, 600→4 |
+| T6 | 3 categorias somando 100%, recálculo idempotente |
+| T7 | `anon` sem EXECUTE em **nada** que eu criei |
+| T8 | `authenticated` executa **exatamente** as 8 assinaturas da allowlist |
+| T9 | painel devolve o próprio vendedor: 168 XP, 1 ganha, 1 conquista, reunião 1/3, ligação 1/30 |
+| T10 | metas e preferências gravam; 501 e volume 1.5 e som fora da lista são recusados com 22023 |
+| T11 | desfecho escrito por pessoa prevalece; pergunta e resposta gravam; entrada vazia recusada |
+| T12 | o gatilho atualiza o desfecho e **preserva** o motivo escrito por pessoa |
+| T13 | a RLS mostra só o próprio XP/extrato/meta e libera o agregado por categoria |
+
+E a migration inteira reexecutada não altera uma linha: 468 XP, 5 lançamentos, 7 estágios,
+1 desfecho, 3 categorias antes e depois.
+
+Fora do banco: 26 testes de front novos (21 de regra + 5 de painel), 43 testes da área de vendas
+verdes, `typecheck`, `eslint --max-warnings=0`, `check-orphan-modules` (com `src/lib/vendas/xp.ts`
+no baseline, como os outros 120 módulos puros do repo) e `sql-raiz` verdes.
+
+### Duas coisas que esse trabalho desenterrou
+
+**A primeira, um defeito vivo.** Procurando o idioma do repo para ler tabela que não está em
+`types.ts`, encontrei em `src/hooks/useTeamDashboard.ts:54`:
+
+```ts
+// 'deals' is a planned table not yet in the generated types — cast is intentional until migration runs
+supabase.from('deals' as never).select('user_id, value, stage')
+```
+
+O comentário está errado: `public.deals` existe, tem 3 linhas em produção e **está** no
+`types.ts`. E as colunas são `valor` e `status` (enum `deal_status`:
+`aberto|ganho|perdido|cancelado|suspenso`), não `value` e `stage`. O `as never` apagou a checagem
+de tipo exatamente na linha que precisava dela: o PostgREST responde 400, `allDeals` chega
+`undefined`, e o `TeamDashboardPanel` mostra 0 negócios, R$ 0 de pipeline e R$ 0 ganho para
+**todos** os membros do time — incluindo o total do topo e o ranking por valor ganho. O filtro
+`d.stage === 'won'` nunca casaria de todo modo: o marcador é `status = 'ganho'`, em português.
+Corrigido na branch `claude/fix-painel-time-deals-261209-1810`, com o `as never` removido para o
+TypeScript voltar a barrar essa classe de erro, e a regra em três funções puras testadas:
+pipeline soma o que está em jogo (`aberto`, `suspenso`), ganho soma `ganho`, e
+perdido/cancelado/valor nulo ficam fora das duas.
+
+**A segunda, maior que o módulo.** A `20260407000000_restaura_tabelas_dormant_para_public` está
+registrada em `supabase_migrations.schema_migrations` e devolve a `public` todas as tabelas de
+`_dormant` menos 42 nomes. Nenhuma outra migration move tabela **para** `_dormant`
+(`grep 'set schema _dormant'` acha só a `20260321192912`). Mas:
+
+```sql
+select count(*) from pg_tables where schemaname='_dormant';  -- 195
+```
+
+As duas coisas não podem ser verdade ao mesmo tempo. Ou a migration foi marcada por
+`migration repair` sem executar, ou falhou em silêncio — o bloco tem
+`EXCEPTION WHEN OTHERS THEN RAISE NOTICE`. O repair explica o número.
+
+Isso significa que **repo e produção contam histórias diferentes sobre ~153 tabelas**: o
+preview/CI reconstrói um banco onde elas estão em `public`, a produção as mantém arquivadas, e o
+`types.ts` — gerado da produção — não as tem, o que empurra o código para o `as never`. Foi
+exatamente assim que o defeito do painel do time passou. E cada uma das 195 pode ser trabalho de
+agente parado: a `20261127000000` já resgatou 22 por esse mesmo caminho (EQ, DISC, rapport,
+lembrete inteligente), com 20 views devolvendo vazio e 8 funções morrendo em `42P01` — prova de
+que o corte de março foi largo demais mais de uma vez.
+
+Tentei levantar a lista nominal das 195 com contagem de linhas e citação em código. O MCP do
+Singu começou a estourar o timeout de 60s em consultas triviais (`select tablename from
+pg_tables`), o mesmo sintoma do banco saturado que já está registrado. Fica como próximo passo,
+medido e não suposto: a divergência está provada pelos números; a varredura tabela por tabela
+depende do banco responder.
