@@ -1857,3 +1857,72 @@ repositório do ecossistema com `SECURITY DEFINER`. A pergunta certa é a cadeia
 completa: tabela → função, view, trigger, default, constraint, índice e `cron.job` →
 nome chamado no código da aplicação ou de outra função. Onde a cadeia quebra, o que
 falta não é a tela: é **o escritor**.
+
+## Singu_V2 — o motor de relacionamento tinha leitor e não tinha escritor
+
+A varredura corrigida acima apontou o achado real: views que a UI consulta, alimentadas por
+tabelas que nada escrevia. Esta é a execução, com o que foi medido em produção antes de
+escrever uma linha de código.
+
+### A cadeia que estava partida
+
+| Tabela | Quem lê (já em produção) | O que acontecia sem escritor |
+| --- | --- | --- |
+| `disc_assessments` | `generate_pre_contact_briefing`, `get_adapted_script`, `suggest_triggers_for_contact`, `vw_disc_compatibility` | o vendedor digitava o perfil em `contact_behavior.disc_primary`, que o motor não consulta: briefing genérico, script nunca adaptado, gatilhos sem DISC |
+| `shared_interests` | `generate_pre_contact_briefing`, `generate_rapport_suggestions`, `vw_rapport_points` | briefing devolvia "Pergunte sobre o dia" e as aberturas de conversa ficavam no padrão |
+| `contact_communication_style` | `generate_rapport_suggestions`, `vw_rapport_points`, `vw_communication_dashboard` | o cartão "Pontos de Rapport", que já existia na tela, mostrava "Sem dados" para todo contato |
+| `satisfaction_scores` | `calculate_client_health_score`, `vw_satisfaction_trend` | o componente de satisfação, que pesa **30%** do health score, usava 50 fixo |
+| `contact_values` | `calculate_closing_score` | `CASE WHEN EXISTS (...) THEN 20 ELSE 0 END` — cada contato perdia 20 pontos do score de fechamento |
+
+Nenhuma das cinco aparecia em qualquer `.ts`/`.tsx` do repositório antes desta entrega, e
+nenhuma função do banco as escrevia (medido varrendo `prosrc` de todas as funções de `public`
+por `insert into`/`update` em cada nome).
+
+### Duas regras que o banco não impõe
+
+1. **`is_current` sem índice único.** `disc_assessments` e `contact_communication_style` têm
+   apenas a PK; nada impede duas linhas vigentes para o mesmo contato. As funções fazem
+   `SELECT ... INTO ... WHERE is_current = true` sem `STRICT`, então com duas vigentes passam
+   a escolher uma por acaso. A gravação vira a anterior para `false` **antes** de inserir: se
+   a inserção falhar, o contato fica sem vigente, e ausência as funções tratam com padrão —
+   duplicidade, não. Fechar a janela de vez exige transação no banco (RPC), que é DDL em
+   produção, regra 8 da AGENTS.md.
+2. **Derivações sem trigger.** `primary_profile`/`secondary_profile`/`combined_profile` saem
+   da ordem dos quatro scores, e `nps_category` sai da faixa do NPS (9–10 promotor, 7–8
+   neutro, 0–6 detrator). Nenhum trigger deriva nenhuma das duas. Derivar errado o perfil
+   primário apaga três funcionalidades de uma vez, então as duas derivações têm teste.
+
+### Como a tela avisa quando é padrão, e não análise
+
+As funções devolvem padrões silenciosos quando falta dado: `generate_rapport_suggestions`
+devolve "Observe e espelhe o ritmo", o briefing devolve objeções "Preço, Prazo, Aprovação" e o
+health score usa satisfação 50. Padrão apresentado como diagnóstico é pior que tela vazia, por
+isso cada cartão detecta o padrão e diz o que falta preencher.
+
+### Segurança: medida, não presumida
+
+As cinco tabelas têm RLS ligado com política dona-escopada (`contact_id IN (SELECT id FROM
+contacts WHERE user_id = auth.uid())`), e as funções têm as guardas `assert_contact_access` e
+`assert_self_user_id`, que recusam com `insufficient_privilege` quem tenta agir sobre contato
+alheio ou em nome de outro usuário. Por isso o acesso usa o cliente com o JWT do usuário e
+**não** o gateway `external-data`, que escreveria com `service_role` e passaria por cima do
+RLS. O parâmetro `p_user_id` das funções não é brecha: `assert_self_user_id` o compara com
+`auth.uid()`.
+
+### O que ficou para o dono (DDL em produção)
+
+Quatro das catorze funções não têm `EXECUTE` para `authenticated`, e a migration de paridade
+da PR #603 corretamente não as inclui: os grants faltam **em produção também**, não é artefato
+de replay. Entre elas há uma distinção que muda a decisão:
+
+- `generate_daily_digest(uuid)`, `get_notification_summary(uuid)` e
+  `suggest_triggers_for_contact(uuid, varchar)` têm as guardas certas e são seguras de liberar
+  — a falta de grant é lacuna, e sem ela qualquer tela que as chame leva 42501.
+- `run_custom_report(uuid)` **recusa de propósito**: levanta `insufficient_privilege` quando
+  `auth.uid()` não é nulo, com a mensagem "reserved for the service role". Não é grant
+  esquecido, é fronteira desenhada — a porta dela é uma Edge Function com service_role, nunca
+  um GRANT.
+- `log_entity_change` tem grant, mas `entity_change_logs` não tem política de INSERT para
+  `authenticated` (só SELECT, e só para admin). Como a função não é `SECURITY DEFINER`, hoje
+  ela é inchamável. Para um log de auditoria isso está certo: o escritor correto é trigger ou
+  service_role, não o cliente, que poderia forjar o conteúdo.
