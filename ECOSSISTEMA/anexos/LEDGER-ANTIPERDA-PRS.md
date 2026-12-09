@@ -2242,3 +2242,84 @@ isso e criar uma é decisão de arquitetura (AGENTS.md §8); até lá o payload 
 Teste Deno não entrou porque a lista de arquivos de `deno test` vive no `ci.yml`, e workflow é
 decisão do dono — um teste fora da lista não roda e daria falsa sensação de cobertura.
 Publicar a edge e agendar o cron seguem do dono.
+
+## Singu_V2 — o barramento tinha fila, entrega, painel e nenhum produtor de cadastro
+
+A matriz de integrações cobra do Singu cinco eventos de cadastro. Antes desta fatia existia
+tudo em volta deles e nada deles: a fila do kit `promo-tarefas` desde a
+`20261207015200_promo_eventos` (4 tabelas, 4 funções, conferidas em produção), o código de
+entrega e o recebedor trazidos pelo `vendor-sync` 0.4.0, o painel `/admin/barramento` com 7
+RPCs — e **um** produtor, que não é de cadastro: o gatilho `pix_accounts_historico_e_eventos`
+publica `fornecedor.chave_pix.*` e nunca disparou, porque `pix_accounts` tem 0 linhas.
+
+O produtor está escrito em `20261209190000_barramento_produtor_cadastro.sql`, na branch
+`claude/feat-produtor-cadastro-261209-1900`. Dois gatilhos AFTER, um em `companies` e um em
+`contacts`, chamam o `eventos_publicar` do kit na mesma transação do fato e publicam
+`empresa.criada`, `empresa.atualizada`, `responsavel.alterado`, `contato.criado` e
+`contato.atualizado`.
+
+### Quatro medições que mudaram o desenho
+
+| Pergunta | O que eu ia fazer | O que a medição mostrou |
+| --- | --- | --- |
+| Quem é o responsável de uma empresa? | `customers.vendedor_id`, que é o que a `transfer_portfolio` atualiza | `customers` tem **0 linhas** e `customer_ownership_history` tem 12, todas de 04/02/2026 com nome de teste ("Closer Teste", "Mesmo Vendedor"). O vínculo vivo é `companies.user_id`: em 20.000 empresas amostradas, 9 pessoas respondem por 3.607 e 16.393 estão sem responsável |
+| Publicar em todo UPDATE? | Sim, simples | `companies` tem 59.833 linhas e 14 gatilhos; `contacts`, 24.326 e 21. Enriquecimento da Receita, `lead_score` e `search_vector` tocam a tabela inteira sem mudar cadastro: viraria enxurrada. Só a **lista de identidade** publica, e o evento leva `campos_alterados` |
+| E a carga inicial? | Deixar publicar | ~61% das empresas (1.826 de 3.000 amostradas) têm `importacao_bitrix` preenchida. Carga é backfill, não empresa nova: INSERT com essa coluna não publica. E `app.bulk_import_mode` — convenção que o repo já tinha em `20260609215656` e que **nenhuma** função em produção lia — passa a ser a chave de escape para qualquer outra carga |
+| O payload leva o cadastro inteiro? | Era o caminho fácil | Não: `companies` tem 86 colunas e `contacts` 74, com perfil DISC/VAK, `emotional_*`, `lead_score`, `notes`, CPF, nascimento e nota pessoal. Vão identidade e canais de contato; o resto fica. Incluir CPF seria decisão de privacidade do dono |
+
+`porte_rf`, `situacao_rf` e `natureza_juridica` ficaram num meio-termo deliberado: vão no
+payload, porque o consumidor pode querer, e **não** entram na lista que dispara o evento,
+porque varredura da Receita Federal não é mudança de cadastro.
+
+Exclusão é soft delete, e `deleted_at` está na lista de identidade: apagar uma empresa chega
+como `empresa.atualizada` com `campos_alterados: ["deleted_at"]` e `removida_em` no payload.
+Um sexto tipo que ninguém assina seria pior que um campo que o consumidor já lê.
+
+A `chave_unica` é `<entidade>:<id>:<ação>` no INSERT e `...:<version>:<epoch de updated_at>`
+no UPDATE. `version` é monotônica (`increment_version_column`: `NEW.version =
+COALESCE(OLD.version,0)+1`) e o segundo pedaço cobre um UPDATE que grave `version` na mão.
+Gatilho que roda duas vezes = um evento só, que é o contrato do kit.
+
+### Provas
+
+22 asserções em PostgreSQL 16.15 local: payload sem dado interno nem pessoal, carga calada
+(Bitrix e `app.bulk_import_mode`), enriquecimento silencioso, `campos_alterados` exato, troca
+de responsável com o nome de quem sai e de quem entra (lidos de `profiles`), soft delete,
+idempotência da `chave_unica`, evento sem entrega quando `evento_destinos` está vazia e com
+uma entrega pendente quando a rota assina o tipo, e — a que importa para o desenho — o gatilho
+publicando pela sessão `authenticated`, que **não** consegue chamar `eventos_publicar` na mão
+(a função é revogada de `authenticated`; a porta é o gatilho `SECURITY DEFINER`).
+
+A migration foi aplicada **3× seguidas** sem duplicar função ou gatilho, e o ciclo
+UP → DOWN → UP derrubou só as 5 funções e os 2 gatilhos desta migration, deixando as 4 tabelas
+e as 4 funções do kit intactas.
+
+O teste ficou em `tests/rls/eventos_cadastro_produtor.sql`, a matriz que o repositório já roda
+contra banco vivo (67 arquivos) e que se declara pulada sem `PGHOST`. Rodado também no formato
+exato do gate (`prepare-sql.mjs` + migration e teste na mesma transação, revertida): passa nos
+dois estados, com a migration já aplicada e com ela pendente.
+
+### Correção de um registro meu anterior
+
+A linha EX-95 do ANDAMENTO dizia "falta produtor no Supply". **Está errado, e a medição é
+simples:** o produtor do Supply está na `main` desde 08/12, pela PR #865
+(`20261207010000_supply_pede_pagamento_ao_finance.sql`). A `solicitar_pagamento_pedido`
+enfileira `pagamento.solicitado` na `integration_outbox` com destino `env:FINANCE_INBOX_URL`, o
+`auto_create_pagamento_on_delivery` gera o pedido na entrega da OC, o cron `process-outbox`
+roda desde 11/07/2026 e o `process-outbox/destino.ts` assina no formato do kit (RB-004).
+
+E a ação do dono para essa rota não é "cadastrar rota": a entrega Supply→Finance **não** passa
+por `evento_destinos`, porque o Supply usa a própria `integration_outbox`. O que falta são dois
+segredos iguais dos dois lados — no Supply, `FINANCE_INBOX_URL` e
+`PROMO_EVENTOS_WEBHOOK_SECRET_FINANCE`; no Finance, publicar `eventos-inbox` com
+`PROMO_EVENTOS_WEBHOOK_SECRETS`. Sem a URL, `resolverDestino` devolve
+`destino_nao_configurado:FINANCE_INBOX_URL` e a mensagem espera 1 h sem gastar tentativa, de
+propósito.
+
+### O que fica com o dono
+
+- Aplicar a `20261209190000` (DDL em produção é dele, AGENTS.md §8). Sem rota em
+  `evento_destinos`, o evento nasce na `outbox` e fica lá — de propósito.
+- Decidir se o payload do contato deve levar CPF e data de nascimento. Hoje não leva.
+- Decidir se os consumidores que hoje leem o banco do Singu direto (Gifts e Zapp) passam a
+  ouvir o evento. O produtor não muda nada para eles enquanto a rota não existir.
