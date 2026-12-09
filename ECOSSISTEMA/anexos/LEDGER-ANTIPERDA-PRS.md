@@ -1926,3 +1926,111 @@ de replay. Entre elas há uma distinção que muda a decisão:
   `authenticated` (só SELECT, e só para admin). Como a função não é `SECURITY DEFINER`, hoje
   ela é inchamável. Para um log de auditoria isso está certo: o escritor correto é trigger ou
   service_role, não o cliente, que poderia forjar o conteúdo.
+
+## Singu_V2 — o catálogo de gatilhos existia semeado no banco e a tela usava uma cópia em TypeScript
+
+Ao dar porta de entrada às quatro funções quebradas, a medição encontrou algo maior do que
+funções sem chamador. Vale registrar porque é um padrão que se repete e é fácil de não ver.
+
+### O que foi medido
+
+`grep -rn "trigger_usage_log\|contact_trigger_preferences\|'trigger_types'" src/ supabase/functions/`
+devolve **zero linhas**. Nenhum arquivo do código toca essas três tabelas.
+
+Ao mesmo tempo, o banco tem:
+
+| objeto | estado em produção (09/12/2026) |
+| --- | --- |
+| `trigger_types` | 18 linhas ativas, semeadas, com `name_pt`, `description_pt`, `examples_pt` em português e `effective_for_disc` preenchido |
+| `trigger_usage_log` | 0 linhas, 15 colunas, CHECK em `outcome` (positive/neutral/negative/no_response/pending) e em `intensity_used` (1–5) |
+| `contact_trigger_preferences` | 0 linhas, arrays `effective_triggers`/`avoid_triggers`, CHECK em `preferred_intensity` (1–5) |
+| `trigger_templates` | 0 linhas |
+
+E o front-end tem `src/types/triggers.ts` + `src/data/persuasionTemplates.ts`: **23 gatilhos
+escritos em TypeScript**, pontuados no navegador por `useClientTriggers` a partir de
+`DISC_TRIGGER_PRIORITY` e `STAGE_TRIGGER_PRIORITY`. É isso que o usuário vê hoje, em
+`ApproachRecommendationPanel`, `useSmartTemplateSuggestions` e `useTemplatePerformanceData`.
+
+Os dois catálogos coincidem em **três códigos** (`anticipation`, `exclusivity`,
+`storytelling`). São taxonomias diferentes: a do banco é categorizada por Cialdini
+(`liking`, `reciprocity`, `authority`, `commitment`, `social`, `urgency`, `value`, `logic`,
+`emotion` — CHECK `trigger_types_category_check`), a do navegador por outro agrupamento.
+
+### Por que isso não é "só duplicação"
+
+A cópia em TypeScript responde **"o que a teoria recomenda para este perfil"**. É uma tabela
+fixa: o mesmo gatilho recebe a mesma nota para todo contato do mesmo perfil DISC, para sempre.
+
+O banco foi desenhado para responder **"o que já funcionou com esta pessoa"** —
+`trigger_usage_log` guarda cada uso com o desfecho, e `suggest_triggers_for_contact` ordena
+por efetividade medida (conversão vale 100, resposta sem conversão vale 60), caindo para as
+preferências registradas (75 / 10) e só então para o perfil DISC. Sem escritor, essa segunda
+pergunta nunca pôde ser feita: a função devolve 50 para todos os 18 gatilhos, com o motivo
+"Gatilho universal" — verificado em produção com um contato real.
+
+Trocar um catálogo pelo outro seria regressão sem prova: a taxonomia do banco é menos
+informada em um eixo (`avoid_for_disc` está **vazio nas 18 linhas**). Então o trabalho feito
+foi aditivo — a tela de hoje não mudou, e entrou ao lado dela o que só o banco sabe.
+
+### Trabalho de outro agente que estava explicitamente em aberto
+
+A migration `20261127001000_legado_funcoes_colunas_corrigidas.sql`, linhas 18–21, deixou a
+pendência por escrito:
+
+> `suggest_triggers_for_contact` NÃO entra aqui: foi escrita para outro modelo de dados
+> (chaves uuid em `trigger_usage_log`/`contact_trigger_preferences`) enquanto o schema atual
+> usa códigos — exige reescrita de regra, não ajuste de coluna.
+
+Aquele agente consertou três funções por ajuste de coluna e parou nesta por honestidade: era
+reescrita de regra, não renomeação. É exatamente o que a migration `20261209160000` faz.
+
+### As quatro funções, e o que provou que estavam quebradas
+
+| função | evidência |
+| --- | --- |
+| `suggest_triggers_for_contact` | execução → `42703 column tul.trigger_type_id does not exist` |
+| `get_notification_summary` | execução → `42703 column "is_dismissed" does not exist` |
+| `generate_daily_digest` | execução → `42703 column "created_by" does not exist` (hint do Postgres: "Perhaps you meant to reference the column contacts.created_at") |
+| `run_custom_report` | `companies.segment`, `companies.state` e `contacts.mobile` não existem no catálogo |
+
+Das 14 funções sem chamador, essas 4 são exatamente as 4 sem `EXECUTE` para `authenticated`.
+Não é coincidência: a função quebrou, ninguém conseguiu usar, o grant nunca veio. Liberar o
+grant sem consertar o corpo trocaria 42501 por 42703.
+
+### Que o grant entrega função funcionando, e não função vazia
+
+Antes de escrever o `GRANT`, foi medido o que acontece depois dele:
+
+- as quatro são **SECURITY INVOKER** (`pg_proc.prosecdef`), logo o RLS continua valendo;
+- as **15 tabelas** envolvidas têm privilégio de tabela para `authenticated`
+  (`information_schema.role_table_grants`) **e** policy para `authenticated` (`pg_policies`);
+- `digest_history` tem `ALL` com `USING`/`WITH CHECK` = `user_id = auth.uid()`, e a função
+  insere `p_user_id` depois de `assert_self_user_id` — logo o INSERT passa;
+- `trigger_types` tem `SELECT` para qualquer autenticado — logo o catálogo é legível.
+
+`run_custom_report` **não** recebe grant: ela levanta `insufficient_privilege` de propósito
+quando `auth.uid()` não é nulo ("reserved for the service role"). A porta dela é Edge Function
+com service_role, e isso segue em aberto.
+
+### Duas regras que o banco não garante, e por isso moram no código
+
+1. `contact_trigger_preferences` **não tem UNIQUE em `contact_id`** (conferido em
+   `pg_constraint`). Não existe upsert por conflito: duas gravações criariam duas linhas para
+   o mesmo contato e a função leria uma ao acaso (`LIMIT 1`). O hook lê antes e então atualiza
+   ou cria.
+2. `trigger_usage_log.trigger_code` é `text` **sem FK** para `trigger_types.code`. Nada impede
+   gravar código inexistente; a UI só oferece códigos do catálogo.
+
+E uma terceira, de desenho: ao registrar um uso cujo desfecho ainda não se sabe, os dois
+booleanos vão como `false`, não `null` — a média do banco soma `led_to_conversion` e
+`response_received`, e `null` deixaria a linha fora da conta, inflando a efetividade de quem
+só tem registros pendentes.
+
+### Janela diferente, não número contraditório
+
+`generate_daily_digest` mede as **24 horas corridas** e **grava** em `digest_history`.
+`get_daily_summary`, que já tem chamador (`useDailySummary` → `DailySummaryWidget`), mede o
+**dia-calendário** no fuso do navegador e não grava nada. Os campos se parecem
+(`total_interactions` x `interactions_count`, `new_contacts`, `follow_ups_*`), então os dois
+cartões dizem na tela qual janela cada um usa. Dois números para janelas diferentes não são
+contradição — mas só se estiver escrito qual é qual.
