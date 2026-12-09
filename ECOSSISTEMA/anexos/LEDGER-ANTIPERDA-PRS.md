@@ -874,3 +874,47 @@ Motivos por PR:
 
 ---
 
+---
+
+## Departamento_Pessoal_V3 — a lista do lote depois de 09/12/2026, 05:30 UTC
+
+Família nova, levantada na execução de recuperação das órfãs. Duas branches mexem
+na **mesma** lista fechada de `.github/workflows/canonical-migrations.yml`, que é o
+único lugar que decide qual DDL chega ao banco canônico. Medido com `comm` sobre as
+listas extraídas das três referências:
+
+| Referência | Entradas na lista |
+|---|---|
+| `origin/main` | 38 |
+| `#1232` (`claude/integra-dp-lote-e-13-prs-261209-0300`) | 47 |
+| `claude/recupera-funcoes-orfas-dp-261209` | **61** |
+
+**`perde_algo = false` para a branch de 61, e a prova é direta:**
+`comm -23 <lista da #1232> <lista de 61>` é **vazio** — ou seja, a lista de 61 é
+**superconjunto estrito** da lista da #1232. Nenhuma entrada da #1232 desaparece.
+As 14 a mais são as migrations que não estavam em lote nenhum (ver EX-58 do anexo
+ANDAMENTO-EXECUCAO). Resolução de conflito nesse arquivo, se houver: **fica a de
+61**, não é união manual.
+
+**O que NÃO está na lista de 61 nem na da #1232, de propósito:**
+`20261128120000_ferias_status_ciclo_de_vida.sql` — é o **nome fantasma**, arquivo
+que não existe em branch nenhuma; é ele que mata o `cp` sob `set -e` e foi o que
+parou este workflow por 10 dias (run 47576242756). A `main` ainda o tem na lista.
+Também fora: `20261203160000_admissao_documento_upload_rh.sql`, substituído pelo
+rename `20261203160001_...`.
+
+**Ancestralidade, para não se perder na ordem de merge.** A branch de 61 saiu de
+`5d5676cf2`, que era o HEAD da #1232 naquele momento, e **não** é descendente do
+HEAD atual dela: depois disso a #1232 ganhou o merge de `origin/main` (`ed337d41f`)
+e o conserto do catálogo da bridge (`4586144bc`, ver EX-59). Logo a branch de 61
+**não contém** esses dois commits ainda, e `git merge-base --is-ancestor` responde
+negativo. Consequência prática, e é obrigatória: antes de abrir PR da branch de 61,
+mergear nela a branch da #1232 — isso traz de uma vez o `origin/main` e o conserto
+da bridge. Sem isso, a PR de 61 reabre o `BRIDGE_FRONTEND_CONTRACT_FAIL`.
+
+**Ordem de merge recomendada:** #1232 primeiro (é a base, e seu único check
+vermelho já foi consertado); a branch de 61 depois, já com a #1232 mergeada dentro.
+As duas aplicam DDL em produção, então as duas ficam **abertas aguardando o dono**
+pela regra 7.8 — e o `apply` do lote é de uma vez só (`validate` → `apply` →
+`verify`), porque a `20261129140000` não é idempotente de propósito.
+
