@@ -3567,3 +3567,112 @@ com data no futuro, de 12/12 a 18/12/2026, e a `20261219093000` da própria etap
 A minha herda a data por força da dependência — um nome menor rodaria antes de a função existir.
 Preferi documentar isso no cabeçalho do arquivo a disfarçar com uma data bonita: quem for
 auditar a cadeia precisa saber que a ordem ali obedece à dependência, não ao calendário.
+
+## Promo_Finance_V2 — a cadeia criava o que a produção já tinha removido, e um anônimo escrevia na auditoria de SSO
+
+As nove funções sem chamador do Finance pareciam a mesma história de sempre: alguém escreveu,
+ninguém ligou, e a diretriz manda terminar. Medindo uma a uma, nenhuma era trabalho inacabado —
+e ainda assim havia um buraco real, só não onde eu o procurava.
+
+### O que a medição mostrou
+
+Quatro das nove estão cobertas pelas minhas próprias PRs abertas e **já existem em produção**: o
+dono aplicou aquelas migrations. A #884 inclusive já tem o botão de reprocessar evento, com um
+wrapper que confere `is_user_admin()` antes de chamar a função original, que é só `service_role`.
+Resolveu o problema certo do jeito certo, e eu quase o resolvi de novo.
+
+As outras cinco não existem em produção. `pg_proc` não tem nenhuma. Mas as migrations que as
+criam estão **todas no ledger** `supabase_migrations.schema_migrations` — 003 de 30/07/2026,
+20260421115922 e 20260421125350. Foram criadas, aplicadas, e depois removidas **à mão**, fora da
+cadeia. O repositório nunca registrou o DROP. É o mesmo nó que a Singu tem nas 195 tabelas de
+`_dormant`: o repositório conta uma história, a produção vive outra, e a diferença não está
+escrita em lugar nenhum.
+
+A consequência não é estética, porque a cadeia é o que reconstrói o banco no preview, na CI e no
+ensaio de restauração. Todo banco reconstruído nascia com cinco funções que a produção não tem —
+e duas delas eram porta aberta.
+
+### A prova, no papel do atacante
+
+Não bastava ler. Subi um PostgreSQL 16, recriei as cinco **como a cadeia as cria** e apliquei as
+linhas de privilégio **literais** dos arquivos originais — isso importou: na primeira tentativa eu
+havia omitido o `REVOKE ... FROM public` do arquivo de SSO e a medição superestimou o caso; refiz
+com as linhas exatas antes de afirmar qualquer coisa.
+
+Então, `SET ROLE anon`:
+
+```
+set role anon;
+select public.registrar_tentativa_sso(
+  '…09'::uuid, 'forjado@exemplo.com', true, null, null, '1.2.3.4', 'forjado', 1);
+-- t
+select count(*) from public.sso_login_attempts;  -- 1 linha forjada
+```
+
+O anônimo escreveu na auditoria de SSO. Não é inferência sobre privilégios: é a linha na tabela.
+`provider_id`, e-mail, sucesso, IP e user agent vêm todos do chamador, e a função não tem uma
+única verificação — é `SECURITY DEFINER` com `GRANT EXECUTE ... TO authenticated, anon`. A ironia
+é que o arquivo que a criou **derrubou** a policy "Sistema insere tentativas SSO" justamente para
+forçar a escrita por ela: a intenção era fechar o insert direto, e o efeito foi trocar uma porta
+com RLS por uma porta sem nada.
+
+A segunda, `has_role_in_empresa`, é `SECURITY DEFINER` **sem nenhuma linha de privilégio** — logo
+o EXECUTE fica em `PUBLIC` — e lê `user_empresas` ignorando RLS. No mesmo papel `anon`, ela
+respondeu. É oráculo do papel de qualquer usuário em qualquer empresa, exatamente a classe que a
+etapa 048 de outro agente havia fechado em `check_login_lockout`.
+
+E o próprio repositório já sabia julgar isso: o portão #28 (`scripts/integrity/07_exec_grants.sql`)
+compara as funções `SECURITY DEFINER` expostas a `anon`/`authenticated` contra a allowlist de
+`baseline/allowed-secdef-exec.json`, cuja lista `anon` tem **dois** nomes. `registrar_tentativa_sso`
+não está nela. O banco reconstruído reprovaria o seu próprio portão — e ninguém viu, porque o
+portão roda contra a produção, onde a função não existe.
+
+### Por que remover não é perder
+
+Esta é a parte que a regra do dono exige e que eu levei a sério: só descartar com prova. Cada uma
+das cinco tem sucessora viva, medida, e em todos os casos **melhor**:
+
+`has_role_in_empresa` foi substituída no dia seguinte por `user_role_in_empresa`, e as policies
+usam o par `has_role(uid, papel) AND empresa_acessivel(empresa_id)` — 433 ocorrências de
+`has_role`, e 132 das 140 tabelas com `empresa_id` citando empresa nas suas políticas. Mesma
+semântica, decomposta em dois ajudantes componíveis. `registrar_tentativa_sso` foi substituída por
+`log_sso_onboarding_event`, também `SECURITY DEFINER` mas com whitelist de `event_type` **no
+banco**, usada pelo `useSsoOnboardingAudit` e pelo `sso-slo-audit`. `get_dashboard_stats` filtrava
+só por `user_id`, do tempo em que o sistema era de usuário único, e hoje quem soma são as RPCs
+`totais_contas_pagar/receber` — cujo comentário diz, com todas as letras, que existem para fugir
+do teto de 1000 linhas que afeta as listas. E `mark_conta_pagar_as_paid`/`as_received` escreviam
+`status='pago'` direto, sem passar pelos gatilhos de alçada e de parcela liberada que hoje
+protegem o pagamento (RN-34): mantê-las seria manter um atalho que fura a regra de negócio.
+
+O desenho das cinco continua versionado nos arquivos que as criaram. O que a migration nova faz é
+parar de ressuscitá-las.
+
+### O conserto, e o teste que precisava reprovar
+
+A migration `20261214180000` segue o molde da etapa 048, que eu li **antes** de inventar um padrão
+meu: bloco `DO` que varre por nome e resolve a assinatura pelo catálogo, em vez de escrever cinco
+assinaturas à mão. Em produção não acha nada e não faz nada; em banco reconstruído remove as
+cinco; reaplicar é no-op. Medi os três comportamentos.
+
+O teste merece uma nota. A primeira versão usava `hasnt_function`, e eu descobri duas coisas
+rodando: a assinatura que eu havia escrito não existe, e os cinco `hasnt_function` que meu grep
+contou "no repositório" eram **do meu próprio arquivo** — o repo nunca tinha usado essa asserção.
+Reescrevi com `ok()` sobre o catálogo, checando **por nome**, de propósito: uma guarda por
+assinatura passaria se alguém recriasse a função com outros tipos. E o teste cobra os dois lados —
+ausência das cinco **e presença das quatro sucessoras** — porque um teste que só cobrasse ausência
+passaria num banco vazio, o que é o oposto de uma prova. Rodado nos dois estados: **5 reprovações
+antes da migration, 9 de 9 depois**.
+
+### O que eu deliberadamente não transformei em obra
+
+O SSO do Finance está inerte: quatro provedores marcados `ativo = true` desde 29/07, sem
+`client_id`, sem `discovery_url`, sem domínio, nunca testados, e `sso_login_attempts` vazia. A
+tentação era chamar isso de defeito de tela. Conferi: `resolve_sso_providers_for_domain` exige
+correspondência estrita de domínio contra `allowed_domains`, que está vazio, então **nenhum botão
+quebrado aparece no login**. É dado de demonstração numa tabela de produção — risco adormecido,
+não defeito vivo, e a recomendação honesta é apagar, não construir em cima.
+
+O mesmo critério valeu para o teto de 1000 linhas: `useDashboardMetrics` ainda soma no cliente
+sobre as listas de contas a pagar e a receber. Parecia o defeito clássico. Medi: 20 linhas em cada
+tabela, uma empresa. Hoje o número está certo. Registrei como risco latente, com a linha exata
+onde ele mora, e não o vendi como bug — inflar um achado é tão ruim quanto perder um.
