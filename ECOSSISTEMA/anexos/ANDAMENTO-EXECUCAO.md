@@ -45,7 +45,7 @@
 | EX-04 | Champions | Todo orçamento matriculado ganhava cada passo de follow-up em dobro (função + gatilho) | Corrigido na #1083 |
 | EX-05 | Champions | No retrato do banco, a regra de status das tarefas de cadência recusa `processing`/`failed` que o processador grava; em produção: NÃO VERIFICADO (conector do Champions V2.1 responde 401) | Ler `cadence_tasks_status_check` em produção quando o conector voltar |
 | EX-06 | Champions | O motivo é pedido logo depois de mover para "Perdido"; recarregar a página escapa | Cartão depois das #1007/#1020/#1074 |
-| EX-07 | Champions | Rejeição põe a venda em `cancelled` sem `loss_reason` | Levar o motivo à venda (`useQuotes.ts`) |
+| EX-07 | Champions | Rejeição põe a venda em `cancelled` sem `loss_reason` | **PR aberta em 10/12** (Champions #1225): o trigger `sync_quote_to_sale_status` passa a gravar `sales.loss_reason = quotes.rejection_reason` quando o orçamento é rejeitado, sem sobrescrever motivo já gravado por outro caminho. Migration — aguarda aprovação de lote do dono; não testado contra banco real nesta sessão (sem `SUPABASE_DB_URL`) |
 | EX-08 | Design × Fast | 11 técnicas do seed do Fast não existem no banco de produção | Fast #578 |
 | EX-09 | Fast | Digital UV, Adesivo Resinado e Filme de Recorte não têm técnica no Fast | Decisão do dono (nome/id) |
 | EX-10 | Fast | Fórmula de cor (Pantone × tinta) pertence à O.S., não à ficha | Cartão depois do RB-080 |
@@ -81,7 +81,7 @@ As demais pendências seguem na Parte 10.2 (DD-11 destino da O.S., DD-124 e-mail
 
 ## 6. Fila de próximos cartões (abrir depois do cartão em curso no mesmo repositório)
 
-Fonte viva: `validacao/FILA-CARTOES-NOVOS.md (arquivo de trabalho, não publicado)`. Itens: Estoki RB-101 (`triagem.ok`) e RB-098 depois da #703; Singu RB-014 despachante depois da #569; Gifts EX-14 depois da #4537; DP tela de chefe/e-mail; Finance EX-02; promo-tarefas EX-03; Champions EX-06/EX-07 e 2ª PR do RB-043 (campos do follow-up e estudo do comprador); Fast EX-10 e foto da tinta × estoque de insumos; Singu → Loggi EX-11 e EX-12; Design EX-13.
+Fonte viva: `validacao/FILA-CARTOES-NOVOS.md (arquivo de trabalho, não publicado)`. Itens: Estoki RB-101 (`triagem.ok`) e RB-098 depois da #703; Singu RB-014 despachante depois da #569; Gifts EX-14 depois da #4537; DP tela de chefe/e-mail; Finance EX-02; promo-tarefas EX-03; Champions EX-06 (EX-07 tem PR aberta, #1225) e 2ª PR do RB-043 (campos do follow-up e estudo do comprador); Fast EX-10 e foto da tinta × estoque de insumos; Singu → Loggi EX-11 e EX-12; Design EX-13.
 
 ## 7. Conectores sem acesso em 07/12 (impedem conferir produção)
 
