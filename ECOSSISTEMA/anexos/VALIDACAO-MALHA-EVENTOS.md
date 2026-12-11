@@ -128,7 +128,7 @@ Enquanto esses quatro pontos não se mexem, o barramento está certo e desligado
 
 ## 7. NÃO VERIFICADO
 
-- O recebedor **com o handler próprio do Supply** (`pagamentoEfetuado.ts` da PR #1028): aqui foi validado o recebedor genérico do kit. O contrato dos payloads do Finance contra os schemas zod da #1028 foi conferido em separado e o caminho feliz passa.
+- O recebedor **com o handler próprio do Supply** (`pagamentoEfetuado.ts`): aqui foi validado o recebedor genérico do kit. O contrato dos payloads do Finance contra os schemas zod foi conferido em separado e o caminho feliz passa. **A metade de banco desse handler saiu do NÃO VERIFICADO em 11/12 23h34 UTC** — ver §8.4.
 - Entrega real entre dois projetos Supabase (rede, cron, `pg_net`): tudo aqui é HTTP local.
 - DP V3, Zapp, Lalamove, Champions e Design não têm o kit vendorizado, então não entraram na matriz.
 - **Se os segredos já estão postos**: não conferido de propósito. A única rota automatizada de leitura (Management API, `/v1/projects/{ref}/secrets`) devolve o VALOR junto com o nome, o que traria segredo de produção para dentro da conversa. O que foi medido no lugar disso é o efeito: as 3 edges do barramento respondem 500 `sem_segredo`.
@@ -180,3 +180,21 @@ Está na PR `Promo_Finance_V2#909`, **aberta em draft**: é DDL em banco de prod
 | O segredo do barramento nas 3 edges (Finance despachante e inbox, Supply inbox) | dono. A ferramenta de secrets do conector respondeu `You do not have permission to perform this action`; não existe rota que não passe o valor pela conversa |
 | Apply da `#909` no Finance | dono (`prod-migrate.yml`) |
 | Qual contrato de `pagamento.efetuado` vale | dono. Há dois: o do registro central (`finance_titulo_id`, comprovante como texto) e o que já roda entre RB-012 e RB-013 (`finance_conta_pagar_id`, comprovante como objeto). O payload de produção passa (HTTP 200); o payload alinhado ao registro é recusado (`HTTP 400 evento_invalido`, campo `finance_conta_pagar_id`). A PR `Promo_Finance_V2#904` fica em draft e marcada **NÃO APLICAR** até a decisão |
+
+### 8.4 A prova de banco da chegada do dinheiro no Compras existia e nunca havia rodado
+
+O `eventos-inbox` do Supply não grava pelo recebedor genérico do kit: ele usa o handler próprio (`pagamentoEfetuado.ts`), que chama a função `registrar_pagamento_efetuado` — é essa função que transforma o `pagamento.efetuado` do Financeiro em **comprovante do fornecedor na OC, parcela marcada como paga e prazo de produção aberto**.
+
+Essa função tem prova escrita no próprio repositório do Supply (`supabase/tests/sql/comprovante_fornecedor.{sh,stub.sql,test.sql}`, 919 linhas, com cluster Postgres descartável próprio), e **nenhum workflow a chamava** — `grep` por `tests/sql` em `.github/workflows` e `scripts` não acha nada. Mesmo padrão da bancada da malha, que também existia e não era executada (§5).
+
+Executada em 11/12/2026 às 23h34 UTC, na versão da `main` do Supply (`16c0143`), em cluster descartável, sem tocar produção. **Passou inteira**, incluindo o ciclo de aplicação:
+
+| Etapa do roteiro | Resultado |
+| --- | --- |
+| Migration aplicada 2× seguidas | sem erro (idempotente) |
+| 9 blocos de verificação | `comprovante_fornecedor.test.sql: OK` |
+| Rollback removeu as tabelas e a migration voltou a aplicar | `RB-013 SQL: OK` |
+
+Os 9 blocos cobrem o que decide o negócio: o primeiro evento abre o comprovante e marca a parcela paga; o mesmo evento 2× não duplica; um evento **diferente** para a mesma parcela também não duplica; evento que não casa com a OC ou com a parcela é recusado **e não deixa rastro na inbox**; o prazo de produção só abre no primeiro marco; o comprador marca "enviado" uma vez só; quem não é de Compras nem do Financeiro não enxerga nem mexe; e falha de download do arquivo fica registrada, com o envio valendo só depois do arquivo.
+
+Leitura para a decisão: quando o segredo entrar, o que chega do Financeiro **tem onde pousar e já se defende de duplicata e de evento trocado** — isso agora está medido, não suposto. O que segue no `grep`: nenhuma dessas 919 linhas roda a cada push, então a prova pode apodrecer sem ninguém ver (ligar isso mexe em workflow, que é decisão do dono).
