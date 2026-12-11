@@ -85,7 +85,7 @@ Quer dizer: a malha está **pronta e provada em bancada, e desligada em produç�
 2. Aplicar `sql/promo_eventos_modelo.sql` do `promo-tarefas` nos dois.
 3. Rodar o roteiro de 17 cenários apontando o despachante para um servidor local que use `criarHandlerRecebedor`, e a matriz de 9 combinações importando o `eventos.ts` de cada versão (`promo-tarefas/edge/_shared/…`, `Promo_Finance_V2/supabase/functions/_shared/…`, `Promo_Supply/supabase/functions/_shared/…`).
 
-O roteiro usado nesta validação ficou fora do repositório (pasta de trabalho da sessão, que não é durável). Levá-lo para o `promo-tarefas`, junto do kit, é o próximo passo natural.
+O roteiro dos 17 cenários está no `promo-tarefas`, em `edge/testes/bancada-malha.ts`: ele usa só o código daquele repositório, fala com o banco por `psql` (sem dependência nova) e o cabeçalho do arquivo traz os comandos para criar os dois bancos e rodar. A matriz de 9 combinações entre versões continua fora do repositório, porque precisa dos caminhos locais dos três repositórios ao mesmo tempo.
 
 ## 6. NÃO VERIFICADO
 
