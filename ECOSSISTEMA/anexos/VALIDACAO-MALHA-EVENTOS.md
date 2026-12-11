@@ -1,0 +1,94 @@
+# ANEXO — VALIDAÇÃO DA MALHA DE EVENTOS (kit RB-004) EM BANCADA
+
+Data: 11/12/2026. Objetivo do dono: "implementar, testar e validar a arquitetura 'ecossistema' planejada, onde cada sistema possui seu papel, com informações, gatilhos e tarefas interligados".
+
+O que este anexo registra: a malha de eventos (outbox → despachante assinado → recebedor → inbox) foi executada de ponta a ponta **com o código real do kit e com Postgres de verdade**, fora de produção, e o resultado está abaixo. Nenhum banco de produção foi tocado para produzir estes números.
+
+Regras deste texto: nenhum segredo copiado (as chaves usadas na bancada são valores de teste, descritas só pelo FORMATO); "NÃO VERIFICADO" onde não deu para conferir.
+
+---
+
+## 1. O que foi montado
+
+| Peça | O que é, de verdade |
+| --- | --- |
+| Produtor | banco Postgres 16.16 local com `sql/promo_eventos_modelo.sql` do `promo-tarefas` (kit canônico **0.10.0**): `evento_destinos`, `outbox`, `outbox_entregas`, `evento_publicacao_falha` e os 7 RPCs |
+| Despachante | `despacharLote` do kit, sem alteração, lendo a fila pelos RPCs `eventos_reservar_lote` / `eventos_finalizar` |
+| Destino | servidor HTTP local rodando `criarHandlerRecebedor` do kit, sem alteração |
+| Consumidor | segundo banco Postgres local com o mesmo modelo; o recebedor grava por `eventos_receber` |
+
+Ou seja: a assinatura HMAC, a janela de tempo, o dedup, o backoff e a inbox são os do kit — não uma imitação.
+
+## 2. Resultado: 17 de 17 cenários passaram
+
+| # | Cenário | Resultado |
+| --- | --- | --- |
+| 1 | Caminho feliz: publicar → despachar → destino grava | entregue; 1 linha na inbox |
+| 1b | O `evento_id` devolvido ao produtor é o que chegou na inbox | confere |
+| 2 | Despachante com segredo diferente do destino | destino recusa 401 `assinatura_invalida`; **nada** entra na inbox |
+| 3 | Carimbo de 10 min atrás (replay de uma entrega antiga) | recusado `fora_da_janela` |
+| 4 | Destino sem segredo configurado | responde 500 `sem_segredo` e **não grava** (falha fechada) |
+| 5 | Despachante sem o segredo daquele destino | erro `sem_segredo:<env>`, sem nem fazer o POST |
+| 6 | A mesma entrega reenviada | destino responde 200 e a inbox continua com 1 linha |
+| 7 | Rotação: despachante assina com a chave `proxima` | destino aceita (confere com todas as chaves) |
+| 8 | Rotação pela metade: `nome_chave` que não existe no segredo | erro `sem_chave:<env>#<nome>`, sem POST |
+| 9 | Destino respondendo 500 sempre, com `max_tentativas=2` | 1ª falha vira `erro`, 2ª vira `morto` |
+| 9b | `eventos_reenfileirar` numa entrega morta | volta para `pendente` com tentativas zeradas |
+| 10 | Produtor manda `compra_id` (nome curto antigo) | destino grava o id universal `supply_pedido_compra_id` |
+| 11 | Envelope v2 ligado, evento sem `correlacao_id` | recusado 422 `correlacao_ausente` |
+| 12 | Envelope v2 com `correlacao_id` | entregue, e a correlação fica gravada na inbox |
+| 13 | Publicar tipo que nenhum destino ativo assina | nada na outbox e 1 registro em `evento_publicacao_falha` |
+| 14 | Publicar sem chave de negócio | recusado (`22023 chave_negocio_obrigatoria`) |
+| 15 | Mesma chave de negócio publicada 2× | mesmo `evento_id`, 1 linha na outbox, 1 entrega |
+
+Leitura em uma frase: **a arquitetura planejada funciona e falha fechada**. Nenhum caminho testado grava um evento sem assinatura válida, e nenhum evento válido se perde em silêncio.
+
+## 3. O achado que decide a configuração de produção
+
+Os três sistemas que já têm o kit estão em versões diferentes:
+
+| Sistema | Versão do kit | Observação |
+| --- | --- | --- |
+| `promo-tarefas` (fonte) | **0.10.0** | tem chaves com nome, envelope v2 e conferência de contrato |
+| `Promo_Finance_V2` | **0.4.0** | edges `eventos-despachante` e `eventos-inbox` já no repositório |
+| `Promo_Supply` | **0.3.1** | sem `envelope.ts`; o recebedor vem na PR #1028, ainda aberta |
+
+`assinatura.ts` e `http.ts` são **byte a byte iguais** nas três versões — então a assinatura em si atravessa as versões sem problema. A diferença está em **como cada versão lê o valor do segredo**:
+
+- 0.10.0 aceita o segredo como mapa de chaves com nome (`{"ativa": "<chave>", "proxima": "<chave>"}`) e assina com a chave do nome configurado no destino;
+- 0.4.0 e 0.3.1 usam **o valor inteiro da variável como se fosse a chave** (texto puro, ou vários separados por vírgula).
+
+As 9 combinações despachante × recebedor foram executadas com os dois formatos:
+
+| Segredo guardado como | Combinações que entregam |
+| --- | --- |
+| **texto puro** | **9 de 9** — qualquer versão fala com qualquer versão |
+| **mapa com nome** (`{"ativa": …}`) | **5 de 9** — as 4 que cruzam versões recusam com 401 `assinatura_invalida` |
+
+**Regra operacional que sai disso:** enquanto o Finance rodar 0.4.0 e o Supply 0.3.1, o segredo do barramento em produção tem de ser guardado como **texto puro**. Se alguém guardar no formato de mapa (que é o que a rotação sem apagão do kit 0.10.0 pede), o barramento para em silêncio do ponto de vista do negócio: cada evento é recusado com 401, volta para a fila, tenta 7 vezes e morre. A rotação com nome de chave só pode ser usada depois que todos os sistemas estiverem na mesma versão do kit.
+
+## 4. Estado de cada sistema em produção (medido em 11/12/2026)
+
+| Sistema | Tabelas do kit no banco | `eventos-inbox` publicada | `evento_destinos` |
+| --- | --- | --- | --- |
+| Promo Finance V2 | 5 de 6 (falta `evento_publicacao_falha`) | sim — responde 500 `sem_segredo` | **0 linhas** |
+| Promo Supply | nenhuma | 404 | — |
+| DP V3 | nenhuma | NÃO VERIFICADO | — |
+| Lalamove V2 | NÃO VERIFICADO | ausente da lista de funções ativas | — |
+| Zapp Web V2 | — | não responde | — |
+
+Quer dizer: a malha está **pronta e provada em bancada, e desligada em produção** por duas coisas que só o dono libera — cadastrar os destinos em `evento_destinos` e pôr o segredo do barramento na variável de ambiente do serviço (nunca no código, nunca no banco: o banco guarda só o NOME da variável).
+
+## 5. Como reproduzir
+
+1. Um Postgres local, dois bancos vazios, e os papéis `anon`, `authenticated`, `service_role` criados.
+2. Aplicar `sql/promo_eventos_modelo.sql` do `promo-tarefas` nos dois.
+3. Rodar o roteiro de 17 cenários apontando o despachante para um servidor local que use `criarHandlerRecebedor`, e a matriz de 9 combinações importando o `eventos.ts` de cada versão (`promo-tarefas/edge/_shared/…`, `Promo_Finance_V2/supabase/functions/_shared/…`, `Promo_Supply/supabase/functions/_shared/…`).
+
+O roteiro usado nesta validação ficou fora do repositório (pasta de trabalho da sessão, que não é durável). Levá-lo para o `promo-tarefas`, junto do kit, é o próximo passo natural.
+
+## 6. NÃO VERIFICADO
+
+- O recebedor **com o handler próprio do Supply** (`pagamentoEfetuado.ts` da PR #1028): aqui foi validado o recebedor genérico do kit. O contrato dos payloads do Finance contra os schemas zod da #1028 foi conferido em separado e o caminho feliz passa.
+- Entrega real entre dois projetos Supabase (rede, cron, `pg_net`): tudo aqui é HTTP local.
+- DP V3, Zapp, Lalamove, Champions e Design não têm o kit vendorizado, então não entraram na matriz.
