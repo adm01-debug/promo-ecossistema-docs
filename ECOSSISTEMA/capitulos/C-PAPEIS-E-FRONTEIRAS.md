@@ -232,3 +232,48 @@ Cada ficha abaixo responde às duas em 4 linhas:
 | Cérebro, hermes-promo | Não são sistemas de negócio (memória de IA e bot de infraestrutura) |
 | promo-site-porto | WordPress sem git; papel NÃO VERIFICADO |
 | Painéis da VPS (Financeiro, Compras, Cotações, Fechamento Artes) | Legado **em uso**; guardam regra que Finance, Supply, Loggi e Design precisam reproduzir antes de desligar |
+
+## 10. Fronteiras medidas no banco (11/12/2026)
+
+As seções 1 a 9 vêm da documentação. Esta seção vem de **consulta somente leitura nos bancos vivos**, feita em
+11/12/2026. Seis dos sistemas têm conector nesta sessão; os outros **não foram medidos** e continuam valendo só pela
+documentação.
+
+**Critério único, igual para os seis** (sem ele os números não se comparam):
+
+- Conta como **cadastro paralelo órfão** a tabela que (a) tem linhas de uma entidade de outro dono, (b) não tem coluna
+  apontando para o dono e (c) não é espelho declarado (sem marca de sincronização com o id do dono).
+- **Não** conta: tabela vazia (estrutura sem dado), log de entrada (webhook, mensagem) e espelho declarado.
+- Linhas de log e de configuração contábil aparecem separadas das de cadastro de entidade.
+
+| Sistema | Dado de outro dono, medido | Chave do dono | Veredito |
+|---|---|---|---|
+| **Lalamove V2** | **86.825** linhas em 7 espelhos `ext_*`: empresas 59.346, contatos 25.106, fornecedores 1.944, transportadoras 388, colaboradores 16, cargos 14, departamentos 11 | `ext_empresas.id` = o id do dono, mais `sincronizado_em` e `atualizado_origem` | **ESPELHO CORRETO** — o único dos seis que segue o padrão §2.4. Divergência só de nome: a coluna é `id`, não `singu_empresa_id` |
+| **Zapp Web V2** | `contacts` **5.633** linhas (contato/empresa) | `crm_contact_links` tem **1** linha → **5.632 contatos órfãos**; as 3 colunas `singu_*` do banco estão em `multiplix_audience_members` e `multiplix_recipients`, não em `contacts` | **QUEBRADA** |
+| **Promo Supply V2** | **271** linhas: `supplier_documents` 111, `estoque_movimentacoes` 72, `estoque` 24, `fiscal_documents` 20, `produtos` 12, `profiles` 12, `fornecedores` 10, `cost_centers` 7, `pagamentos` 3 | nenhuma com dado: as 2 colunas `finance_*` estão em tabela vazia e as 6 `pim_product_id`/`pim_variant_id` estão 0% preenchidas (0/24, 0/7, 0/296) | **QUEBRADA** |
+| **Promo Finance V2** | **44** linhas: `itens_pedido_compra` 16, `clientes` 12, `pedidos_compra` 6, `fornecedores` 5, `vendedores` 5 | nenhuma com dado. As 9 tabelas `espelho_*` (empresas, contatos, produtos, colaboradores, cargos…) **existem e estão vazias**: o espelho está construído e desligado | **QUEBRADA** |
+| **Departamento Pessoal V3** | **11** de cadastro (`contabilidade_contatos` 3, `clinicas_partners` 3, `empresas` 2, `promo_brindes` 2, `times_brindes` 1), mais 28 de dado do Finance (`plano_contas` 23, `lancamentos_contabeis` 5) e 32 de log de conversa (`whatsapp_mensagens_logs`) | **zero** colunas de chave do dono em todo o schema `public` | **QUEBRADA (pequena)** |
+| **Fator X V2** | **0** de cadastro: as 11 tabelas `crm_*` (companies, contacts, deals, pipelines, stages, activities, cadences…) **existem vazias**. Só têm linhas `whatsapp_webhook_events` 1.352 (log de webhook) e `workspace_members` 12 | zero | **ESTRUTURA PARALELA, SEM DADO** — mais preciso do que "CRM próprio": o CRM está construído e nunca foi usado |
+
+### O que isso muda no que a Parte 6 diz
+
+- **Fator X:** a ficha fala em "CRM próprio" como defeito contra a DD-03. Medido: é estrutura vazia. O defeito é de
+  arquitetura (existe o caminho), não de dado duplicado (ninguém cadastrou nada lá).
+- **Promo Finance:** a auditoria §2.3 conta cadastros paralelos de cliente e fornecedor. Medido: 12 e 5 linhas, dados de
+  implantação — e o espelho correto já está construído, só vazio. O trabalho que falta é ligar, não construir.
+- **Lalamove:** nenhum documento registrava que ele já espelha 86.825 linhas do dono com marca de sincronização. É o
+  modelo a copiar nos outros cinco.
+
+### Amarra ao Bitrix24, medida
+
+Colunas `bitrix*` encontradas: **Promo Finance 13** (em 9 tabelas, incluindo `clientes.bitrix_company_id`, 0 de 12
+preenchidas, e `contas_receber.bitrix_deal_id`), **DP V3 3** (`colaboradores.bitrix_id`, `bitrix_sync_status`,
+`bitrix_ultima_sync`, repetidas numa view), **Lalamove 3**, **Supply 0**, **Zapp 0**. A §2.3 trata a chave do Bitrix como
+risco CRÍTICO em 10 sistemas: nos cinco medidos a amarra é pequena e, no Finance, está sem dado.
+
+### O que esta medição NÃO cobre
+
+Sem conector nesta sessão, **não foram medidos**: Singu V2 (empresas, contatos, carteira), Promo Gifts V4 (produto,
+gravação, orçamento), Promo Champions V2.1 (pedido), Promo Design V2 (O.S.), Estoki V2 (recebimento, estoque),
+Fast Gravações V2 (ordem de gravação) e Loggi Flow V2 (frete). São justamente os donos de 7 dos 9 documentos do pedido
+(§2.2): **a fronteira do centro do fluxo continua NÃO VERIFICADA.**
