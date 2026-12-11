@@ -72,7 +72,7 @@ As 9 combinações despachante × recebedor foram executadas com os dois formato
 | Sistema | Objetos do kit no banco | Edges do barramento | `evento_destinos` |
 | --- | --- | --- | --- |
 | Promo Finance V2 | 13 de 17 | `eventos-inbox` e `eventos-despachante` publicadas, as duas respondendo 500 `sem_segredo`; `receber-venda-aprovada` responde 503 `secret_not_configured` | **0 linhas** |
-| Promo Supply | NÃO VERIFICADO (sem catálogo lido nesta rodada) | `eventos-inbox` publicada, respondendo 500 `sem_segredo` | — |
+| Promo Supply | **só a tabela `evento_inbox`** — nenhuma função `eventos_*` ou `tarefas_*` existe no banco | `eventos-inbox` publicada, respondendo 500 `sem_segredo` | — |
 | DP V3 | nenhuma | NÃO VERIFICADO | — |
 | Lalamove V2 | NÃO VERIFICADO | ausente da lista de funções ativas | — |
 | Zapp Web V2 | — | não responde | — |
@@ -80,6 +80,12 @@ As 9 combinações despachante × recebedor foram executadas com os dois formato
 Os 4 objetos que faltam no Finance, por nome: tabela `evento_publicacao_falha`, índice `evento_publicacao_falha_vez_idx`, view `evento_fila_saude` e função `eventos_reenviar_janela`. Sem a tabela, uma publicação para um tipo sem destino ativo não deixa rastro — e é justamente o cenário 13 desta bancada.
 
 Correção em relação à rodada anterior deste anexo: o `eventos-inbox` do Supply **está publicado** (antes registrado como 404). Mudou o fato medido, não a leitura.
+
+Achado novo de 11/12, lendo `pg_proc` e `information_schema` dos dois bancos:
+
+- **O Supply recebe mas não grava.** A tabela `evento_inbox` existe lá e é idêntica à do modelo (as mesmas 8 colunas, na mesma ordem), mas a função `eventos_receber` **não existe** — o banco do Supply não tem nenhuma função do kit. O `eventos-inbox` do Supply chama exatamente essa função. Quer dizer: configurar o segredo do Supply não faz o primeiro evento atravessar; a entrega passaria pela assinatura e morreria no destino. Falta aplicar o modelo de eventos no banco do Supply, não só o segredo.
+- **No Finance, o contrato com o banco está certo.** As três funções que as edges chamam por `supabase-js` existem com nome e parâmetros iguais aos do kit: `eventos_reservar_lote(p_limite)`, `eventos_finalizar(p_evento_id, p_destino, p_ok, p_erro)` e `eventos_receber(p_evento_id, p_tipo, p_origem, p_ocorrido_em, p_ids, p_dados)`. Se o segredo entrar, o Finance despacha e recebe sem ajuste de código.
+- **Nada passou por lá ainda.** `outbox`, `outbox_entregas`, `evento_inbox` e `evento_destinos` do Finance estão com 0 linhas. Não é fila parada: é fluxo que nunca começou.
 
 Quer dizer: a malha está **pronta e provada em bancada, e desligada em produção** por três coisas que só o dono libera — cadastrar os destinos em `evento_destinos`, pôr o segredo do barramento na variável de ambiente de cada serviço (nunca no código, nunca no banco: o banco guarda só o NOME da variável) e aplicar no Finance os 4 objetos que faltam.
 
@@ -109,6 +115,7 @@ O que falta não é código. É acesso e decisão:
 | --- | --- | --- |
 | Segredo do barramento em cada projeto | dono | O único caminho automatizado é a ferramenta de secrets de Edge Function do conector Supabase — aquela em que **o valor é digitado pelo dono no painel e não passa pelo agente**. Chamada em 11/12 para o Finance, respondeu `You do not have permission to perform this action`: o conector não enxerga os projetos da Promo (a listagem de projetos volta vazia). Os conectores dedicados de Finance e Supply não expõem nenhuma ferramenta de secrets. |
 | 4 objetos do modelo no Finance | dono | DDL em banco de produção |
+| Modelo de eventos no banco do Supply | dono | DDL em banco de produção — hoje só a tabela `evento_inbox` está lá, sem a função que grava |
 | Agendamento de 1 min do despachante | dono | `pg_cron` + `pg_net` em produção, em PR aberta |
 | Linha em `evento_destinos` | dono | define para onde o evento sai; hoje 0 linhas |
 
