@@ -98,11 +98,41 @@ OK   | não rebaixa: assinatura do kit sem o carimbo é recusada | {"ok":false,"
 RESULTADO: todas as 13 verificações passaram
 ```
 
+## Onde isto foi aplicado (11/12/2026)
+
+A conferência saiu do anexo e entrou no kit, em duas etapas, as duas em `main`:
+
+| PR | Commit em `main` | O que entrou |
+| --- | --- | --- |
+| [promo-tarefas #19](https://github.com/adm01-debug/promo-tarefas/pull/19) | `fd66d8a` | `conferirAssinaturaCompativel`, `assinarCorpo`, `lerModoAssinatura` em `edge/_shared/promo-tarefas/assinatura.ts`; `lerPostAssinado` com 4º parâmetro `modo` |
+| [promo-tarefas #20](https://github.com/adm01-debug/promo-tarefas/pull/20) | `b06e09a` | `criarHandlerRecebedor` aceita `modoAssinatura`; `edge/eventos-inbox` e `edge/tarefas-inbox` leem `PROMO_EVENTOS_ASSINATURA` |
+
+Rodado no `main` publicado (`b06e09a`), com Deno 2.9.9:
+
+```
+deno test --node-modules-dir=none \
+  edge/_shared/promo-tarefas/recebedor.dialeto.test.ts \
+  edge/_shared/promo-tarefas/assinatura.compativel.test.ts
+ok | 14 passed | 0 failed
+```
+
+O `recebedor.dialeto.test.ts` atravessa o handler de verdade com a requisição montada
+como os emissores de hoje mandam — só `x-webhook-signature`, nenhum `x-timestamp`:
+
+- padrão de hoje → **401 `carimbo_invalido`**, caixa de entrada com 0 eventos;
+- com `PROMO_EVENTOS_ASSINATURA=transicao` → **200**, 1 evento na caixa, `tipo` e
+  `ids.champions_pedido_id` preservados;
+- o dialeto do kit → 200 nos três modos (sem variável, `estrito`, `transicao`).
+
 ## O que isto ainda NÃO é
 
-O módulo está testado, mas **não está aplicado**: nenhum receptor em produção o usa.
-Levá-lo para o kit e para os receptores (Champions, Finance, Supply, Gifts, Design,
-Estoki, Fast) muda o contrato de todos os sistemas, então é decisão do dono — e nesta
-sessão a escrita no repositório `promo-tarefas` foi negada. Até isso acontecer, um
-evento do Singu continua levando 401 em qualquer receptor de hoje, como mostra o
-`teste-dialeto.ts`.
+Sem a variável `PROMO_EVENTOS_ASSINATURA` setada, **nada mudou em produção**: o padrão
+é `estrito` e um evento do dialeto de hoje continua levando 401, como mostra o
+`teste-dialeto.ts`. Faltam dois atos de operação, nenhum deles executável desta sessão:
+setar a variável no projeto Supabase do kit (não há conector dele aqui — a listagem de
+projetos devolve vazio) e publicar a edge `eventos-inbox` (este repositório não tem
+workflow de deploy dessas edges).
+
+O dialeto `corpo` não tem carimbo e por isso **não** protege contra réplica. É de
+propósito que ele exija a variável e nunca valha por padrão: é ponte de transição, não
+destino.
