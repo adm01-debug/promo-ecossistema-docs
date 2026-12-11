@@ -1,0 +1,234 @@
+# PARTE 6-C — CONTRATO DE PAPÉIS E FRONTEIRAS
+
+> Manual do Ecossistema Promo Brindes · escrito em **11/12/2026**.
+> Fonte: `capitulos/A-CATALOGO-DE-SISTEMAS.md` (papel e fronteiras de cada ficha), `capitulos/02-FONTES-DA-VERDADE.md`
+> (§2.1 donos dos dados mestres, §2.2 donos dos documentos do pedido, §2.5 identificadores) e `capitulos/10-DECISOES-E-GLOSSARIO.md`.
+> Este capítulo **não traz fato novo**: ele reúne num lugar só a resposta de "o que cada sistema é, e onde ele para".
+> Nada aqui mede o que está construído — isso continua no Catálogo (Parte 6) e no Estado (Parte 9).
+
+## Para que serve este capítulo
+
+O ecossistema tem 2 perguntas que voltam toda semana: *"esse dado é de quem?"* e *"esse sistema pode fazer isso?"*.
+Cada ficha abaixo responde às duas em 4 linhas:
+
+- **Dono de** — o que **nasce e é corrigido** nele. Nenhum outro sistema guarda esse dado como original: guarda a chave e lê.
+- **Lê de** — de onde ele busca o que não é dele.
+- **Entrega** — o que ele devolve ao ecossistema (documento ou evento).
+- **Nunca faz** — a fronteira. Se o código fizer isso, é defeito de arquitetura, não funcionalidade a mais.
+
+**Marcas de autoridade** (de onde vem o papel):
+- **[DONO]** = papel decidido pelo dono (decisão de 06/12/2026 ou DD/DEC numerada).
+- **[DOSSIÊ]** = papel descrito no dossiê do sistema; o dono ainda não confirmou. Pode mudar.
+- **[PENDENTE]** = a fronteira está em disputa; a decisão está na seção "Fronteiras ainda não delimitadas".
+
+## As 4 regras que valem para todos
+
+1. **Nenhuma informação existe em dois bancos** (DD-03). Quem não é dono guarda a **chave** do dono (`singu_empresa_id`,
+   `gifts_produto_id`, `champions_pedido_id`…) e lê por API ou espelho somente leitura (02-FONTES §2.1, §2.4, §2.5).
+2. **Quem corrige, corrige no dono.** Tela de edição de dado alheio é defeito.
+3. **Fala com o cliente só pelo Zapp Web V2** (canal único). Sistema que chama a Evolution direto está fora do alvo (02-FONTES §2.3).
+4. **Tarefa, kanban, calendário e robô vêm do componente `promo-tarefas`** (DD-88 / DEC-01); o quadro é do time que faz o
+   trabalho, não de quem pede.
+
+---
+
+## 1. Comercial e clientes
+
+### Promo Champions V2.1 — o pedido **[DONO]**
+- **Papel:** centro do ecossistema e dono do pedido: orçamento enviado, follow-up, aprovação registrada, conversão em pedido, acompanhamento das etapas, pós-venda, metas e comissão.
+- **Dono de:** pedido e itens (`champions_pedido_id`, `champions_item_id`); metas comerciais, ranking e regras de comissão (RN-01, RN-02, RN-25).
+- **Lê de:** Singu (cliente, contato, endereço, carteira), Gifts (produto, preço, orçamento), Finance (status do crédito), Design (O.S.), Supply/Estoki/Fast/Loggi (status da etapa).
+- **Entrega:** pedido confirmado ao Supply, Design, Finance, Estoki, Loggi; status ao vendedor.
+- **Nunca faz:** cadastrar empresa ou contato; montar catálogo, gravação ou preço; fazer arte ou fechar O.S.; comprar; analisar crédito, emitir NF ou cobrar; guardar estoque; cotar frete; mandar WhatsApp por fora do Zapp.
+
+### Promo Gifts V4 — o produto e o orçamento **[DONO]**
+- **Papel:** dono do produto e de como ele pode ser personalizado; é onde o orçamento é montado e gerado.
+- **Dono de:** produto, variante, SKU, foto, custo; técnica, área de gravação, nº de cores, tamanho, preço de gravação; NCM do produto; datas comemorativas; peso e caixa; orçamento (`gifts_orcamento_id`).
+- **Lê de:** Singu (empresa e contato), Loggi (frete para a cotação), Finance (regra fiscal).
+- **Entrega:** orçamento ao Champions; catálogo ao Estoki, Design, Supply, Fast e aos sites.
+- **Nunca faz:** enviar o orçamento ao cliente nem fazer follow-up; virar pedido; cadastrar empresa; emitir layout oficial ou O.S.; comprar, gravar, estocar, fretar ou faturar.
+
+### Singu V2 — as empresas **[DONO]**
+- **Papel:** cadastro mestre de **toda empresa** com que a Promo se relaciona — cliente, fornecedor e transportadora — e o histórico de interações do contato.
+- **Dono de:** empresa e contato (CNPJ, IE, endereços, telefone, WhatsApp, e-mail); status do cliente (ativo / ex-cliente / prospect, DD-41); carteira do vendedor e rodízio; fornecedor e transportadora (DD-03); logo, Pantone e manual de marca do cliente (DD-38); histórico de interações, guardado para sempre (DD-45); pedido do titular (LGPD).
+- **Lê de:** Lux (empresa encontrada), Zapp/Hello (interação para o histórico), Finance (limite aprovado).
+- **Entrega:** `singu_empresa_id`, `singu_contato_id`, `singu_endereco_id`, `singu_fornecedor_id`, `singu_transportadora_id` a praticamente todos os sistemas.
+- **Nunca faz:** comissão, funil e meta de vendas (são do Champions) — **[PENDENTE]**, o Singu ganhou essas telas em 26/11 e 02/12; orçamento; pedido; conversa com cliente.
+
+### Promo Lux V2 — a prospecção de dados **[DONO]**
+- **Papel:** acha empresas do perfil ideal em fontes públicas e redes sociais e **alimenta o Singu**; só alimenta (DD-46).
+- **Dono de:** nota ICP e o rastro do enriquecimento (de onde veio cada dado).
+- **Lê de:** Receita/CNPJá, Google Maps, sites, Instagram, LinkedIn (Lusha/Apollo).
+- **Entrega:** empresa e contato novos ao Singu.
+- **Nunca faz:** ser cadastro mestre; orçar; falar com o cliente; fazer cadência de follow-up.
+
+## 2. Comunicação
+
+### Zapp Web V2 — o canal único **[DONO]**
+- **Papel:** canal único de toda comunicação da empresa — interna e com cliente, fornecedor e transportadora, humana ou automática.
+- **Dono de:** conversa e mensagem (`zapp_conversa_id`); disparo em massa (módulo "Multiplix").
+- **Lê de:** Singu (telefone, WhatsApp, contato), todos os sistemas (pedido de envio), Evolution (transporte).
+- **Entrega:** mensagem entregue; resumo da conversa ao histórico do Singu; "Minhas tarefas" (cópia editável) ao colaborador.
+- **Nunca faz:** ser cadastro de contato próprio sem ligação com o Singu — **[PENDENTE]**, hoje tem; ser dono de quadro de negócio.
+
+### Hello V3 — a voz **[DONO]**
+- **Papel:** central telefônica da empresa (softphone, filas, gravação, IA); substitui a telefonia do Bitrix24.
+- **Dono de:** ligação e gravação (`hello_ligacao_id`); a gravação fica nele.
+- **Lê de:** Singu (telefone e contato).
+- **Entrega:** registro da ligação ao histórico do contato no Singu (DD-45); lead ao Champions.
+- **Nunca faz:** guardar cliente; ser canal de texto (é do Zapp).
+
+### Fuxico V2 — o e-mail **[DONO]**
+- **Papel:** ponte com o Gmail: rastreia o e-mail do vendedor (aberto, clicado, encaminhado) e leva a informação ao Champions e ao Supply (DD-03, que substituiu o plano de aposentá-lo).
+- **Dono de:** evento de rastreio do e-mail.
+- **Lê de:** Gmail.
+- **Entrega:** aviso de abertura/clique ao Champions e ao Supply.
+- **Nunca faz:** guardar cliente ou pedido; entrar no fluxo pedido → entrega.
+
+### Evolution API Stack — o transporte do WhatsApp
+- **Papel:** servidor de WhatsApp. No alvo, **só o Zapp fala com ele**.
+- **Nunca faz:** ser chamado direto por outro sistema. Hoje 9 sistemas e 4 fluxos n8n chamam — é a quebra da regra 3.
+
+## 3. Operação do pedido
+
+### Promo Design V2 — a arte e a O.S. **[DONO]**
+- **Papel:** mockup/arte junto do orçamento e **fechamento da O.S.** com a especificação da gravação.
+- **Dono de:** O.S. (`design_os_id`) e o arquivo de arte (DEC-05: a O.S. fechada fica guardada aqui).
+- **Lê de:** Gifts (produto, técnica, área), Champions (pedido), Singu (logo e manual de marca do cliente).
+- **Entrega:** mockup aprovado ao orçamento; O.S. fechada a quem grava — Fast (gravação interna) e Supply (gravação externa e fabricado) — **[PENDENTE]**, o envio ao Supply está desligado desde 03/12.
+- **Nunca faz:** mockup automático da proposta (é do Gifts); gravar; comprar; faturar; falar com o cliente; cadastrar cliente.
+
+### Promo Supply V2 — a compra **[DOSSIÊ]**
+- **Papel:** recebe a necessidade de compra, cota com fornecedores, emite a ordem de compra e acompanha o fornecedor; dono da gravação terceirizada e do fabricado.
+- **Dono de:** pedido de compra (`supply_pedido_compra_id`); crédito a abater com o fornecedor (K4-09); decisão de coleta interna ou externa (SU-29).
+- **Lê de:** Champions (necessidade), Design (O.S. de fabricado/externa), Singu (fornecedor), Gifts (produto), Finance (pagamento feito).
+- **Entrega:** ordem de compra ao fornecedor; pedido de pagamento ao Finance; previsão de chegada ao Estoki e ao Champions.
+- **Nunca faz:** **pagar fornecedor** (plano-D1: o Finance paga, o Supply só pede); cotar frete; conferir material recebido; ser mestre de fornecedor ou de produto.
+
+### Fast Gravações V2 — a gravação interna e o manuseio **[DOSSIÊ]**
+- **Papel:** chão de fábrica da gravação interna (fila, máquina, operador, perdas) e dono do manuseio/embalagem (plano-D32).
+- **Dono de:** ordem de gravação e de manuseio (`fast_ordem_id`); evento `manuseio.concluido`; a primeira peça da gravadora externa é **registrada** aqui (DD-39).
+- **Lê de:** Design (O.S.), Gifts (preço e técnica), Finance (máquinas como patrimônio).
+- **Entrega:** peça gravada e manuseada ao Estoki; status ao Champions.
+- **Nunca faz:** arte, aprovação de arte ou emissão de O.S.; gravação terceirizada (é do Supply); recebimento, triagem e expedição; frete; preço de gravação.
+
+### Estoki V2 — o físico **[DOSSIÊ]**
+- **Papel:** recebimento, conferência, triagem peça a peça, endereçamento, guarda, inventário, trocas e romaneio.
+- **Dono de:** recebimento e triagem (`estoki_recebimento_id`); estoque físico (recomendação FA-14, decisão pendente); romaneio.
+- **Lê de:** Supply (ordem de compra), Gifts (catálogo, só réplica), Champions (pedido), Loggi (coleta e despacho).
+- **Entrega:** aprovação da triagem (libera o saldo de 50% do fabricado, RN-21); material liberado ao Fast; carga pronta ao Loggi.
+- **Nunca faz:** ser dono de pedido, cliente, compra, fornecedor ou catálogo; gravar; cotar frete; faturar; mandar WhatsApp.
+
+### Loggi Flow V2 — o frete **[DOSSIÊ]**
+- **Papel:** decide **como o material se move e quanto custa**: cota, escolhe transportadora, agenda coleta, despacha e rastreia.
+- **Dono de:** tabela de frete e regra de escolha (`loggi_tabela_frete_id`); coleta, entrega e rastreio (`loggi_coleta_id`, `loggi_entrega_id`); os **dados de API** da transportadora (a empresa é do Singu, DD-03).
+- **Lê de:** Singu (transportadora, endereço), Gifts (peso e caixa), Estoki (carga pronta), Champions (pedido).
+- **Entrega:** cotação ao orçamento e ao pedido; rastreio ao Champions e ao cliente (pelo Zapp).
+- **Nunca faz:** ser cadastro mestre de transportadora; emitir NF, pagar frete ou cobrar; conferir, triar, embalar ou bipar; executar corrida urbana; mandar mensagem por fora do Zapp.
+
+### Lalamove V2 — a corrida urbana **[DOSSIÊ]**
+- **Papel:** **executa** a corrida urbana pela API da Lalamove (o Loggi decide e cota, o Lalamove executa — plano-D2).
+- **Dono de:** corrida (`lalamove_corrida_id`), motorista e as fotos de coleta e entrega.
+- **Lê de:** Loggi (decisão e cotação), Singu (endereço).
+- **Entrega:** status da corrida ao Loggi e ao Champions.
+- **Nunca faz:** escolher o meio de transporte ou cotar entre transportadoras; receber, triar ou estocar; decidir coleta interna/externa; frete por transportadora; WhatsApp próprio.
+
+## 4. Financeiro
+
+### Promo Finance V2 — o dinheiro **[DOSSIÊ para o papel; DONO para os dados mestres]**
+- **Papel:** crédito na 1ª venda, NF, boleto, cobrança e **o único que paga fornecedor** (plano-D1).
+- **Dono de:** análise de crédito (`finance_analise_id`); título, boleto e NF (`finance_titulo_id`, `finance_nf_id`); empresas do grupo e certificado digital; contas bancárias e formas de pagamento; centro de custo e plano de contas; regra fiscal (NCM, ST); patrimônio, suprimentos e assinaturas (RN-32).
+- **Lê de:** Champions (pedido), Supply (pedido de compra e pedido de pagamento), Singu (cliente e fornecedor), Loggi (frete a pagar), DP (folha a pagar).
+- **Entrega:** status do crédito ao Champions; NF e boleto ao cliente; pagamento ao fornecedor; baixa ao título.
+- **Nunca faz:** ser dono do pedido; cotar ou emitir ordem de compra; cotar frete; guardar estoque; rodar folha.
+- **Tributus** não é sistema: é o módulo de planejamento tributário **da empresa** dentro do Finance. Não emite NF nem calcula imposto item a item no orçamento (isso é Gifts).
+
+### Painel Financeiro da VPS — legado em uso
+- **Papel:** é onde NF e pagamento **reais** acontecem hoje (n8n + Bling). Não é sistema do alvo: deve ser substituído pelo Promo Finance V2. Enquanto existir, guarda regra de negócio que o Finance precisa reproduzir.
+
+## 5. Pessoas e gestão
+
+### Departamento Pessoal V3 — as pessoas **[DONO]**
+- **Papel:** fonte única de pessoas e de tudo o que é trabalhista: admissão, ponto, férias, folha, benefícios, SST, eSocial, desligamento.
+- **Dono de:** colaborador, cargo, departamento, polo, líder, trajetória; quem existe, com que cargo e se está ativo (o login é a conta Google Workspace); **feriados e dias úteis** de todo o ecossistema (DEC-02); a matriz de acessos ("Central de Acessos").
+- **Lê de:** Finance (centro de custo, plano de contas, patrimônio sob responsabilidade).
+- **Entrega:** pessoa, cargo e calendário a todos os sistemas; folha a pagar ao Finance.
+- **Nunca faz:** pagar (é o Finance); ser um segundo cadastro de recrutamento — **[PENDENTE]** contra o Match.
+
+### Visão V2 — videomonitoramento **[DONO do papel de ler o DP]**
+- **Papel:** câmeras com IA nas sedes (rosto, placa, EPI, alarme, gravação). Deve **ler** os colaboradores do DP V3 (DD-03); hoje não lê.
+- **Nunca faz:** ter perfil de pessoa próprio; entrar no fluxo pedido → entrega.
+
+### Sentinela V2 — monitoramento de PC **[DONO do papel de ler o DP]**
+- **Papel:** agente no PC do colaborador: telas, teclas, aplicativos, tempo ocioso, bloqueio de USB, violação com alerta ao gestor.
+- **Nunca faz:** ter cadastro de colaborador próprio (lê do DP); receber pedido do titular (LGPD) — é do Singu; entrar no fluxo do pedido.
+
+### Task Gifts V2 — gamificação **[DOSSIÊ]**
+- **Papel:** XP, moedas, loja de prêmios, trilhas, PDI, clima e campanhas de incentivo. Apesar do nome, **não** é sistema de tarefas (tarefa é `promo-tarefas`).
+- **Nunca faz:** cadastro de colaborador, cargo e departamento próprio (lê do DP).
+
+### Multiplixe V2 — treinamento **[DOSSIÊ]**
+- **Papel:** plataforma interna de treinamento (cursos, trilhas, playbooks, certificados).
+- **Nunca faz:** prospecção, cadência ou disparo em massa; cadastro oficial de funcionário; meta e ranking de vendas (o ranking dele é de XP de estudo).
+
+### Match — recrutamento **[PENDENTE]**
+- **Papel:** ATS de recrutamento. **Duplica** o módulo `/recrutamento` do DP V3, em outro banco. Enquanto o dono não escolher um dos dois, nenhum dos lados deve ganhar função nova.
+
+## 6. Sites para clientes
+
+### Promo Brindes V1 — o site público **[DONO]**
+- **Papel:** vitrine B2B do catálogo (sem preço) e porta de entrada do pedido de orçamento; o visitante monta a seleção, preenche o briefing e recebe protocolo.
+- **Lê de:** Gifts (catálogo e datas comemorativas).
+- **Entrega:** lead ao Singu e pedido de orçamento ao Champions — **[PENDENTE]**, hoje sai só por e-mail.
+- **Nunca faz:** lista de datas comemorativas própria; WhatsApp próprio.
+
+### Brindes Sicoob V2 — o portal das cooperativas **[DONO]**
+- **Papel:** portal onde o gerente do PA escolhe os brindes, o gestor de compras consolida e o pedido segue ao vendedor da Promo.
+- **Nunca faz:** ser um ERP paralelo. Hoje faz pedido, aprovação, arte, NF e envio por conta própria, sem ponte com o Champions — é a maior quebra de fronteira entre os sites.
+
+### Promo Brindes Premium V1 — vitrine premium
+- **Papel:** vitrine curada, prévia técnica privada, sem indexação e **sem coleta de lead**. Fronteira: enquanto for prévia, não entra em fluxo nenhum.
+
+## 7. Plataforma e componentes comuns
+
+### Fator X V2 — os agentes de IA **[DONO]**
+- **Papel:** fábrica dos agentes de IA: montar, testar, publicar, medir custo e qualidade.
+- **Dono de:** agente, prompt, versão, base de conhecimento, modelo, treino (`fatorx_agente_id`) e a cota de IA por usuário (RN-28, RN-29).
+- **Lê de:** cada dono, pela API dele (cliente é Singu, pessoa é DP).
+- **Nunca faz:** ter CRM próprio, RH próprio ou WhatsApp próprio — hoje tem os três; é defeito contra a DD-03.
+
+### promo-tarefas — componente comum **[DONO, DD-88 / DEC-01]**
+- **Papel:** fonte única do módulo de tarefa, kanban, calendário e robô por etapa. Não é sistema: é código vendorizado em cada sistema.
+- **Fronteira:** o **quadro é do time que faz o trabalho**; o Zapp só mostra "Minhas tarefas" (cópia editável, o dono vence).
+
+### promo-acessos — componente comum **[A CONSTRUIR]**
+- **Papel:** aplicar em cada sistema a matriz de acessos editada no DP V3 (papel × sistema × cartão × funil × etapa × ação × nível). Nenhum sistema deve ter matriz de permissão própria.
+
+## 8. Fronteiras ainda não delimitadas (decisão do dono)
+
+| # | Fronteira em disputa | Quem reivindica | O que trava hoje |
+|---|---|---|---|
+| 1 | **Destino da O.S.** | Fast (tudo) × Supply (gravação externa e fabricado) | Design desligou o envio ao Supply em 03/12 (PND-10); a DD-11 segue pendente. O fabricado não tem caminho |
+| 2 | **Quem decide o vendedor do cliente** | Carteira do Singu × regra do Zapp × roteamento de leads do Champions | Três lugares decidem; sugestão: a carteira do Singu manda, os outros só leem |
+| 3 | **Telas de venda no Singu** | Singu (comissão, funil) × Champions (dono de meta e comissão) | O Singu ganhou telas novas em 26/11 e 02/12; sugestão: congelar e levar ao Champions |
+| 4 | **Recrutamento** | DP V3 `/recrutamento` × Match | Dois bancos, dois funis |
+| 5 | **Treinamento e assinatura eletrônica** | 4 sistemas (treinamento) e 3+ (assinatura) | Sem dono decidido (FA-14) |
+| 6 | **Estoque** | Estoki (recomendado) × Gifts (estoque de fornecedor) × painéis da VPS | Recomendação FA-14, decisão pendente |
+| 7 | **Vales e empréstimos ao colaborador** | Finance (paga) × DP V3 (desconta) | Quem guarda o registro não foi decidido |
+| 8 | **E-mail** | Zapp (plano-D8) × Fuxico (DD-03) | A DD-03 é mais nova e vale; o plano-D8 ainda é citado |
+| 9 | **Chave de ligação entre sistemas** | ID do Bitrix24 (de fato, em 10 sistemas) × CNPJ + chaves do dono (alvo) | Quando o Bitrix sair, as ligações somem — **CRÍTICO** |
+
+## 9. Fora do alvo (sem papel no fluxo futuro)
+
+| Sistema | Situação |
+|---|---|
+| Bitrix24 | A aposentar; nenhum papel no fluxo futuro. Hoje ainda recebe lead e é a chave de ligação de fato |
+| Zapp Web V3 | Linha paralela; o V2 é o definitivo (DD-25). Depois do porte de algumas funções, arquivar sem migrar dados |
+| Sales Machine V1 | O motor de prospecção vai para o Champions (plano-D21); a ligação com o Lux é defeito de contrato |
+| People Hub V2 / My Place V2 | Absorvidos pelo DP V3 — só no papel: os apps estão no ar e nenhum código foi portado |
+| Singu V1 | Arquivar depois de conferir que nada roda nela |
+| Brindes Web V1 | Negócio à parte (marketplace de terceiros), não é do ecossistema |
+| Promo Hub | Nenhum papel ativo (protótipo / monorepo abandonado) |
+| Cérebro, hermes-promo | Não são sistemas de negócio (memória de IA e bot de infraestrutura) |
+| promo-site-porto | WordPress sem git; papel NÃO VERIFICADO |
+| Painéis da VPS (Financeiro, Compras, Cotações, Fechamento Artes) | Legado **em uso**; guardam regra que Finance, Supply, Loggi e Design precisam reproduzir antes de desligar |

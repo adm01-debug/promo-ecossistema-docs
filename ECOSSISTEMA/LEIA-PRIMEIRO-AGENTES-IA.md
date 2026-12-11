@@ -67,6 +67,7 @@ Caminhos abaixo = **publicados**. Entre parênteses, o nome na fonte editável q
 | `capitulos/05-COLABORADORES.md` | Parte 5: o que cada cargo faz e em qual sistema; régua de prazos (5.11) |
 | `capitulos/A-CATALOGO-DE-SISTEMAS.md` | Parte 6: ficha de cada sistema (papel, telas, entradas, saídas, estado) |
 | `capitulos/B-MATRIZ-DE-INTEGRACOES.md` | Parte 7: integrações, externas, **malha de 47 eventos (§3)**, pontes com o Bitrix, envios por fora do Zapp |
+| `capitulos/C-PAPEIS-E-FRONTEIRAS.md` | Parte 6-C: contrato de papéis — dono de / lê de / entrega / **nunca faz** de cada sistema, fronteiras em disputa |
 | `capitulos/08-BITRIX24-DE-PARA.md` | Parte 8: o que o dono desenhou no Bitrix e quem herda cada peça |
 | `capitulos/08b-N8N-AUTOMACOES.md` | Parte 8-B: fluxos do n8n que sustentam o processo |
 | `capitulos/09-ESTADO-REAL-E-PLANO.md` | Parte 9: estado real e plano de conexão em ondas |
