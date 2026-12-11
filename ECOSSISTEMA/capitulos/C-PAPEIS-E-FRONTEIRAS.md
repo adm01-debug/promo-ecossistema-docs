@@ -277,3 +277,81 @@ Sem conector nesta sessão, **não foram medidos**: Singu V2 (empresas, contatos
 gravação, orçamento), Promo Champions V2.1 (pedido), Promo Design V2 (O.S.), Estoki V2 (recebimento, estoque),
 Fast Gravações V2 (ordem de gravação) e Loggi Flow V2 (frete). São justamente os donos de 7 dos 9 documentos do pedido
 (§2.2): **a fronteira do centro do fluxo continua NÃO VERIFICADA.**
+
+## 11. A camada de integração que já existe (medida no código, 11/12/2026)
+
+As seções 1 a 9 vêm da documentação; a 10, dos bancos. Esta vem do **código dos 7 sistemas donos** que a
+seção 10 não pôde medir por falta de conector de banco: os repositórios são públicos, então foram clonados e
+lidos (`supabase/migrations` + `supabase/functions`, 6.568 migrations e 779 edge functions).
+
+**Correção da premissa.** A Parte 6 descreve os gatilhos entre sistemas como coisa a construir. Eles **já
+estão construídos** no centro do fluxo do pedido, com assinatura, idempotência e teste. O que falta não é
+construir: é unificar e ligar.
+
+### 11.1 Quantas pontes cada dono já tem
+
+| Sistema | Funções de integração | Quais |
+|---|---|---|
+| **Promo Champions V2.1** | **10** | `sales-dispatch`, `supply-dispatch`, `credit-dispatch`, `dispatch-webhook`, `winloss-webhook-dispatcher`, `receive-quote-sync`, `receive-design-sync`, `receive-credit-decision`, `receive-catalog-sync`, `receive-quote-webhook` |
+| **Promo Design V2** | 2 | `integration-dispatcher`, `os-webhook-dispatcher` |
+| **Estoki V2** | 2 | `agv-dispatch`, `receive-purchase-order` |
+| **Promo Gifts V4** | 2 | `webhook-dispatcher`, `receive-crm-callback` (+ `quote-sync-promo-champions`) |
+| **Fast Gravações V2** | 1 | `webhook-dispatch` |
+| **Singu V2** | 0 edge | só a fila SQL (ver 11.4) |
+| **Loggi Flow V2** | **0** | nenhuma ponte: o frete está fora da malha |
+
+### 11.2 O dialeto de fato do ecossistema
+
+Um único formato, igual nos dois lados de cada ponte — e o comentário do receptor do Finance diz isso com
+essas palavras: *"um único formato de webhook no ecossistema"*.
+
+- cabeçalho `x-webhook-signature: sha256=<hex do HMAC-SHA256 do corpo cru>` (aceita com e sem o prefixo);
+- corpo `{ event, correlation_key, payload }`;
+- **um segredo por par** de sistemas (`PROMO_FINANCE_WEBHOOK_SECRET`, `QUOTE_SYNC_WEBHOOK_SECRET`,
+  `PROMOGIFTS_WEBHOOK_SECRET`, `CHAMPIONS_VENDA_WEBHOOK_SECRET`…);
+- **fail-closed**: sem segredo configurado o receptor devolve 503 e não aceita nada;
+- **idempotência na chave de negócio**: `contas_receber.referencia_externa = 'venda:<os_id>:<event>'`;
+  reenvio devolve 200 com o mesmo título, nunca cria um segundo.
+
+Evidência nos dois lados da mesma ponte (Champions → Finance):
+`Promo_Champions_V2.1/supabase/functions/sales-dispatch/index.ts:105` assina com `signatureFor(secret, rawBody)`
+e envia só `x-webhook-signature` (linha 112); `Promo_Finance_V2/supabase/functions/receber-venda-aprovada/index.ts:35`
+confere com `hmacHex(secret, rawBody)`. Batem.
+
+### 11.3 A esteira do pedido está ligada, não solta
+
+Medido: `Promo_Gifts_V4/supabase/functions/quote-sync-promo-champions/index.ts` escreve **as chaves
+canônicas do dono** — `gifts_produto_id` (linha 503) e `singu_empresa_id` (linha 548) — e tem teste
+cobrindo os dois (`index.test.ts:549` e `:868`). O Champions recebe isso em `receive-quote-sync` e despacha
+a venda aprovada para o Finance, que abre o título em `contas_receber`.
+
+Ou seja, **Gifts → Champions → Finance funciona no código, com as chaves da Parte 2.5 e com idempotência.**
+A seção 10 havia medido "zero chaves canônicas com dado" nos bancos; a explicação é esta: as chaves existem
+e são escritas pelo caminho da integração, não como coluna de cadastro.
+
+### 11.4 Os dois pontos realmente desligados
+
+1. **A fila do Singu não entrega.** `Singu_V2/supabase/migrations/20261207015200_promo_eventos.sql` instala a
+   outbox do kit RB-004, e o próprio arquivo avisa (linhas 10-14): o despachante assinado, o cron e os
+   segredos `PROMO_EVENTOS_*` ficam para a adoção completa, e *"até lá os eventos ficam guardados na outbox
+   sem entrega"*. O Singu é o dono de empresa e contato: nada que ele muda chega a ninguém.
+2. **O kit novo está guardado e não usado no Finance.** `Promo_Finance_V2/supabase/functions/_shared/promo-tarefas/assinatura.ts`
+   é cópia literal do kit (mesmo blob `65a88cb2` do `promo-tarefas`), mas **nenhum receptor o chama**: o
+   `receber-venda-aprovada` usa HMAC próprio. O kit exige `x-timestamp` e janela de 300 s
+   (`promo-tarefas/edge/_shared/promo-tarefas/assinatura.ts:30`, motivo `carimbo_invalido` quando o carimbo
+   falta). Os dois dialetos convivem, e **um evento assinado pelo kit seria recusado pelos receptores de hoje**,
+   e vice-versa. A convergência é conversão de dialeto, não construção.
+
+### 11.5 Risco medido na camada que está em produção
+
+Nenhuma ponte interna usa janela de tempo. `Promo_Champions_V2.1/supabase/functions/_shared/webhook-auth.ts:111`
+tem `isFreshUnixTimestamp` com janela de 5 min, mas ela **não é chamada por nenhum despachante ou receptor
+interno** (só existe nesse arquivo, para provedores de fora: Svix, Twilio, Meta, SendGrid). Sem carimbo, uma
+requisição assinada capturada vale para sempre; o que limita o dano é a idempotência por chave de negócio,
+não a assinatura. É exatamente o que o `x-timestamp` do kit resolve.
+
+### Como isto foi verificado, e o que não foi
+
+Lido o código dos dois lados de cada ponte citada, com arquivo e linha. **NÃO VERIFICADO em execução:** nenhuma
+requisição real foi disparada, nenhum log de produção foi lido. "Batem no código" não é "funciona hoje" — o
+segredo pode estar ausente ou divergente em qualquer um dos lados, e aí o receptor devolve 503 ou 401.
