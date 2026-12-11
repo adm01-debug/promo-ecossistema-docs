@@ -12,7 +12,7 @@ Regras deste texto: nenhum segredo copiado (as chaves usadas na bancada são val
 
 | Peça | O que é, de verdade |
 | --- | --- |
-| Produtor | banco Postgres 16.16 local com `sql/promo_eventos_modelo.sql` do `promo-tarefas` (kit canônico **0.10.0**): `evento_destinos`, `outbox`, `outbox_entregas`, `evento_publicacao_falha` e os 7 RPCs |
+| Produtor | banco Postgres 16.16 local com `sql/promo_eventos_modelo.sql` do `promo-tarefas` (kit canônico **0.11.0** na execução de 11/12; a matriz da §3 foi medida na 0.10.0): `evento_destinos`, `outbox`, `outbox_entregas`, `evento_publicacao_falha` e os 7 RPCs |
 | Despachante | `despacharLote` do kit, sem alteração, lendo a fila pelos RPCs `eventos_reservar_lote` / `eventos_finalizar` |
 | Destino | servidor HTTP local rodando `criarHandlerRecebedor` do kit, sem alteração |
 | Consumidor | segundo banco Postgres local com o mesmo modelo; o recebedor grava por `eventos_receber` |
@@ -67,17 +67,21 @@ As 9 combinações despachante × recebedor foram executadas com os dois formato
 
 **Regra operacional que sai disso:** enquanto o Finance rodar 0.4.0 e o Supply 0.3.1, o segredo do barramento em produção tem de ser guardado como **texto puro**. Se alguém guardar no formato de mapa (que é o que a rotação sem apagão do kit 0.10.0 pede), o barramento para em silêncio do ponto de vista do negócio: cada evento é recusado com 401, volta para a fila, tenta 7 vezes e morre. A rotação com nome de chave só pode ser usada depois que todos os sistemas estiverem na mesma versão do kit.
 
-## 4. Estado de cada sistema em produção (medido em 11/12/2026)
+## 4. Estado de cada sistema em produção (medido em 11/12/2026, tarde)
 
-| Sistema | Tabelas do kit no banco | `eventos-inbox` publicada | `evento_destinos` |
+| Sistema | Objetos do kit no banco | Edges do barramento | `evento_destinos` |
 | --- | --- | --- | --- |
-| Promo Finance V2 | 5 de 6 (falta `evento_publicacao_falha`) | sim — responde 500 `sem_segredo` | **0 linhas** |
-| Promo Supply | nenhuma | 404 | — |
+| Promo Finance V2 | 13 de 17 | `eventos-inbox` e `eventos-despachante` publicadas, as duas respondendo 500 `sem_segredo`; `receber-venda-aprovada` responde 503 `secret_not_configured` | **0 linhas** |
+| Promo Supply | NÃO VERIFICADO (sem catálogo lido nesta rodada) | `eventos-inbox` publicada, respondendo 500 `sem_segredo` | — |
 | DP V3 | nenhuma | NÃO VERIFICADO | — |
 | Lalamove V2 | NÃO VERIFICADO | ausente da lista de funções ativas | — |
 | Zapp Web V2 | — | não responde | — |
 
-Quer dizer: a malha está **pronta e provada em bancada, e desligada em produção** por duas coisas que só o dono libera — cadastrar os destinos em `evento_destinos` e pôr o segredo do barramento na variável de ambiente do serviço (nunca no código, nunca no banco: o banco guarda só o NOME da variável).
+Os 4 objetos que faltam no Finance, por nome: tabela `evento_publicacao_falha`, índice `evento_publicacao_falha_vez_idx`, view `evento_fila_saude` e função `eventos_reenviar_janela`. Sem a tabela, uma publicação para um tipo sem destino ativo não deixa rastro — e é justamente o cenário 13 desta bancada.
+
+Correção em relação à rodada anterior deste anexo: o `eventos-inbox` do Supply **está publicado** (antes registrado como 404). Mudou o fato medido, não a leitura.
+
+Quer dizer: a malha está **pronta e provada em bancada, e desligada em produção** por três coisas que só o dono libera — cadastrar os destinos em `evento_destinos`, pôr o segredo do barramento na variável de ambiente de cada serviço (nunca no código, nunca no banco: o banco guarda só o NOME da variável) e aplicar no Finance os 4 objetos que faltam.
 
 ## 5. Como reproduzir
 
@@ -85,9 +89,32 @@ Quer dizer: a malha está **pronta e provada em bancada, e desligada em produç�
 2. Aplicar `sql/promo_eventos_modelo.sql` do `promo-tarefas` nos dois.
 3. Rodar o roteiro de 17 cenários apontando o despachante para um servidor local que use `criarHandlerRecebedor`, e a matriz de 9 combinações importando o `eventos.ts` de cada versão (`promo-tarefas/edge/_shared/…`, `Promo_Finance_V2/supabase/functions/_shared/…`, `Promo_Supply/supabase/functions/_shared/…`).
 
-O roteiro dos 17 cenários está no `promo-tarefas`, em `edge/testes/bancada-malha.ts`: ele usa só o código daquele repositório, fala com o banco por `psql` (sem dependência nova) e o cabeçalho do arquivo traz os comandos para criar os dois bancos e rodar. A matriz de 9 combinações entre versões continua fora do repositório, porque precisa dos caminhos locais dos três repositórios ao mesmo tempo.
+Desde 11/12/2026 isso virou **um comando** no `promo-tarefas`:
 
-## 6. NÃO VERIFICADO
+```
+PROMO_TAREFAS_MOTOR=local npm run test:banco
+```
+
+Ele monta os dois bancos descartáveis, aplica o modelo 2× (prova de reaplicabilidade), roda os 59 testes de peça e, em seguida, os 17 cenários desta bancada. Saída da execução de 11/12: `59 passed | 0 failed` e `17 ok, 0 falha(s)`.
+
+O que mudou: `edge/testes/bancada-malha.ts` não termina em `.test.ts`, então `deno test` nunca a coletava, e nenhum script ou workflow a chamava — a prova da malha existia escrita e **não era executada**. A PR #24 (mergeada em `8b68bf1`) ligou a bancada ao `scripts/testar-banco.sh`. Enquanto a PR #23 do kit seguir aberta, isso roda sob comando, não a cada push.
+
+A matriz de 9 combinações entre versões continua fora do repositório, porque precisa dos caminhos locais dos três repositórios ao mesmo tempo.
+
+## 6. Por que não há evento real atravessando ainda
+
+O que falta não é código. É acesso e decisão:
+
+| O que falta | Quem libera | Por que está parado |
+| --- | --- | --- |
+| Segredo do barramento em cada projeto | dono | O único caminho automatizado é a ferramenta de secrets de Edge Function do conector Supabase — aquela em que **o valor é digitado pelo dono no painel e não passa pelo agente**. Chamada em 11/12 para o Finance, respondeu `You do not have permission to perform this action`: o conector não enxerga os projetos da Promo (a listagem de projetos volta vazia). Os conectores dedicados de Finance e Supply não expõem nenhuma ferramenta de secrets. |
+| 4 objetos do modelo no Finance | dono | DDL em banco de produção |
+| Agendamento de 1 min do despachante | dono | `pg_cron` + `pg_net` em produção, em PR aberta |
+| Linha em `evento_destinos` | dono | define para onde o evento sai; hoje 0 linhas |
+
+Enquanto esses quatro pontos não se mexem, o barramento está certo e desligado: todo evento válido é recusado por falta de segredo e nenhum evento inválido entra. É falha fechada, não perda silenciosa.
+
+## 7. NÃO VERIFICADO
 
 - O recebedor **com o handler próprio do Supply** (`pagamentoEfetuado.ts` da PR #1028): aqui foi validado o recebedor genérico do kit. O contrato dos payloads do Finance contra os schemas zod da #1028 foi conferido em separado e o caminho feliz passa.
 - Entrega real entre dois projetos Supabase (rede, cron, `pg_net`): tudo aqui é HTTP local.
