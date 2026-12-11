@@ -10,7 +10,7 @@
   "falhas": 58,
   "eventos": 47,
   "travas": 54,
-  "arquivos": 305
+  "arquivos": 307
  },
  "faixas_de_travas": {
   "T": "T1–T9",
@@ -7613,6 +7613,11 @@
    "descricao": "Parte 7: integrações e malha de 47 eventos"
   },
   {
+   "caminho": "capitulos/C-PAPEIS-E-FRONTEIRAS.md",
+   "tipo": "capitulo",
+   "descricao": "Parte 6-C: papel e fronteiras de cada sistema; fronteiras medidas em banco e em código"
+  },
+  {
    "caminho": "capitulos/08-BITRIX24-DE-PARA.md",
    "tipo": "capitulo",
    "descricao": "Parte 8: Bitrix e herdeiros"
@@ -7671,6 +7676,11 @@
    "caminho": "anexos/COBERTURA-DAS-FONTES.md",
    "tipo": "anexo",
    "descricao": "O que foi lido e o que ficou de fora"
+  },
+  {
+   "caminho": "anexos/teste-dialeto-eventos/LEIAME.md",
+   "tipo": "anexo",
+   "descricao": "Teste executável: os dois dialetos de assinatura de evento se recusam"
   },
   {
    "caminho": "anexos/FICHA-TECNICA-DESIGN-FAST.md",
