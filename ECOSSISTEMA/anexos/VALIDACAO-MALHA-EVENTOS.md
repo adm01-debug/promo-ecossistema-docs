@@ -113,11 +113,14 @@ O que falta não é código. É acesso e decisão:
 
 | O que falta | Quem libera | Por que está parado |
 | --- | --- | --- |
-| Segredo do barramento em cada projeto | dono | O único caminho automatizado é a ferramenta de secrets de Edge Function do conector Supabase — aquela em que **o valor é digitado pelo dono no painel e não passa pelo agente**. Chamada em 11/12 para o Finance, respondeu `You do not have permission to perform this action`: o conector não enxerga os projetos da Promo (a listagem de projetos volta vazia). Os conectores dedicados de Finance e Supply não expõem nenhuma ferramenta de secrets. |
+| Segredo do barramento em cada projeto | dono | O único caminho automatizado é a ferramenta de secrets de Edge Function do conector Supabase — aquela em que **o valor é digitado pelo dono no painel e não passa pelo agente**. Chamada em 11/12 para o Finance, respondeu `You do not have permission to perform this action`: o conector não enxerga os projetos da Promo (a listagem de projetos volta vazia). Os conectores dedicados de Finance e Supply não expõem nenhuma ferramenta de secrets. Em 11/12 21:46 UTC este é o único ponto que falta no lado do Finance, e ele já custa: o cron está ativo e a migration gravou a chave `promo_eventos_cron` em `integration_secrets`, mas o segredo `PROMO_EVENTOS_CRON_SECRET` da Edge não foi alinhado — as 10 execuções dos últimos 10 min aparecem `succeeded` em `cron.job_run_details` (o `pg_net` enfileirou), e as 10 respostas HTTP correspondentes em `net._http_response` são `500 {"erro":"sem_segredo"}`. São ~1440 chamadas recusadas por dia, sem perda de dado: a fila não esvazia porque não há o que esvaziar. |
 | 4 objetos do modelo no Finance | dono | DDL em banco de produção |
-| Modelo de eventos no banco do Supply | dono | DDL em banco de produção — hoje só a tabela `evento_inbox` está lá, sem a função que grava |
-| Agendamento de 1 min do despachante | dono | `pg_cron` + `pg_net` em produção, em PR aberta |
+| Modelo de eventos no banco do Supply | dono | DDL em banco de produção — hoje só a tabela `evento_inbox` está lá, sem a função que grava; a PR de adoção do modelo está aberta e com CI verde |
 | Linha em `evento_destinos` | dono | define para onde o evento sai; hoje 0 linhas |
+
+Saiu da lista em 11/12: o **agendamento de 1 min do despachante**. A migration `20261214190000` foi aplicada em produção e `eventos-despachante-1min` (`* * * * *`) está `active=true` em `cron.job`.
+
+Como cada repositório aplica migration — a diferença já custou tempo aqui: no `Promo_Supply_V2` o apply acontece **no merge** para a `main`, pelo GitHub App do Supabase. No `Promo_Finance_V2` o merge **não** aplica nada: o apply é um `workflow_dispatch` de `prod-migrate.yml`, que exige aprovação no environment `Production-Ops`, confirmação digitada do project-ref e tem `dry_run=true` por padrão. Entre o merge (16:49 UTC) e o apply (até 21:46 UTC) a migration ficou na `main` com o banco intacto.
 
 Enquanto esses quatro pontos não se mexem, o barramento está certo e desligado: todo evento válido é recusado por falta de segredo e nenhum evento inválido entra. É falha fechada, não perda silenciosa.
 
