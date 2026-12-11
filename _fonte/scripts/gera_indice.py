@@ -214,11 +214,11 @@ for sec,h,r in tables(rd(C+'/B-MATRIZ-DE-INTEGRACOES.md')):
 # ---------- arquivos publicados ----------
 DESC={'00-CAPA-E-VISAO-GERAL':'Capa, versão, legenda, Parte 1','02-FONTES-DA-VERDADE':'Parte 2: dono de cada dado','03-JORNADA-DO-PEDIDO':'Parte 3: passos P01–P45 e P32b',
  '04-DEPARTAMENTOS':'Parte 4: departamentos','05-COLABORADORES':'Parte 5: cargos e régua de prazos','A-CATALOGO-DE-SISTEMAS':'Parte 6: ficha de cada sistema',
- 'B-MATRIZ-DE-INTEGRACOES':'Parte 7: integrações e malha de 47 eventos','08-BITRIX24-DE-PARA':'Parte 8: Bitrix e herdeiros','08b-N8N-AUTOMACOES':'Parte 8-B: fluxos do n8n',
+ 'B-MATRIZ-DE-INTEGRACOES':'Parte 7: integrações e malha de 47 eventos','C-PAPEIS-E-FRONTEIRAS':'Parte 6-C: papel e fronteiras de cada sistema; fronteiras medidas em banco e em código','08-BITRIX24-DE-PARA':'Parte 8: Bitrix e herdeiros','08b-N8N-AUTOMACOES':'Parte 8-B: fluxos do n8n',
  '09-ESTADO-REAL-E-PLANO':'Parte 9: estado real e ondas','10-DECISOES-E-GLOSSARIO':'Parte 10: decisões do dono e glossário'}
 ANX={'PLANO-REPLICACAO-BITRIX':'228 cartões RB, ondas 0–8, corte, DEC-01..19','TAREFAS-KANBAN-CALENDARIO':'DD-88: componente promo-tarefas e regras gatilho → tarefa nº 1–31','AUTOMACAO-POR-ETAPA':'Motor de robôs, travas e catálogo de 122 robôs',
  'GESTAO-DE-ACESSOS':'Acessos estilo Bitrix melhorado','FALHAS-E-LACUNAS-DA-ARQUITETURA':'FA e ações do dono','BITRIX24-AUTOMACOES-E-KANBANS':'Inventário do Bitrix e mapa de herança',
- 'ZAPP-CONTEXTO-CHAMPIONS-SINGU':'DD-47 e Z-D1..10','COBERTURA-DAS-FONTES':'O que foi lido e o que ficou de fora','FICHA-TECNICA-DESIGN-FAST':'Ficha produto × técnica','FICHAS-POR-TECNICA':'Técnicas de gravação',
+ 'ZAPP-CONTEXTO-CHAMPIONS-SINGU':'DD-47 e Z-D1..10','COBERTURA-DAS-FONTES':'O que foi lido e o que ficou de fora','teste-dialeto-eventos/LEIAME':'Teste executável: os dois dialetos de assinatura de evento se recusam','FICHA-TECNICA-DESIGN-FAST':'Ficha produto × técnica','FICHAS-POR-TECNICA':'Técnicas de gravação',
  'REGRAS-PAGAMENTO-FORNECEDOR':'DD-43 por extenso','AUDITORIA-DUPLICACAO-DADOS':'Duplicação tabela a tabela','BITRIX24-LINHA-DO-TEMPO':'Histórico do desenho no Bitrix','ORGANOGRAMA':'Organograma',
  'REGISTRO-DE-MUDANCAS-1.1':'Mudanças 1.0→1.1','REGISTRO-DE-MUDANCAS-1.2':'Mudanças 1.1→1.2','REGISTRO-DE-MUDANCAS-1.3':'Mudanças 1.2→1.3','REGISTRO-DE-MUDANCAS-1.4':'Mudanças 1.3→1.4','ANDAMENTO-EXECUCAO':'Andamento da execução do plano (07/12/2026)'}
 arquivos=[{'caminho':'MANUAL-ECOSSISTEMA-PROMO-BRINDES.md','tipo':'manual','descricao':'Todos os capítulos num arquivo'},

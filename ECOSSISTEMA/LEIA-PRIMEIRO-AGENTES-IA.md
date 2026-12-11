@@ -93,6 +93,7 @@ Caminhos abaixo = **publicados**. Entre parênteses, o nome na fonte editável q
 | `anexos/AUDITORIA-DUPLICACAO-DADOS.md` · `anexos/BITRIX24-LINHA-DO-TEMPO.md` · `anexos/ORGANOGRAMA.md` | Duplicação tabela a tabela; histórico do desenho no Bitrix; organograma |
 | `anexos/ANDAMENTO-EXECUCAO.md` | Andamento da execução do plano: PRs em produção e à espera do dono, ordem de aplicação, segredos, descobertas EX-01..17, decisões DX-01..05 |
 | `anexos/REGISTRO-DE-MUDANCAS-1.1.md` · `1.2.md` · `1.3.md` · `1.4.md` | O que mudou em cada versão, com o código do achado de origem |
+| `anexos/teste-dialeto-eventos/LEIAME.md` | Teste que roda: os módulos reais do kit e do Champions assinam o mesmo evento de formas diferentes, e cada receptor recusa o do outro (6 verificações, Node 20+) |
 
 ### 3.3 Relatórios-fonte (`fontes/`, espelho de `fontes/`)
 

@@ -21,6 +21,7 @@
 | `anexos/GESTAO-DE-ACESSOS.md` | Modelo de acessos no estilo Bitrix, melhorado; DP V3 como fonte única |
 | `anexos/PLANO-REPLICACAO-BITRIX.md` | Plano de execução: 228 cartões RB-nnn em 9 ondas |
 | `anexos/FALHAS-E-LACUNAS-DA-ARQUITETURA.md` | 56 falhas e lacunas (FA-01..56) das conversas com IA |
+| `anexos/teste-dialeto-eventos/LEIAME.md` | Teste executável: prova que os dois dialetos de assinatura de evento se recusam |
 | `fontes/` | Relatórios-fonte (servidor, Acervo, conversas com IA, n8n 305 fluxos, Bitrix pelas telas, validações) — sem dados crus nem segredos |
 | `LEIA-PRIMEIRO-AGENTES-IA.md` · `indice-maquina.json` | Entrada para outros agentes de IA (regras, mapa, códigos, estado da execução) e índice em JSON |
 | `anexos/REGISTRO-DE-MUDANCAS-1.2.md` | Tudo o que mudou da 1.1 para a 1.2 e por quê |
