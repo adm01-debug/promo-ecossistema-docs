@@ -355,3 +355,31 @@ não a assinatura. É exatamente o que o `x-timestamp` do kit resolve.
 Lido o código dos dois lados de cada ponte citada, com arquivo e linha. **NÃO VERIFICADO em execução:** nenhuma
 requisição real foi disparada, nenhum log de produção foi lido. "Batem no código" não é "funciona hoje" — o
 segredo pode estar ausente ou divergente em qualquer um dos lados, e aí o receptor devolve 503 ou 401.
+
+### 11.6 Verificação em execução: a esteira do pedido nunca rodou
+
+A seção 11 fechou dizendo que a ligação Gifts → Champions → Finance "bate no código" e que isso **não é**
+"funciona hoje". Verificado em execução no mesmo dia, e a resposta é: **não funciona**.
+
+| Prova | Resultado |
+|---|---|
+| `POST` sem assinatura em `receber-venda-aprovada` (Finance) | **404 `NOT_FOUND`** — a função não está publicada |
+| `POST` sem assinatura em `receber-venda` (o caminho que o despachante do Champions usa) | **404 `NOT_FOUND`** |
+| Controle: `POST` sem assinatura em `asaas-webhook` (Finance) | **403 `Token inválido`** — publicada, recusou. O conector funciona, então o 404 acima é ausência de publicação, não falha de acesso |
+| `select count(*) from vendas_recebidas` (o rastro que o receptor grava) | **0 linhas** |
+| `contas_receber` com `origem = 'promo_champions'` | **0 de 20 títulos** |
+
+O receptor existe no repositório do Finance (uma de 124 funções) e **nunca foi publicado**. Além disso, o
+destino padrão no despachante do Champions é um texto de exemplo não resolvido —
+`https://<FINANCE_REF>.supabase.co/functions/v1/receber-venda`
+(`Promo_Champions_V2.1/supabase/functions/sales-dispatch/index.ts:24`) — e só vira endereço real se a variável
+`PROMO_FINANCE_VENDA_URL` estiver configurada no Champions.
+
+**Efeito no negócio:** nenhuma venda aprovada no Champions jamais virou título no Financeiro por este caminho.
+Os 20 títulos de `contas_receber` entraram por outra porta. A esteira do ADR-0005 (Gifts → Champions →
+Financeiro) está escrita, assinada, testada em teste automatizado — e desligada.
+
+**O que ainda NÃO foi verificado:** se o despachante `sales-dispatch` está publicado no Champions (sem conector
+de banco do Champions nesta sessão) e se a fila `webhook_outbox` dele tem eventos acumulados esperando entrega.
+Se tiver, publicar o receptor do Finance pode entregar de uma vez todo o acumulado — a idempotência por
+`referencia_externa` protege de duplicar, mas o volume merece ser medido antes.
