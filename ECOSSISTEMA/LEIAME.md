@@ -9,7 +9,7 @@
 | Arquivo / pasta | O que é |
 |---|---|
 | `MANUAL-ECOSSISTEMA-PROMO-BRINDES.md` | O manual inteiro: Partes 1 a 10 + Glossário |
-| `capitulos/` | As mesmas Partes em arquivos separados (00 = Parte 1, 02 = Parte 2, 03 = Jornada, 04 = Departamentos, 05 = Colaboradores, A = Catálogo de sistemas, B = Matriz de integrações, 08 = Bitrix24, 08b = n8n, 09 = Estado e plano, 10 = Decisões e Glossário) |
+| `capitulos/` | As mesmas Partes em arquivos separados (00 = Parte 1, 02 = Parte 2, 03 = Jornada, 04 = Departamentos, 05 = Colaboradores, A = Catálogo de sistemas, B = Matriz de integrações, C = Contrato de papéis e fronteiras, 08 = Bitrix24, 08b = n8n, 09 = Estado e plano, 10 = Decisões e Glossário) |
 | `sistemas/` | Dossiê técnico de cada sistema (32) |
 | `anexos/FICHA-TECNICA-DESIGN-FAST.md` | Ficha técnica produto × técnica e integração Design → Fast (DD-37 a DD-39) |
 | `anexos/FICHAS-POR-TECNICA.md` | As 79 técnicas de personalização, campo a campo |
