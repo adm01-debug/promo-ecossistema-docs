@@ -410,3 +410,33 @@ ninguém liga nada.
 
 O teste está em `anexos/teste-dialeto-eventos/` e é reproduzível: ele busca os dois módulos na origem em vez
 de guardar cópia, para não envelhecer em silêncio.
+
+### 11.8 Um par da malha já rodou em produção — e está calado há 15 dias
+
+As seções 11.6 e 11.7 mediram o que **não** roda. Faltava a outra metade: algum par da malha interna já
+entregou evento de verdade? Sim, um. Medido no banco do Promo Supply em 11/12/2026 (leitura, nada escrito):
+
+| O que foi medido | Resultado |
+| --- | --- |
+| `public.webhook_events` por origem | `receive-os-sync`: **285 eventos, todos `processed`**, de 24/11 a 26/11/2026 20:29 UTC |
+| Demais origens | `punchout` 2 e `punchout-setup` 1 (`failed`), `fiscal-orchestrator` 1 (`processed`) |
+| A função receptora está no ar? | `receive-os-sync` → HTTP 405 no ping (existe e recusa o método) — **está publicada** |
+| Barramento do kit no Supply | `evento_inbox` **0 linhas**, `integration_outbox` **0 linhas** |
+| O sistema está em uso? | `xbz_pedido_status_history` com última linha em **11/12/2026 11:31 UTC**; `xbz_pedidos` 231 linhas, última em 09/12 |
+
+Três conclusões, nesta ordem de importância:
+
+1. **A arquitetura de eventos funciona onde foi publicada.** 285 entregas processadas sem falha são a primeira
+   evidência em execução de um par vivo da malha interna — o desenho não é teórico, é o deploy que falta.
+2. **Esse par está calado desde 26/11 20:29 UTC**, enquanto o Supply segue em uso diário (histórico de status
+   gravado hoje). Ou não houve OS nova para sincronizar nesse período, ou o emissor parou. Daqui não dá para
+   distinguir: o emissor fica no Design/Champions e esta sessão não tem conector para nenhum dos dois.
+   **NÃO VERIFICADO**, portanto, qual das duas causas é a verdadeira.
+3. **O barramento do kit não carrega nada**: `evento_inbox` e `integration_outbox` vazios. O par que funciona
+   é anterior ao kit e usa o dialeto de corpo — o mesmo que a 11.7 mostrou incompatível com o kit.
+
+Um achado lateral, que explica por que o problema dos dialetos passou em branco: em **288 das 289** linhas de
+`webhook_events` a coluna `request_headers` está vazia (`{}` ou nula), e na única preenchida só há
+`content-type`. O log de recebimento não guarda assinatura nem carimbo, então não há como auditar, depois do
+fato, se um evento chegou assinado — nem perceber que uma ponta mudou de dialeto. Pelo mesmo motivo, a
+ausência de `x-webhook-signature` nessas linhas **não** prova que os eventos chegaram sem assinatura.
