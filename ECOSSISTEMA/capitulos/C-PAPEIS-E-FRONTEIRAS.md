@@ -383,3 +383,30 @@ Financeiro) está escrita, assinada, testada em teste automatizado — e desliga
 de banco do Champions nesta sessão) e se a fila `webhook_outbox` dele tem eventos acumulados esperando entrega.
 Se tiver, publicar o receptor do Finance pode entregar de uma vez todo o acumulado — a idempotência por
 `referencia_externa` protege de duplicar, mas o volume merece ser medido antes.
+
+### 11.7 Os dois dialetos não se entendem: provado rodando
+
+A seção 11.4 afirmou, por leitura, que um evento assinado pelo kit RB-004 seria recusado pelos receptores de
+hoje. Isso foi executado em 11/12/2026 com **os módulos reais dos dois lados** — o `assinatura.ts` do
+`promo-tarefas` (buscado do repositório) e o `_shared/webhook-auth.ts` do Champions (commit `6927d0f`) —,
+com o **mesmo segredo nas duas pontas**, para mostrar que o problema não é segredo divergente:
+
+| Verificação | Resultado |
+|---|---|
+| Mesmo segredo, mesmo corpo: as duas assinaturas batem? | **Não.** `kit=06ed7acf…` vs `champions=cb540e81…` |
+| Receptor estilo Champions recebendo evento do kit | **Recusa** (`hmac_mismatch`) |
+| Receptor do kit recebendo evento do Champions (sem carimbo) | **Recusa** (`carimbo_invalido`) |
+| Idem, com carimbo válido anexado à força | **Recusa** (`assinatura_invalida`) — a base da conta é outra |
+| CONTROLE: kit aceita o que ele mesmo assina | Aceita |
+| CONTROLE: Champions aceita o que ele mesmo assina | Aceita |
+
+Os dois controles existem para que o teste não possa passar por falso-negativo (se tudo recusasse, as duas
+primeiras linhas não provariam nada).
+
+**Consequência prática:** ligar a fila do Singu (que fala kit) a qualquer receptor de hoje (que fala o dialeto
+do corpo puro) devolve 401 em 100% das entregas, mesmo com o segredo correto cadastrado. A convergência tem de
+ser feita antes, e é de mão dupla: ou os receptores passam a aceitar os dois formatos durante a transição, ou
+ninguém liga nada.
+
+O teste está em `anexos/teste-dialeto-eventos/` e é reproduzível: ele busca os dois módulos na origem em vez
+de guardar cópia, para não envelhecer em silêncio.
