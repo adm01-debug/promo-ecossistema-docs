@@ -6,6 +6,8 @@ O que este anexo registra: a malha de eventos (outbox → despachante assinado �
 
 Regras deste texto: nenhum segredo copiado (as chaves usadas na bancada são valores de teste, descritas só pelo FORMATO); "NÃO VERIFICADO" onde não deu para conferir.
 
+Última remedição de produção: **11/12/2026, 23h27 UTC** (§4 e §8).
+
 ---
 
 ## 1. O que foi montado
@@ -67,27 +69,27 @@ As 9 combinações despachante × recebedor foram executadas com os dois formato
 
 **Regra operacional que sai disso:** enquanto o Finance rodar 0.4.0 e o Supply 0.3.1, o segredo do barramento em produção tem de ser guardado como **texto puro**. Se alguém guardar no formato de mapa (que é o que a rotação sem apagão do kit 0.10.0 pede), o barramento para em silêncio do ponto de vista do negócio: cada evento é recusado com 401, volta para a fila, tenta 7 vezes e morre. A rotação com nome de chave só pode ser usada depois que todos os sistemas estiverem na mesma versão do kit.
 
-## 4. Estado de cada sistema em produção (medido em 11/12/2026, tarde)
+## 4. Estado de cada sistema em produção (remedido em 11/12/2026, 23h27 UTC)
 
 | Sistema | Objetos do kit no banco | Edges do barramento | `evento_destinos` |
 | --- | --- | --- | --- |
-| Promo Finance V2 | 13 de 17 | `eventos-inbox` e `eventos-despachante` publicadas, as duas respondendo 500 `sem_segredo`; `receber-venda-aprovada` responde 503 `secret_not_configured` | **0 linhas** |
-| Promo Supply | **só a tabela `evento_inbox`** — nenhuma função `eventos_*` ou `tarefas_*` existe no banco | `eventos-inbox` publicada, respondendo 500 `sem_segredo` | — |
+| Promo Finance V2 | 12 funções `eventos_*` (falta `eventos_reenviar_janela`); `evento_publicacao_falha` e seu índice já existem | `eventos-inbox` e `eventos-despachante` publicadas, as duas respondendo 500 `sem_segredo`; `receber-venda-aprovada` responde 503 `secret_not_configured` | **1 linha**: destino `supply`, lê o segredo da variável `PROMO_EVENTOS_SUPPLY`, ativo |
+| Promo Supply | as **7 funções `eventos_*`** do modelo estão lá (`eventos_receber`, que o inbox chama, e `eventos_reenviar_janela` incluídas) e as tabelas `outbox`, `outbox_entregas`, `evento_inbox` e `evento_destinos` respondem a consulta | `eventos-inbox` publicada, respondendo 500 `sem_segredo` | 0 linhas (o Supply ainda não publica, só recebe) |
 | DP V3 | nenhuma | NÃO VERIFICADO | — |
 | Lalamove V2 | NÃO VERIFICADO | ausente da lista de funções ativas | — |
 | Zapp Web V2 | — | não responde | — |
 
-Os 4 objetos que faltam no Finance, por nome: tabela `evento_publicacao_falha`, índice `evento_publicacao_falha_vez_idx`, view `evento_fila_saude` e função `eventos_reenviar_janela`. Sem a tabela, uma publicação para um tipo sem destino ativo não deixa rastro — e é justamente o cenário 13 desta bancada.
+Eram 4 os objetos que faltavam no Finance. **Dois entraram**: a tabela `evento_publicacao_falha` e o índice `evento_publicacao_falha_vez_idx` (medidos em 23h27 UTC de 11/12), que é o rastro do cenário 13 desta bancada. **Dois ainda faltam**: a view `evento_fila_saude` (sem PR) e a função `eventos_reenviar_janela` (PR `Promo_Finance_V2#909`, aberta em draft aguardando o dono).
 
 Correção em relação à rodada anterior deste anexo: o `eventos-inbox` do Supply **está publicado** (antes registrado como 404). Mudou o fato medido, não a leitura.
 
 Achado novo de 11/12, lendo `pg_proc` e `information_schema` dos dois bancos:
 
-- **O Supply recebe mas não grava.** A tabela `evento_inbox` existe lá e é idêntica à do modelo (as mesmas 8 colunas, na mesma ordem), mas a função `eventos_receber` **não existe** — o banco do Supply não tem nenhuma função do kit. O `eventos-inbox` do Supply chama exatamente essa função. Quer dizer: configurar o segredo do Supply não faz o primeiro evento atravessar; a entrega passaria pela assinatura e morreria no destino. Falta aplicar o modelo de eventos no banco do Supply, não só o segredo.
+- **O Supply já grava.** ~~O Supply recebe mas não grava~~ — corrigido em 23h27 UTC de 11/12: o modelo de eventos foi aplicado no banco do Supply e as 7 funções `eventos_*` estão lá, `eventos_receber` (a que o `eventos-inbox` chama) incluída. Do lado do Supply, agora só falta o segredo.
 - **No Finance, o contrato com o banco está certo.** As três funções que as edges chamam por `supabase-js` existem com nome e parâmetros iguais aos do kit: `eventos_reservar_lote(p_limite)`, `eventos_finalizar(p_evento_id, p_destino, p_ok, p_erro)` e `eventos_receber(p_evento_id, p_tipo, p_origem, p_ocorrido_em, p_ids, p_dados)`. Se o segredo entrar, o Finance despacha e recebe sem ajuste de código.
-- **Nada passou por lá ainda.** `outbox`, `outbox_entregas`, `evento_inbox` e `evento_destinos` do Finance estão com 0 linhas. Não é fila parada: é fluxo que nunca começou.
+- **Nada passou por lá ainda.** Em 23h27 UTC de 11/12, `outbox`, `outbox_entregas`, `evento_inbox` e `evento_publicacao_falha` do Finance estão com **0 linhas**, e os quatro do Supply também. `evento_destinos` do Finance tem 1 linha (o destino `supply`, ativo). Não é fila parada: é fluxo que nunca começou.
 
-Quer dizer: a malha está **pronta e provada em bancada, e desligada em produção** por três coisas que só o dono libera — cadastrar os destinos em `evento_destinos`, pôr o segredo do barramento na variável de ambiente de cada serviço (nunca no código, nunca no banco: o banco guarda só o NOME da variável) e aplicar no Finance os 4 objetos que faltam.
+Quer dizer: a malha está **pronta e provada em bancada, e desligada em produção** por uma coisa só, que só o dono libera — **pôr o segredo do barramento na variável de ambiente de cada serviço** (nunca no código, nunca no banco: o banco guarda só o NOME da variável). O destino já está cadastrado e o banco dos dois lados já tem o que as edges chamam.
 
 ## 5. Como reproduzir
 
@@ -114,9 +116,9 @@ O que falta não é código. É acesso e decisão:
 | O que falta | Quem libera | Por que está parado |
 | --- | --- | --- |
 | Segredo do barramento em cada projeto | dono | O único caminho automatizado é a ferramenta de secrets de Edge Function do conector Supabase — aquela em que **o valor é digitado pelo dono no painel e não passa pelo agente**. Chamada em 11/12 para o Finance, respondeu `You do not have permission to perform this action`: o conector não enxerga os projetos da Promo (a listagem de projetos volta vazia). Os conectores dedicados de Finance e Supply não expõem nenhuma ferramenta de secrets. Em 11/12 21:46 UTC este é o único ponto que falta no lado do Finance, e ele já custa: o cron está ativo e a migration gravou a chave `promo_eventos_cron` em `integration_secrets`, mas o segredo `PROMO_EVENTOS_CRON_SECRET` da Edge não foi alinhado — as 10 execuções dos últimos 10 min aparecem `succeeded` em `cron.job_run_details` (o `pg_net` enfileirou), e as 10 respostas HTTP correspondentes em `net._http_response` são `500 {"erro":"sem_segredo"}`. São ~1440 chamadas recusadas por dia, sem perda de dado: a fila não esvazia porque não há o que esvaziar. |
-| 4 objetos do modelo no Finance | dono | DDL em banco de produção |
-| Modelo de eventos no banco do Supply | dono | DDL em banco de produção — hoje só a tabela `evento_inbox` está lá, sem a função que grava; a PR de adoção do modelo está aberta e com CI verde |
-| Linha em `evento_destinos` | dono | define para onde o evento sai; hoje 0 linhas |
+| 2 objetos do modelo no Finance (view `evento_fila_saude` e função `eventos_reenviar_janela`) | dono | DDL em banco de produção. A função está na PR `Promo_Finance_V2#909`, aberta em draft; a view não tem PR. **Nenhum dos dois bloqueia o primeiro evento**: são painel e reenvio de janela |
+| ~~Modelo de eventos no banco do Supply~~ | — | **Resolvido**: as 7 funções `eventos_*` estão aplicadas no banco do Supply (medido 11/12 23h27 UTC) |
+| ~~Linha em `evento_destinos`~~ | — | **Resolvido**: 1 linha no Finance, destino `supply`, ativo, lendo o segredo de `PROMO_EVENTOS_SUPPLY` |
 
 Saiu da lista em 11/12: o **agendamento de 1 min do despachante**. A migration `20261214190000` foi aplicada em produção e `eventos-despachante-1min` (`* * * * *`) está `active=true` em `cron.job`.
 
@@ -129,3 +131,52 @@ Enquanto esses quatro pontos não se mexem, o barramento está certo e desligado
 - O recebedor **com o handler próprio do Supply** (`pagamentoEfetuado.ts` da PR #1028): aqui foi validado o recebedor genérico do kit. O contrato dos payloads do Finance contra os schemas zod da #1028 foi conferido em separado e o caminho feliz passa.
 - Entrega real entre dois projetos Supabase (rede, cron, `pg_net`): tudo aqui é HTTP local.
 - DP V3, Zapp, Lalamove, Champions e Design não têm o kit vendorizado, então não entraram na matriz.
+- **Se os segredos já estão postos**: não conferido de propósito. A única rota automatizada de leitura (Management API, `/v1/projects/{ref}/secrets`) devolve o VALOR junto com o nome, o que traria segredo de produção para dentro da conversa. O que foi medido no lugar disso é o efeito: as 3 edges do barramento respondem 500 `sem_segredo`.
+- **Os contratos de `conta_pagar.criada` e `conta_pagar.liberada`** foram escritos lendo o código que publica os eventos (`Promo_Finance_V2/supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql`, linhas 258-265 e 570-580) e a DDL que restringe cada campo. **Nenhum payload real desses dois eventos foi observado** — porque nenhum atravessou produção ainda.
+
+---
+
+## 8. O que mudou em 11/12/2026, noite
+
+### 8.1 O registro central de contratos cobriu o ciclo do dinheiro
+
+Os dois eventos que o Financeiro publica quando uma compra vira contas a pagar **não tinham contrato registrado** — o código publicava, e nada conferia o formato. Agora têm:
+
+| Contrato | O que o negócio vê |
+| --- | --- |
+| `conta_pagar.criada` v1 | cada parcela que nasce de um pedido de compra: valor, crédito abatido, qual gatilho a liberou, se já saiu liberada, e as pendências que travam o pagamento |
+| `conta_pagar.liberada` v1 | a parcela que passou a poder ser paga, e por qual gatilho |
+
+Entrou na PR `promo-tarefas#28`, **mergeada** (squash `1b68488`). Efeito: o registro central foi de 28 para **30 contratos** e o kit de `0.11.0` para **0.12.0**. Conferido na `main` depois do merge, não só na minha branch: `check-contratos` → `30 contrato(s) conferido(s), nenhum problema`; `gerar-manifesto --check` → `manifesto da versao 0.12.0 bate com o disco`.
+
+Verificação que rodou junto, com a árvore limpa no commit `2b17400`: `tsc --noEmit` sem erro; `node --test scripts/*.test.mjs` → `82 pass, 0 fail`; `vitest run` → `779 passed, 1 todo (780)`; `deno test edge/_shared/` → `116 passed, 0 failed` (eram 107 — entraram 9 testes novos dos dois contratos, 6 deles reprovando de propósito: parcela sem id, gatilho inventado, `liberada` como texto, id fora da lista fechada). CI da PR: `guarda de PR` e `verificar + manifesto da versão` as duas **success**.
+
+### 8.2 A função que falta no Finance foi provada em bancada antes de pedir o apply
+
+`eventos_reenviar_janela` é o botão de "reenvia tudo que saiu entre tal e tal hora" — o que se usa quando o outro lado ficou fora do ar e já deu baixa nas entregas. O Supply tem; o Finance não.
+
+Escrita como cópia fiel do modelo do kit e executada num banco Postgres descartável com o próprio `20261214100000_promo_eventos.sql` do Finance. **9 de 9 cenários passaram**:
+
+| # | Cenário | Resultado |
+| --- | --- | --- |
+| 1 | entrega já dada como entregue, dentro da janela | devolveu 1 para a fila |
+| 2 | a entrega de fora da janela | **intacta** — não foi mexida |
+| 3 | chamar de novo na mesma janela | devolveu 0 (não duplica) |
+| 4 | destino que não existe | devolveu 0, sem erro |
+| 5 | janela invertida (fim antes do começo) | recusou com `janela_invalida` |
+| 6 | destino nulo | recusou com `janela_invalida` |
+| 7 | usuário comum do app (`authenticated`) e anônimo (`anon`) | `permission denied` nos dois |
+| 8 | o serviço (`service_role`) | executa |
+| 9 | estado final das entregas | as duas pendentes, zeradas, marcadas `reenvio_janela` |
+
+A migration foi aplicada **duas vezes seguidas sem erro** (prova de reaplicabilidade), e a função resultante tem **md5 idêntico** (`b84ec7c…`) à que já roda em produção no Supply — ou seja, os dois sistemas passam a ter exatamente a mesma peça.
+
+Está na PR `Promo_Finance_V2#909`, **aberta em draft**: é DDL em banco de produção, então o apply é do dono (`workflow_dispatch` de `prod-migrate.yml`, com `dry_run=true` primeiro).
+
+### 8.3 O que segue travado, e por quê
+
+| O que | Quem destrava |
+| --- | --- |
+| O segredo do barramento nas 3 edges (Finance despachante e inbox, Supply inbox) | dono. A ferramenta de secrets do conector respondeu `You do not have permission to perform this action`; não existe rota que não passe o valor pela conversa |
+| Apply da `#909` no Finance | dono (`prod-migrate.yml`) |
+| Qual contrato de `pagamento.efetuado` vale | dono. Há dois: o do registro central (`finance_titulo_id`, comprovante como texto) e o que já roda entre RB-012 e RB-013 (`finance_conta_pagar_id`, comprovante como objeto). O payload de produção passa (HTTP 200); o payload alinhado ao registro é recusado (`HTTP 400 evento_invalido`, campo `finance_conta_pagar_id`). A PR `Promo_Finance_V2#904` fica em draft e marcada **NÃO APLICAR** até a decisão |
