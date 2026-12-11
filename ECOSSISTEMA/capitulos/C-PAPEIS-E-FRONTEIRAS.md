@@ -411,7 +411,7 @@ ninguém liga nada.
 O teste está em `anexos/teste-dialeto-eventos/` e é reproduzível: ele busca os dois módulos na origem em vez
 de guardar cópia, para não envelhecer em silêncio.
 
-### 11.8 Um par da malha já rodou em produção — e está calado há 15 dias
+### 11.8 Um par da malha já entregou evento de verdade — mas em carga única, não em operação
 
 As seções 11.6 e 11.7 mediram o que **não** roda. Faltava a outra metade: algum par da malha interna já
 entregou evento de verdade? Sim, um. Medido no banco do Promo Supply em 11/12/2026 (leitura, nada escrito):
@@ -423,15 +423,20 @@ entregou evento de verdade? Sim, um. Medido no banco do Promo Supply em 11/12/20
 | A função receptora está no ar? | `receive-os-sync` → HTTP 405 no ping (existe e recusa o método) — **está publicada** |
 | Barramento do kit no Supply | `evento_inbox` **0 linhas**, `integration_outbox` **0 linhas** |
 | O sistema está em uso? | `xbz_pedido_status_history` com última linha em **11/12/2026 11:31 UTC**; `xbz_pedidos` 231 linhas, última em 09/12 |
+| Onde o evento aterrissou | `public.solicitacoes`, 296 linhas, última em **26/11 20:29:03** — o mesmo instante do último `webhook_events` |
+| Como esse tráfego se distribui | **281 linhas em 24/11, entre 10:07 e 15:12**; 4 em 26/11; 11 em 05/08. Nada depois |
 
 Três conclusões, nesta ordem de importância:
 
-1. **A arquitetura de eventos funciona onde foi publicada.** 285 entregas processadas sem falha são a primeira
-   evidência em execução de um par vivo da malha interna — o desenho não é teórico, é o deploy que falta.
-2. **Esse par está calado desde 26/11 20:29 UTC**, enquanto o Supply segue em uso diário (histórico de status
-   gravado hoje). Ou não houve OS nova para sincronizar nesse período, ou o emissor parou. Daqui não dá para
-   distinguir: o emissor fica no Design/Champions e esta sessão não tem conector para nenhum dos dois.
-   **NÃO VERIFICADO**, portanto, qual das duas causas é a verdadeira.
+1. **O caminho funciona de ponta a ponta onde foi publicado.** 285 entregas processadas sem falha, com as
+   linhas aterrissando em `solicitacoes`: receptor no ar, autenticação passando, persistência correta. É a
+   primeira evidência em execução de que o desenho não é teórico — o que falta é deploy, não arquitetura.
+2. **Mas não foi operação: foi carga.** 281 das 296 linhas entraram em cinco horas de um único dia (24/11,
+   10:07–15:12) e outras 4 em 26/11. Esse é o formato de uma carga em massa ou de um teste de integração, não
+   de fluxo contínuo. Então o par está **exercitado, não em operação** — e a frase "calado há 15 dias" seria
+   enganosa: não há série histórica que mostre tráfego diário tendo parado. Se o emissor do Design/Champions
+   voltou a mandar desde então, daqui não se vê; esta sessão não tem conector para nenhum dos dois.
+   **NÃO VERIFICADO**: se existe OS nova no lado emissor esperando entrega.
 3. **O barramento do kit não carrega nada**: `evento_inbox` e `integration_outbox` vazios. O par que funciona
    é anterior ao kit e usa o dialeto de corpo — o mesmo que a 11.7 mostrou incompatível com o kit.
 
