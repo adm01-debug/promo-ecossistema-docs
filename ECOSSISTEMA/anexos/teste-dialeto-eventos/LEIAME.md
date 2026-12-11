@@ -1,4 +1,13 @@
-# Teste de compatibilidade entre os dois dialetos de assinatura
+# Os dois dialetos de assinatura: a prova do problema e a correção testada
+
+São dois testes que rodam, no mesmo diretório:
+
+| Arquivo | O que prova |
+| --- | --- |
+| `teste-dialeto.ts` | que hoje as duas pontas **não** se entendem (6 verificações) |
+| `teste-compativel.ts` | que `conferir-compativel.ts` faz as duas se entenderem **sem** abrir brecha (13 verificações) |
+
+## 1. O problema: `teste-dialeto.ts`
 
 Prova, rodando, que um evento assinado pelo kit RB-004 é recusado pelos receptores
 em produção hoje, e vice-versa — nos dois sentidos, com dois controles para que o
@@ -42,3 +51,58 @@ RESULTADO: todas as 6 verificações passaram
 
 Se um dia o teste passar a falhar nos dois primeiros itens, é boa notícia: significa
 que os dialetos convergiram.
+
+## 2. A correção: `conferir-compativel.ts` + `teste-compativel.ts`
+
+`conferir-compativel.ts` é a implementação proposta para o kit
+(`promo-tarefas/edge/_shared/promo-tarefas/assinatura.ts`): acrescenta
+`conferirAssinaturaCompativel`, que aceita os dois dialetos sem mexer na
+`conferirAssinatura` que já existe. As regras que importam:
+
+- **fail-closed**: sem segredo configurado, recusa (motivo `sem_segredo`).
+- **veio carimbo → só o dialeto do kit vale.** Assinatura só-do-corpo não é aceita
+  como alternativa; senão bastaria mandar um carimbo qualquer para burlar a janela.
+- **não veio carimbo** → modo `transicao` aceita o dialeto de hoje; modo `estrito`
+  recusa com motivo `carimbo_exigido`. O receptor sobe em `transicao`, os emissores
+  passam a carimbar, e aí o receptor vira `estrito` — sem nova versão do receptor.
+- **rotação**: vários segredos, o primeiro é o atual.
+
+O teste usa os **módulos reais das duas pontas** para produzir as assinaturas
+(`assinar` do kit e `hmacSha256Hex` do Champions), então ele não pode passar por
+uma assinatura inventada aqui dentro. O relógio é fixo (`agoraMs` passado à mão),
+então a janela é testada de verdade e o teste não fica instável.
+
+```bash
+cd /tmp/dialeto
+cp <este-diretorio>/conferir-compativel.ts <este-diretorio>/teste-compativel.ts .
+node --experimental-strip-types teste-compativel.ts
+```
+
+Saída esperada (13 linhas `OK` e o total):
+
+```
+OK   | aceita evento do kit (Singu) | {"ok":true,"dialeto":"kit"}
+OK   | aceita evento do Champions/Finance | {"ok":true,"dialeto":"corpo"}
+OK   | aceita hex sem prefixo | {"ok":true,"dialeto":"corpo"}
+OK   | recusa corpo alterado (corpo) | {"ok":false,"motivo":"assinatura_invalida"}
+OK   | recusa corpo alterado (kit) | {"ok":false,"motivo":"assinatura_invalida"}
+OK   | recusa carimbo fora da janela | {"ok":false,"motivo":"fora_da_janela"}
+OK   | recusa carimbo malformado | {"ok":false,"motivo":"carimbo_invalido"}
+OK   | fail-closed sem segredo | {"ok":false,"motivo":"sem_segredo"}
+OK   | recusa sem assinatura | {"ok":false,"motivo":"sem_assinatura"}
+OK   | modo estrito exige carimbo e mantém o kit | {"ok":false,"motivo":"carimbo_exigido"} / {"ok":true,"dialeto":"kit"}
+OK   | rotação aceita o segredo anterior | {"ok":true,"dialeto":"corpo"}
+OK   | recusa segredo errado nos dois dialetos | {"ok":false,"motivo":"assinatura_invalida"} / {"ok":false,"motivo":"assinatura_invalida"}
+OK   | não rebaixa: assinatura do kit sem o carimbo é recusada | {"ok":false,"motivo":"assinatura_invalida"}
+
+RESULTADO: todas as 13 verificações passaram
+```
+
+## O que isto ainda NÃO é
+
+O módulo está testado, mas **não está aplicado**: nenhum receptor em produção o usa.
+Levá-lo para o kit e para os receptores (Champions, Finance, Supply, Gifts, Design,
+Estoki, Fast) muda o contrato de todos os sistemas, então é decisão do dono — e nesta
+sessão a escrita no repositório `promo-tarefas` foi negada. Até isso acontecer, um
+evento do Singu continua levando 401 em qualquer receptor de hoje, como mostra o
+`teste-dialeto.ts`.
