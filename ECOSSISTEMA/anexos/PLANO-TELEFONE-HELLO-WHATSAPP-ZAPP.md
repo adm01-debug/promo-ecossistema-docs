@@ -363,3 +363,62 @@ Fase 0 (kit 0.15.0) ────┬──► A1+A2+A3 (Hello, front)  ──► 
 3. Definir `VITE_HELLO_URL` e `VITE_ZAPP_URL` no Vercel dos 6 sistemas. **NÃO VERIFICADO:** qual projeto Vercel serve o Zapp Web V2 — existem `zapp-web` e `zapp_web_v3`; o repo é `Zapp_Web_V2`.
 4. Dar acesso de **escrita** a `Hello_V3` e `Singu_V2` a esta sessão (hoje só leitura: `add_repo` com `access: push` em `Hello_V3` foi negado; `gh` devolve HTTP 403 no repo).
 5. Decidir sobre as 5 linhas telefônicas que seguem no Bitrix24 (D29 pendente): enquanto estiverem lá, o Hello recebe o pedido de ligação mas a linha física é do Bitrix.
+
+## 13. Execução — estado real medido em 12/12/2026
+
+Esta seção é o rastro do que **de fato** foi feito, com a evidência de cada item. Nada aqui é previsão.
+
+### 13.1 Receptores (as duas pontas que todo o resto depende)
+
+| Ponta | PR | Estado | Evidência |
+|---|---|---|---|
+| **Telefone — Hello V3** recebe `/calls?tel=&origem=&ref=&nome=` | `Hello_V3#804` | **em produção** | squash `94dfcbd`; deploy `dpl_3pjnFWhMYfUCLdopNyMmDtbkus7U` em `hello-v3`, `target: production`, `state: READY`; `curl https://hello-v3.vercel.app` → `HTTP/2 200`, `<title>CallCenter Pro…` |
+| **WhatsApp — Zapp Web V2** recebe `?view=inbox&telefone=&origem=&ref=&texto=` | `Zapp_Web_V2#3835` | **PR aberta, CI na fila** | head `adfef2c`; `mergeable_state: blocked`; checks: 3 success, 1 em execução, 11 `queued` — fila do Actions da conta saturada, **nenhuma falha** |
+
+Consequência prática, dita sem rodeio: **o telefone já funciona ponta a ponta; o WhatsApp ainda não.** Todo botão de WhatsApp trocado antes do merge do `#3835` manda o usuário para uma tela que ainda ignora o `?telefone=`.
+
+### 13.2 Fase C — botões trocados
+
+| Sistema | O que mudou | PR | Estado |
+|---|---|---|---|
+| Promo Supply | 4 `wa.me` → Zapp | `Promo_Supply_V2#1071` | **mergeada** (squash `46c62e4`), produção `READY` |
+| Departamento Pessoal | 1 `wa.me` → Zapp | `Departamento_Pessoal_V3#1436` | **mergeada** (squash `b400113`), produção `READY` |
+| Promo Finance | 1 `wa.me` → Zapp (cobrança) | `Promo_Finance_V2#919` | aberta, **auto-merge SQUASH armado**, 11 checks na fila |
+| Lalamove | gerador de link em `lib/phone.ts` | `lalamove_v2#958` | aberta e **segurada de propósito** até o `#3835` entrar (14 checks success, falta `build`) |
+| Promo Supply | 2 `tel:` → Hello | `Promo_Supply_V2#1080` | aberta (draft), `mergeable_state: unstable`, 6 checks na fila, Vercel `success` |
+| **Singu V2** | **7** `tel:` → Hello (o plano previa 6) | `Singu_V2#700` | aberta (draft), CI na fila |
+| **Promo Champions** | 1 `tel:` → Hello | `Promo_Champions_V2.1#1299` | aberta (draft), CI na fila |
+
+Dois achados que o plano original não tinha:
+
+1. **Promo Champions não estava na lista dos 6 sistemas** e tinha 1 `tel:` vivo (`src/components/vendedor/ClientContactAlertsWidget.tsx:244`, o botão de ligar para cliente em risco de churn). Entrou na mesma fase.
+2. **O Singu tinha 7 pontos, não 6**: além dos 6 previstos, `src/components/contact-card/ContactCardWithContext.tsx:289`.
+
+Varredura final do telefone, por repositório (`grep -rnE "\"tel:|'tel:|\`tel:" src`):
+
+| Repositório | `tel:` vivos hoje |
+|---|---|
+| Promo Supply, Singu, Champions | **0** (nas PRs acima) |
+| Promo Finance, Lalamove, Loggi Flow, Estoki, Promo Design | **0** — nunca tiveram |
+| Departamento Pessoal | 0 (só a whitelist defensiva de `src/utils/safeUrl.ts:28`) |
+| Zapp Web V2 | **1 real**: `src/components/inbox/InteractiveMessage.tsx:40` (botão `call` de template do WhatsApp) — **não tocado**, fica como escopo próprio |
+
+Ou seja: fora o ponto do próprio Zapp, **a fase do telefone está coberta em código**. O que falta nela é fila de CI e merge, não implementação.
+
+### 13.3 Padrão que ficou nos repositórios
+
+Cada sistema ganhou um `src/lib/helloWeb.ts` com a mesma assinatura (`buildHelloChamadaUrl(telefone, { ref, nome })`), respeitando a convenção local de cada repo:
+
+- **Supply**: reusa `normalizarTelefone` de `negotiationOutreach`; base em `import.meta.env.VITE_HELLO_URL`
+- **Singu**: normalização própria (o repo não tinha nenhuma); o guard `sonarjs/super-linear-regex` do lint reprovou o `replace(/\/+$/)` copiado do Supply — trocado por corte de barras sem regex
+- **Champions**: `HELLO_URL` entrou em `src/config/external.ts`, do lado de `WA_ME_URL`, que é onde esse repo centraliza URL externa
+
+Regra comum, em todos: telefone que não passa na normalização brasileira (fixo 10 / celular 11 dígitos) devolve `null` e **o botão desaparece ou fica desabilitado com o motivo** — nunca um link quebrado, nunca cair de volta no discador do aparelho.
+
+### 13.4 Fase D — não iniciada
+
+Nenhum sistema trata `ligacao.registrada` nem `conversa.aberta` ainda. Enquanto a Fase D não entrar, a ligação sai pela central mas **o histórico não volta** para o sistema de origem: no Singu, `contact_interactions` continua sem nenhuma linha vinda do Hello. Isso depende de A4/A5 (DDL e segredos do barramento), que são da lista do item 12 — só o dono faz.
+
+### 13.5 Gargalo medido
+
+A conta `adm01-debug` tem teto de ~20 jobs simultâneos no GitHub Actions e foi medida com **114 runs enfileirados** (Zapp 43, DP 31, Finance 19, Lalamove 17, Hello 4), a maioria de branches de outras sessões. É isso — e não falha de teste — que mantém as PRs acima abertas: em todas elas o placar é **zero falhas**.
