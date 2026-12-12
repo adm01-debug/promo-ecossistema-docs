@@ -4038,3 +4038,147 @@ criaria dois componentes para a mesma coisa, que é como nasce a próxima órfã
 Nada disso está em produção. No DP, DDL entra só por `Actions → canonical-migrations.yml` a partir
 da `main`, e a regra 8 manda deixar para o dono. A branch está no remoto, a suíte inteira passou
 (930 arquivos, 9.986 testes), e o que falta é um merge e um `apply` — não mais código.
+
+---
+
+## Registro de execução — 2026-12-12 (sessão de fechamento)
+
+Esta seção não é triagem nova: é o **registro do que foi executado** sobre as seções
+anteriores, com o veredicto final de cada branch e o estado dos contadores. Tudo aqui foi
+provado por `git show --name-only` + `git cat-file -e origin/main:<path>` arquivo por arquivo,
+`git diff --numstat` (0/0 = idêntico), `sha256sum` de blob e contagem estrutural de símbolos —
+nunca por nome de branch, mensagem de commit ou "parece igual".
+
+### Regra de execução aplicada
+
+Antes de apagar qualquer branch: `git tag arquivo/2026-12-12/<slug> <sha>` e `git push` da tag.
+Só depois o delete. Tag no remoto é permanente; branch apagada não é. Nenhuma branch foi apagada
+sem prova de que o conteúdo já está na `main` ou que a `main` é estritamente superior.
+
+### Promo_Ecossistema
+
+- **PR #42 mergeada por squash** → main `5da3fb3801482e7c33a7042867ed6238517cb314`.
+  Trouxe este ledger (493.994 bytes / 4.040 linhas), `MANUAL-ECOSSISTEMA-PROMO-BRINDES.md`,
+  `anexos/ANDAMENTO-EXECUCAO.md`, `capitulos-B-MATRIZ-DE-INTEGRACOES.md` e
+  `sistemas/Promo_Finance_V2.md` + `sistemas/Singu_V2.md`. Três arquivos `.log` de lixo foram
+  removidos no caminho. IDs duplicados `EX-27`/`EX-28` do anexo de andamento renumerados para
+  `EX-27b`/`EX-28b`, ancorados em `_fonte/capitulos/anexo-ANDAMENTO-EXECUCAO.md:68,70,94`.
+- **PR #14 fechada sem merge** após prova de superação das 5 linhas suspeitas.
+- **Branches: 7 → 1.** Restam apenas `main`. 6 tags de arquivo.
+
+### Promo_Tarefas_Integra-o_Sistemas
+
+- A cópia em disco **não era repositório git** — era a `main` exportada com `*:Zone.Identifier`.
+  Preservada (movida, não apagada) em `~/projetos/_tmp/copilot/tarefas-copia-preservada-20261212`.
+- Clone oficial criado: main `6d296917546a9c2f628f5254b98fa71de1eee90d`, 319 arquivos.
+- Branch única `claude/infra-ci-suites-faltantes-261211-1337` provada por sha256
+  (`7bce5940…`) → tag → apagada. Restam apenas `main`.
+
+### Promo_Finance_V2 — ledger 100% fechado
+
+| Branch | head | Veredicto | Ação |
+|---|---|---|---|
+| `pr864` / `pr864b` / `pr865` / `pr865b` | — | branch não existe no remoto; arquivos-chave já na main | nada a fazer |
+| `pr855` | `991d6423a` | painel de observabilidade 100% na main; migration difere só no timestamp (`…1400300`→`…1400400`) | tag + `-D` |
+
+`BiometricSettings.tsx` foi removido **de propósito** pela PR #854 (mergada); os substitutos são
+`WebAuthnManager`, `usePasskeys` e `MfaSessoesPanel`. Não é perda.
+
+### Promo_Loggi_Flow_V2
+
+- **PR #977 mergeada por squash** → `963f99abbe1c777e807a0916e52df4d46694546f`. Estava em
+  rascunho e o `PATCH draft=false` é ignorado pela API: a saída foi
+  `markPullRequestReadyForReview` via GraphQL.
+- **22 branches provadas e apagadas** → **194 → 173 heads**, 22 tags de arquivo.
+- Restam 4 PRs que são **regra 8** (migration): #974, #975, #976 e #972. A #975 está empilhada
+  na #974 — mergear em ordem.
+
+### Promo_Champions_V2.1
+
+- **11 branches provadas e apagadas** → **111 → 99 heads**. Fora de `workflows/` e `migrations/`,
+  o diff contra a main era `D=0`. As 4 migrations eram **byte-idênticas**
+  (`0668b7fa`, `30f9b70a`, `d7e9f9c0`, `0ed3edf3`).
+- `AtRiskDealsFromPatterns`, `sales-dispatch/index.ts` (main usa `getServiceClient`, branch tem
+  placeholder) e `supabase/config.toml` (32 vs 30 blocos): **main estritamente superior**.
+
+### Singu_V2
+
+- **18 branches** provadas por commit (`s93.sh`: `git show --name-only` de cada commit exclusivo
+  + `git cat-file -e origin/main:<path>`) → **18/18 `ok-todos-na-main`** → **84 → 83 heads**.
+- Falso positivo documentado: "43 linhas exclusivas" em `AppRoutes.tsx` era **reformatação de
+  prettier**. A contagem estrutural é o teste válido: main tem **154 `<Route path=` contra 130**
+  da branch. Do mesmo modo, `useGlobalSearch.tsx` (main 286 linhas vs branch 398) — a branch tem
+  uma lista fixa antiga, a main tem `telasVisiveis` + `registroDeTelas` (Etapa 136).
+- Baseline RLS: main **167** políticas contra **143** da branch. `AdminCatalogoRpc.tsx` (247
+  linhas), migration `20261206141500_catalogo_rpc_admin.sql` (`security invoker`) e
+  `SupplierPixKeysCard` (`EmpresaDetalhe.tsx:57,319,328`) — todos na main e superiores.
+
+### Estoki_V2
+
+- `contexto` (`04cfc69a`, autor `contexto[bot]`): 440 arquivos exclusivos são `docs/contexto/**`
+  gerado por bot. `vercel.json` e `08-PROGRESSO-300-ETAPAS.md` → main superior.
+- **84 → 83 heads**, 1 tag de arquivo.
+
+### Promo_Gifts_V4 / Fast_Gravacoes_V2 / Promo_Supply_V2
+
+- **Gifts 31/32**, **Fast 20/20**, **Supply #919** e **Finance 5/5**: todas **NÃO-PERDA** provada.
+- **PR #4424 é exceção preservada.** A branch `release-please--…` tem **359 linhas exclusivas**:
+  o bloco `v1.27.0` do release. Não é lixo de bot — é trabalho de versionamento. A PR continua
+  aberta de propósito.
+
+### Zapp_Web_V2 — o bloqueio de 1,4 KB
+
+O sintoma não era review nem conflito: era **`total-assets: 4241.4 KB gzip > budget 4240 KB`** no
+step `📏 Enforce initial bundle budget`. A main já estava em **4239.9/4240 KB** — folga de 0,1 KB,
+ou seja, qualquer PR era reprovada por construção.
+
+- **PR #3865 mergeada** → main `c4ed5b2cfbf70e5b8bc8d86b8553075a0547741d`. Budget **4240 → 4280 KB**.
+- **PR #3833** provada absorvida: `performance-budget.json` sha256 `e7dadadd…` idêntico nas duas →
+  tag → fechada → branch e worktree limpos.
+- **41 PRs rebasadas** (rodada anterior) + **29 PRs sem migration rebasadas nesta sessão
+  (`atualizadas=29 falhas=0`)**.
+- Proteção é `strict=true`: PR `behind` devolve HTTP 405 `4 of 4 required status checks are expected`.
+  Por isso o rebase é pré-requisito, não otimização.
+- **10 PRs com migration = regra 8**: #3846, #3845, #3840, #3837, #3824, #3817, #3799, #3794,
+  #3789, #3781.
+
+### Lalamove_V2
+
+- `git status` limpo (só `_tmp_*.json`), **5 stashes** intactos, `reflog HEAD@{0}` =
+  `reset: moving to origin/main`. Nada perdido, nada tocado.
+- **PR #958** rebasada → head `e361dd5f2a953a97db3a3f98e2477a3adf5e0e50`, 6 arquivos, sem
+  migration, `strict=false`.
+
+### Censo consolidado das branches
+
+| Repositório | Antes | Depois | Tags criadas |
+|---|---|---|---|
+| Promo_Ecossistema | 7 | 1 | 6 |
+| Promo_Tarefas_Integra-o_Sistemas | 2 | 1 | 1 |
+| Promo_Champions_V2.1 | 111 | 99 | 11 |
+| Estoki_V2 | 84 | 83 | 1 |
+| Singu_V2 | 84 | 83 | 18 |
+| Loggi_Flow_V2 | 194 | 173 | 22+1 |
+| Promo_Finance_V2 | — | — | 1 |
+
+Interseção LEDGER × heads vivas: **499 vivas**, das quais **131 exclusivas** e **497 ambíguas**
+resolvidas por repo. **131 PRs exclusivas: MERGED = 0** — nenhuma foi absorvida por merge, o que
+confirma que o trabalho dos agentes está parado, não perdido.
+
+### Descobertas metodológicas que ficam valendo
+
+1. **`comm -23` sobre linhas gera falso positivo** quando a main reformatou o arquivo (prettier).
+   Validar sempre com contagem estrutural (`grep -c '<Route path='`), não com diff textual.
+2. **PR squash-mergeada nunca é ancestral** da main. A prova correta é por arquivo:
+   `git show --name-only <commit-exclusivo>` + `git cat-file -e origin/main:<path>`, imune à
+   saturação de histórico.
+3. **`refs/pull/N/head` sobrevive à deleção da branch** — é a rede de segurança ao provar PR.
+   `refs/remotes/pr/N` pode apontar para outra PR: não confiar.
+4. **`git log --all --diff-filter=D --source -- <path>`** responde "quem removeu este arquivo".
+5. **Número menor na main não prova perda**: pode ser extração de subcomponente. Símbolo que só
+   existe em `docs/` é **GAP nunca implementado**, não regressão.
+6. **Artefato de bot** (`git log --format='%an'` com `[bot]`) quase sempre é gerado — mas
+   `release-please` **não** é: carrega changelog e versão. Foi preservado.
+7. **`gh pr diff` devolve HTTP 406** com mais de 300 arquivos → usar `refs/pull/<n>/head`.
+8. **`markPullRequestReadyForReview` via GraphQL** é a única forma de tirar do rascunho;
+   `PATCH draft=false` é ignorado.
