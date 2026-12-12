@@ -422,3 +422,33 @@ Nenhum sistema trata `ligacao.registrada` nem `conversa.aberta` ainda. Enquanto 
 ### 13.5 Gargalo medido
 
 A conta `adm01-debug` tem teto de ~20 jobs simultâneos no GitHub Actions e foi medida com **114 runs enfileirados** (Zapp 43, DP 31, Finance 19, Lalamove 17, Hello 4), a maioria de branches de outras sessões. É isso — e não falha de teste — que mantém as PRs acima abertas: em todas elas o placar é **zero falhas**.
+
+### 13.6 Validação cruzada executada (12/12/2026)
+
+Até aqui cada repositório provava só o seu lado: o helper gera a URL certa. Isso não prova que **o outro sistema aceita** essa URL. Faltava o teste que cruza os dois lados — ele foi rodado agora, com o código do receptor, não com uma suposição sobre ele.
+
+**Telefone — o Hello aceita o que Supply, Singu e Champions geram.** Teste rodado no clone do `Hello_V3` contra o `src/hooks/useDeepLinkTelefone.ts` **idêntico ao do `main` remoto** (`diff` contra `git show FETCH_HEAD:…` → igual), importando as funções de produção `origemDeepLink` e `normalizarTelefoneDeepLink`:
+
+| URL gerada por | `/calls` | `tel` normalizado | `origem` reconhecida |
+|---|---|---|---|
+| Supply (`#1080`) | ✅ | `+5511988887777` | `supply` |
+| Singu (`#700`) | ✅ | `+5511988887777` | `singu` |
+| Champions (`#1299`) | ✅ | `+5511988887777` | `champions` |
+
+Resultado: `Test Files 1 passed / Tests 4 passed`. O quarto caso prova o lado negativo: `origemDeepLink('sistema-inventado')` → `null`, ou seja uma origem fora da whitelist é recusada.
+
+A whitelist de `ORIGENS` do Hello em produção já cobre os dez sistemas (`singu`, `champions`, `supply`, `finance`, `dp`, `loggi`, `lalamove`, `estoki`, `zapp`, `gifts`) — **nenhum dos botões trocados cai em origem rejeitada**. Esse era o risco silencioso: um `origem=` fora da lista entraria como `source: 'deep-link'` genérico e a ligação perderia o rastro do sistema de origem.
+
+**WhatsApp — o Zapp aceita o que Supply e Loggi geram.** Teste rodado no clone do `Zapp_Web_V2` (branch da PR `#3835`) contra `src/lib/telefoneBR.ts`, com as URLs reais:
+
+- Supply (**já em produção**, squash `46c62e4`): `?view=inbox&telefone=5511988887777&origem=supply&ref=f1` → `view` = `inbox`, telefone normalizado para `5511988887777`, sem motivo de recusa.
+- Loggi (`#977`): a mesma coisa, mais o rascunho de cotação (`texto=`) — **cabe no teto de 2000 caracteres** do `useDeepLinkTelefone`, volta legível do escape (`📦 Peso: 120 kg`) e preserva as 7 linhas da mensagem.
+- Lado negativo: `normalizarTelefoneBR('1234')` → `chave: null`, `motivo: 'curto'`; o receptor recusa com motivo, não silenciosamente.
+
+Resultado: `Test Files 1 passed / Tests 4 passed`.
+
+Diferença de desenho entre os dois receptores, medida e não suposta: **o Hello tem whitelist de `origem` e o Zapp não** (lá `origem` e `ref` só vão para log, até a Fase D existir). Não é bug: no Hello a origem vira `contacts.source`, dado persistido; no Zapp ainda não persiste nada.
+
+**O que estes testes não provam, e nenhum teste desta sessão prova:** que uma ligação real sai pela central e volta como interação no sistema de origem. Isso exige login no Hello (que esta sessão não tem) e a Fase D (que depende dos segredos do barramento, item 12). O que está provado é o contrato: a URL que cada sistema gera é exatamente a que o receptor sabe ler.
+
+Os dois testes cruzados foram rodados nos clones e **removidos depois** — não foram comitados em nenhum repositório, porque um teste que vive no Hello e conhece as URLs do Supply é dependência invertida. O lugar certo deles é o kit (`adm01-debug/promo-tarefas`, biblioteca `contato-links` da Fase 0), quando ela existir: aí o contrato fica num só lugar e os dois lados importam dele.
