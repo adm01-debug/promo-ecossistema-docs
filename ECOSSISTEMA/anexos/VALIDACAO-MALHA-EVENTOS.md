@@ -198,3 +198,87 @@ Executada em 11/12/2026 às 23h34 UTC, na versão da `main` do Supply (`16c0143`
 Os 9 blocos cobrem o que decide o negócio: o primeiro evento abre o comprovante e marca a parcela paga; o mesmo evento 2× não duplica; um evento **diferente** para a mesma parcela também não duplica; evento que não casa com a OC ou com a parcela é recusado **e não deixa rastro na inbox**; o prazo de produção só abre no primeiro marco; o comprador marca "enviado" uma vez só; quem não é de Compras nem do Financeiro não enxerga nem mexe; e falha de download do arquivo fica registrada, com o envio valendo só depois do arquivo.
 
 Leitura para a decisão: quando o segredo entrar, o que chega do Financeiro **tem onde pousar e já se defende de duplicata e de evento trocado** — isso agora está medido, não suposto. O que segue no `grep`: nenhuma dessas 919 linhas roda a cada push, então a prova pode apodrecer sem ninguém ver (ligar isso mexe em workflow, que é decisão do dono).
+
+---
+
+## 9. Mapa da malha, evento por evento (lido no código em 12/12/2026, 00h22 UTC)
+
+Até aqui este anexo provou que **o kit funciona**. Esta seção responde a outra pergunta, que é a da meta do dono: **a malha está realmente ligada?** Ou seja, para cada evento previsto no registro central, existe quem publique, quem receba e por onde passar.
+
+Método: leitura do código na `main` de cada repositório (nenhum banco de produção consultado), mais busca de código em toda a conta `adm01-debug` pelos nomes do kit (`eventos_publicar`, `eventos_receber`, `outbox_entregas`, `despacharLote`). Cada afirmação abaixo tem arquivo e linha.
+
+### 9.1 Só 4 sistemas de negócio têm o barramento instalado
+
+A busca de código na conta inteira (branch padrão de cada repositório) encontra os nomes do kit **somente** em: Promo_Finance_V2, Promo_Supply_V2, Departamento_Pessoal_V3, Singu_V2 — mais `promo-tarefas`, que é a fonte do kit, e este repositório de documentação.
+
+O Estoki_V2 aparece **uma única vez**, e não é código: é um comentário em `supabase/migrations/20261206235000_RB100_triagem_quantidades_e_grupos.sql:180`, dizendo que o gancho do `triagem.ok` existe e que "o RB-101 publica com eventos_publicar". O RB-101 não existe no repositório. Ou seja: **o Estoki tem o gancho e não tem o publicador**.
+
+Nenhum outro sistema do ecossistema (Champions, Fast_Gravações, Loggi, Lalamove, Zapp, Sentinela, Visão, Task_Gifts, Fator_X, Gifts, Hello, Lux, Sicoob, Multiplixe, Fuxico, People_Hub, Match) tem qualquer peça do barramento.
+
+### 9.2 Nem quem tem o kit tem as três pontas
+
+| Sistema (commit lido) | Publica? | Despacha (fila → HTTP)? | Recebe (inbox)? |
+| --- | --- | --- | --- |
+| Promo_Finance_V2 (`46e1500`) | sim | sim — `supabase/functions/eventos-despachante` | sim — `supabase/functions/eventos-inbox` |
+| Promo_Supply_V2 (`b4f0694`) | sim | sim — `supabase/functions/process-outbox` | sim — `supabase/functions/eventos-inbox` |
+| Departamento_Pessoal_V3 (`021ccdd`) | sim | sim — `supabase/functions/eventos-despachante` | **não** — não existe pasta de recebedor |
+| Singu_V2 (`e4edc14`) | sim | **não** — nenhuma das 111 edge functions despacha a fila | **não** |
+| Estoki_V2 (`61194c7`) | **não** | não | não |
+
+Leitura para o negócio: o **Singu grava o evento na fila e não tem quem o entregue**. Se o gatilho da chave PIX disparar hoje, o evento fica parado no `outbox` do Singu — não é perda de dado, mas também não chega a ninguém. O **DP publica e entrega, mas não escuta**: o que outros sistemas mandarem para o DP não tem onde pousar.
+
+### 9.3 Quem publica e quem consome cada tipo, com linha
+
+Produtores encontrados no código:
+
+| Tipo | Publicado por | Arquivo:linha |
+| --- | --- | --- |
+| `conta_pagar.criada` | Finance | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql:572` |
+| `conta_pagar.liberada` | Finance | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql:259` |
+| `pagamento.efetuado` | Finance | `supabase/migrations/20261215110000_pagamento_efetuado_evento.sql:127` |
+| `pagamento.solicitado` | Supply | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql:330` |
+| `tarefa.criada` / `.atualizada` / `.concluida` / `.cancelada` | kit de tarefas (copiado nos repos) | `promo-tarefas/sql/promo_tarefas_modelo.sql:443-447` |
+| `calendario.feriado.criado` | DP V3 | `supabase/migrations/20261207130200_calendario_feriado_eventos.sql:61` |
+| `calendario.feriado.removido` | DP V3 | `supabase/migrations/20261207130200_calendario_feriado_eventos.sql:56` |
+| `calendario.feriado.alterado` | DP V3 | `supabase/migrations/20261207130200_calendario_feriado_eventos.sql:68` |
+| `colaborador.criado` | DP V3 | `supabase/migrations/20261207130100_colaborador_eventos_e_leitura.sql:130` |
+| `colaborador.atualizado` | DP V3 | `supabase/migrations/20261207130100_colaborador_eventos_e_leitura.sql:143` |
+| `colaborador.desligado` | DP V3 | `supabase/migrations/20261207130100_colaborador_eventos_e_leitura.sql:122` |
+| `fornecedor.chave_pix.validada` | Singu | `supabase/migrations/20261207015300_chave_pix_fornecedor.sql:276` |
+| `fornecedor.chave_pix.bloqueada` | Singu | `supabase/migrations/20261207015300_chave_pix_fornecedor.sql:278` |
+
+Consumidores encontrados no código:
+
+| Tipo | Consumido por | Arquivo:linha |
+| --- | --- | --- |
+| `pagamento.solicitado` | Finance (abre a conta a pagar) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql:605` |
+| `pagamento.efetuado` | Supply (comprovante do fornecedor) | `supabase/functions/eventos-inbox/pagamentoEfetuado.ts:20` |
+| `triagem.ok` | Finance (mapa de gatilho → `triagem_aprovada`) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql:205` |
+| `calendario.feriado.criado` / `.removido` | kit de tarefas (recalcula prazo) | `promo-tarefas/sql/promo_tarefas_modelo.sql:607` |
+
+### 9.4 Seis eventos rodam sem contrato no registro central
+
+O registro central (`promo-tarefas/contratos/registro.json`, 30 contratos depois da PR #28) **não tem** estes seis tipos, que já têm publicador em código:
+
+`colaborador.criado`, `colaborador.atualizado`, `colaborador.desligado`, `calendario.feriado.alterado` (DP V3) e `fornecedor.chave_pix.validada`, `fornecedor.chave_pix.bloqueada` (Singu).
+
+É a mesma lacuna que a PR #28 fechou para o `conta_pagar.*`: sem contrato registrado, o validador não tem o que exigir, e quem for consumir esses eventos amanhã descobre o formato lendo o SQL de quem publica. Consertar isso é escrever contrato em repositório (escopo comum, sem tocar produção).
+
+### 9.5 Dezenove dos trinta contratos não têm ninguém dos dois lados
+
+Dos 30 tipos registrados, 11 aparecem em código de produção (os da §9.3). Os outros **19 não têm produtor nem consumidor em nenhum repositório da conta**:
+
+`acesso.provisionar`, `acesso.revogar`, `champions.pedido.status`, `coleta.realizada`, `compra.emitida`, `gravacao.concluida`, `manuseio.concluido`, `nf.autorizada`, `ocorrencia.aberta`, `orcamento.criado`, `os.aberta`, `os.fechada`, `pedido.alterado`, `pedido.cancelado`, `pedido.criado`, `pedido.despachado`, `pedido.entregue`, `produto.variante.indisponivel`, `romaneio.pronto`.
+
+Dois avisos de leitura, para não interpretar errado:
+
+- `pedido.criado` e `pedido.alterado` **existem** no Finance, mas como nomes de evento do **Bling** (`supabase/functions/bling-webhook/`, `supabase/functions/webhook-simulator/index.ts:73`) — é outro canal, não o barramento. Para o barramento, continuam sem produtor.
+- `triagem.ok` tem consumidor (Finance) e **nenhum produtor**: quem deveria publicar é o Estoki, e lá só existe o comentário da §9.1. É o único tipo hoje com um lado ligado e o outro não.
+
+Esses 19 são o tamanho real do que falta construir para a arquitetura planejada existir de fato. Não é bug: é obra não feita.
+
+### 9.6 NÃO VERIFICADO nesta seção
+
+- **Se os despachantes estão agendados em produção.** Li que as funções existem no código; não conferi `cron.schedule` nem execução em produção nos quatro projetos. Os três segredos do barramento seguem ausentes (§4), então a entrega não roda de qualquer forma.
+- **Se há linha parada no `outbox` do Singu.** Não há MCP do Singu nesta sessão; a conclusão da §9.2 vem do código (publica, ninguém despacha), não de consulta à fila.
+- **Cobertura da busca de código.** A busca da conta lê a branch padrão de cada repositório. Trabalho em branch aberta, não mergeada, não aparece — e por isso não conta como produção, que é o critério desta seção.
