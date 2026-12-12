@@ -452,3 +452,35 @@ Diferença de desenho entre os dois receptores, medida e não suposta: **o Hello
 **O que estes testes não provam, e nenhum teste desta sessão prova:** que uma ligação real sai pela central e volta como interação no sistema de origem. Isso exige login no Hello (que esta sessão não tem) e a Fase D (que depende dos segredos do barramento, item 12). O que está provado é o contrato: a URL que cada sistema gera é exatamente a que o receptor sabe ler.
 
 Os dois testes cruzados foram rodados nos clones e **removidos depois** — não foram comitados em nenhum repositório, porque um teste que vive no Hello e conhece as URLs do Supply é dependência invertida. O lugar certo deles é o kit (`adm01-debug/promo-tarefas`, biblioteca `contato-links` da Fase 0), quando ela existir: aí o contrato fica num só lugar e os dois lados importam dele.
+
+### 13.7 Prova em produção — o que está no ar em 12/12/2026, 08:00
+
+A seção 13.6 prova o **contrato** (a URL que cada sistema gera é a que o receptor sabe ler). Esta prova outra coisa: o que o navegador de quem usa o sistema **baixa hoje**. Método: baixar o HTML da home de produção, extrair os nomes dos bundles servidos e procurar o código dentro deles. Nome de branch, PR mergeada ou deploy "READY" não provam isso — o bundle, sim.
+
+**Emissor do telefone — Supply: no ar.** `https://promo-supply-v2.vercel.app/assets/index-CcpKHqLX.js` (deploy `dpl_EXBebEsBda47DdJyoMtfxKXgpXEB`, sha do merge `d18658a`) contém o gerador minificado:
+
+```js
+Kd="https://hello-v3.vercel.app",Ud=()=>("".trim()||Kd).replace(/\/+$/,""),
+Wd=(a,t={})=>{const r=ti(a);if(!r)return null;const o=new URLSearchParams({tel:r,origem:"supply"});
+return t.ref&&o.set("ref",t.ref),t.nome&&o.set("nome",t.nome),`${Ud()}/calls?${o.toString()}`}
+```
+
+O `if(!r)return null` é a recusa de telefone incompleto — o botão desaparece em vez de abrir uma ligação para um número que não existe.
+
+**Receptor do telefone — Hello: no ar.** O chunk da rota, `https://hello-v3.vercel.app/assets/Calls-BtT2onBb.js` (71.789 bytes), contém a whitelist completa:
+
+```
+singu","champions","supply","finance","dp","loggi","lalamove","estoki","zapp","gifts"
+```
+
+e o consumo dos quatro parâmetros (`telefone:x,origem:g,ref:c,nome:m`), repassados ao softphone como `telefoneInicial` e `origemExterna:{sistema,ref,nome}`. **O par emissor → receptor do telefone está verificado em produção**, dos dois lados, sem depender de login.
+
+**Receptor do WhatsApp — Zapp: NÃO está no ar.** Nenhum dos 44 bundles servidos por `https://zapp-web-v2.vercel.app` contém `useDeepLinkTelefone`, `deepLinkContato` ou `view=inbox`. E no `main` do `Zapp_Web_V2` nenhum arquivo de `src` lê o parâmetro (`git grep -l 'searchParams.get("view")'` em `FETCH_HEAD` devolve só `src/lib/__tests__/emailThreadQuery.test.ts`, que é consulta de thread de e-mail, outro contexto). A rota nasce na PR `#3835`, ainda aberta.
+
+**Emissor do WhatsApp — dois sistemas já no ar, apontando para a rota que não existe.** Além do Supply, o Departamento Pessoal também já serve o link: `departamento-pessoal-v3.vercel.app/assets/contratacaoService-BUACodWJ.js` contém `https://zapp-web-v2.vercel.app`, o teto `l=2e3` do rascunho e a normalização brasileira completa (menos de 10 dígitos recusa; `55` duplicado é cortado; 10 ou 11 dígitos viram `55…`), e **nenhum `wa.me`**. Ou seja: o lado emissor do WhatsApp está correto e no ar em dois sistemas, e o receptor é a única peça que falta.
+
+**Consequência, hoje, em produção:** os dois sistemas cujo botão de WhatsApp já foi trocado e mergeado — Supply (`#1071`) e Departamento Pessoal (`#1436`) — apontam para uma rota que o Zapp ignora. Quem clica cai na tela padrão do Zapp e precisa buscar o contato na mão. Trocou-se um problema grave (conversa no WhatsApp pessoal de quem clica, sem registro na empresa) por um pequeno (dois cliques a mais), e a correção é o merge da `#3835` — não a reversão, que reintroduziria o primeiro.
+
+Daí a regra de ordem registrada em todas as PRs seguintes de WhatsApp (`Finance #919`, `Lalamove #958`, `Loggi #977`, `Supply #1082`): **não mergear antes da `#3835`**. O auto-merge que estava armado na `#919` foi desarmado em 12/12 07:53 por esse motivo (`disablePullRequestAutoMerge` → `autoMergeRequest: null`), porque ela entraria sozinha ao ficar verde, antes do receptor.
+
+**Gargalo medido, não suposto:** às 08:00 a `#3835` tinha 11 dos 15 checks em `queued` **desde 07:01** — uma hora sem runner, zero falhas. Para liberar fila foram cancelados 11 runs das duas PRs que já estão seguradas de propósito (`Supply #1082`: 4 runs; `Finance #919`: 7 runs), a serem re-disparados antes do merge. Não resolveu: a fila de Actions da conta `adm01-debug` absorveu os slots. É limite de infraestrutura da conta, e é o que impede a Fase C de fechar hoje.
